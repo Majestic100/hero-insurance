@@ -276,6 +276,14 @@ rigtige leads.
   antal anmeldelser og de anmeldelser, der skal vises (navn som på
   Trustpilot, dato, stjerner, tekst og link til anmeldelsen). Kun rigtige anmeldelser fra
   Trustpilot, med link. Kode: `src/config/reviews.ts`.
+- [ ] **USP-sektionen (bygget 2026-11-30):** et blåt bånd under toppen
+  af forsiden og forsikringssiderne med tre kort: antal brugere,
+  besparelse (op til 3.300 kr.) og Trustpilot. Indtil vi har tal, viser
+  kortet om brugere "Op til 3 tilbud", og Trustpilot-kortet beder om en
+  anmeldelse. Send Claude antallet af brugere (et tal, I kan dokumentere,
+  fx antal forespørgsler), så kommer det på. Kode: `USERS_COUNT` og
+  `SAVINGS_UP_TO_KR` i `src/config/site.ts`, Trustpilot fra
+  `src/config/reviews.ts`.
 - [ ] **Bliv partner** (`/bliv-partner`): gennemgå teksten. Henvendelser går
   til kontakt-e-mailen.
 - [ ] **Tekster** på forsiden og i formularen (overskrifter, hjælpetekster).

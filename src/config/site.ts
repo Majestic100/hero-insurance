@@ -56,4 +56,13 @@ export const COMPANY: {
  * documentation shows (average or maximum, per year), see
  * docs/huskeliste.md.
  */
-export const SAVINGS_CLAIM = "Spar op til 3.300 kr. om året";
+/** The documented maximum yearly saving, in kroner (see docs/huskeliste.md). */
+export const SAVINGS_UP_TO_KR = 3300;
+export const SAVINGS_CLAIM = `Spar op til ${SAVINGS_UP_TO_KR.toLocaleString("da-DK")} kr. om året`;
+
+/**
+ * How many people have used the service, shown in the USP section. Only a
+ * real, documented number (e.g. leads in the database). null shows a
+ * different, always true point instead.
+ */
+export const USERS_COUNT: number | null = null;

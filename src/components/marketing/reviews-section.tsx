@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const TRUSTPILOT_GREEN = "#00b67a";
 
-function Stars({ value, className }: { value: number; className?: string }) {
+export function TrustpilotStars({ value, className }: { value: number; className?: string }) {
   return (
     <span className={cn("flex gap-0.5", className)} aria-hidden>
       {[1, 2, 3, 4, 5].map((n) => (
@@ -36,7 +36,7 @@ function ReviewsInvite({ profileUrl }: { profileUrl: string }) {
     <section aria-labelledby="anmeldelser" className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
       <div className="flex flex-col gap-5 rounded-lg border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div className="space-y-2">
-          <Stars value={5} />
+          <TrustpilotStars value={5} />
           <h2 id="anmeldelser" className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
             Det siger brugerne
           </h2>
@@ -76,7 +76,7 @@ export function ReviewsSection({ config = REVIEWS }: { config?: ReviewsConfig })
             Det siger brugerne
           </h2>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
-            <Stars value={shown.trustScore} />
+            <TrustpilotStars value={shown.trustScore} />
             <span>
               <strong className="text-foreground">{score} ud af 5</strong> på Trustpilot, baseret på{" "}
               {shown.totalReviews.toLocaleString("da-DK")}{" "}
@@ -98,7 +98,7 @@ export function ReviewsSection({ config = REVIEWS }: { config?: ReviewsConfig })
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shown.reviews.map((review) => (
           <li key={review.url} className="flex flex-col gap-3 rounded-lg border bg-card p-5">
-            <Stars value={review.stars} />
+            <TrustpilotStars value={review.stars} />
             <span className="sr-only">{review.stars} ud af 5 stjerner</span>
             {review.title ? <h3 className="font-semibold">{review.title}</h3> : null}
             <p className="flex-1 text-muted-foreground">{review.text}</p>
