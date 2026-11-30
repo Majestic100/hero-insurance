@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
   return (
     <ContentPage
       title="Privatlivspolitik"
-      updated="10. november 2026"
+      updated="23. november 2026"
       intro={
         <p>
           Her kan du læse, hvilke oplysninger vi indsamler, hvorfor, hvem vi

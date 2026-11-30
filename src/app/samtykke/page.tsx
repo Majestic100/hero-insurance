@@ -19,7 +19,7 @@ export default function ConsentPage() {
   return (
     <ContentPage
       title="Samtykke"
-      updated="10. november 2026"
+      updated="18. november 2026"
       intro={
         <p>
           Når du beder om tilbud, giver du samtykke på det sidste trin i
