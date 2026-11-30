@@ -16,7 +16,9 @@ export const consentFields: readonly FieldConfig[] = [
     name: "consentPartnerContact",
     label: "Samtykke til at blive kontaktet med tilbud",
     consentType: "partner_contact",
-    version: "2026-11-18.4",
+    // 2026-11-30.1: same text, now shown as a short version with the full
+    // text in a dialog (layered, like Findforsikring).
+    version: "2026-11-30.1",
     // Market practice (Findforsikring, Forsikringsportalen, 2026-11-10):
     // named recipients via the partner list, "op til 3", phone, e-mail and
     // SMS, our own follow-up, and how to withdraw. MAX_PARTNERS_PER_LEAD in
@@ -29,6 +31,7 @@ export const consentFields: readonly FieldConfig[] = [
       "og SMS med et tilbud. Bliv Godt Forsikret må kontakte mig for at følge " +
       "op på min forespørgsel. Jeg kan til enhver tid trække samtykket tilbage " +
       "ved at skrive til kontakt@blivgodtforsikret.dk.",
+    shortText: "Ja tak, kontakt mig med tilbud.",
     link: { href: "/partnere", label: "Se partnerlisten" },
     requiredMessage:
       "Du skal give samtykke, for at selskaberne og formidlerne kan sende dig tilbud.",

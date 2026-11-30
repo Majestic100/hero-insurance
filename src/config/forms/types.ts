@@ -189,6 +189,13 @@ export type ConsentField = BaseField & {
   version: string;
   /** Optional link shown after the text, e.g. the privacy policy. */
   link?: { href: string; label: string };
+  /**
+   * Optional short version shown next to the checkbox instead of `text`.
+   * The full `text` is then one tap away in a dialog ("Læs samtykket"),
+   * and it is still what is stored with the lead. Never use it for the
+   * explicit art. 9 consent (membership), which must be read in full.
+   */
+  shortText?: string;
 };
 
 /** A whole number, typed with the numeric keyboard on mobile. */

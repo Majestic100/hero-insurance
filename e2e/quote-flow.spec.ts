@@ -159,7 +159,13 @@ test("consent is required and server errors are shown", async ({ page }) => {
   await send.click();
   await expect(page.locator("form").getByRole("alert")).toContainText("Du skal give samtykke");
 
-  await page.getByRole("checkbox", { name: /blive kontaktet med tilbud/ }).click();
+  // The full consent opens in a dialog, and can be given from there.
+  await page.getByRole("button", { name: "Læs samtykket" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("op til 3 forsikringsselskaber og forsikringsformidlere");
+  await dialog.getByRole("button", { name: "Jeg giver samtykke" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole("checkbox", { name: /blive kontaktet med tilbud/ })).toBeChecked();
   await send.click();
   await expect(page.locator("form").getByRole("alert")).toHaveText(
     "Vi kunne ikke sende din forespørgsel. Prøv igen om lidt.",
