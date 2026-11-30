@@ -252,7 +252,7 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
     <form onSubmit={onSubmit} noValidate className="flex flex-1 flex-col">
       <StepProgress index={index} total={steps.length} value={progressValue} />
 
-      <div className="flex-1">
+      <div className="flex-1 sm:flex-none">
         <div className="mt-6 space-y-2">
           <h1
             ref={headingRef}

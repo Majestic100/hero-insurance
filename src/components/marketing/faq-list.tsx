@@ -11,11 +11,11 @@ export function FaqList({
   title?: string;
 }) {
   return (
-    <section className="mx-auto w-full max-w-3xl px-4 py-12 sm:py-16">
+    <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
       <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
         {title}
       </h2>
-      <div className="mt-6 divide-y rounded-lg border">
+      <div className="mt-6 max-w-3xl divide-y rounded-lg border">
         {items.map(({ question, answer }) => (
           <details key={question} className="group">
             <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-4 font-medium [&::-webkit-details-marker]:hidden">
