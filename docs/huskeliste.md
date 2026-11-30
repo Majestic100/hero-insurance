@@ -123,6 +123,19 @@ rigtige leads.
   så den nye modtagerkategori skal godkendes. Efter Claudes læsning dækker
   undtagelsen i lov om forsikringsformidling § 1, stk. 3, nr. 3 også
   levering til formidlere; bed advokaten bekræfte det.
+- [ ] **Samtykket vises nu i kort form (2026-11-30, dit ønske):** i
+  formularen står "Ja tak, kontakt mig med tilbud." og "Dit samtykke kan
+  altid trækkes tilbage." Hele teksten åbner i et vindue ("Læs
+  samtykket"), hvor man også kan give samtykket. Det er den fulde tekst,
+  der gemmes med leadet (version 2026-11-30.1, samme ordlyd som før).
+  Vis advokaten den nye visning sammen med de andre ændringer.
+- [ ] **Formularen husker nu også kontaktoplysningerne (2026-11-30, dit
+  ønske, som Findforsikring):** navn, telefon, e-mail, adresse,
+  fødselsår og RKI gemmes i browserens sessionStorage, så kunden ikke
+  skal udfylde igen efter "tilbage", et besøg på en anden side eller en
+  genindlæsning. Det bliver på kundens enhed og slettes, når formularen er
+  sendt, eller fanen lukkes. Samtykker og fagforening gemmes aldrig.
+  Cookiepolitikken er opdateret; vis advokaten det.
 - [ ] **Privatlivspolitikken nævner nu Simply.com** (2026-11-23) som
   leverandør af e-mail, fordi leads kan sendes til partnere på e-mail.
   Vis advokaten ændringen sammen med ændringen om formidlere.

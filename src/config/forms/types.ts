@@ -44,8 +44,9 @@ type BaseField = {
   /** Browser autofill hint, e.g. "given-name", "email", "bday-year". */
   autoComplete?: string;
   /**
-   * Personal data: never saved in the sessionStorage draft, so it is gone
-   * when the tab closes or the page reloads. Consent fields are always
+   * Never saved in the sessionStorage draft, so it must be given again
+   * after a reload or a visit to another page. Only for special categories
+   * (GDPR art. 9, e.g. trade union membership). Consent fields are always
    * excluded.
    */
   noDraft?: boolean;
@@ -189,6 +190,13 @@ export type ConsentField = BaseField & {
   version: string;
   /** Optional link shown after the text, e.g. the privacy policy. */
   link?: { href: string; label: string };
+  /**
+   * Optional short version shown next to the checkbox instead of `text`.
+   * The full `text` is then one tap away in a dialog ("Læs samtykket"),
+   * and it is still what is stored with the lead. Never use it for the
+   * explicit art. 9 consent (membership), which must be read in full.
+   */
+  shortText?: string;
 };
 
 /** A whole number, typed with the numeric keyboard on mobile. */

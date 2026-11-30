@@ -286,7 +286,7 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
           )}
           {consentFieldsShown.length > 0 && (
             <div className="space-y-4 border-t pt-6">
-              <h2 className="font-semibold">Sidste skridt: dit samtykke</h2>
+              <h2 className="font-semibold">Sidste skridt: godkend og modtag tilbud</h2>
               <FieldGrid step={step} fields={consentFieldsShown} control={form.control} />
               <p className="flex items-start gap-2 text-sm text-muted-foreground">
                 <ShieldCheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
