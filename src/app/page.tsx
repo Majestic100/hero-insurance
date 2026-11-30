@@ -1,4 +1,5 @@
 import { MapPinHouseIcon, ScaleIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { INSURANCE_ICONS } from "@/components/insurance-icons";
@@ -45,30 +46,43 @@ export default function HomePage() {
     <main className="flex flex-1 flex-col">
       {/* Hero: tick one or more types, then the form opens at the first. */}
       <section className="bg-secondary">
-        <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16">
-          <div className="max-w-2xl space-y-4">
-            <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-              Få tilbud på dine forsikringer. Udfyld kun én formular.
-            </h1>
-            <SavingsHighlight />
-            <p className="text-lg text-muted-foreground">
-              Vælg de forsikringer, du vil have tilbud på, og lad
-              forsikringsselskaberne give dig et bud.
-            </p>
-          </div>
+        <div className="mx-auto grid w-full max-w-5xl gap-10 px-4 py-10 sm:py-16 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-center">
+          <div>
+            <div className="max-w-2xl space-y-4">
+              <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+                Få tilbud på dine forsikringer. Udfyld kun én formular.
+              </h1>
+              <SavingsHighlight />
+              <p className="text-lg text-muted-foreground">
+                Vælg de forsikringer, du vil have tilbud på, og lad
+                forsikringsselskaberne give dig et bud.
+              </p>
+            </div>
 
-          <div className="mt-8">
-            <InsurancePicker />
+            <div className="mt-8">
+              <InsurancePicker />
+            </div>
+            <div className="mt-6">
+              <UspList />
+            </div>
           </div>
-          <div className="mt-6">
-            <UspList />
-          </div>
+          {/* The real form on a phone (desktop only; below lg it sits in
+              "Sådan virker det"). */}
+          <Image
+            src="/images/formular-paa-mobil.png"
+            alt="Formularen på en mobil: nummerpladen er skrevet ind, og bilen er fundet i Motorregistret."
+            width={478}
+            height={932}
+            sizes="17rem"
+            priority
+            className="hidden h-auto w-full lg:block"
+          />
         </div>
       </section>
 
       <UspHighlights />
 
-      <HowItWorks />
+      <HowItWorks showPhone />
 
       <ChallengesSection />
 
@@ -91,7 +105,10 @@ export default function HomePage() {
           </div>
           <ul className="space-y-4">
             <li className="flex gap-4 rounded-lg border bg-card p-4">
-              <MapPinHouseIcon aria-hidden className="size-6 shrink-0 text-brand" />
+              <MapPinHouseIcon
+                aria-hidden
+                className="size-6 shrink-0 text-brand"
+              />
               <div>
                 <h3 className="font-semibold">Skriv din adresse</h3>
                 <p className="text-sm text-muted-foreground">
@@ -100,7 +117,10 @@ export default function HomePage() {
               </div>
             </li>
             <li className="flex gap-4 rounded-lg border bg-card p-4">
-              <INSURANCE_ICONS.car aria-hidden className="size-6 shrink-0 text-brand" />
+              <INSURANCE_ICONS.car
+                aria-hidden
+                className="size-6 shrink-0 text-brand"
+              />
               <div>
                 <h3 className="font-semibold">Skriv din nummerplade</h3>
                 <p className="text-sm text-muted-foreground">
@@ -122,12 +142,15 @@ export default function HomePage() {
               Du har ret til at kende dine muligheder
             </h2>
             <p className="text-muted-foreground">
-              Vi vil ændre den måde, danskerne får tilbud på forsikringer. I
-              dag skal du ringe rundt og fortælle det samme igen og igen, og
-              derfor bliver mange hængende i forsikringer, der ikke længere
-              passer til deres liv. Hos os udfylder du én formular, og
-              selskaberne kommer til dig. Du vælger selv.{" "}
-              <Link href="/om-os" className="font-medium underline underline-offset-4">
+              Vi vil ændre den måde, danskerne får tilbud på forsikringer. I dag
+              skal du ringe rundt og fortælle det samme igen og igen, og derfor
+              bliver mange hængende i forsikringer, der ikke længere passer til
+              deres liv. Hos os udfylder du én formular, og selskaberne kommer
+              til dig. Du vælger selv.{" "}
+              <Link
+                href="/om-os"
+                className="font-medium underline underline-offset-4"
+              >
                 Læs mere om os
               </Link>
             </p>
