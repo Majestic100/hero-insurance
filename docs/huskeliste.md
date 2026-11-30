@@ -76,6 +76,9 @@ rigtige leads.
   forsikringstyper de vil have, og hvordan de vil modtage leads. Vi har
   bygget levering som signeret JSON til en HTTPS-adresse; kan de ikke tage
   imod det, skal vi vælge e-mail eller GoHighLevel (skal bygges).
+  **Send dem `docs/partnere/partnerinformation.pdf`** (2026-11-30): den
+  forklarer, hvad de får og hvordan, viser et eksempel på en lead-e-mail
+  og har de spørgsmål, de skal svare på.
 - [x] **Fordeling (markedspraksis, 2026-11-10):** op til 3 partnere pr. lead,
   ligesom Findforsikring og Forsikringsportalen. Partnerne prioriteres i
   den rækkefølge, de står i `src/config/partners.ts`; først så hver valgt
@@ -193,10 +196,13 @@ rigtige leads.
 ## Dig (forretning og indhold)
 
 - [ ] **Brand:** navnet er Bliv Godt Forsikret (2026-11-18), og
-  blivgodtforsikret.dk er købt. Farverne er valgt. Logoet er huset med flueben (2026-11-23, se "Besluttet"). Mangler: at domænet
-  kobles på Vercel (se "Konti og adgang"). godtforsikret.dk er registreret med DNS
-  hos Simply.com, men uden side: tjek, om det er dit, så kan det sendes
-  videre til blivgodtforsikret.dk.
+  blivgodtforsikret.dk er købt. Farver og logo er valgt (huset med
+  udhæng og flueben, 2026-11-23). Logoet er på testsiden og venter på dit
+  OK til produktion (PR #51). Logopakken (SVG, PNG, billeder til sociale
+  medier og en brandguide) ligger i `brand/`: læg den i en delt mappe
+  (Google Drive) og i Canva Brand Kit, så alle henter logoet samme sted.
+  godtforsikret.dk er registreret med DNS hos Simply.com, men uden side:
+  tjek, om det er dit, så kan det sendes videre til blivgodtforsikret.dk.
 - [ ] **[Blokerer lancering] Varemærketjek og advokat på "Bliv Godt
   Forsikret":** søg på [dkpto.dk](https://www.dkpto.dk) og
   [TMview](https://www.tmdn.org/tmview), også efter lignende navne inden
