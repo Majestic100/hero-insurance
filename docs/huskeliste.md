@@ -266,7 +266,15 @@ rigtige leads.
 - [ ] **Bliv partner** (`/bliv-partner`): gennemgå teksten. Henvendelser går
   til kontakt-e-mailen.
 - [ ] **Tekster** på forsiden og i formularen (overskrifter, hjælpetekster).
-- [ ] **Afsender-e-mail** til kvitteringer, hvis vi skal sende dem.
+- [ ] **Kvittering til kunden (bygget 2026-11-30):** takkesiden viser nu
+  en kvittering (referencenummer, tidspunkt, forsikringer, telefon og
+  e-mail, og hvordan man retter dem). Kunden får også kvitteringen på
+  e-mail, så snart `SMTP_USER` og `SMTP_PASSWORD` er sat i Vercel (samme
+  afsender som leads til partnerne; svar går til kontakt-e-mailen).
+  Referencenummeret er starten af forespørgslens id (`submission_id` i
+  databasen), så I kan finde leadet, når en kunde skriver. Vis advokaten,
+  at vi sender en kvittering (almindelig servicemail, intet samtykke
+  krævet).
 
 ## Konti og adgang
 
