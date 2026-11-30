@@ -8,21 +8,21 @@ import { ArrowRightIcon, PhoneOffIcon, TrendingUpIcon, UserCheckIcon } from "luc
 const CHALLENGES = [
   {
     icon: TrendingUpIcon,
-    problem: "Prisen stiger, uden at du opdager det",
-    fact: "Mange forsikringsselskaber hæver priserne automatisk hvert år, uden at kunderne for alvor får besked.",
-    help: "Hos os får du nye tilbud på få minutter, så du kan se, hvad du kan få i dag.",
+    problem: "Prisen stiger i det stille",
+    fact: "Mange selskaber hæver prisen automatisk hvert år.",
+    help: "Få nye tilbud på få minutter.",
   },
   {
     icon: UserCheckIcon,
     problem: "Loyale kunder betaler ofte mere",
-    fact: "Konkurrence- og Forbrugerstyrelsen fandt i 2025, at merprisen for at være loyal kunde er steget de seneste 5 til 10 år.",
-    help: "Forsikringsselskaberne og formidlerne giver dig et tilbud som ny kunde.",
+    fact: "Merprisen for at være loyal er steget de seneste år.",
+    help: "Få et tilbud som ny kunde.",
   },
   {
     icon: PhoneOffIcon,
     problem: "Det er bøvlet at ringe rundt",
-    fact: "43 procent genforhandler aldrig prisen på deres forsikringer, og over halvdelen gennemgår dem sjældnere end hvert år.",
-    help: "Du udfylder én formular, og vi henter data om bil og bolig i de offentlige registre. Så kommer selskaberne til dig.",
+    fact: "43 % genforhandler aldrig prisen på deres forsikringer.",
+    help: "Udfyld én formular, så kommer selskaberne til dig.",
   },
 ] as const;
 
@@ -52,18 +52,16 @@ export function ChallengesSection() {
         <h2 id="udfordringer" className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
           Derfor betaler mange for meget for deres forsikringer
         </h2>
-        <p className="mt-2 max-w-2xl text-muted-foreground">
-          Det er nemt at blive hængende i den samme forsikring. Sådan gør vi det nemt at tjekke dine.
-        </p>
+        <p className="mt-2 max-w-2xl text-muted-foreground">Det er nemt at blive hængende i den samme forsikring.</p>
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
           {CHALLENGES.map(({ icon: Icon, problem, fact, help }) => (
-            <li key={problem} className="flex flex-col rounded-2xl border bg-card p-6">
+            <li key={problem} className="flex flex-col rounded-2xl border bg-card p-5">
               <span className="flex size-11 items-center justify-center rounded-xl bg-secondary text-brand">
                 <Icon aria-hidden className="size-6" />
               </span>
-              <h3 className="mt-4 text-lg font-semibold">{problem}</h3>
+              <h3 className="mt-3 text-lg font-semibold">{problem}</h3>
               <p className="mt-1 text-muted-foreground">{fact}</p>
-              <p className="mt-4 flex gap-2 border-t pt-4 font-medium">
+              <p className="mt-3 flex gap-2 border-t pt-3 font-medium">
                 <ArrowRightIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
                 <span>{help}</span>
               </p>
