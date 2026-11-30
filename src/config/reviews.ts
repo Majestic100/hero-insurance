@@ -5,11 +5,11 @@ import { SITE } from "@/config/site";
  *
  * Only real reviews: every entry links to the review on Trustpilot, and the
  * summary (score and count) is taken from our Trustpilot page on the date in
- * `updatedAt`. The section stays hidden until `enabled` is true and there is
- * at least one review (see `getReviewsToShow`).
+ * `updatedAt`. Without reviews (or with `enabled: false`) the section asks
+ * visitors to write the first review instead (see `getReviewsToShow`).
  *
  * To update: copy the TrustScore and the number of reviews from Trustpilot,
- * add or replace reviews below, set `updatedAt`, and set `enabled: true`.
+ * add or replace reviews below, and set `updatedAt`.
  */
 
 export type Review = {
@@ -42,7 +42,7 @@ const TRUSTPILOT_URL =
   "https://dk.trustpilot.com/review/blivgodtforsikret.dk";
 
 export const REVIEWS: ReviewsConfig = {
-  enabled: false,
+  enabled: true,
   trustScore: 0,
   totalReviews: 0,
   updatedAt: "",
