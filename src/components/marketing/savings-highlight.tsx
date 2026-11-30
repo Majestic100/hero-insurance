@@ -1,4 +1,4 @@
-import { BadgePercentIcon } from "lucide-react";
+import { CoinsIcon } from "lucide-react";
 
 import { SAVINGS_CLAIM } from "@/config/site";
 
@@ -6,7 +6,7 @@ import { SAVINGS_CLAIM } from "@/config/site";
 export function SavingsHighlight() {
   return (
     <p className="flex items-center gap-3 text-xl font-semibold sm:text-2xl">
-      <BadgePercentIcon aria-hidden className="size-7 shrink-0" />
+      <CoinsIcon aria-hidden className="size-7 shrink-0" />
       {SAVINGS_CLAIM}
     </p>
   );
