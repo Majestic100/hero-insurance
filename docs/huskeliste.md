@@ -76,6 +76,9 @@ rigtige leads.
   forsikringstyper de vil have, og hvordan de vil modtage leads. Vi har
   bygget levering som signeret JSON til en HTTPS-adresse; kan de ikke tage
   imod det, skal vi vælge e-mail eller GoHighLevel (skal bygges).
+  **Send dem `docs/partnere/partnerinformation.pdf`** (2026-11-30): den
+  forklarer, hvad de får og hvordan, viser et eksempel på en lead-e-mail
+  og har de spørgsmål, de skal svare på.
 - [x] **Fordeling (markedspraksis, 2026-11-10):** op til 3 partnere pr. lead,
   ligesom Findforsikring og Forsikringsportalen. Partnerne prioriteres i
   den rækkefølge, de står i `src/config/partners.ts`; først så hver valgt
@@ -120,6 +123,19 @@ rigtige leads.
   så den nye modtagerkategori skal godkendes. Efter Claudes læsning dækker
   undtagelsen i lov om forsikringsformidling § 1, stk. 3, nr. 3 også
   levering til formidlere; bed advokaten bekræfte det.
+- [ ] **Samtykket vises nu i kort form (2026-11-30, dit ønske):** i
+  formularen står "Ja tak, kontakt mig med tilbud." og "Dit samtykke kan
+  altid trækkes tilbage." Hele teksten åbner i et vindue ("Læs
+  samtykket"), hvor man også kan give samtykket. Det er den fulde tekst,
+  der gemmes med leadet (version 2026-11-30.1, samme ordlyd som før).
+  Vis advokaten den nye visning sammen med de andre ændringer.
+- [ ] **Formularen husker nu også kontaktoplysningerne (2026-11-30, dit
+  ønske, som Findforsikring):** navn, telefon, e-mail, adresse,
+  fødselsår og RKI gemmes i browserens sessionStorage, så kunden ikke
+  skal udfylde igen efter "tilbage", et besøg på en anden side eller en
+  genindlæsning. Det bliver på kundens enhed og slettes, når formularen er
+  sendt, eller fanen lukkes. Samtykker og fagforening gemmes aldrig.
+  Cookiepolitikken er opdateret; vis advokaten det.
 - [ ] **Privatlivspolitikken nævner nu Simply.com** (2026-11-23) som
   leverandør af e-mail, fordi leads kan sendes til partnere på e-mail.
   Vis advokaten ændringen sammen med ændringen om formidlere.
@@ -193,11 +209,13 @@ rigtige leads.
 ## Dig (forretning og indhold)
 
 - [ ] **Brand:** navnet er Bliv Godt Forsikret (2026-11-18), og
-  blivgodtforsikret.dk er købt. Farverne er valgt. Mangler: logo (du laver
-  det; indtil da står navnet med et skjold-ikon), og at domænet kobles på
-  Vercel (se "Konti og adgang"). godtforsikret.dk er registreret med DNS
-  hos Simply.com, men uden side: tjek, om det er dit, så kan det sendes
-  videre til blivgodtforsikret.dk.
+  blivgodtforsikret.dk er købt. Farver og logo er valgt (huset med
+  udhæng og flueben, 2026-11-23). Logoet er på testsiden og venter på dit
+  OK til produktion (PR #51). Logopakken (SVG, PNG, billeder til sociale
+  medier og en brandguide) ligger i `brand/`: læg den i en delt mappe
+  (Google Drive) og i Canva Brand Kit, så alle henter logoet samme sted.
+  godtforsikret.dk er registreret med DNS hos Simply.com, men uden side:
+  tjek, om det er dit, så kan det sendes videre til blivgodtforsikret.dk.
 - [ ] **[Blokerer lancering] Varemærketjek og advokat på "Bliv Godt
   Forsikret":** søg på [dkpto.dk](https://www.dkpto.dk) og
   [TMview](https://www.tmdn.org/tmview), også efter lignende navne inden
@@ -440,6 +458,15 @@ Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
   (båd), branche (liv). Ikke kopieret: upload af tilstandsrapport, flere
   dyr eller personer i samme forespørgsel.
 
+- 2026-11-23: **Logo: huset med udhæng og flueben** (dit valg, nr. 7 i
+  finalerunden): et hus, hvor taget stikker ud over væggene, med en cirkel
+  og et flueben i midten. Taget og cirklen i mørkeblå (#004A7C), væggene i
+  lyseblå (#005691 med 40 %), så taget træder frem. Navnet står ved siden
+  af i IBM Plex Sans SemiBold. Hvidt hus på mørkeblå i ikonet til
+  browserfanen, telefonen og delingsbilledet. Valgt efter mange runder
+  (skjolde, paraplyen, dækket ind, ringen, huse). Filerne:
+  `src/components/logo-mark.tsx`, `src/app/icon.svg`,
+  `src/app/apple-icon.tsx`.
 - 2026-11-18: Nye farver (dit valg, endelig): #FAFAFA (side), #E8F1F5
   (flader i toppen og bunden), #005691 (blå: "Få tilbud", ikoner, links og
   valgte felter) og #004A7C (mørkeblå: overskrifter og knapper). Hvid

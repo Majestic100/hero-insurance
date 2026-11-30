@@ -14,7 +14,6 @@ export const contactFields: readonly FieldConfig[] = [
     maxLength: 100,
     autoComplete: "given-name",
     width: "half",
-    noDraft: true,
   },
   {
     type: "text",
@@ -23,7 +22,6 @@ export const contactFields: readonly FieldConfig[] = [
     maxLength: 100,
     autoComplete: "family-name",
     width: "half",
-    noDraft: true,
   },
   {
     type: "text",
@@ -33,7 +31,6 @@ export const contactFields: readonly FieldConfig[] = [
     format: "phone-dk",
     maxLength: 20,
     autoComplete: "tel-national",
-    noDraft: true,
   },
   {
     type: "text",
@@ -42,7 +39,6 @@ export const contactFields: readonly FieldConfig[] = [
     format: "email",
     maxLength: 254,
     autoComplete: "email",
-    noDraft: true,
   },
   {
     type: "text",
@@ -51,7 +47,6 @@ export const contactFields: readonly FieldConfig[] = [
     description: "Vejnavn og husnummer, evt. etage og dør.",
     maxLength: 200,
     autoComplete: "address-line1",
-    noDraft: true,
     // The home address from an earlier step, so it is not typed twice.
     autofill: { from: ["house.address", "home_contents.address"], lookup: "address-street" },
   },
@@ -63,7 +58,6 @@ export const contactFields: readonly FieldConfig[] = [
     maxLength: 4,
     autoComplete: "postal-code",
     width: "half",
-    noDraft: true,
     autofill: { from: ["house.address", "home_contents.address"], lookup: "address-postal-code" },
   },
   {
@@ -74,7 +68,6 @@ export const contactFields: readonly FieldConfig[] = [
     autoComplete: "address-level2",
     width: "half",
     autofill: { from: "postalCode", lookup: "dk-postal-code-city" },
-    noDraft: true,
   },
   {
     type: "year",
@@ -85,7 +78,6 @@ export const contactFields: readonly FieldConfig[] = [
     minYear: 1920,
     maxYearsAgo: 18,
     autoComplete: "bday-year",
-    noDraft: true,
   },
   {
     // Member discounts. Optional; a union needs the separate consent
@@ -100,8 +92,7 @@ export const contactFields: readonly FieldConfig[] = [
     noDraft: true,
   },
   {
-    // The partners always ask. Personal data (credit information), so it is
-    // never saved in the draft. Any answer still gets offers.
+    // The partners always ask. Any answer still gets offers.
     type: "single-choice",
     name: "rkiRegistered",
     label: "Er du registreret i RKI?",
@@ -113,6 +104,5 @@ export const contactFields: readonly FieldConfig[] = [
       { value: "yes", label: "Ja" },
       { value: "unknown", label: "Ved ikke" },
     ],
-    noDraft: true,
   },
 ];
