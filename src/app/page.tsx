@@ -84,8 +84,6 @@ export default function HomePage() {
 
       <HowItWorks showPhone />
 
-      <ChallengesSection />
-
       <BenefitsSection />
 
       <ReviewsSection />
@@ -159,6 +157,8 @@ export default function HomePage() {
       </section>
 
       <FaqList items={FAQ} />
+
+      <ChallengesSection />
 
       <CtaBand
         title="Klar til at tjekke dine forsikringer?"
