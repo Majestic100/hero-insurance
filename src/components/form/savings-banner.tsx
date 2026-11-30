@@ -1,4 +1,4 @@
-import { BadgePercentIcon } from "lucide-react";
+import { CoinsIcon } from "lucide-react";
 
 import { SAVINGS_CLAIM } from "@/config/site";
 
@@ -6,7 +6,7 @@ import { SAVINGS_CLAIM } from "@/config/site";
 export function SavingsBanner() {
   return (
     <p className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-sm font-medium">
-      <BadgePercentIcon aria-hidden className="size-4 shrink-0 text-brand" />
+      <CoinsIcon aria-hidden className="size-4 shrink-0 text-brand" />
       {SAVINGS_CLAIM}
     </p>
   );
