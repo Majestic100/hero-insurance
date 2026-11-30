@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
   return (
     <ContentPage
       title="Privatlivspolitik"
-      updated="23. november 2026"
+      updated="30. november 2026"
       intro={
         <p>
           Her kan du læse, hvilke oplysninger vi indsamler, hvorfor, hvem vi
@@ -75,9 +75,11 @@ export default function PrivacyPolicyPage() {
           Læs mere i vores <Link href="/cookiepolitik">cookiepolitik</Link>.
         </li>
         <li>
-          Dine svar gemmes midlertidigt i din egen browser, mens du udfylder
-          formularen, så du ikke mister dem, hvis siden genindlæses. De
-          slettes, når du lukker fanen.
+          Dine svar og kontaktoplysninger gemmes midlertidigt i din egen
+          browser, mens du udfylder formularen, så du ikke skal udfylde dem
+          igen, hvis du går tilbage eller genindlæser siden. Samtykker og
+          medlemskab af fagforening gemmes ikke. Det slettes, når du sender
+          formularen eller lukker fanen.
         </li>
       </ul>
 
@@ -105,11 +107,18 @@ export default function PrivacyPolicyPage() {
           6, stk. 1, litra a). Se afsnittet om Meta nedenfor.
         </li>
         <li>
-          <strong>For at forbedre kvaliteten af vores formidling.</strong>{" "}
+          <strong>For at forbedre kvaliteten af vores tjeneste.</strong>{" "}
           Vores partnere fortæller os, hvordan det gik med din
           forespørgsel (fx om de fik kontakt med dig, eller om du fik et
           tilbud). Det sker på grundlag af vores legitime interesse i at
           forbedre tjenesten (artikel 6, stk. 1, litra f).
+        </li>
+        <li>
+          <strong>For at sende dig en kvittering.</strong> Når du har sendt
+          formularen, får du en kvittering på e-mail med dit referencenummer og
+          de oplysninger, selskaberne kontakter dig på. Det sker på grundlag
+          af vores legitime interesse i, at du kan se og rette, hvad du har
+          sendt (artikel 6, stk. 1, litra f).
         </li>
         <li>
           <strong>For at følge op på din forespørgsel.</strong> Et par dage
@@ -167,7 +176,8 @@ export default function PrivacyPolicyPage() {
         </li>
         <li>
           <strong>Simply.com</strong>: vores e-mail. Bruges, når vi sender din
-          forespørgsel til en partner på e-mail, og når du skriver til os.
+          forespørgsel til en partner på e-mail, når vi sender dig en
+          kvittering, og når du skriver til os.
           Serverne står i Danmark.
         </li>
         <li>
