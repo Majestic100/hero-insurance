@@ -36,7 +36,7 @@ function ReviewsInvite({ profileUrl }: { profileUrl: string }) {
     <section aria-labelledby="anmeldelser" className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
       <div className="flex flex-col gap-5 rounded-lg border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div className="space-y-2">
-          <Stars value={0} />
+          <Stars value={5} />
           <h2 id="anmeldelser" className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
             Det siger brugerne
           </h2>
