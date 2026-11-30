@@ -33,7 +33,8 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
 
   return (
     <main className="flex flex-1 flex-col">
-      <section className="bg-secondary">
+      {/* The hero runs up under the floating header, as on saphe.com. */}
+      <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
         <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16">
           <div className="max-w-2xl space-y-4">
             <p className="flex items-center gap-2 text-sm font-medium">

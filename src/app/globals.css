@@ -130,6 +130,16 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Height of the floating header (top gap + bar), see site-header.tsx. */
+:root {
+  --header-h: 4.25rem;
+}
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 5rem;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

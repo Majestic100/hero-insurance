@@ -49,32 +49,43 @@ function Wordmark() {
   return (
     <Link
       href="/"
-      className="flex min-h-11 shrink-0 items-center gap-2.5 font-heading text-lg font-semibold tracking-tight text-primary"
+      className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-full font-heading text-lg font-semibold tracking-tight text-white focus-visible:ring-[3px] focus-visible:ring-white/50 focus-visible:outline-none"
     >
-      <LogoMark />
+      <LogoMark inverse />
       {SITE.name}
     </Link>
   );
 }
 
+/** Nav items on the blue glass bar: white text, light pill on hover/open. */
+const ON_BAR =
+  "h-10 rounded-full bg-transparent px-4 text-white hover:bg-white/10 hover:text-white focus:bg-white/10 focus:text-white focus-visible:ring-white/50 data-[state=open]:bg-white/15 data-[state=open]:text-white data-[state=open]:hover:bg-white/15 data-[state=open]:focus:bg-white/15 data-[active=true]:bg-white/15 data-[active=true]:text-white data-[active=true]:hover:bg-white/15 data-[active=true]:focus:bg-white/15";
+
 /**
- * Header on every page. Desktop: a menu with all insurances, the main
- * links and "Få tilbud". Mobile: the same in a drawer. Inside the form only
- * the wordmark, so nothing pulls the user out of the funnel.
+ * Header on every page: a floating, rounded bar of blue glass (after
+ * saphe.com's header, owner's wish 2026-12-01) that stays on top while
+ * scrolling. Desktop: a menu with all insurances, the main links and
+ * "Få tilbud". Mobile: the menu in a drawer behind a round button.
+ * Inside the form only the wordmark, so nothing pulls the user out of the
+ * funnel. Its height is `--header-h` (globals.css), so a hero can slide
+ * under it.
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const inForm = pathname === "/tilbud" || pathname.startsWith("/tilbud/");
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-4 px-4">
+    <header className="sticky top-0 z-40 h-(--header-h) px-2 pt-3 sm:px-4 lg:pt-4">
+      <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-3 rounded-[20px] border border-white/15 bg-primary/95 pr-2 pl-4 text-white shadow-lg shadow-primary/15 backdrop-blur-md supports-[backdrop-filter]:bg-primary/90 lg:h-16 lg:pr-3 lg:pl-6">
         <Wordmark />
         {!inForm && (
           <>
             <DesktopNav pathname={pathname} />
             <div className="flex items-center gap-2">
-              <Button asChild variant="cta" className="hidden h-11 px-5 md:inline-flex">
+              <Button
+                asChild
+                className="hidden h-11 rounded-full bg-white px-5 font-semibold text-primary hover:bg-white/90 focus-visible:ring-white/50 sm:inline-flex"
+              >
                 <Link href="/tilbud">
                   Få tilbud
                   <ArrowRightIcon aria-hidden />
@@ -94,7 +105,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
     <NavigationMenu viewport={false} className="hidden lg:flex" aria-label="Hovedmenu">
       <NavigationMenuList className="gap-1">
         <NavigationMenuItem>
-          <NavigationMenuTrigger className="h-11 bg-transparent">Forsikringer</NavigationMenuTrigger>
+          <NavigationMenuTrigger className={ON_BAR}>Forsikringer</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="grid w-[34rem] grid-cols-2 gap-1 p-2 lg:w-[44rem] lg:grid-cols-3">
               {INSURANCES.map(({ href, label, Icon }) => (
@@ -131,7 +142,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
             <NavigationMenuLink
               asChild
               active={pathname === link.href}
-              className={cn(navigationMenuTriggerStyle(), "h-11 bg-transparent")}
+              className={cn(navigationMenuTriggerStyle(), ON_BAR)}
             >
               <Link href={link.href}>{link.label}</Link>
             </NavigationMenuLink>
@@ -147,8 +158,13 @@ function MobileNav({ pathname }: { pathname: string }) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="size-11 lg:hidden" aria-label="Åbn menu">
-          <MenuIcon aria-hidden className="size-6" />
+        <Button
+          variant="ghost"
+          size="icon"
+          className="size-11 rounded-full border border-white/70 text-white hover:bg-white/10 hover:text-white focus-visible:ring-white/50 lg:hidden"
+          aria-label="Åbn menu"
+        >
+          <MenuIcon aria-hidden className="size-5" />
         </Button>
       </SheetTrigger>
       <SheetContent side="right" className="w-full gap-0 overflow-y-auto sm:max-w-sm">
