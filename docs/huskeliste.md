@@ -304,11 +304,10 @@ rigtige leads.
 - [ ] **Indbo i lejlighed:** BBR giver kun areal for huse, ikke for den
   enkelte lejlighed, så lejere udfylder selv arealet. Det kan hentes fra
   BBR's enheder, hvis brugeren også vælger etage og dør. Værd at bygge?
-- [ ] **MotorAPI-nøgle (nummerplader, modul 6):** opret en konto på
-  motorapi.dk (accepter deres handelsbetingelser og databehandleraftale),
-  og læg nøglen i Vercel som `MOTORAPI_API_KEY` (Production og Preview) og
-  i `.env.local`. Uden nøglen virker formularen som før, bare uden bildata.
-  Gratis op til ca. 3.000 opslag om måneden.
+- [x] **MotorAPI-nøgle (nummerplader, modul 6):** `MOTORAPI_API_KEY` er
+  sat i Vercel for Production og Preview (2026-11-02). Tjek selv, at det
+  virker: vælg Bilforsikring i formularen, skriv en rigtig nummerplade,
+  og se, at mærke, model og årgang bliver udfyldt.
 - [ ] **Vores egen kopi af Motorregistret** i stedet for MotorAPI, så ingen
   udenfor ser, hvilke nummerplader vi slår op. Ugentligt job, der henter
   Motorstyrelsens statistikudtræk (100+ GB XML), og en tabel i Supabase.
