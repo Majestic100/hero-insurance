@@ -173,7 +173,7 @@ test("consent is required and server errors are shown", async ({ page }) => {
   await expect(page).toHaveURL(/trin=kontakt/);
 });
 
-test("browser back works, and a reload keeps answers but not contact data", async ({
+test("answers and contact details survive back, another page and a reload", async ({
   page,
 }) => {
   await page.goto("/tilbud?forsikring=rejse");
@@ -181,21 +181,31 @@ test("browser back works, and a reload keeps answers but not contact data", asyn
   await fillTravel(page);
   await expect(page).toHaveURL(/trin=kontakt/);
   await page.getByLabel("Fornavn", { exact: true }).fill("Test");
+  await page.getByLabel("E-mail", { exact: true }).fill("test@example.dk");
 
   await page.goBack();
   await expect(page.getByRole("heading", { name: "Rejseforsikring" })).toBeVisible();
   await expect(page.getByRole("radio", { name: "Europa" })).toBeChecked();
-
   await page.goForward();
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "Dine oplysninger" })).toBeVisible();
-  await expect(page.getByLabel("Fornavn", { exact: true })).toHaveValue("");
+  await expect(page.getByLabel("Fornavn", { exact: true })).toHaveValue("Test");
 
+  // Off to another page and back: everything is filled in again.
+  await page.goto("/om-os");
+  await page.goBack();
+  await expect(page.getByRole("heading", { name: "Dine oplysninger" })).toBeVisible();
+  await expect(page.getByLabel("Fornavn", { exact: true })).toHaveValue("Test");
+  await expect(page.getByLabel("E-mail", { exact: true })).toHaveValue("test@example.dk");
+
+  await page.reload();
+  await expect(page.getByLabel("Fornavn", { exact: true })).toHaveValue("Test");
+
+  // Consents are never remembered.
   const draft = await page.evaluate(() =>
     sessionStorage.getItem("hero-insurance:form-draft"),
   );
   expect(draft).toContain("europe");
-  expect(draft).not.toContain("Test");
+  expect(draft).toContain("Test");
+  expect(draft).not.toContain("consent");
 });
 
 test("the postal code fills in the city, but never overwrites the user's own", async ({

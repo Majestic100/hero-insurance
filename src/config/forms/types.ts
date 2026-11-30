@@ -44,8 +44,9 @@ type BaseField = {
   /** Browser autofill hint, e.g. "given-name", "email", "bday-year". */
   autoComplete?: string;
   /**
-   * Personal data: never saved in the sessionStorage draft, so it is gone
-   * when the tab closes or the page reloads. Consent fields are always
+   * Never saved in the sessionStorage draft, so it must be given again
+   * after a reload or a visit to another page. Only for special categories
+   * (GDPR art. 9, e.g. trade union membership). Consent fields are always
    * excluded.
    */
   noDraft?: boolean;
