@@ -1,8 +1,7 @@
-import { MapPinHouseIcon, ScaleIcon } from "lucide-react";
+import { ScaleIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { INSURANCE_ICONS } from "@/components/insurance-icons";
 import { BenefitsSection } from "@/components/marketing/benefits-section";
 import { ChallengesSection } from "@/components/marketing/challenges-section";
 import { CtaBand } from "@/components/marketing/cta-band";
@@ -87,48 +86,6 @@ export default function HomePage() {
       <BenefitsSection />
 
       <ReviewsSection />
-
-      {/* What sets us apart: register lookups fill in the boring parts. */}
-      <section className="border-y bg-cream">
-        <div className="mx-auto grid w-full max-w-5xl gap-8 px-4 py-12 sm:grid-cols-2 sm:py-16">
-          <div className="space-y-3">
-            <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
-              Vi udfylder det kedelige for dig
-            </h2>
-            <p className="text-muted-foreground">
-              Du skal ikke lede efter skøder eller registreringsattester. Vi
-              henter oplysningerne fra de offentlige registre, og du kan altid
-              rette dem.
-            </p>
-          </div>
-          <ul className="space-y-4">
-            <li className="flex gap-4 rounded-lg border bg-card p-4">
-              <MapPinHouseIcon
-                aria-hidden
-                className="size-6 shrink-0 text-brand"
-              />
-              <div>
-                <h3 className="font-semibold">Skriv din adresse</h3>
-                <p className="text-sm text-muted-foreground">
-                  Så finder vi boligens areal, byggeår og tagtype i BBR.
-                </p>
-              </div>
-            </li>
-            <li className="flex gap-4 rounded-lg border bg-card p-4">
-              <INSURANCE_ICONS.car
-                aria-hidden
-                className="size-6 shrink-0 text-brand"
-              />
-              <div>
-                <h3 className="font-semibold">Skriv din nummerplade</h3>
-                <p className="text-sm text-muted-foreground">
-                  Så finder vi bilens mærke, model og motor i Motorregistret.
-                </p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
 
       {/* Mission. Never "we find the right insurance for you": that is
           advice (CLAUDE.md rule 7). The user chooses. */}
