@@ -9,6 +9,7 @@ import { ReviewsSection } from "@/components/marketing/reviews-section";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { SavingsHighlight } from "@/components/marketing/savings-highlight";
 import { UspList } from "@/components/marketing/usp-list";
+import { UspHighlights } from "@/components/marketing/usp-highlights";
 import { SITE } from "@/config/site";
 
 // Copy reviewed by the owner and legal (docs/huskeliste.md). Only claims we
@@ -62,6 +63,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <UspHighlights />
 
       <HowItWorks />
 
