@@ -4,6 +4,8 @@ import { z } from "zod";
 
 import { processDeliveries } from "@/lib/delivery/deliver";
 import { syncLeadsToGhl } from "@/lib/integrations/ghl/sync";
+import { receiptReference } from "@/lib/leads/receipt";
+import { canSendReceipt, sendLeadReceipt } from "@/lib/leads/send-receipt";
 import { submitLead } from "@/lib/leads/submit-lead";
 import { CONSENT_COOKIE, parseConsent, readCookie } from "@/lib/tracking/consent";
 import { sendMetaLeadEvent } from "@/lib/tracking/meta-capi";
@@ -78,6 +80,18 @@ export async function POST(request: Request) {
       after(() => processDeliveries({ leadId: result.leadId }));
       // The follow-up survey (module 9); the cron retries if this fails.
       after(() => syncLeadsToGhl({ leadId: result.leadId }));
+      // The user's receipt by e-mail (only where SMTP is set up).
+      const receiptEmail = canSendReceipt();
+      after(() =>
+        sendLeadReceipt({
+          reference: receiptReference(submissionId),
+          submittedAt: new Date().toISOString(),
+          firstName: result.lead.firstName,
+          phone: result.lead.phone,
+          email: result.lead.email,
+          insuranceTypes: result.lead.insuranceTypes,
+        }),
+      );
       if (tracking.consent) {
         // Sent after the response, so Meta never slows down the user.
         after(() =>
@@ -93,7 +107,7 @@ export async function POST(request: Request) {
           }),
         );
       }
-      return json({ ok: true }, 201);
+      return json({ ok: true, receiptEmail }, 201);
     }
     if (result.reason === "invalid") {
       return json(

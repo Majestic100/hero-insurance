@@ -119,6 +119,13 @@ test("a car lead from the homepage to the thank-you page", async ({ page }) => {
   await page.getByRole("button", { name: /Send forespørgsel/ }).click();
 
   await expect(page).toHaveURL(/\/tilbud\/tak$/);
+  await expect(page.getByRole("heading", { name: "Tak, Test" })).toBeVisible();
+  // The receipt: reference from the submission id, the chosen type.
+  const receipt = page.getByRole("region", { name: "Kvittering" });
+  await expect(receipt).toContainText("Referencenummer");
+  await expect(receipt).toContainText("Bilforsikring");
+  // Read once: a reload shows the general thank you.
+  await page.reload();
   await expect(page.getByRole("heading", { name: "Tak for din forespørgsel" })).toBeVisible();
 
   expect(bodies).toHaveLength(1);
