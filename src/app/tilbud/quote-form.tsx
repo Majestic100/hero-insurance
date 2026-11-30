@@ -6,6 +6,8 @@ import { useState } from "react";
 import { FormWizard } from "@/components/form/form-wizard";
 import type { FormConfig } from "@/config/forms/types";
 import { clearDraft } from "@/lib/form/draft";
+import { RECEIPT_STORAGE_KEY, type StoredReceipt } from "@/lib/form/receipt-storage";
+import { receiptReference } from "@/lib/leads/receipt";
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
 import { trackLead, trackStepViewed } from "@/lib/tracking/track";
 
@@ -35,6 +37,23 @@ export function QuoteForm({ config }: { config: FormConfig }) {
     }
 
     if (response.ok) {
+      const body = (await response.json().catch(() => ({}))) as { receiptEmail?: boolean };
+      // For the receipt on the thank-you page only: sessionStorage, read and
+      // removed there, never in the URL.
+      const receipt: StoredReceipt = {
+        reference: receiptReference(submissionId),
+        submittedAt: new Date().toISOString(),
+        firstName: String(values.firstName ?? ""),
+        phone: String(values.phone ?? ""),
+        email: String(values.email ?? ""),
+        insuranceTypes: getSelectedTypes(values),
+        receiptEmail: body.receiptEmail === true,
+      };
+      try {
+        sessionStorage.setItem(RECEIPT_STORAGE_KEY, JSON.stringify(receipt));
+      } catch {
+        // Private mode or storage blocked: the page shows a general thank you.
+      }
       trackLead(submissionId, getSelectedTypes(values));
       clearDraft();
       router.push("/tilbud/tak");
