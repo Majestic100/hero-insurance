@@ -54,11 +54,14 @@ export function buildLeadEmail(payload: DeliveryPayload): LeadEmail {
   const summary = buildAnswersSummary(
     payload.insurances.map((item) => ({ insurance_type: item.type, answers: item.answers })),
   );
-  const submitted = new Date(payload.submitted_at).toLocaleString("da-DK", {
-    timeZone: "Europe/Copenhagen",
-    dateStyle: "long",
-    timeStyle: "short",
-  });
+  const danishTime = (iso: string) =>
+    new Date(iso).toLocaleString("da-DK", {
+      timeZone: "Europe/Copenhagen",
+      dateStyle: "long",
+      timeStyle: "short",
+    });
+  const submitted = danishTime(payload.submitted_at);
+  const consentGiven = danishTime(payload.consent.given_at);
 
   const text = [
     `Ny forespørgsel fra ${SITE.name}, sendt ${submitted}.`,
@@ -71,7 +74,7 @@ export function buildLeadEmail(payload: DeliveryPayload): LeadEmail {
     summary,
     "",
     "SAMTYKKE",
-    `Kunden har givet dette samtykke (version ${payload.consent.version}, ${payload.consent.given_at}):`,
+    `Kunden har givet dette samtykke (version ${payload.consent.version}, givet ${consentGiven}):`,
     payload.consent.text,
     "",
     `Lead-id: ${payload.lead_id}`,
@@ -92,7 +95,7 @@ export function buildLeadEmail(payload: DeliveryPayload): LeadEmail {
 <h3 style="color:#004a7c">Svar</h3>
 <pre style="font-family:inherit;white-space:pre-wrap;margin:0">${escapeHtml(summary)}</pre>
 <h3 style="color:#004a7c">Samtykke</h3>
-<p style="color:#475a6b;margin:0 0 4px">Version ${escapeHtml(payload.consent.version)}, givet ${escapeHtml(payload.consent.given_at)}</p>
+<p style="color:#475a6b;margin:0 0 4px">Version ${escapeHtml(payload.consent.version)}, givet ${escapeHtml(consentGiven)}</p>
 <p style="margin:0">${escapeHtml(payload.consent.text)}</p>
 <p style="color:#475a6b;font-size:12px;margin-top:24px">Lead-id ${escapeHtml(payload.lead_id)} · Leverings-id ${escapeHtml(payload.delivery_id)}<br>Oplysningerne må kun bruges til at give kunden et tilbud på de valgte forsikringer.</p>
 </body></html>`;

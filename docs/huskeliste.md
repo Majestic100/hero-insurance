@@ -76,6 +76,9 @@ rigtige leads.
   forsikringstyper de vil have, og hvordan de vil modtage leads. Vi har
   bygget levering som signeret JSON til en HTTPS-adresse; kan de ikke tage
   imod det, skal vi vælge e-mail eller GoHighLevel (skal bygges).
+  **Send dem `docs/partnere/partnerinformation.pdf`** (2026-11-30): den
+  forklarer, hvad de får og hvordan, viser et eksempel på en lead-e-mail
+  og har de spørgsmål, de skal svare på.
 - [x] **Fordeling (markedspraksis, 2026-11-10):** op til 3 partnere pr. lead,
   ligesom Findforsikring og Forsikringsportalen. Partnerne prioriteres i
   den rækkefølge, de står i `src/config/partners.ts`; først så hver valgt
@@ -193,10 +196,13 @@ rigtige leads.
 ## Dig (forretning og indhold)
 
 - [ ] **Brand:** navnet er Bliv Godt Forsikret (2026-11-18), og
-  blivgodtforsikret.dk er købt. Farverne er valgt. Logoet er huset med flueben (2026-11-23, se "Besluttet"). Mangler: at domænet
-  kobles på Vercel (se "Konti og adgang"). godtforsikret.dk er registreret med DNS
-  hos Simply.com, men uden side: tjek, om det er dit, så kan det sendes
-  videre til blivgodtforsikret.dk.
+  blivgodtforsikret.dk er købt. Farver og logo er valgt (huset med
+  udhæng og flueben, 2026-11-23). Logoet er på testsiden og venter på dit
+  OK til produktion (PR #51). Logopakken (SVG, PNG, billeder til sociale
+  medier og en brandguide) ligger i `brand/`: læg den i en delt mappe
+  (Google Drive) og i Canva Brand Kit, så alle henter logoet samme sted.
+  godtforsikret.dk er registreret med DNS hos Simply.com, men uden side:
+  tjek, om det er dit, så kan det sendes videre til blivgodtforsikret.dk.
 - [ ] **[Blokerer lancering] Varemærketjek og advokat på "Bliv Godt
   Forsikret":** søg på [dkpto.dk](https://www.dkpto.dk) og
   [TMview](https://www.tmdn.org/tmview), også efter lignende navne inden
@@ -251,6 +257,12 @@ rigtige leads.
   tilfredse brugere om en anmeldelse; linket står i
   `src/lib/integrations/ghl/README.md`. Vis først stjerner på siden, når
   der er rigtige anmeldelser.
+- [ ] **Anmeldelser på forsiden (live 2026-11-30):** sektionen "Det siger
+  brugerne" står under "Sådan virker det". Indtil der er anmeldelser,
+  beder den folk skrive den første på Trustpilot. Send Claude TrustScore,
+  antal anmeldelser og de anmeldelser, der skal vises (navn som på
+  Trustpilot, dato, stjerner, tekst og link til anmeldelsen). Kun rigtige anmeldelser fra
+  Trustpilot, med link. Kode: `src/config/reviews.ts`.
 - [ ] **Bliv partner** (`/bliv-partner`): gennemgå teksten. Henvendelser går
   til kontakt-e-mailen.
 - [ ] **Tekster** på forsiden og i formularen (overskrifter, hjælpetekster).
@@ -303,11 +315,10 @@ rigtige leads.
 - [ ] **Indbo i lejlighed:** BBR giver kun areal for huse, ikke for den
   enkelte lejlighed, så lejere udfylder selv arealet. Det kan hentes fra
   BBR's enheder, hvis brugeren også vælger etage og dør. Værd at bygge?
-- [ ] **MotorAPI-nøgle (nummerplader, modul 6):** opret en konto på
-  motorapi.dk (accepter deres handelsbetingelser og databehandleraftale),
-  og læg nøglen i Vercel som `MOTORAPI_API_KEY` (Production og Preview) og
-  i `.env.local`. Uden nøglen virker formularen som før, bare uden bildata.
-  Gratis op til ca. 3.000 opslag om måneden.
+- [x] **MotorAPI-nøgle (nummerplader, modul 6):** `MOTORAPI_API_KEY` er
+  sat i Vercel for Production og Preview (2026-11-02). Tjek selv, at det
+  virker: vælg Bilforsikring i formularen, skriv en rigtig nummerplade,
+  og se, at mærke, model og årgang bliver udfyldt.
 - [ ] **Vores egen kopi af Motorregistret** i stedet for MotorAPI, så ingen
   udenfor ser, hvilke nummerplader vi slår op. Ugentligt job, der henter
   Motorstyrelsens statistikudtræk (100+ GB XML), og en tabel i Supabase.
