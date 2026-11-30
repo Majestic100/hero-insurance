@@ -5,6 +5,7 @@ import { INSURANCE_ICONS } from "@/components/insurance-icons";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList, type FaqItem } from "@/components/marketing/faq-list";
 import { InsurancePicker } from "@/components/marketing/insurance-picker";
+import { ReviewsSection } from "@/components/marketing/reviews-section";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { SavingsHighlight } from "@/components/marketing/savings-highlight";
 import { UspList } from "@/components/marketing/usp-list";
@@ -63,6 +64,8 @@ export default function HomePage() {
       </section>
 
       <HowItWorks />
+
+      <ReviewsSection />
 
       {/* What sets us apart: register lookups fill in the boring parts. */}
       <section className="border-y bg-cream">
