@@ -3,11 +3,37 @@
  * legal pages. The legal pages only show the fields that are set.
  */
 export const SITE = {
-  name: "Nemforsikringstilbud",
-  domain: "nemforsikringstilbud.dk",
-  /** General contact, also for data protection requests. */
-  email: "kontakt@nemforsikringstilbud.dk",
+  name: "Bliv Godt Forsikret",
+  domain: "blivgodtforsikret.dk",
+  /**
+   * General contact, also for data protection requests. If it changes,
+   * also change it in the consent texts in src/config/forms/consents.ts
+   * and bump their versions.
+   */
+  email: "kontakt@blivgodtforsikret.dk",
+  /** Profiles elsewhere, linked in the footer and on the contact page. */
+  profiles: [
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61596918560784" },
+    { label: "Instagram", href: "https://www.instagram.com/blivgodtforsikret/" },
+    { label: "Trustpilot", href: "https://dk.trustpilot.com/review/blivgodtforsikret.dk" },
+  ],
 } as const;
+
+/** Canonical origin, used for metadata, the sitemap and robots.txt. */
+export const SITE_URL = `https://${SITE.domain}`;
+
+/**
+ * Only Vercel Production on the brand domain may be indexed by search
+ * engines. Preview (the test address), local builds, and Production while it
+ * still runs on *.vercel.app (before launch) answer "noindex" and disallow
+ * crawling. Vercel sets VERCEL_PROJECT_PRODUCTION_URL to the production
+ * custom domain once one is added, so this switches on with the first
+ * deploy after blivgodtforsikret.dk is connected.
+ */
+export const IS_INDEXABLE =
+  process.env.VERCEL_ENV === "production" &&
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL === SITE.domain ||
+    process.env.VERCEL_PROJECT_PRODUCTION_URL === `www.${SITE.domain}`);
 
 /**
  * The company behind the site (data controller). E-handelsloven § 7
@@ -30,4 +56,13 @@ export const COMPANY: {
  * documentation shows (average or maximum, per year), see
  * docs/huskeliste.md.
  */
-export const SAVINGS_CLAIM = "Spar op til 3.300 kr. om året";
+/** The documented maximum yearly saving, in kroner (see docs/huskeliste.md). */
+export const SAVINGS_UP_TO_KR = 3300;
+export const SAVINGS_CLAIM = `Spar op til ${SAVINGS_UP_TO_KR.toLocaleString("da-DK")} kr. om året`;
+
+/**
+ * How many people have used the service, shown in the USP section. Only a
+ * real, documented number (e.g. leads in the database). null shows a
+ * different, always true point instead.
+ */
+export const USERS_COUNT: number | null = null;

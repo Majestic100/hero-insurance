@@ -59,6 +59,26 @@ rigtige leads.
   døgn. Beskrivelsen til partnerne står i `src/lib/delivery/README.md`.
   Kan de tage imod det, eller kræver nogen e-mail eller fil? Svarene sendes
   som koder (fx `annual`, `europe`); vil de hellere have teksterne?
+- [ ] **E-mail fra siden (bygget 2026-11-23):** leads kan nu sendes til en
+  partner på e-mail (en læsbar e-mail med kontaktoplysninger, svar og
+  samtykke), og du får en e-mail, hvis et lead ikke kan leveres. Det
+  sender via jeres e-mail hos Simply.com. Det skal du gøre i Vercel
+  (Settings > Environment Variables, kun **Production**):
+  `SMTP_USER` = afsenderadressen (anbefaling: opret
+  leads@blivgodtforsikret.dk hos Simply, så kunde-e-mails ikke blandes med
+  leads), `SMTP_PASSWORD` = dens kodeord, og `ALERT_EMAIL` =
+  kontakt@blivgodtforsikret.dk. Partnerens adresse sættes som
+  `PARTNER_<ID>_EMAIL`, når Claude har sat partneren op. Send ikke
+  kodeordet til Claude.
+- [ ] **Første partner: forsikringsformidler hos Tryg (aftale indgået,
+  2026-11-18).** Claude mangler for at sætte dem op: det navn, der skal stå
+  på partnerlisten, deres registrering hos Finanstilsynet, hvilke af de 12
+  forsikringstyper de vil have, og hvordan de vil modtage leads. Vi har
+  bygget levering som signeret JSON til en HTTPS-adresse; kan de ikke tage
+  imod det, skal vi vælge e-mail eller GoHighLevel (skal bygges).
+  **Send dem `docs/partnere/partnerinformation.pdf`** (2026-11-30): den
+  forklarer, hvad de får og hvordan, viser et eksempel på en lead-e-mail
+  og har de spørgsmål, de skal svare på.
 - [x] **Fordeling (markedspraksis, 2026-11-10):** op til 3 partnere pr. lead,
   ligesom Findforsikring og Forsikringsportalen. Partnerne prioriteres i
   den rækkefølge, de står i `src/config/partners.ts`; først så hver valgt
@@ -78,7 +98,7 @@ rigtige leads.
 
 ## Juridisk (advokat eller GDPR-rådgiver)
 
-- [ ] **[Blokerer lancering] Gennemgå de juridiske sider (skrevet
+- [x] **[Blokerer lancering] Gennemgå de juridiske sider (skrevet
   2026-11-10):** `/privatlivspolitik`, `/samtykke`, `/cookiepolitik`,
   `/betingelser`, `/om-os`, `/kontakt` og `/partnere` (kan ses på
   test.nemforsikringstilbud.dk). Skrevet ud fra, hvad siden faktisk gør i
@@ -92,7 +112,38 @@ rigtige leads.
     (som skrevet), og dækker EU-US Data Privacy Framework overførslen til
     Vercel og Meta?
   - **Betingelserne** siger, at vi ikke sælger forsikringer og ikke
-    rådgiver. Passer det med svaret om Finanstilsynet nedenfor?
+    rådgiver. Passer det med svaret om Finanstilsynet nedenfor? Godkendt af advokaten (2026-11-18).
+- [ ] **[Blokerer lancering] Advokaten skal se ændringen med
+  forsikringsformidlere (2026-11-18):** I samarbejder også med
+  forsikringsformidlere (mæglere og agenter), så samtykket, partnerlisten,
+  privatlivspolitikken, betingelserne og samtykkesiden siger nu
+  "forsikringsselskaber og forsikringsformidlere". Samtykket til
+  partnerne har version 2026-11-18.4, samtykket om medlemskab
+  2026-11-18.2. Advokaten godkendte teksterne med kun forsikringsselskaber,
+  så den nye modtagerkategori skal godkendes. Efter Claudes læsning dækker
+  undtagelsen i lov om forsikringsformidling § 1, stk. 3, nr. 3 også
+  levering til formidlere; bed advokaten bekræfte det.
+- [ ] **Samtykket vises nu i kort form (2026-11-30, dit ønske):** i
+  formularen står "Ja tak, kontakt mig med tilbud." og "Dit samtykke kan
+  altid trækkes tilbage." Hele teksten åbner i et vindue ("Læs
+  samtykket"), hvor man også kan give samtykket. Det er den fulde tekst,
+  der gemmes med leadet (version 2026-11-30.1, samme ordlyd som før).
+  Vis advokaten den nye visning sammen med de andre ændringer.
+- [ ] **Formularen husker nu også kontaktoplysningerne (2026-11-30, dit
+  ønske, som Findforsikring):** navn, telefon, e-mail, adresse,
+  fødselsår og RKI gemmes i browserens sessionStorage, så kunden ikke
+  skal udfylde igen efter "tilbage", et besøg på en anden side eller en
+  genindlæsning. Det bliver på kundens enhed og slettes, når formularen er
+  sendt, eller fanen lukkes. Samtykker og fagforening gemmes aldrig.
+  Cookiepolitikken er opdateret; vis advokaten det.
+- [ ] **Privatlivspolitikken nævner nu Simply.com** (2026-11-23) som
+  leverandør af e-mail, fordi leads kan sendes til partnere på e-mail.
+  Vis advokaten ændringen sammen med ændringen om formidlere.
+- [ ] **Brug kun formidlere, der er registreret hos Finanstilsynet:** tjek
+  hver formidler i Finanstilsynets virksomhedsregister, før de kommer på
+  partnerlisten, og skriv det ind i partneraftalen. Partnerlisten viser,
+  om en partner er selskab eller formidler (`kind` i
+  `src/config/partners.ts`).
 - [ ] **Privatlivspolitikken så kort som muligt (dit ønske, 2026-11-10; tages
   til sidst sammen med advokaten).** Den er indtil videre skrevet udførligt
   og ændres ikke mere nu. Til sidst kortes den ned, fx med kategorier
@@ -100,16 +151,16 @@ rigtige leads.
   kræver dog stadig: dataansvarlig, formål og retsgrundlag, modtagere,
   overførsel uden for EU, opbevaringstid, rettigheder og klage til
   Datatilsynet. Kode: `src/app/privatlivspolitik/page.tsx`.
-- [ ] **[Blokerer lancering] Samtykketeksten** er skrevet om efter
+- [x] **[Blokerer lancering] Samtykketeksten** er skrevet om efter
   markedspraksis (2026-11-10): op til 3 selskaber fra partnerlisten (med
   link til `/partnere`), telefon, e-mail og SMS, vores egen opfølgning, og
-  tilbagetrækning via kontakt@nemforsikringstilbud.dk. Findforsikring
+  tilbagetrækning via kontakt@blivgodtforsikret.dk. Findforsikring
   navngiver 51 mulige modtagere; Forsikringsportalen nævner ingen navne
   ("op til 3 udbydere"). Advokaten skal godkende. Kode:
-  `src/config/forms/consents.ts`.
-- [ ] **[Blokerer lancering] Samtykke til markedsføring** (nyhedsbrev mv.)
-  skal overholde markedsføringslovens § 10. Kode: samme fil.
-- [ ] **[Blokerer lancering] Kræver det registrering hos Finanstilsynet?**
+  `src/config/forms/consents.ts`. Godkendt af advokaten (2026-11-18).
+- [x] **[Blokerer lancering] Samtykke til markedsføring** (nyhedsbrev mv.)
+  skal overholde markedsføringslovens § 10. Kode: samme fil. Godkendt af advokaten (2026-11-18).
+- [x] **[Blokerer lancering] Kræver det registrering hos Finanstilsynet?**
   Research (2026-11-10, ikke juridisk rådgivning):
   - **Hverken Findforsikring eller Forsikringsportalen er registreret** i
     Finanstilsynets register. Samlino er registreret, men de viser priser
@@ -117,7 +168,7 @@ rigtige leads.
   - **Loven har en undtagelse, der passer på os:** lov om
     forsikringsformidling § 1, stk. 3, nr. 3: "levering af data og
     oplysninger om potentielle forsikringstagere" til forsikringsselskaber
-    er ikke omfattet, så længe vi ikke gør mere for at hjælpe aftalen på
+    eller forsikringsformidlere er ikke omfattet, så længe vi ikke gør mere for at hjælpe aftalen på
     plads.
   - **Vi bliver kun ved med at være undtaget, hvis vi:** ikke rådgiver,
     ikke viser priser, rangeringer eller sammenligninger, ikke kalder os
@@ -129,38 +180,67 @@ rigtige leads.
   - **Partnerne vil spørge** (de må kun bruge formidlere med tilladelse,
     § 3, stk. 7). **Anbefaling:** bed Finanstilsynet om en skriftlig
     bekræftelse af, at modellen ikke kræver tilladelse, eller få advokaten
-    til at skrive et kort notat. Det kan vises til partnerne.
-- [ ] **Opbevaringstid (bygget 2026-11-10):** hver dag slettes forespørgslen
+    til at skrive et kort notat. Det kan vises til partnerne. Godkendt af advokaten (2026-11-18).
+- [x] **Opbevaringstid (bygget 2026-11-10):** hver dag slettes forespørgslen
   12 måneder efter (svar, adresse, fødselsår, RKI, Meta-id'er), og efter 5
   år slettes også navn, e-mail, telefon og samtykker. Bekræft fristerne med
   advokaten. Ændres de, er det én linje: `src/config/retention.ts`
-  (privatlivspolitikken følger med automatisk).
+  (privatlivspolitikken følger med automatisk). Godkendt af advokaten (2026-11-18).
 - [ ] **Databehandleraftaler** med Supabase, Vercel og GoHighLevel, og
   aftaler med partnerne om, hvem der er dataansvarlig for hvad.
-- [ ] **Hele leadet i GoHighLevel (2026-11-10, dit valg):** GHL får alle
+- [x] **Hele leadet i GoHighLevel (2026-11-10, dit valg):** GHL får alle
   data på leadet (også adresse, fødselsår, RKI og svarene), så du kan
   hjælpe kunden, når du ringer. GHL er amerikansk. Er det i orden efter
   GDPR's princip om dataminimering, og skal GHL slette efter de samme
   frister som os (12 måneder / 5 år)? Privatlivspolitikken siger nu, at
-  GHL får hele forespørgslen.
-- [ ] **Opfølgning på e-mail, SMS og telefon (modul 9):** vi kontakter
+  GHL får hele forespørgslen. Godkendt af advokaten (2026-11-18).
+- [x] **Opfølgning på e-mail, SMS og telefon (modul 9):** vi kontakter
   brugeren efter et par dage for at høre, om selskaberne har ringet, på
   grundlag af legitim interesse (ikke markedsføring). Privatlivspolitikken
-  siger det nu. Er det nok, eller skal det stå i samtykket?
-- [ ] **Bevis for samtykke:** vi gemmer tidspunkt, den præcise tekst og
+  siger det nu. Er det nok, eller skal det stå i samtykket? Godkendt af advokaten (2026-11-18).
+- [x] **Bevis for samtykke:** vi gemmer tidspunkt, den præcise tekst og
   versionen. Er det nok, eller skal IP-adresse også gemmes? (Ingen af
-  konkurrenterne skriver, at de gemmer IP-adresse.)
-- [ ] **[Blokerer lancering] Cookie-banner og tracking-samtykke:** teksten
+  konkurrenterne skriver, at de gemmer IP-adresse.) Godkendt af advokaten (2026-11-18).
+- [x] **[Blokerer lancering] Cookie-banner og tracking-samtykke:** teksten
   skal gennemgås, også fordi vi med samtykke sender hashede kontaktdata
   (e-mail, telefon, navn, postnummer og by) til Meta for at måle og optimere
-  annoncer. Aldrig forsikringssvarene. Kode: `src/components/consent-banner.tsx`.
+  annoncer. Aldrig forsikringssvarene. Kode: `src/components/consent-banner.tsx`. Godkendt af advokaten (2026-11-18).
 
 ## Dig (forretning og indhold)
 
-- [ ] **Brand:** navnet er Nemforsikringstilbud, og domænet
-  nemforsikringstilbud.dk er købt. Farverne er valgt. Mangler: logo (du
-  laver det; indtil da står navnet med et skjold-ikon), og at domænet
-  kobles på Vercel (se "Konti og adgang").
+- [ ] **Brand:** navnet er Bliv Godt Forsikret (2026-11-18), og
+  blivgodtforsikret.dk er købt. Farver og logo er valgt (huset med
+  udhæng og flueben, 2026-11-23). Logoet er på testsiden og venter på dit
+  OK til produktion (PR #51). Logopakken (SVG, PNG, billeder til sociale
+  medier og en brandguide) ligger i `brand/`: læg den i en delt mappe
+  (Google Drive) og i Canva Brand Kit, så alle henter logoet samme sted.
+  godtforsikret.dk er registreret med DNS hos Simply.com, men uden side:
+  tjek, om det er dit, så kan det sendes videre til blivgodtforsikret.dk.
+- [ ] **[Blokerer lancering] Varemærketjek og advokat på "Bliv Godt
+  Forsikret":** søg på [dkpto.dk](https://www.dkpto.dk) og
+  [TMview](https://www.tmdn.org/tmview), også efter lignende navne inden
+  for forsikring. Claudes forbehold (2026-11-18): navnet kan lyde som et
+  forsikringsselskabs slogan, "bliv godt forsikret" kan læses som et løfte
+  om kundens dækning (regel 7: ingen rådgivning), og en almindelig sætning
+  er svær at beskytte som varemærke. Derfor skal siden og annoncerne altid
+  sige, at forsikringen og tilbuddene kommer fra selskaberne, fx med
+  undertitlen "vi sender din forespørgsel til 3 forsikringsselskaber".
+  Bed advokaten se på navnet sammen med de juridiske sider.
+- [x] **kontakt@blivgodtforsikret.dk er oprettet** (2026-11-18, hos
+  Simply.com). Siden og samtykketeksterne bruger den nu (samtykket til
+  partnerne har version 2026-11-18.3, samtykket om medlemskab
+  2026-11-18.1; kun e-mailadressen er ændret).
+- [x] **Instagram:** https://www.instagram.com/blivgodtforsikret/
+  (2026-11-18), linket i bunden af siden og på kontaktsiden.
+- [x] **Facebook-siden er oprettet** (2026-11-18):
+  https://www.facebook.com/profile.php?id=61596918560784. Linket i bunden
+  af siden og på kontaktsiden. Giv den gerne et brugernavn
+  (facebook.com/blivgodtforsikret), så sender Claude det nye link med.
+  Tilknyt siden og Instagram til Meta Business Manager, så annoncerne
+  kører fra Bliv Godt Forsikret.
+- [ ] **Brug ikke "Nemforsikring..." som navn** (2026-11-18):
+  nemforsikring.dk ejes af Gjensidige. nemforsikringstilbud.dk kan
+  beholdes og sendes videre til blivgodtforsikret.dk, eller udløbe.
 - [ ] **[Blokerer lancering] Firmaoplysninger:** siderne skriver kun "Hero
   Media" (dit valg indtil videre, 2026-11-10). E-handelsloven § 7 kræver
   det fulde firmanavn (fx "Hero Media ApS"), CVR-nummer og adresse, og
@@ -168,12 +248,10 @@ rigtige leads.
   være firmaets adresse fra CVR-registret. Tages til sidst, før
   lancering. Kode: `COMPANY` i `src/config/site.ts`.
 - [x] **E-mailen kontakt@nemforsikringstilbud.dk er oprettet** (2026-11-10).
-- [ ] **[Blokerer lancering] Dokumentation for "Spar op til 3.300 kr. om
-  året":** du har den og sender den, når den er klar. Teksten står
-  allerede tydeligt øverst på forsiden og siderne pr. forsikringstype.
-  Når dokumentationen kommer, tjekker vi, at ordlyden passer: er 3.300 kr.
-  et gennemsnit ("i gennemsnit") eller det højeste ("op til")? Kode:
-  `SAVINGS_CLAIM` i `src/config/site.ts`.
+- [x] **Dokumentation for "Spar op til 3.300 kr. om året"** (2026-11-18):
+  I har den, og den ligger hos jer. Ordlyden på siden skal passe til
+  dokumentationen ("op til" = det højeste, "i gennemsnit" = gennemsnittet).
+  Kode: `SAVINGS_CLAIM` i `src/config/site.ts`.
 - [ ] **Forsiden og siderne pr. forsikringstype** (`/bilforsikring`,
   `/indboforsikring`, `/husforsikring`, `/ulykkesforsikring`): gennemgå
   overskrifter, tekster og spørgsmål og svar. Kode: `src/app/page.tsx` og
@@ -186,12 +264,45 @@ rigtige leads.
   `/livsforsikring`, `/ejerskifteforsikring`) skal også gennemgås.
   Teksterne er generelle fakta om forsikringerne; tjek især dem om
   lovkrav (ansvar for hunde, knallerter og både, ejerskifte).
-- [ ] **Trustpilot:** opret en profil. Undersøgelsen i modul 9 kan bede
-  tilfredse brugere om en anmeldelse, så vi senere kan vise rigtige tal.
+- [x] **Trustpilot er oprettet** (2026-11-18):
+  https://dk.trustpilot.com/review/blivgodtforsikret.dk. Linket i bunden
+  af siden og på kontaktsiden. Undersøgelsen i modul 9 (GoHighLevel) beder
+  tilfredse brugere om en anmeldelse; linket står i
+  `src/lib/integrations/ghl/README.md`. Vis først stjerner på siden, når
+  der er rigtige anmeldelser.
+- [ ] **Anmeldelser på forsiden (live 2026-11-30):** sektionen "Det siger
+  brugerne" står under "Sådan virker det". Indtil der er anmeldelser,
+  beder den folk skrive den første på Trustpilot. Send Claude TrustScore,
+  antal anmeldelser og de anmeldelser, der skal vises (navn som på
+  Trustpilot, dato, stjerner, tekst og link til anmeldelsen). Kun rigtige anmeldelser fra
+  Trustpilot, med link. Kode: `src/config/reviews.ts`.
+- [ ] **USP-sektionen (bygget 2026-11-30):** et blåt bånd under toppen
+  af forsiden og forsikringssiderne med tre kort: antal brugere,
+  besparelse (op til 3.300 kr.) og Trustpilot. Indtil vi har tal, viser
+  kortet om brugere "Op til 3 tilbud", og Trustpilot-kortet beder om en
+  anmeldelse. Send Claude antallet af brugere (et tal, I kan dokumentere,
+  fx antal forespørgsler), så kommer det på. Kode: `USERS_COUNT` og
+  `SAVINGS_UP_TO_KR` i `src/config/site.ts`, Trustpilot fra
+  `src/config/reviews.ts`.
+- [ ] **Nye sektioner på forsiden (2026-11-30):** "Derfor betaler mange
+  for meget" (tre udfordringer med kilder: Konkurrence- og
+  Forbrugerstyrelsen via Forbrugerrådet Tænk 2025, Bolius/YouGov 2019 og
+  YouGov for Gjensidige 2024) og "Det får du ud af at bruge Bliv Godt
+  Forsikret" (uden os / med os og fire gode råd). Læs teksterne igennem.
+  Når opfølgningen i GoHighLevel giver tal (fx hvor mange fik tilbud, og
+  hvor meget de sparede), kan de komme på her.
 - [ ] **Bliv partner** (`/bliv-partner`): gennemgå teksten. Henvendelser går
   til kontakt-e-mailen.
 - [ ] **Tekster** på forsiden og i formularen (overskrifter, hjælpetekster).
-- [ ] **Afsender-e-mail** til kvitteringer, hvis vi skal sende dem.
+- [ ] **Kvittering til kunden (bygget 2026-11-30):** takkesiden viser nu
+  en kvittering (referencenummer, tidspunkt, forsikringer, telefon og
+  e-mail, og hvordan man retter dem). Kunden får også kvitteringen på
+  e-mail, så snart `SMTP_USER` og `SMTP_PASSWORD` er sat i Vercel (samme
+  afsender som leads til partnerne; svar går til kontakt-e-mailen).
+  Referencenummeret er starten af forespørgslens id (`submission_id` i
+  databasen), så I kan finde leadet, når en kunde skriver. Vis advokaten,
+  at vi sender en kvittering (almindelig servicemail, intet samtykke
+  krævet).
 
 ## Konti og adgang
 
@@ -211,11 +322,11 @@ rigtige leads.
   (2026-11-10) og viser altid det nyeste, vi arbejder på (branchen
   `preview`). Kræver login på Vercel. Til folk uden Vercel-konto (partnere,
   advokat): brug "Share" på en deployment i Vercel.
-- [ ] **Kobl nemforsikringstilbud.dk på Production ved lanceringen** (ikke
-  før samtykketekst, privatlivspolitik og første partner er på plads; DNS
-  ligger hos Simply.com). Vercel > projektet >
-  Settings > Domains > Add, tilføj både `nemforsikringstilbud.dk` og
-  `www.nemforsikringstilbud.dk` (lad www viderestille til uden www, eller
+- [ ] **Kobl blivgodtforsikret.dk på Production ved lanceringen** (ikke
+  før samtykketekst, privatlivspolitik og første partner er på plads).
+  Vercel > projektet >
+  Settings > Domains > Add, tilføj både `blivgodtforsikret.dk` og
+  `www.blivgodtforsikret.dk` (lad www viderestille til uden www, eller
   omvendt). Sæt derefter de DNS-poster, Vercel viser, hos den udbyder, hvor
   domænet er købt. Kobles kun på Production. Meta: tilføj og verificer
   domænet i Business Manager (Brand Safety > Domains), så Pixel-hændelser
@@ -225,9 +336,9 @@ rigtige leads.
   produktion, ingen automatisk pause. Dev ligger i samme organisation og
   koster ca. $10/md; det er fint. Sikkerhedsgennemgang af begge projekter
   kørt: ingen problemer.
-- [ ] **[Blokerer lancering] Opgrader Vercel til Pro** (ca. $20 om måneden).
-  Hobby-planen må kun bruges ikke-kommercielt, og siden er kommerciel.
-- [ ] **Slå "BotID Deep Analysis" til**, når Vercel er på Pro: Vercel >
+- [x] **[Blokerer lancering] Opgrader Vercel til Pro** (ca. $20 om måneden).
+  Hobby-planen må kun bruges ikke-kommercielt, og siden er kommerciel. Gjort (2026-11-18).
+- [x] **"BotID Deep Analysis" er slået til** (2026-11-18): Vercel >
   projektet > Firewall > Rules. Basisversionen af BotID kører allerede og
   stopper almindelige bots; Deep Analysis stopper også de avancerede
   ($1 pr. 1.000 tjek).
@@ -240,11 +351,10 @@ rigtige leads.
 - [ ] **Indbo i lejlighed:** BBR giver kun areal for huse, ikke for den
   enkelte lejlighed, så lejere udfylder selv arealet. Det kan hentes fra
   BBR's enheder, hvis brugeren også vælger etage og dør. Værd at bygge?
-- [ ] **MotorAPI-nøgle (nummerplader, modul 6):** opret en konto på
-  motorapi.dk (accepter deres handelsbetingelser og databehandleraftale),
-  og læg nøglen i Vercel som `MOTORAPI_API_KEY` (Production og Preview) og
-  i `.env.local`. Uden nøglen virker formularen som før, bare uden bildata.
-  Gratis op til ca. 3.000 opslag om måneden.
+- [x] **MotorAPI-nøgle (nummerplader, modul 6):** `MOTORAPI_API_KEY` er
+  sat i Vercel for Production og Preview (2026-11-02). Tjek selv, at det
+  virker: vælg Bilforsikring i formularen, skriv en rigtig nummerplade,
+  og se, at mærke, model og årgang bliver udfyldt.
 - [ ] **Vores egen kopi af Motorregistret** i stedet for MotorAPI, så ingen
   udenfor ser, hvilke nummerplader vi slår op. Ugentligt job, der henter
   Motorstyrelsens statistikudtræk (100+ GB XML), og en tabel i Supabase.
@@ -259,12 +369,12 @@ rigtige leads.
   Tabellerne til levering og resultater findes nu på både dev og produktion.
 - [x] **`CRON_SECRET` i Vercel (Production)** er sat (2026-11-03) og
   testet: den daglige kørsel, der prøver fejlede leveringer igen, virker.
-- [ ] **Hyppigere genforsøg efter Vercel Pro:** på Hobby må cron kun køre én
+- [x] **Hyppigere genforsøg efter Vercel Pro:** på Hobby må cron kun køre én
   gang i døgnet, så et lead, der fejler, kan vente op til et døgn. Med Pro
-  ændres `vercel.json` til hvert 5. minut.
-- [ ] **Besked ved fejlede leveringer:** i dag står de kun i Vercels log og i
-  databasen (`lead_deliveries` med status `failed`). Før lancering bør vi få
-  en advarsel, fx en alarm i Vercel eller en e-mail. Hvad foretrækker du?
+  ændres `vercel.json` til hvert 5. minut. Gjort (2026-11-18): genforsøg, resultater til Meta, GoHighLevel og sletning kører nu hvert 5. minut.
+- [x] **Besked ved fejlede leveringer** (bygget 2026-11-23): en e-mail til
+  `ALERT_EMAIL`, når et lead ikke kan leveres efter alle forsøg (kun
+  id'er og fejlkode, ingen persondata). Kræver SMTP-opsætningen ovenfor.
 - [ ] **Hvilken Meta-hændelse skal kampagnerne optimere efter?** Gode leads
   sendes som `LeadContacted`, `LeadQuoted` og `LeadSold`. I Events Manager
   laves en tilpasset konvertering på den, vi vælger (anbefaling:
@@ -272,9 +382,47 @@ rigtige leads.
 - [ ] **Andre tracking-værktøjer (modul 7):** skal vi bruge GA4 eller andet
   end Meta?
 
+## Lanceringsdagen (tjekliste)
+
+Gå punkterne igennem i rækkefølge, når alle punkter med **[Blokerer
+lancering]** er løst.
+
+1. [ ] **Mindst én partner er sat op:** leveringsadresse, hemmelig nøgle og
+   API-nøgle ligger i Vercel (kun Production), og partneren har modtaget et
+   testlead.
+2. [x] **kontakt@blivgodtforsikret.dk virker,** og siden og
+   samtykketeksterne bruger den (2026-11-18).
+3. [ ] **Kobl blivgodtforsikret.dk og www.blivgodtforsikret.dk på Vercel
+   Production** og sæt DNS-posterne (se "Konti og adgang").
+4. [ ] **Åbn https://blivgodtforsikret.dk/api/health**: både `supabase` og
+   `database` skal sige `ok`.
+5. [ ] **Søgemaskiner:** Google holdes ude, indtil produktionen kører på
+   blivgodtforsikret.dk. Lav en **Redeploy** i Vercel efter punkt 3, og åbn
+   så https://blivgodtforsikret.dk/robots.txt (skal sige `Allow: /`). Tilføj domænet i Google Search Console og indsend
+   https://blivgodtforsikret.dk/sitemap.xml. Test-adressen holdes uden for
+   Google automatisk.
+6. [ ] **Meta:** verificer domænet i Business Manager (Brand Safety >
+   Domains), og tjek i Events Manager, at Pixel og Conversions API sender
+   fra det nye domæne.
+7. [ ] **Delingsbillede:** indsæt adressen i Facebooks Sharing Debugger
+   (developers.facebook.com/tools/debug) og tryk "Scrape Again".
+8. [ ] **Et rigtigt testlead fra mobilen:** udfyld formularen på
+   blivgodtforsikret.dk med dine egne oplysninger. Tjek, at takkesiden vises,
+   at Lead kommer i Events Manager, at partneren får leadet, og at det
+   kommer i GoHighLevel (hvis sat op).
+9. [x] **"BotID Deep Analysis" er slået til** (2026-11-18).
+10. [ ] **Start annoncerne.**
+
 ## Besluttet
 
 Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
+
+- 2026-11-18: Gennemgang før lancering (modul 10): ingen fejl i en
+  automatisk tilgængelighedstest (WCAG 2.1 AA) af forsiden, formularen,
+  en forsikringsside, kontakt, privatlivspolitik, takkesiden og fejlsiden,
+  på mobil og computer. Ingen af de 24 sider kan scrolles vandret på en
+  375 px skærm. Kun Production kan findes i Google; test-adressen holdes
+  ude.
 
 - 2026-11-10: Vi forklarer ikke på forsiden og "Om os", hvordan vi tjener
   penge. I stedet står vores mission: kunden har ret til at kende sine
@@ -325,12 +473,23 @@ Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
   (båd), branche (liv). Ikke kopieret: upload af tilstandsrapport, flere
   dyr eller personer i samme forespørgsel.
 
-- 2026-11-13: Farver: navy #0F1B3D som baggrund og hvid #FFFFFF som
-  tekst på alle sider. Kort, felter og sektioner i lidt lysere navy, lyseblå
-  #7CB3FF til ikoner, links og valgte felter, og rav #FFB020 med navy tekst
-  kun til hovedknappen. Nummerpladen er altid hvid med sort tekst som en
-  rigtig plade. Afløser den lyse palet herunder.
-- 2026-11-10 (afløst 2026-11-13): Farver efter 60-30-10-reglen ("Modern & Human": tillidsblå
+- 2026-11-23: **Logo: huset med udhæng og flueben** (dit valg, nr. 7 i
+  finalerunden): et hus, hvor taget stikker ud over væggene, med en cirkel
+  og et flueben i midten. Taget og cirklen i mørkeblå (#004A7C), væggene i
+  lyseblå (#005691 med 40 %), så taget træder frem. Navnet står ved siden
+  af i IBM Plex Sans SemiBold. Hvidt hus på mørkeblå i ikonet til
+  browserfanen, telefonen og delingsbilledet. Valgt efter mange runder
+  (skjolde, paraplyen, dækket ind, ringen, huse). Filerne:
+  `src/components/logo-mark.tsx`, `src/app/icon.svg`,
+  `src/app/apple-icon.tsx`.
+- 2026-11-18: Nye farver (dit valg, endelig): #FAFAFA (side), #E8F1F5
+  (flader i toppen og bunden), #005691 (blå: "Få tilbud", ikoner, links og
+  valgte felter) og #004A7C (mørkeblå: overskrifter og knapper). Hvid
+  tekst på begge blå er let at læse (WCAG AA), og den automatiske
+  tilgængelighedstest er fejlfri. Afløser navy og rav fra 2026-11-10.
+  Prøvet og fravalgt samme dag: Material-blå, navy/petrol/mint,
+  rosa/lilla-blå/indigo og #F9F7F7/#DBE2EF/#3F72AF/#112D4E.
+- 2026-11-10: Farver efter 60-30-10-reglen ("Modern & Human": tillidsblå
   med én varm accent), afløste colorhunt-paletten samme dag: hvid baggrund
   og lyseblå flader #EAF1FC (60%), navy #0B1F4F (tekst, struktur) og blå
   #1D5BD8 (ikoner, links, valgte felter) (30%), og rav #FFB020 med navy
@@ -341,6 +500,13 @@ Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
   valgt for læsbarhed og tydelige æ, ø og å. Afløser Source Serif 4 og
   Geist. Bricolage Grotesque og Figtree blev prøvet og fravalgt (for
   svære at læse).
+- 2026-11-18: Siden hedder **Bliv Godt Forsikret** på blivgodtforsikret.dk
+  (afløser Nemforsikringstilbud), valgt af dig efter en lang navnesøgning.
+  Fravalgt undervejs: Nemforsikringstilbud (for tæt på Gjensidiges
+  nemforsikring.dk), Forsiro (for tæt på Forsia Forsikring), Klova og
+  Bliv Godt Sikret. Samtykketeksten til partnerne bruger nu det nye navn
+  (version 2026-11-18.2). Test-adressen er stadig
+  test.nemforsikringstilbud.dk.
 - 2026-11-10: Siden hedder Nemforsikringstilbud (rettet fra
   Nemforsikringstjek, som stod her ved en fejl), på domænet
   nemforsikringstilbud.dk. "Hero Insurance" er kun det interne navn.

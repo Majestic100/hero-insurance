@@ -41,7 +41,7 @@ const BENEFITS: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: WebhookIcon,
     title: "Levering med det samme",
-    text: "Forespørgsler sendes til jer i realtid som signeret JSON til jeres HTTPS-adresse. Fejler en levering, prøver vi igen automatisk.",
+    text: "Forespørgsler sendes til jer i realtid som signeret JSON til jeres HTTPS-adresse eller som e-mail. Fejler en levering, prøver vi igen automatisk.",
   },
   {
     icon: BarChart3Icon,
@@ -54,7 +54,7 @@ const FAQ = [
   {
     question: "Hvordan modtager vi forespørgslerne?",
     answer:
-      "Som standard via webhook: en signeret JSON-besked til jeres HTTPS-adresse, med det samme. Kan I ikke tage imod det, så skriv til os, så finder vi en løsning.",
+      "Med det samme, enten som en signeret JSON-besked til jeres HTTPS-adresse eller som en e-mail med alle oplysninger. I vælger selv.",
   },
   {
     question: "Hvilke forsikringer kan vi få forespørgsler på?",
@@ -78,7 +78,7 @@ export default function BecomePartnerPage() {
       <section className="bg-secondary">
         <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16">
           <div className="max-w-2xl space-y-4">
-            <p className="text-sm font-medium">For forsikringsselskaber</p>
+            <p className="text-sm font-medium">For forsikringsselskaber og forsikringsformidlere</p>
             <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
               Få kunder, der selv har bedt om et tilbud
             </h1>
@@ -117,7 +117,7 @@ export default function BecomePartnerPage() {
       <section className="border-y bg-cream">
         <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
           <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
-            Forsikringer, vi formidler
+            Forsikringer, I kan få forespørgsler på
           </h2>
           <ul className="mt-6 flex flex-wrap gap-2">
             {INSURANCE_TYPES.map((type) => {

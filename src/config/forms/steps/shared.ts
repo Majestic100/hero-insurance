@@ -70,7 +70,6 @@ export function propertyAddressField(label: string): AddressField {
     label,
     description: "Vælg adressen på listen, så henter vi boligens data fra BBR.",
     placeholder: "Fx Strandvejen 12, 2900",
-    noDraft: true,
   };
 }
 

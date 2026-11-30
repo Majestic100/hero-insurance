@@ -1,4 +1,5 @@
 import { ClipboardListIcon, MousePointerClickIcon, PhoneCallIcon } from "lucide-react";
+import Image from "next/image";
 
 const STEPS = [
   {
@@ -9,18 +10,22 @@ const STEPS = [
   {
     icon: ClipboardListIcon,
     title: "Svar på få spørgsmål",
-    text: "Én formular for det hele. Vi udfylder meget af det for dig ud fra din adresse og nummerplade.",
+    text: "Én formular for det hele. Det tager kun få minutter.",
   },
   {
     icon: PhoneCallIcon,
     title: "Modtag tilbud",
-    text: "Forsikringsselskaberne kontakter dig med et tilbud. Du vælger selv, om du vil tage imod det.",
+    text: "Forsikringsselskaber og forsikringsformidlere kontakter dig med et tilbud. Du vælger selv, om du vil tage imod det.",
   },
 ];
 
-export function HowItWorks() {
+/**
+ * The three steps. `showPhone` adds the real form on a phone below lg (the
+ * homepage hero shows it on wider screens).
+ */
+export function HowItWorks({ showPhone = false }: { showPhone?: boolean }) {
   return (
-    <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
+    <section id="saadan-virker-det" className="mx-auto w-full max-w-5xl scroll-mt-20 px-4 py-12 sm:py-16">
       <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
         Sådan virker det
       </h2>
@@ -39,6 +44,16 @@ export function HowItWorks() {
           </li>
         ))}
       </ol>
+      {showPhone && (
+        <Image
+          src="/images/formular-paa-mobil.png"
+          alt="Formularen på en mobil: nummerpladen er skrevet ind, og bilen er fundet i Motorregistret."
+          width={478}
+          height={932}
+          sizes="16rem"
+          className="mx-auto mt-10 h-auto w-64 lg:hidden"
+        />
+      )}
     </section>
   );
 }

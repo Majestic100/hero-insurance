@@ -55,7 +55,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           <div className="col-span-2 space-y-2 sm:col-span-1">
             <p className="font-heading text-lg font-semibold text-foreground">{SITE.name}</p>
-            <p>Én formular. Tilbud fra forsikringsselskaberne. Gratis og uforpligtende.</p>
+            <p>Én formular. Tilbud fra forsikringsselskaber og -formidlere. Gratis og uforpligtende.</p>
           </div>
           <FooterGroup title="Forsikringer">
             {LANDING_PAGE_LIST.map((page) => (
@@ -100,6 +100,19 @@ export function SiteFooter() {
           <a href={`mailto:${SITE.email}`} className="underline-offset-4 hover:underline">
             {SITE.email}
           </a>
+          {SITE.profiles.map((profile) => (
+            <span key={profile.href}>
+              {" · "}
+              <a
+                href={profile.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-offset-4 hover:underline"
+              >
+                {profile.label}
+              </a>
+            </span>
+          ))}
         </p>
       </div>
     </footer>

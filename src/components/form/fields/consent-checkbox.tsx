@@ -1,9 +1,22 @@
 "use client";
 
+import { CheckIcon } from "lucide-react";
 import Link from "next/link";
 import type { Ref } from "react";
+import { useState } from "react";
 
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import type { ConsentField } from "@/config/forms/types";
 import { describedBy, FieldError, type FieldIds } from "./field-parts";
 
@@ -18,8 +31,9 @@ type ConsentCheckboxProps = {
 };
 
 /**
- * A consent: the full text next to a checkbox, so the user sees exactly
- * what they agree to. The whole card is tappable.
+ * A consent next to a checkbox. With `shortText`, the card shows the short
+ * version and the full text opens in a dialog, from where the user can also
+ * give the consent. Without it, the full text is shown in the card.
  */
 export function ConsentCheckbox({
   field,
@@ -30,34 +44,91 @@ export function ConsentCheckbox({
   inputRef,
   error,
 }: ConsentCheckboxProps) {
+  const [open, setOpen] = useState(false);
+  const short = field.shortText;
+
   return (
     <div className="space-y-2">
-      <div className="flex gap-3 rounded-lg border bg-card p-4 has-[[data-state=checked]]:border-primary has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50">
+      <div className="flex gap-3 rounded-lg border bg-card p-4 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-secondary/40 has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50">
         <Checkbox
           ref={inputRef}
           id={ids.input}
           checked={value === true}
           onCheckedChange={(state) => onChange(state === true)}
           onBlur={onBlur}
-          className="mt-0.5 size-5"
+          className={short ? "mt-0.5 size-6" : "mt-0.5 size-5"}
           {...describedBy(field, ids, error)}
         />
-        <div className="space-y-1 text-sm leading-relaxed">
+        <div className="min-w-0 flex-1 space-y-1 text-sm leading-relaxed">
           <label htmlFor={ids.input} className="block cursor-pointer">
             <span className="sr-only">{field.label}: </span>
-            {field.text}
-            {field.optional && (
-              <span className="text-muted-foreground"> (valgfri)</span>
-            )}
+            {short ? <span className="text-base font-semibold">{short}</span> : field.text}
+            {field.optional && <span className="text-muted-foreground"> (valgfri)</span>}
           </label>
-          {field.link && (
-            <Link
-              href={field.link.href}
-              target="_blank"
-              className="inline-block min-h-6 underline underline-offset-4"
-            >
-              {field.link.label}
-            </Link>
+          {short ? (
+            <>
+              <p className="flex items-center gap-1.5 text-muted-foreground">
+                <CheckIcon aria-hidden className="size-4 shrink-0 text-brand" />
+                Dit samtykke kan altid trækkes tilbage.
+              </p>
+              <Dialog open={open} onOpenChange={setOpen}>
+                <DialogTrigger asChild>
+                  <button
+                    type="button"
+                    className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-4"
+                  >
+                    Læs samtykket
+                  </button>
+                </DialogTrigger>
+                <DialogContent className="flex max-h-[85dvh] flex-col gap-0 overflow-hidden p-0">
+                  <div className="space-y-4 overflow-y-auto p-6 pb-4">
+                    <DialogHeader className="text-left">
+                      <DialogTitle className="pr-8 font-heading text-xl leading-tight text-primary">
+                        {field.label}
+                      </DialogTitle>
+                      <DialogDescription className="text-[0.95rem] leading-relaxed text-foreground">
+                        {field.text}
+                      </DialogDescription>
+                    </DialogHeader>
+                    {field.link && (
+                      <Link
+                        href={field.link.href}
+                        target="_blank"
+                        className="inline-flex min-h-11 items-center text-sm font-medium text-brand underline underline-offset-4"
+                      >
+                        {field.link.label}
+                      </Link>
+                    )}
+                  </div>
+                  <DialogFooter className="border-t bg-muted/50 p-4">
+                    <DialogClose asChild>
+                      <Button variant="outline" className="h-11">
+                        Luk
+                      </Button>
+                    </DialogClose>
+                    <Button
+                      className="h-11 bg-cta text-cta-foreground hover:bg-cta/90"
+                      onClick={() => {
+                        onChange(true);
+                        setOpen(false);
+                      }}
+                    >
+                      Jeg giver samtykke
+                    </Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
+            </>
+          ) : (
+            field.link && (
+              <Link
+                href={field.link.href}
+                target="_blank"
+                className="inline-block min-h-6 underline underline-offset-4"
+              >
+                {field.link.label}
+              </Link>
+            )
           )}
         </div>
       </div>

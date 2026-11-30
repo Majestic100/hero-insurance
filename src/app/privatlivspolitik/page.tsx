@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
   return (
     <ContentPage
       title="Privatlivspolitik"
-      updated="10. november 2026"
+      updated="30. november 2026"
       intro={
         <p>
           Her kan du læse, hvilke oplysninger vi indsamler, hvorfor, hvem vi
@@ -75,16 +75,19 @@ export default function PrivacyPolicyPage() {
           Læs mere i vores <Link href="/cookiepolitik">cookiepolitik</Link>.
         </li>
         <li>
-          Dine svar gemmes midlertidigt i din egen browser, mens du udfylder
-          formularen, så du ikke mister dem, hvis siden genindlæses. De
-          slettes, når du lukker fanen.
+          Dine svar og kontaktoplysninger gemmes midlertidigt i din egen
+          browser, mens du udfylder formularen, så du ikke skal udfylde dem
+          igen, hvis du går tilbage eller genindlæser siden. Samtykker og
+          medlemskab af fagforening gemmes ikke. Det slettes, når du sender
+          formularen eller lukker fanen.
         </li>
       </ul>
 
       <h2>Hvorfor vi behandler oplysningerne</h2>
       <ol>
         <li>
-          <strong>For at sende din forespørgsel til forsikringsselskaberne</strong>
+          <strong>For at sende din forespørgsel til forsikringsselskaber og
+          forsikringsformidlere</strong>
           , så de kan kontakte dig med tilbud. Det sker på grundlag af dit
           samtykke (databeskyttelsesforordningens artikel 6, stk. 1, litra a).
         </li>
@@ -104,11 +107,18 @@ export default function PrivacyPolicyPage() {
           6, stk. 1, litra a). Se afsnittet om Meta nedenfor.
         </li>
         <li>
-          <strong>For at forbedre kvaliteten af vores formidling.</strong>{" "}
-          Forsikringsselskaberne fortæller os, hvordan det gik med din
+          <strong>For at forbedre kvaliteten af vores tjeneste.</strong>{" "}
+          Vores partnere fortæller os, hvordan det gik med din
           forespørgsel (fx om de fik kontakt med dig, eller om du fik et
           tilbud). Det sker på grundlag af vores legitime interesse i at
           forbedre tjenesten (artikel 6, stk. 1, litra f).
+        </li>
+        <li>
+          <strong>For at sende dig en kvittering.</strong> Når du har sendt
+          formularen, får du en kvittering på e-mail med dit referencenummer og
+          de oplysninger, selskaberne kontakter dig på. Det sker på grundlag
+          af vores legitime interesse i, at du kan se og rette, hvad du har
+          sendt (artikel 6, stk. 1, litra f).
         </li>
         <li>
           <strong>For at følge op på din forespørgsel.</strong> Et par dage
@@ -125,11 +135,12 @@ export default function PrivacyPolicyPage() {
       </ol>
 
       <h2>Hvem vi deler oplysningerne med</h2>
-      <h3>Forsikringsselskaber</h3>
+      <h3>Forsikringsselskaber og forsikringsformidlere</h3>
       <p>
-        Med dit samtykke sender vi din forespørgsel til de forsikringsselskaber
-        på vores <Link href="/partnere">partnerliste</Link>, som tilbyder de
-        forsikringer, du har valgt. Selskaberne er selv dataansvarlige for de
+        Med dit samtykke sender vi din forespørgsel til op til 3 af de
+        forsikringsselskaber og forsikringsformidlere (fx forsikringsmæglere og
+        -agenter) på vores <Link href="/partnere">partnerliste</Link>, som
+        tilbyder de forsikringer, du har valgt. De er selv dataansvarlige for de
         oplysninger, de modtager, og behandler dem efter deres egen
         privatlivspolitik.
       </p>
@@ -162,6 +173,12 @@ export default function PrivacyPolicyPage() {
         <li>
           <strong>Vercel</strong>: drift af hjemmesiden. Serverne, der
           behandler din forespørgsel, står i EU (Frankfurt).
+        </li>
+        <li>
+          <strong>Simply.com</strong>: vores e-mail. Bruges, når vi sender din
+          forespørgsel til en partner på e-mail, når vi sender dig en
+          kvittering, og når du skriver til os.
+          Serverne står i Danmark.
         </li>
         <li>
           <strong>MotorAPI</strong>: opslag af nummerplader. MotorAPI ser kun
@@ -224,8 +241,8 @@ export default function PrivacyPolicyPage() {
       <p>
         Skriv til <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, så svarer
         vi hurtigst muligt og senest inden for en måned. Vil du trække dit
-        samtykke til forsikringsselskaberne tilbage, giver vi også selskaberne
-        besked. Dit samtykke til cookies kan du ændre under
+        samtykke til vores partnere tilbage, giver vi også selskaberne og
+        formidlerne besked. Dit samtykke til cookies kan du ændre under
         &quot;Cookieindstillinger&quot; nederst på siden.
       </p>
 

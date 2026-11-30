@@ -8,7 +8,9 @@ A Danish insurance comparison website. Users choose which insurances they
 want quotes on (12 types, listed in `src/config/forms/insurance-types.ts`:
 car, home contents, house, accident and health, travel, holiday home,
 MC/ATV/moped, boat, caravan, pet, life, change of ownership), fill out a
-multi-step form, and the lead is saved and passed on to insurance partners.
+multi-step form, and the lead is saved and passed on to insurance partners
+(insurers and insurance intermediaries, i.e. brokers and agents registered
+with Finanstilsynet, owner 2026-11-18).
 Only insurance: no pension, salary insurance or unemployment funds.
 
 The product is the lead: complete, valid, consented data delivered reliably.
@@ -54,6 +56,9 @@ src/
   instrumentation-client.ts   Vercel BotID: routes protected against bots
   app/                        routes (App Router)
     page.tsx                  homepage
+    not-found.tsx, error.tsx  404 and error pages
+    robots.ts, sitemap.ts     search engines: only Production on the brand domain is indexed
+    opengraph-image.tsx       share image for Facebook, Messenger, LinkedIn
     tilbud/page.tsx           the quote form (/tilbud?trin=<step id>)
     tilbud/quote-form.tsx     wizard + sending the lead to /api/leads
     tilbud/tak/               thank-you page after a successful submit
@@ -91,7 +96,8 @@ src/
     env/server.ts             zod-validated server env vars (server-only)
     form/                     step sequence, draft and autofill (no React)
     leads/                    server-side submit: validate, map, create_lead RPC
-    delivery/                 leads to partners (outbox, webhook, retries) and
+    email/                    SMTP sender (server-only), used by delivery
+    delivery/                 leads to partners (outbox, webhook or e-mail, retries) and
                               partner outcomes to Meta (see its README)
     schemas/                  zod schemas generated from the form config
     integrations/
@@ -149,7 +155,7 @@ belongs there.
   production branch.
 - **Vercel only builds `main` and `preview`.** `vercel.json` disables
   deployments for `claude/**` branches (owner, 2026-11-10), because builds
-  queue one at a time on Hobby. GitHub Actions still runs every check on
+  each deployment costs build time. GitHub Actions still runs every check on
   pull requests.
 - **End with a summary:** what was built, and what the owner must do
   themselves (keys, dashboards, manual steps).
@@ -210,9 +216,9 @@ belongs there.
   - Retention (`20261110150000_lead_retention.sql`: `leads.answers_purged_at`
     and `purge_old_leads`) is applied on dev (tested) and on production
     (owner's OK, 2026-11-10, through the connector; only `service_role`
-    may run it). The daily cron calls it; on an error it logs
+    may run it). The cron calls it on every run; on an error it logs
     `retention_failed` and goes on.
-- **Vercel:** project connected to the repo, functions in `fra1`. Builds
+- **Vercel:** Pro plan (2026-11-18). Project connected to the repo, functions in `fra1`. Builds
   `main` (Production) and `preview` (test.nemforsikringstilbud.dk) only.
   `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set separately for
   Production (production project) and Preview (dev project). The Supabase
@@ -236,16 +242,24 @@ belongs there.
   `_WEBHOOK_SECRET` and `_API_KEY`, set for Production only, so Preview
   never sends to a partner. `CRON_SECRET` (Production only, set
   2026-11-03) protects the cron endpoint. The
-  cron runs once a day while Vercel is on Hobby (more often fails to
-  deploy); make it every 5 minutes after the Pro upgrade.
+  cron runs every 5 minutes (Vercel Pro since 2026-11-18).
+- **E-mail (SMTP)**: `SMTP_USER`, `SMTP_PASSWORD` (Simply.com), optional
+  `SMTP_HOST`, `SMTP_PORT`, `MAIL_FROM`, `ALERT_EMAIL`; per e-mail partner
+  `PARTNER_<ID>_EMAIL`. Not set yet. Used for partners with
+  `delivery: "email"` and for alerts when a delivery gives up.
 - **GoHighLevel** (module 9): `GHL_INBOUND_WEBHOOK_URL` and
   `GHL_FEEDBACK_SECRET`, not set yet. Migrations
   `20261110170000_lead_feedback_ghl.sql` and `20261110200000_membership.sql`
   are applied on dev (tested) and production (owner's OK, 2026-11-10).
 - **Production URL:** `https://hero-insurance-rho.vercel.app` is public; the
   team URLs (`*-sinan-heromediadks-projects.vercel.app`) are behind Vercel
-  Authentication. The brand domain `nemforsikringstilbud.dk` is bought (2026-11-10),
-  DNS at Simply.com, not connected to Production yet (wait until launch). The Vercel CLI is logged in locally and the folder is linked
+  Authentication. The brand is **Bliv Godt Forsikret** (2026-11-18, replaces
+  Nemforsikringstilbud) on `blivgodtforsikret.dk` (bought), not connected to
+  Production yet (wait until launch). The old `nemforsikringstilbud.dk`
+  (DNS at Simply.com) still carries the test address. Contact e-mail
+  `kontakt@blivgodtforsikret.dk` (Simply.com, 2026-11-18); profiles on
+  Facebook, Instagram and Trustpilot (`SITE.profiles`). BotID Deep
+  Analysis is on (2026-11-18). The Vercel CLI is logged in locally and the folder is linked
   (`.vercel/`, gitignored).
 - `/api/health` returned `"supabase":"ok"` locally and on Vercel at the end
   of module 0.
@@ -266,7 +280,7 @@ We build one module at a time. Do not start work belonging to a later module.
 | 7  | Tracking                      | done (Meta Pixel + Conversions API live) |
 | 8  | Delivery                      | foundation done (outbox, webhook, retries, outcomes to Meta); no partners yet |
 | 9  | Survey                        | foundation done (leads to GoHighLevel, answers back to `lead_feedback`); GHL workflows and keys to set up |
-| 10 | Testing and launch            |        |
+| 10 | Testing and launch            | in progress (404 and error pages, robots, sitemap, share image, launch-day checklist in docs/huskeliste.md; axe WCAG 2.1 AA and 375px overflow audit clean on 2026-11-18) |
 
 Update the status column when a module is finished.
 
@@ -324,7 +338,8 @@ identifiers it needs.
 
 7. **Stay a lead service, not an insurance distributor.** The model fits
    the exclusion in lov om forsikringsformidling § 1, stk. 3, nr. 3 (mere
-   provision of data on potential policyholders to insurers), so it needs
+   provision of data on potential policyholders to insurers or insurance
+   intermediaries), so it needs
    no licence from Finanstilsynet, only as long as we: give no advice or
    "you should" suggestions, show no prices, rankings or product
    comparisons, never call ourselves a comparison service

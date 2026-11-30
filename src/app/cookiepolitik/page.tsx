@@ -27,8 +27,8 @@ const NECESSARY: CookieRow[] = [
     name: "Formularkladde (sessionStorage)",
     provider: "Os",
     purpose:
-      "Gemmer dine svar i din browser, mens du udfylder formularen, så de ikke forsvinder ved en genindlæsning.",
-    duration: "Til du lukker fanen",
+      "Gemmer dine svar og kontaktoplysninger i din browser, mens du udfylder formularen, så du ikke skal udfylde dem igen, hvis du går tilbage, besøger en anden side eller genindlæser. Samtykker og medlemskab af fagforening gemmes ikke. Oplysningerne forlader ikke din browser, før du sender formularen.",
+    duration: "Til du sender formularen eller lukker fanen",
   },
   {
     name: "Vercel BotID",
@@ -76,7 +76,7 @@ export default function CookiePolicyPage() {
   return (
     <ContentPage
       title="Cookiepolitik"
-      updated="10. november 2026"
+      updated="30. november 2026"
       intro={
         <p>
           Cookies er små filer, som hjemmesider gemmer i din browser. Vi

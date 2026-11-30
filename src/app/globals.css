@@ -53,35 +53,34 @@
 }
 
 :root {
-  /* Brand palette (owner, 2026-11-13): navy #0f1b3d as the background and
-     white #ffffff as the text, on every page. Cards, fields and sections are
-     slightly lighter navy; light blue for icons, links and selected cards;
-     amber (navy text) only for the main call to action on each page. All
-     text pairs meet WCAG AA, most AAA. */
-  color-scheme: dark;
-  --brand: #7cb3ff;
-  --cream: #15244b;
-  --cta: #ffb020;
-  --cta-foreground: #0f1b3d;
+  /* Brand palette (owner, 2026-11-18, final; chosen again after a fourth trial): #FAFAFA
+     (page), #E8F1F5 (surfaces), #005691 (blue), #004A7C (deep blue). Deep
+     blue for headings, structure and buttons (white text 9.3:1); blue for
+     the main call to action (white text 7.7:1), icons, links, selected
+     fields and focus; #E8F1F5 for the hero, footer and hover surfaces. */
+  --brand: #005691;
+  --cream: #e8f1f5;
+  --cta: #005691;
+  --cta-foreground: #ffffff;
   --radius: 0.625rem;
-  --background: #0f1b3d;
-  --foreground: #ffffff;
-  --card: #16264f;
-  --card-foreground: #ffffff;
-  --popover: #16264f;
-  --popover-foreground: #ffffff;
-  --primary: #ffffff;
-  --primary-foreground: #0f1b3d;
-  --secondary: #1b2d5c;
-  --secondary-foreground: #ffffff;
-  --muted: #16264f;
-  --muted-foreground: #c3cde3;
-  --accent: #1f3466;
-  --accent-foreground: #ffffff;
-  --destructive: #ff7b72;
-  --border: #2f4273;
-  --input: #6a7cae;
-  --ring: #7cb3ff;
+  --background: #fafafa;
+  --foreground: #0f2233;
+  --card: #ffffff;
+  --card-foreground: #0f2233;
+  --popover: #ffffff;
+  --popover-foreground: #0f2233;
+  --primary: #004a7c;
+  --primary-foreground: #ffffff;
+  --secondary: #e8f1f5;
+  --secondary-foreground: #004a7c;
+  --muted: #f1f6f8;
+  --muted-foreground: #475a6b;
+  --accent: #e8f1f5;
+  --accent-foreground: #004a7c;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #d3e3ea;
+  --input: #9fbccb;
+  --ring: #005691;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
