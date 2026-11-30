@@ -24,7 +24,8 @@ export function CtaBand({
           </h2>
           <p className="opacity-90">{text}</p>
         </div>
-        <Button asChild size="lg" variant="cta" className="h-12 text-base sm:px-8">
+        {/* Light button: the band is the brand blue, so the usual cta button would vanish into it. */}
+        <Button asChild size="lg" variant="secondary" className="h-12 w-full text-base font-semibold sm:w-auto sm:px-8">
           <Link href={href}>
             {label}
             <ArrowRightIcon aria-hidden />

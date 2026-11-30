@@ -68,7 +68,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-4 px-4">
         <Wordmark />
         {!inForm && (
           <>
@@ -91,7 +91,7 @@ export function SiteHeader() {
 
 function DesktopNav({ pathname }: { pathname: string }) {
   return (
-    <NavigationMenu viewport={false} className="hidden md:flex" aria-label="Hovedmenu">
+    <NavigationMenu viewport={false} className="hidden lg:flex" aria-label="Hovedmenu">
       <NavigationMenuList className="gap-1">
         <NavigationMenuItem>
           <NavigationMenuTrigger className="h-11 bg-transparent">Forsikringer</NavigationMenuTrigger>
@@ -147,7 +147,7 @@ function MobileNav({ pathname }: { pathname: string }) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="size-11 md:hidden" aria-label="Åbn menu">
+        <Button variant="ghost" size="icon" className="size-11 lg:hidden" aria-label="Åbn menu">
           <MenuIcon aria-hidden className="size-6" />
         </Button>
       </SheetTrigger>
