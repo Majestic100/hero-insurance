@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { LANDING_PAGE_LIST } from "@/config/landing-pages";
 import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
 import { COMPANY, SITE } from "@/config/site";
+import { cn } from "@/lib/utils";
 import { ConsentSettingsButton } from "./consent-banner";
 
 const linkClass =
@@ -25,11 +26,21 @@ const LEGAL_LINKS = [
   { href: "/betingelser", label: "Betingelser" },
 ];
 
-function FooterGroup({ title, children }: { title: string; children: React.ReactNode }) {
+function FooterGroup({
+  title,
+  children,
+  className,
+  listClassName,
+}: {
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+  listClassName?: string;
+}) {
   return (
-    <nav aria-label={title}>
+    <nav aria-label={title} className={className}>
       <h2 className="font-semibold text-foreground">{title}</h2>
-      <ul className="mt-2">{children}</ul>
+      <ul className={cn("mt-2", listClassName)}>{children}</ul>
     </nav>
   );
 }
@@ -52,12 +63,12 @@ export function SiteFooter() {
   return (
     <footer className="border-t bg-cream">
       <div className="mx-auto w-full max-w-5xl px-4 py-10 text-sm text-muted-foreground">
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-          <div className="col-span-2 space-y-2 sm:col-span-1">
+        <div className="grid grid-cols-2 gap-8 lg:grid-cols-5">
+          <div className="col-span-2 space-y-2 lg:col-span-1">
             <p className="font-heading text-lg font-semibold text-foreground">{SITE.name}</p>
             <p>Én formular. Tilbud fra forsikringsselskaber og -formidlere. Gratis og uforpligtende.</p>
           </div>
-          <FooterGroup title="Forsikringer">
+          <FooterGroup title="Forsikringer" className="col-span-2" listClassName="grid grid-cols-2 gap-x-6">
             {LANDING_PAGE_LIST.map((page) => (
               <li key={page.path}>
                 <Link href={page.path} className={linkClass}>
@@ -93,27 +104,27 @@ export function SiteFooter() {
             </li>
           </FooterGroup>
         </div>
-        <p className="mt-10 border-t pt-6">
-          © {SITE.name} · Drevet af {COMPANY.name}
-          {COMPANY.cvr && <> · CVR {COMPANY.cvr}</>}
-          {COMPANY.address && <> · {COMPANY.address}</>} ·{" "}
-          <a href={`mailto:${SITE.email}`} className="underline-offset-4 hover:underline">
+        <div className="mt-10 flex flex-wrap items-center gap-x-5 border-t pt-4">
+          <p className="w-full py-2 sm:w-auto">
+            © {SITE.name} · Drevet af {COMPANY.name}
+            {COMPANY.cvr && <> · CVR {COMPANY.cvr}</>}
+            {COMPANY.address && <> · {COMPANY.address}</>}
+          </p>
+          <a href={`mailto:${SITE.email}`} className={linkClass}>
             {SITE.email}
           </a>
           {SITE.profiles.map((profile) => (
-            <span key={profile.href}>
-              {" · "}
-              <a
-                href={profile.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-offset-4 hover:underline"
-              >
-                {profile.label}
-              </a>
-            </span>
+            <a
+              key={profile.href}
+              href={profile.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              {profile.label}
+            </a>
           ))}
-        </p>
+        </div>
       </div>
     </footer>
   );
