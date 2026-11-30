@@ -252,6 +252,12 @@ rigtige leads.
   tilfredse brugere om en anmeldelse; linket står i
   `src/lib/integrations/ghl/README.md`. Vis først stjerner på siden, når
   der er rigtige anmeldelser.
+- [ ] **Anmeldelser på forsiden (bygget 2026-11-30, skjult):** sektionen
+  "Det siger brugerne" vises under "Sådan virker det", når den slås til.
+  Send Claude TrustScore, antal anmeldelser og de anmeldelser, der skal
+  vises (navn som på Trustpilot, dato, stjerner, tekst og link til
+  anmeldelsen), så slår Claude den til. Kun rigtige anmeldelser fra
+  Trustpilot, med link. Kode: `src/config/reviews.ts`.
 - [ ] **Bliv partner** (`/bliv-partner`): gennemgå teksten. Henvendelser går
   til kontakt-e-mailen.
 - [ ] **Tekster** på forsiden og i formularen (overskrifter, hjælpetekster).
