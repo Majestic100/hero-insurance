@@ -10,7 +10,7 @@ const STEPS = [
   {
     icon: ClipboardListIcon,
     title: "Svar på få spørgsmål",
-    text: "Én formular for det hele. Vi udfylder meget af det for dig ud fra din adresse og nummerplade.",
+    text: "Én formular for det hele. Det tager kun få minutter.",
   },
   {
     icon: PhoneCallIcon,
