@@ -1,4 +1,4 @@
-import { BadgePercentIcon, ClipboardCheckIcon, UsersIcon } from "lucide-react";
+import { ClipboardCheckIcon, CoinsIcon, UsersIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { TrustpilotStars } from "@/components/marketing/reviews-section";
@@ -60,7 +60,7 @@ export function UspHighlights() {
       key: "savings",
       visual: (
         <IconBubble>
-          <BadgePercentIcon aria-hidden className="size-7" />
+          <CoinsIcon aria-hidden className="size-7" />
         </IconBubble>
       ),
       value: `Op til ${kr(SAVINGS_UP_TO_KR)}`,
