@@ -4,28 +4,27 @@ import { SAVINGS_CLAIM } from "@/config/site";
 
 /**
  * What users get out of using us: the same task with and without us, and
- * how to get the most out of the form. Only claims that are true of the
- * process itself; numbers from users (e.g. average saving) are added when
- * we have them.
+ * how to get the most out of the form. Kept soft (owner, 2026-11-30): no
+ * mention of looking up their data, which can scare people. Only claims
+ * true of the process itself.
  */
 const WITHOUT = [
-  "Find selv selskaberne, og ring eller skriv til hvert af dem",
-  "Fortæl det samme om bil og bolig igen og igen",
-  "Find registreringsattest, BBR-oplysninger og skøde frem",
+  "Find selv selskaberne, og kontakt dem én for én",
+  "Fortæl det samme igen og igen",
   "Brug tid, du hellere ville bruge på noget andet",
 ];
 
 const WITH = [
-  "Én formular for alle de forsikringer, du vil have tilbud på",
-  "Vi henter data om bil og bolig i de offentlige registre",
-  "Op til 3 forsikringsselskaber og formidlere kontakter dig",
-  "Det tager få minutter, og det er gratis og uforpligtende",
+  "Én formular for alle dine forsikringer",
+  "Op til 3 forsikringsselskaber og formidlere giver dig et tilbud",
+  "Du vælger selv, om du vil tage imod det",
+  "Gratis, uforpligtende og klaret på få minutter",
 ];
 
 const TIPS = [
   {
     title: "Hav nummerplade og adresse klar",
-    text: "Så henter vi resten, og du kan rette det, hvis noget ikke passer.",
+    text: "Så går det endnu hurtigere.",
   },
   {
     title: "Find din nuværende pris frem",
