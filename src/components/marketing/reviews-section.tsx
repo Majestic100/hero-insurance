@@ -30,13 +30,42 @@ function formatDate(iso: string) {
   });
 }
 
+/** Shown until there are reviews in config/reviews.ts: asks for the first ones. */
+function ReviewsInvite({ profileUrl }: { profileUrl: string }) {
+  return (
+    <section aria-labelledby="anmeldelser" className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
+      <div className="flex flex-col gap-5 rounded-lg border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="space-y-2">
+          <Stars value={0} />
+          <h2 id="anmeldelser" className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+            Det siger brugerne
+          </h2>
+          <p className="text-muted-foreground">
+            Vi er nye og samler de første anmeldelser på Trustpilot. Har du brugt os, så fortæl gerne,
+            hvordan det gik.
+          </p>
+        </div>
+        <a
+          href={profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-md bg-cta px-5 py-2 text-center font-medium text-cta-foreground"
+        >
+          Skriv en anmeldelse på Trustpilot
+          <ExternalLinkIcon aria-hidden className="size-4" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
 /**
- * Real reviews from Trustpilot (config/reviews.ts). Renders nothing until
- * the config is switched on and filled in.
+ * Real reviews from Trustpilot (config/reviews.ts). Until there are any, an
+ * invitation to write the first one.
  */
 export function ReviewsSection({ config = REVIEWS }: { config?: ReviewsConfig }) {
   const shown = getReviewsToShow(config);
-  if (!shown) return null;
+  if (!shown) return <ReviewsInvite profileUrl={config.profileUrl} />;
   const score = shown.trustScore.toLocaleString("da-DK", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   return (

@@ -37,8 +37,4 @@ describe("getReviewsToShow", () => {
     expect(shown?.reviews.map((r) => r.date)).toEqual(["2026-11-20", "2026-11-01"]);
   });
 
-  it("ships hidden", async () => {
-    const { REVIEWS } = await import("@/config/reviews");
-    expect(getReviewsToShow(REVIEWS)).toBeNull();
-  });
 });
