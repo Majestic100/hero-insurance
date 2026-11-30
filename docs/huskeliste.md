@@ -284,6 +284,13 @@ rigtige leads.
   fx antal forespørgsler), så kommer det på. Kode: `USERS_COUNT` og
   `SAVINGS_UP_TO_KR` i `src/config/site.ts`, Trustpilot fra
   `src/config/reviews.ts`.
+- [ ] **Nye sektioner på forsiden (2026-11-30):** "Derfor betaler mange
+  for meget" (tre udfordringer med kilder: Konkurrence- og
+  Forbrugerstyrelsen via Forbrugerrådet Tænk 2025, Bolius/YouGov 2019 og
+  YouGov for Gjensidige 2024) og "Det får du ud af at bruge Bliv Godt
+  Forsikret" (uden os / med os og fire gode råd). Læs teksterne igennem.
+  Når opfølgningen i GoHighLevel giver tal (fx hvor mange fik tilbud, og
+  hvor meget de sparede), kan de komme på her.
 - [ ] **Bliv partner** (`/bliv-partner`): gennemgå teksten. Henvendelser går
   til kontakt-e-mailen.
 - [ ] **Tekster** på forsiden og i formularen (overskrifter, hjælpetekster).

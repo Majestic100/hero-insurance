@@ -2,6 +2,8 @@ import { MapPinHouseIcon, ScaleIcon } from "lucide-react";
 import Link from "next/link";
 
 import { INSURANCE_ICONS } from "@/components/insurance-icons";
+import { BenefitsSection } from "@/components/marketing/benefits-section";
+import { ChallengesSection } from "@/components/marketing/challenges-section";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList, type FaqItem } from "@/components/marketing/faq-list";
 import { InsurancePicker } from "@/components/marketing/insurance-picker";
@@ -67,6 +69,10 @@ export default function HomePage() {
       <UspHighlights />
 
       <HowItWorks />
+
+      <ChallengesSection />
+
+      <BenefitsSection />
 
       <ReviewsSection />
 
