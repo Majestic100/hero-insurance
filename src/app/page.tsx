@@ -10,7 +10,6 @@ import { InsurancePicker } from "@/components/marketing/insurance-picker";
 import { ReviewsSection } from "@/components/marketing/reviews-section";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { SavingsHighlight } from "@/components/marketing/savings-highlight";
-import { UspList } from "@/components/marketing/usp-list";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
 import { SITE } from "@/config/site";
 
@@ -60,9 +59,6 @@ export default function HomePage() {
 
             <div className="mt-8">
               <InsurancePicker />
-            </div>
-            <div className="mt-6">
-              <UspList />
             </div>
           </div>
           {/* The real form on a phone (desktop only; below lg it sits in

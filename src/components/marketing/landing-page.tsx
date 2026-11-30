@@ -8,7 +8,6 @@ import { FaqList } from "@/components/marketing/faq-list";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { SavingsHighlight } from "@/components/marketing/savings-highlight";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
-import { UspList } from "@/components/marketing/usp-list";
 import { Button } from "@/components/ui/button";
 import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
 import type { LandingPageContent } from "@/config/landing-pages";
@@ -54,7 +53,6 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
                 <ArrowRightIcon aria-hidden />
               </Link>
             </Button>
-            <UspList />
           </div>
         </div>
       </section>
