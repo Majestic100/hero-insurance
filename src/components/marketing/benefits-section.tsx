@@ -54,7 +54,7 @@ export function BenefitsSection() {
           <ul className="mt-4 space-y-3">
             {WITHOUT.map((text) => (
               <li key={text} className="flex gap-3 text-muted-foreground">
-                <XIcon aria-hidden className="mt-0.5 size-5 shrink-0" />
+                <XIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-red-600" strokeWidth={2.5} />
                 {text}
               </li>
             ))}
@@ -65,7 +65,7 @@ export function BenefitsSection() {
           <ul className="mt-4 space-y-3">
             {WITH.map((text) => (
               <li key={text} className="flex gap-3 font-medium">
-                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
                   <CheckIcon aria-hidden className="size-3.5" strokeWidth={3} />
                 </span>
                 {text}
