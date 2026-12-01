@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 import { LogoMark } from "@/components/logo-mark";
 import { LANDING_PAGE_LIST } from "@/config/landing-pages";
@@ -52,16 +51,7 @@ function FooterGroup({
  * brand-blue card with rounded corners, inset from the screen edges, with the
  * house mark large and faint in the background.
  */
-function FooterCard({
-  children,
-  className,
-  mark = true,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  /** The large faint house in the background (too big for the small form footer). */
-  mark?: boolean;
-}) {
+function FooterCard({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <footer className="px-2 pt-2 pb-2 sm:px-4 sm:pt-4 sm:pb-4">
       <div
@@ -70,33 +60,22 @@ function FooterCard({
           className,
         )}
       >
-        {mark && (
-          <LogoMark
-            inverse
-            className="pointer-events-none absolute -right-16 -bottom-10 -z-10 size-[26rem] opacity-[0.07] sm:size-[34rem]"
-          />
-        )}
+        <LogoMark
+          inverse
+          className="pointer-events-none absolute -right-16 -bottom-10 -z-10 size-[26rem] opacity-[0.07] sm:size-[34rem]"
+        />
         {children}
       </div>
     </footer>
   );
 }
 
-/** The form (and its thank-you page) gets a small footer without exits. */
-function isFunnel(pathname: string): boolean {
-  return pathname === "/tilbud" || pathname.startsWith("/tilbud/");
-}
-
 /**
- * In the form: only what must be there (company, privacy, terms, cookie
- * settings), opened in a new tab so the form is not lost. Everywhere else:
- * links to every page and the profiles.
+ * The same full footer on every page, also in the form (owner, 2026-12-01):
+ * links to every page and the profiles. Answers in the form survive
+ * leaving it (draft).
  */
 export function SiteFooter() {
-  const pathname = usePathname();
-  if (isFunnel(pathname)) {
-    return <FunnelFooter />;
-  }
   return (
     <FooterCard>
       <div className="mx-auto w-full max-w-5xl px-6 pt-12 pb-8 sm:px-10 sm:pt-16">
@@ -155,35 +134,6 @@ export function SiteFooter() {
             {SITE.email}
           </a>
         </p>
-      </div>
-    </FooterCard>
-  );
-}
-
-function FunnelFooter() {
-  return (
-    <FooterCard mark={false}>
-      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-6 px-6 py-4 text-sm text-white/70 sm:px-10">
-        <p className="w-full py-2 sm:w-auto">
-          © {SITE.name} · Drevet af {COMPANY.name}
-        </p>
-        {[
-          { href: "/privatlivspolitik", label: "Privatlivspolitik" },
-          { href: "/betingelser", label: "Betingelser" },
-        ].map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            target="_blank"
-            rel="noopener"
-            className="flex min-h-11 items-center text-white underline-offset-4 hover:underline"
-          >
-            {link.label}
-          </a>
-        ))}
-        <span className="text-white">
-          <ConsentSettingsButton />
-        </span>
       </div>
     </FooterCard>
   );
