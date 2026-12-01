@@ -90,7 +90,7 @@ function isFunnel(pathname: string): boolean {
 /**
  * In the form: only what must be there (company, privacy, terms, cookie
  * settings), opened in a new tab so the form is not lost. Everywhere else:
- * links to every page, the profiles and the name in large type.
+ * links to every page and the profiles.
  */
 export function SiteFooter() {
   const pathname = usePathname();
@@ -147,16 +147,7 @@ export function SiteFooter() {
           </FooterGroup>
         </div>
 
-        <p className="mt-14 max-w-md text-base text-white/70">
-          Én formular. Tilbud fra forsikringsselskaber og -formidlere. Gratis og uforpligtende.
-        </p>
-        <p
-          aria-hidden
-          className="mt-4 font-heading text-[2.6rem] leading-none font-semibold tracking-tight text-white/90 sm:text-7xl"
-        >
-          {SITE.name}
-        </p>
-        <p className="mt-8 border-t border-white/15 pt-5 text-sm text-white/60">
+        <p className="mt-14 border-t border-white/15 pt-5 text-sm text-white/60">
           © {SITE.name} · Drevet af {COMPANY.name}
           {COMPANY.cvr && <> · CVR {COMPANY.cvr}</>}
           {COMPANY.address && <> · {COMPANY.address}</>} ·{" "}
