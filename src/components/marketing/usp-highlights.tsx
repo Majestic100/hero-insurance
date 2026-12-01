@@ -5,6 +5,7 @@ import { TrustpilotStars } from "@/components/marketing/reviews-section";
 import { REVIEWS } from "@/config/reviews";
 import { SAVINGS_UP_TO_KR, USERS_COUNT } from "@/config/site";
 import { getReviewsToShow } from "@/lib/reviews/visibility";
+import { cn } from "@/lib/utils";
 
 type Highlight = {
   key: string;
@@ -14,11 +15,15 @@ type Highlight = {
   href?: string;
 };
 
+/** Stacked and centred on phones, side by side from sm. */
+const ITEM =
+  "flex h-full flex-col items-center gap-2 px-2 py-3 text-center sm:flex-row sm:gap-3 sm:px-5 sm:py-4 sm:text-left";
+
 const kr = (amount: number) => `${amount.toLocaleString("da-DK")} kr.`;
 
 function IconBubble({ children }: { children: ReactNode }) {
   return (
-    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-brand">
+    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-brand sm:size-10 sm:rounded-xl">
       {children}
     </span>
   );
@@ -41,7 +46,7 @@ export function UspHighlights() {
           key: "users",
           visual: (
             <IconBubble>
-              <UsersIcon aria-hidden className="size-5" />
+              <UsersIcon aria-hidden className="size-4 sm:size-5" />
             </IconBubble>
           ),
           value: `${USERS_COUNT.toLocaleString("da-DK")}+`,
@@ -51,7 +56,7 @@ export function UspHighlights() {
           key: "offers",
           visual: (
             <IconBubble>
-              <ClipboardCheckIcon aria-hidden className="size-5" />
+              <ClipboardCheckIcon aria-hidden className="size-4 sm:size-5" />
             </IconBubble>
           ),
           value: "Op til 3 tilbud",
@@ -61,7 +66,7 @@ export function UspHighlights() {
       key: "savings",
       visual: (
         <IconBubble>
-          <CoinsIcon aria-hidden className="size-5" />
+          <CoinsIcon aria-hidden className="size-4 sm:size-5" />
         </IconBubble>
       ),
       value: `Op til ${kr(SAVINGS_UP_TO_KR)}`,
@@ -70,14 +75,14 @@ export function UspHighlights() {
     reviews
       ? {
           key: "trustpilot",
-          visual: <TrustpilotStars value={reviews.trustScore} className="h-10 shrink-0 items-center" />,
+          visual: <TrustpilotStars value={reviews.trustScore} className="h-8 shrink-0 items-center [&>svg]:size-3.5 sm:h-10 sm:[&>svg]:size-5" />,
           value: `${reviews.trustScore.toLocaleString("da-DK", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ud af 5`,
           label: `på Trustpilot, baseret på ${reviews.totalReviews.toLocaleString("da-DK")} anmeldelser`,
           href: trustpilotUrl,
         }
       : {
           key: "trustpilot",
-          visual: <TrustpilotStars value={5} className="h-10 shrink-0 items-center" />,
+          visual: <TrustpilotStars value={5} className="h-8 shrink-0 items-center [&>svg]:size-3.5 sm:h-10 sm:[&>svg]:size-5" />,
           value: "Trustpilot",
           label: "Vi er nye. Del din oplevelse",
           href: trustpilotUrl,
@@ -87,15 +92,21 @@ export function UspHighlights() {
   return (
     <ul
       aria-label="Derfor Bliv Godt Forsikret"
-      className="mt-10 grid divide-y divide-primary/10 rounded-2xl bg-white/80 ring-1 ring-primary/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+      // One row of three, also on phones (owner, 2026-12-01: side by side,
+      // not stacked): icon above a short text there, icon beside it from sm.
+      className="mt-10 grid grid-cols-3 divide-x divide-primary/10 rounded-2xl bg-white/80 ring-1 ring-primary/10"
     >
       {highlights.map((item) => {
         const body = (
           <>
             {item.visual}
             <span className="min-w-0">
-              <span className="block font-semibold text-foreground">{item.value}</span>
-              <span className="block text-sm text-muted-foreground">{item.label}</span>
+              <span className="block text-sm leading-tight font-semibold text-foreground sm:text-base">
+                {item.value}
+              </span>
+              <span className="mt-0.5 block text-xs leading-snug text-muted-foreground sm:text-sm">
+                {item.label}
+              </span>
             </span>
           </>
         );
@@ -106,13 +117,13 @@ export function UspHighlights() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-full items-center gap-3 rounded-2xl px-5 py-4 transition-colors hover:bg-white focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                className={cn(ITEM, "rounded-2xl transition-colors hover:bg-white focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none")}
               >
                 {body}
                 <span className="sr-only"> (åbner Trustpilot i en ny fane)</span>
               </a>
             ) : (
-              <div className="flex h-full items-center gap-3 px-5 py-4">{body}</div>
+              <div className={ITEM}>{body}</div>
             )}
           </li>
         );
