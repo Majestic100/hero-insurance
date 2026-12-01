@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, IBM_Plex_Sans } from "next/font/google";
 import { ConsentBanner } from "@/components/consent-banner";
+import { FloatingCta } from "@/components/floating-cta";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { IS_INDEXABLE, SITE, SITE_URL } from "@/config/site";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteHeader />
           {children}
           <SiteFooter />
+          <FloatingCta />
           <ConsentBanner />
           <MetaPixel />
         </ConsentProvider>
