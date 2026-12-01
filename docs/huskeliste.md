@@ -107,7 +107,7 @@ rigtige leads.
 - [x] **[Blokerer lancering] Gennemgå de juridiske sider (skrevet
   2026-11-10):** `/privatlivspolitik`, `/samtykke`, `/cookiepolitik`,
   `/betingelser`, `/om-os`, `/kontakt` og `/partnere` (kan ses på
-  test.nemforsikringstilbud.dk). Skrevet ud fra, hvad siden faktisk gør i
+  test.blivgodtforsikret.dk). Skrevet ud fra, hvad siden faktisk gør i
   dag. Særlige spørgsmål til advokaten:
   - Privatlivspolitikken lover sletning af forespørgslen efter **12
     måneder** og af samtykkebevis (navn, e-mail, telefon og samtykker)
@@ -324,10 +324,14 @@ rigtige leads.
   (2026-11-10, efter test på dev). Sletningen kører hver dag.
 - [x] **Databaseændringen for RKI er kørt** på dev og produktion
   (2026-11-10). RKI-svaret gemmes nu på leadet og sendes med til partnerne.
-- [x] **Fast test-adresse:** `https://test.nemforsikringstilbud.dk` virker
-  (2026-11-10) og viser altid det nyeste, vi arbejder på (branchen
-  `preview`). Kræver login på Vercel. Til folk uden Vercel-konto (partnere,
+- [x] **Fast test-adresse:** `https://test.blivgodtforsikret.dk` virker
+  (2026-12-01, afløser test.nemforsikringstilbud.dk) og viser altid det
+  nyeste, vi arbejder på (branchen `preview`). Kræver login på Vercel. Til folk uden Vercel-konto (partnere,
   advokat): brug "Share" på en deployment i Vercel.
+- [ ] **Fjern den gamle test-adresse** om et par dage, når
+  test.blivgodtforsikret.dk har kørt uden problemer: i Vercel (Settings >
+  Domains) fjern `test.nemforsikringstilbud.dk`, og hos Simply fjern
+  `test`-posten i DNS for nemforsikringstilbud.dk.
 - [ ] **Kobl blivgodtforsikret.dk på Production ved lanceringen** (ikke
   før samtykketekst, privatlivspolitik og første partner er på plads).
   Vercel > projektet >
@@ -515,8 +519,8 @@ Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
   Fravalgt undervejs: Nemforsikringstilbud (for tæt på Gjensidiges
   nemforsikring.dk), Forsiro (for tæt på Forsia Forsikring), Klova og
   Bliv Godt Sikret. Samtykketeksten til partnerne bruger nu det nye navn
-  (version 2026-11-18.2). Test-adressen er stadig
-  test.nemforsikringstilbud.dk.
+  (version 2026-11-18.2). Test-adressen er siden 2026-12-01
+  test.blivgodtforsikret.dk.
 - 2026-11-10: Siden hedder Nemforsikringstilbud (rettet fra
   Nemforsikringstjek, som stod her ved en fejl), på domænet
   nemforsikringstilbud.dk. "Hero Insurance" er kun det interne navn.

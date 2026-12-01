@@ -141,7 +141,7 @@ belongs there.
   pass, the result is verified in the running app, the module status below
   is updated, and the PR is merged.
 - **Show visible changes on the fixed preview address.**
-  `https://test.nemforsikringstilbud.dk` is a Vercel Preview domain bound
+  `https://test.blivgodtforsikret.dk` is a Vercel Preview domain bound
   to the `preview` branch. After pushing a change the owner can see (pages,
   form, copy, design), also push it there (`git push origin HEAD:preview`,
   owner's permission 2026-11-10) and point the owner to that address. No
@@ -219,7 +219,7 @@ belongs there.
     may run it). The cron calls it on every run; on an error it logs
     `retention_failed` and goes on.
 - **Vercel:** Pro plan (2026-11-18). Project connected to the repo, functions in `fra1`. Builds
-  `main` (Production) and `preview` (test.nemforsikringstilbud.dk) only.
+  `main` (Production) and `preview` (test.blivgodtforsikret.dk) only.
   `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set separately for
   Production (production project) and Preview (dev project). The Supabase
   Vercel integration is deliberately not installed (it uses different
@@ -255,8 +255,11 @@ belongs there.
   team URLs (`*-sinan-heromediadks-projects.vercel.app`) are behind Vercel
   Authentication. The brand is **Bliv Godt Forsikret** (2026-11-18, replaces
   Nemforsikringstilbud) on `blivgodtforsikret.dk` (bought), not connected to
-  Production yet (wait until launch). The old `nemforsikringstilbud.dk`
-  (DNS at Simply.com) still carries the test address. Contact e-mail
+  Production yet (wait until launch). The test address is
+  `test.blivgodtforsikret.dk` (2026-12-01, a CNAME at Simply.com, Preview
+  only, behind Vercel login); it replaced `test.nemforsikringstilbud.dk`.
+  The domain has a wildcard `*` record at Simply, so an unconfigured
+  subdomain shows Simply's 404 page. Contact e-mail
   `kontakt@blivgodtforsikret.dk` (Simply.com, 2026-11-18); profiles on
   Facebook, Instagram and Trustpilot (`SITE.profiles`). BotID Deep
   Analysis is on (2026-11-18). The Vercel CLI is logged in locally and the folder is linked
