@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRightIcon, MenuIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -169,7 +169,11 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-3 rounded-[20px] border border-white/15 bg-primary/95 pr-2 pl-4 text-white shadow-lg shadow-primary/15 backdrop-blur-md supports-[backdrop-filter]:bg-primary/90 lg:h-16 lg:pr-3 lg:pl-6">
         <Wordmark />
-        {!inForm && (
+        {inForm ? (
+          // In the form only the menu (owner, 2026-12-01), no "Få tilbud":
+          // the user is already there. Answers survive leaving (form draft).
+          <MobileNav pathname={pathname} inForm />
+        ) : (
           <>
             <DesktopNav pathname={pathname} />
             <div className="flex items-center gap-2">
@@ -244,7 +248,21 @@ function DesktopNav({ pathname }: { pathname: string }) {
   );
 }
 
-function MobileNav({ pathname }: { pathname: string }) {
+/** Three bold lines, as on saphe.com (lucide's MenuIcon is too thin). */
+function BurgerIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="size-6" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round">
+      <path d="M4.5 7h15M4.5 12h15M4.5 17h15" />
+    </svg>
+  );
+}
+
+/**
+ * The menu in a drawer behind a round, white-ringed burger button (after
+ * saphe.com). Below lg everywhere; in the form at every width, since the
+ * form has no desktop nav.
+ */
+function MobileNav({ pathname, inForm = false }: { pathname: string; inForm?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -252,10 +270,13 @@ function MobileNav({ pathname }: { pathname: string }) {
         <Button
           variant="ghost"
           size="icon"
-          className="size-11 rounded-full border border-white/70 text-white hover:bg-white/10 hover:text-white focus-visible:ring-white/50 lg:hidden"
+          className={cn(
+            "size-11 rounded-full border-2 border-white text-white hover:bg-white/10 hover:text-white focus-visible:ring-white/50",
+            !inForm && "lg:hidden",
+          )}
           aria-label="Åbn menu"
         >
-          <MenuIcon aria-hidden className="size-5" />
+          <BurgerIcon />
         </Button>
       </SheetTrigger>
       <SheetContent side="right" className="w-full gap-0 overflow-y-auto sm:max-w-sm">
@@ -297,14 +318,16 @@ function MobileNav({ pathname }: { pathname: string }) {
               </li>
             ))}
           </ul>
-          <SheetClose asChild>
-            <Button asChild variant="cta" className="mt-auto h-12 w-full text-base">
-              <Link href="/tilbud">
-                Få tilbud
-                <ArrowRightIcon aria-hidden />
-              </Link>
-            </Button>
-          </SheetClose>
+          {!inForm && (
+            <SheetClose asChild>
+              <Button asChild variant="cta" className="mt-auto h-12 w-full text-base">
+                <Link href="/tilbud">
+                  Få tilbud
+                  <ArrowRightIcon aria-hidden />
+                </Link>
+              </Button>
+            </SheetClose>
+          )}
         </nav>
       </SheetContent>
     </Sheet>
