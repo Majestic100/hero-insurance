@@ -177,7 +177,11 @@ export function SiteHeader() {
   const pathname = usePathname();
   const inForm = pathname === "/tilbud" || pathname.startsWith("/tilbud/");
   const { hidden, atTop } = useHeaderScroll(pathname, inForm);
-  const solid = !atTop;
+  // Clear only at the top of pages with a light hero under the bar (the
+  // homepage and the landing pages); every other page has the blue bar
+  // throughout (owner, 2026-12-01).
+  const hasHero = pathname === "/" || LANDING_PAGE_LIST.some((page) => page.path === pathname);
+  const solid = !hasHero || !atTop;
 
   return (
     // On phones (below 768 px) it slides out of view while scrolling down
@@ -198,32 +202,29 @@ export function SiteHeader() {
         )}
       >
         <Wordmark solid={solid} />
-        {inForm ? (
-          // In the form only the menu (owner, 2026-12-01), no "Få tilbud":
-          // the user is already there. Answers survive leaving (form draft).
-          <MobileNav pathname={pathname} solid={solid} inForm />
-        ) : (
-          <>
-            <DesktopNav pathname={pathname} solid={solid} />
-            <div className="flex items-center gap-2">
-              <Button
-                asChild
-                className={cn(
-                  "hidden h-11 rounded-full px-5 font-semibold transition-colors sm:inline-flex",
-                  solid
-                    ? "bg-white text-primary hover:bg-white/90 focus-visible:ring-white/50"
-                    : "bg-primary text-white hover:bg-primary/90",
-                )}
-              >
-                <Link href="/tilbud">
-                  Få tilbud
-                  <ArrowRightIcon aria-hidden />
-                </Link>
-              </Button>
-              <MobileNav pathname={pathname} solid={solid} />
-            </div>
-          </>
-        )}
+        <DesktopNav pathname={pathname} solid={solid} />
+        <div className="flex items-center gap-2">
+          {/* Same header on every page (owner, 2026-12-01); only "Få tilbud"
+              is left out in the form, where the user already is. Answers
+              survive leaving the form (draft). */}
+          {!inForm && (
+            <Button
+              asChild
+              className={cn(
+                "hidden h-11 rounded-full px-5 font-semibold transition-colors sm:inline-flex",
+                solid
+                  ? "bg-white text-primary hover:bg-white/90 focus-visible:ring-white/50"
+                  : "bg-primary text-white hover:bg-primary/90",
+              )}
+            >
+              <Link href="/tilbud">
+                Få tilbud
+                <ArrowRightIcon aria-hidden />
+              </Link>
+            </Button>
+          )}
+          <MobileNav pathname={pathname} solid={solid} inForm={inForm} />
+        </div>
       </div>
     </header>
   );
@@ -294,8 +295,7 @@ function BurgerIcon() {
 
 /**
  * The menu in a drawer behind a round, ringed burger button (after
- * saphe.com). Below lg everywhere; in the form at every width, since the
- * form has no desktop nav.
+ * saphe.com). Phones and tablets only (below lg); desktop has the nav.
  */
 function MobileNav({
   pathname,
@@ -314,11 +314,10 @@ function MobileNav({
           variant="ghost"
           size="icon"
           className={cn(
-            "size-11 rounded-full border-2 transition-colors",
+            "size-11 rounded-full border-2 transition-colors lg:hidden",
             solid
               ? "border-white text-white hover:bg-white/10 hover:text-white focus-visible:ring-white/50"
               : "border-primary text-primary hover:bg-primary/10 hover:text-primary",
-            !inForm && "lg:hidden",
           )}
           aria-label="Åbn menu"
         >
