@@ -45,31 +45,29 @@ const INSURANCES = LANDING_PAGE_LIST.map((page) => ({
   Icon: INSURANCE_ICONS[page.insuranceType],
 }));
 
-function Wordmark() {
+function Wordmark({ solid }: { solid: boolean }) {
   return (
     <Link
       href="/"
-      className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-full font-heading text-lg font-semibold tracking-tight text-white focus-visible:ring-[3px] focus-visible:ring-white/50 focus-visible:outline-none"
+      className={cn(
+        "flex min-h-11 shrink-0 items-center gap-2.5 rounded-full font-heading text-lg font-semibold tracking-tight transition-colors focus-visible:ring-[3px] focus-visible:outline-none",
+        solid ? "text-white focus-visible:ring-white/50" : "text-primary focus-visible:ring-ring/50",
+      )}
     >
-      <LogoMark inverse />
+      <LogoMark inverse={solid} />
       {SITE.name}
     </Link>
   );
 }
 
-/** Nav items on the blue glass bar: white text, light pill on hover/open. */
-const ON_BAR =
+/** Nav items on the solid blue bar: white text, light pill on hover/open. */
+const ON_SOLID =
   "h-10 rounded-full bg-transparent px-4 text-white hover:bg-white/10 hover:text-white focus:bg-white/10 focus:text-white focus-visible:ring-white/50 data-[state=open]:bg-white/15 data-[state=open]:text-white data-[state=open]:hover:bg-white/15 data-[state=open]:focus:bg-white/15 data-[active=true]:bg-white/15 data-[active=true]:text-white data-[active=true]:hover:bg-white/15 data-[active=true]:focus:bg-white/15";
 
-/**
- * Header on every page: a floating, rounded bar of blue glass (after
- * saphe.com's header, owner's wish 2026-12-01) that stays on top while
- * scrolling. Desktop: a menu with all insurances, the main links and
- * "Få tilbud". Mobile: the menu in a drawer behind a round button.
- * Inside the form only the wordmark, so nothing pulls the user out of the
- * funnel. Its height is `--header-h` (globals.css), so a hero can slide
- * under it.
- */
+/** The same on the clear bar at the top of the page: dark text. */
+const ON_CLEAR =
+  "h-10 rounded-full bg-transparent px-4 text-primary hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary data-[state=open]:bg-primary/10 data-[state=open]:text-primary data-[state=open]:hover:bg-primary/10 data-[state=open]:focus:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:hover:bg-primary/10 data-[active=true]:focus:bg-primary/10";
+
 /** Keys that scroll the page; pressing one counts as the user scrolling. */
 const SCROLL_KEYS = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "]);
 
@@ -81,11 +79,14 @@ const SCROLL_KEYS = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home
  * `hiddenAtStart` (the form) keeps it hidden on arrival, also at the top.
  * Moves under 4 px are ignored, so it does not flicker.
  */
-function useHeaderHidden(routeKey: string, hiddenAtStart: boolean): boolean {
-  const [state, setState] = useState({ routeKey, hidden: hiddenAtStart });
+function useHeaderScroll(
+  routeKey: string,
+  hiddenAtStart: boolean,
+): { hidden: boolean; atTop: boolean } {
+  const [state, setState] = useState({ routeKey, hidden: hiddenAtStart, atTop: true });
   // A new page starts in its own state (reset during render, not in an effect).
   if (state.routeKey !== routeKey) {
-    setState({ routeKey, hidden: hiddenAtStart });
+    setState({ routeKey, hidden: hiddenAtStart, atTop: true });
   }
   useEffect(() => {
     let lastY = window.scrollY;
@@ -120,9 +121,13 @@ function useHeaderHidden(routeKey: string, hiddenAtStart: boolean): boolean {
       markInput();
       if (window.scrollY <= 0 && ["ArrowUp", "PageUp", "Home"].includes(event.key)) setHidden(false);
     };
+    // Clear at the very top, solid once the page has scrolled (any scroll).
+    const setAtTop = (atTop: boolean) =>
+      setState((current) => (current.atTop === atTop ? current : { ...current, atTop }));
     const update = () => {
       frame = 0;
       const y = window.scrollY;
+      setAtTop(y <= 8);
       if (performance.now() - lastInput > 400) {
         // Not the user (the form scrolling to the top, a page change): ignore.
         lastY = y;
@@ -136,6 +141,7 @@ function useHeaderHidden(routeKey: string, hiddenAtStart: boolean): boolean {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    setAtTop(window.scrollY <= 8);
     window.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: true });
@@ -152,13 +158,25 @@ function useHeaderHidden(routeKey: string, hiddenAtStart: boolean): boolean {
       if (frame) cancelAnimationFrame(frame);
     };
   }, [routeKey]);
-  return state.hidden;
+  return { hidden: state.hidden, atTop: state.atTop };
 }
+
+/**
+ * Header on every page, after saphe.com (owner, 2026-12-01): a floating,
+ * rounded bar. At the top of the page it is clear glass with dark text over
+ * the hero; once the page scrolls it turns solid brand blue with white
+ * text, and clear again back at the top. It hides on scrolling down and
+ * comes back on scrolling up (see useHeaderScroll). Desktop: a menu with
+ * all insurances, the main links and "Få tilbud". Mobile: the menu in a
+ * drawer behind a round burger button. Its height is `--header-h`
+ * (globals.css), so a hero can slide under it.
+ */
 
 export function SiteHeader() {
   const pathname = usePathname();
   const inForm = pathname === "/tilbud" || pathname.startsWith("/tilbud/");
-  const hidden = useHeaderHidden(pathname, inForm);
+  const { hidden, atTop } = useHeaderScroll(pathname, inForm);
+  const solid = !atTop;
 
   return (
     // Slides out of view while scrolling down and back on scrolling up. It
@@ -167,26 +185,39 @@ export function SiteHeader() {
       data-hidden={hidden}
       className="sticky top-0 z-40 h-(--header-h) px-2 pt-3 transition-transform duration-300 ease-out data-[hidden=true]:not-has-[:focus-visible]:-translate-y-full motion-reduce:transition-none sm:px-4 lg:pt-4"
     >
-      <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-3 rounded-[20px] border border-white/15 bg-primary/95 pr-2 pl-4 text-white shadow-lg shadow-primary/15 backdrop-blur-md supports-[backdrop-filter]:bg-primary/90 lg:h-16 lg:pr-3 lg:pl-6">
-        <Wordmark />
+      <div
+        data-solid={solid}
+        className={cn(
+          "mx-auto flex h-15 w-full max-w-6xl items-center justify-between gap-3 rounded-[20px] border pr-2 pl-4 backdrop-blur-md transition-[background-color,border-color,box-shadow,color] duration-300 motion-reduce:transition-none lg:h-18 lg:pr-4 lg:pl-10",
+          solid
+            ? "border-white/15 bg-primary/95 text-white shadow-lg shadow-primary/15 supports-[backdrop-filter]:bg-primary/90"
+            : "border-white/70 bg-white/45 text-primary shadow-none",
+        )}
+      >
+        <Wordmark solid={solid} />
         {inForm ? (
           // In the form only the menu (owner, 2026-12-01), no "Få tilbud":
           // the user is already there. Answers survive leaving (form draft).
-          <MobileNav pathname={pathname} inForm />
+          <MobileNav pathname={pathname} solid={solid} inForm />
         ) : (
           <>
-            <DesktopNav pathname={pathname} />
+            <DesktopNav pathname={pathname} solid={solid} />
             <div className="flex items-center gap-2">
               <Button
                 asChild
-                className="hidden h-11 rounded-full bg-white px-5 font-semibold text-primary hover:bg-white/90 focus-visible:ring-white/50 sm:inline-flex"
+                className={cn(
+                  "hidden h-11 rounded-full px-5 font-semibold transition-colors sm:inline-flex",
+                  solid
+                    ? "bg-white text-primary hover:bg-white/90 focus-visible:ring-white/50"
+                    : "bg-primary text-white hover:bg-primary/90",
+                )}
               >
                 <Link href="/tilbud">
                   Få tilbud
                   <ArrowRightIcon aria-hidden />
                 </Link>
               </Button>
-              <MobileNav pathname={pathname} />
+              <MobileNav pathname={pathname} solid={solid} />
             </div>
           </>
         )}
@@ -195,12 +226,13 @@ export function SiteHeader() {
   );
 }
 
-function DesktopNav({ pathname }: { pathname: string }) {
+function DesktopNav({ pathname, solid }: { pathname: string; solid: boolean }) {
+  const item = solid ? ON_SOLID : ON_CLEAR;
   return (
     <NavigationMenu viewport={false} className="hidden lg:flex" aria-label="Hovedmenu">
-      <NavigationMenuList className="gap-1">
+      <NavigationMenuList className="gap-1 xl:gap-4">
         <NavigationMenuItem>
-          <NavigationMenuTrigger className={ON_BAR}>Forsikringer</NavigationMenuTrigger>
+          <NavigationMenuTrigger className={item}>Forsikringer</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="grid w-[34rem] grid-cols-2 gap-1 p-2 lg:w-[44rem] lg:grid-cols-3">
               {INSURANCES.map(({ href, label, Icon }) => (
@@ -237,7 +269,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
             <NavigationMenuLink
               asChild
               active={pathname === link.href}
-              className={cn(navigationMenuTriggerStyle(), ON_BAR)}
+              className={cn(navigationMenuTriggerStyle(), item)}
             >
               <Link href={link.href}>{link.label}</Link>
             </NavigationMenuLink>
@@ -258,11 +290,19 @@ function BurgerIcon() {
 }
 
 /**
- * The menu in a drawer behind a round, white-ringed burger button (after
+ * The menu in a drawer behind a round, ringed burger button (after
  * saphe.com). Below lg everywhere; in the form at every width, since the
  * form has no desktop nav.
  */
-function MobileNav({ pathname, inForm = false }: { pathname: string; inForm?: boolean }) {
+function MobileNav({
+  pathname,
+  solid,
+  inForm = false,
+}: {
+  pathname: string;
+  solid: boolean;
+  inForm?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -271,7 +311,10 @@ function MobileNav({ pathname, inForm = false }: { pathname: string; inForm?: bo
           variant="ghost"
           size="icon"
           className={cn(
-            "size-11 rounded-full border-2 border-white text-white hover:bg-white/10 hover:text-white focus-visible:ring-white/50",
+            "size-11 rounded-full border-2 transition-colors",
+            solid
+              ? "border-white text-white hover:bg-white/10 hover:text-white focus-visible:ring-white/50"
+              : "border-primary text-primary hover:bg-primary/10 hover:text-primary",
             !inForm && "lg:hidden",
           )}
           aria-label="Åbn menu"
