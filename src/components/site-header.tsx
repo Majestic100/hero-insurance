@@ -165,8 +165,9 @@ function useHeaderScroll(
  * Header on every page, after saphe.com (owner, 2026-12-01): a floating,
  * rounded bar. At the top of the page it is clear glass with dark text over
  * the hero; once the page scrolls it turns solid brand blue with white
- * text, and clear again back at the top. It hides on scrolling down and
- * comes back on scrolling up (see useHeaderScroll). Desktop: a menu with
+ * text, and clear again back at the top. On phones it hides on scrolling
+ * down and comes back on scrolling up (see useHeaderScroll); on tablets and
+ * desktop it always stays. Desktop: a menu with
  * all insurances, the main links and "Få tilbud". Mobile: the menu in a
  * drawer behind a round burger button. Its height is `--header-h`
  * (globals.css), so a hero can slide under it.
@@ -179,11 +180,13 @@ export function SiteHeader() {
   const solid = !atTop;
 
   return (
-    // Slides out of view while scrolling down and back on scrolling up. It
-    // stays visible while a keyboard user is inside it (:focus-visible).
+    // On phones (below 768 px) it slides out of view while scrolling down
+    // and back on scrolling up; on tablets and desktop it always stays
+    // (owner, 2026-12-01). It stays visible while a keyboard user is inside
+    // it (:focus-visible).
     <header
       data-hidden={hidden}
-      className="sticky top-0 z-40 h-(--header-h) px-2 pt-3 transition-transform duration-300 ease-out data-[hidden=true]:not-has-[:focus-visible]:-translate-y-full motion-reduce:transition-none sm:px-4 lg:pt-4"
+      className="sticky top-0 z-40 h-(--header-h) px-2 pt-3 transition-transform duration-300 ease-out max-md:data-[hidden=true]:not-has-[:focus-visible]:-translate-y-full motion-reduce:transition-none sm:px-4 lg:pt-4"
     >
       <div
         data-solid={solid}
