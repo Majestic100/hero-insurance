@@ -50,11 +50,12 @@ function formatDate(iso: string) {
 /** Shown until there are reviews in config/reviews.ts: asks for the first ones. */
 function ReviewsInvite({ profileUrl }: { profileUrl: string }) {
   return (
-    <section aria-labelledby="anmeldelser" className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
-      <div className="flex flex-col gap-5 rounded-lg border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-        <div className="space-y-2">
-          <TrustpilotStars value={5} />
-          <h2 id="anmeldelser" className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+    <section aria-labelledby="anmeldelser" className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
+      <div className="flex flex-col gap-6 rounded-[28px] border bg-card p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <div className="space-y-3">
+          <TrustpilotStars value={5} className="[&>svg]:size-7" />
+          <p className="text-sm font-semibold tracking-wide text-brand uppercase">Anmeldelser</p>
+          <h2 id="anmeldelser" className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
             Det siger brugerne
           </h2>
           <p className="text-muted-foreground">
@@ -86,10 +87,11 @@ export function ReviewsSection({ config = REVIEWS }: { config?: ReviewsConfig })
   const score = shown.trustScore.toLocaleString("da-DK", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   return (
-    <section aria-labelledby="anmeldelser" className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
+    <section aria-labelledby="anmeldelser" className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
-          <h2 id="anmeldelser" className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+          <p className="text-sm font-semibold tracking-wide text-brand uppercase">Anmeldelser</p>
+          <h2 id="anmeldelser" className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
             Det siger brugerne
           </h2>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">

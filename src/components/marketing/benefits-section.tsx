@@ -1,5 +1,6 @@
 import { CheckIcon, XIcon } from "lucide-react";
 
+import { SectionHeading } from "@/components/marketing/section-heading";
 import { SAVINGS_CLAIM } from "@/config/site";
 
 /**
@@ -40,16 +41,19 @@ const TIPS = [
   },
 ];
 
+/** Without us versus with us. */
 export function BenefitsSection() {
   return (
-    <section aria-labelledby="det-faar-du" className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
-      <h2 id="det-faar-du" className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-        Det får du ud af at bruge Bliv Godt Forsikret
-      </h2>
-      <p className="mt-2 text-lg font-medium text-brand">{SAVINGS_CLAIM}, og du sparer tiden.</p>
+    <section aria-labelledby="det-faar-du" className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
+      <SectionHeading
+        id="det-faar-du"
+        eyebrow="Derfor Bliv Godt Forsikret"
+        title="Det får du ud af at bruge os"
+        intro={<span className="font-medium text-brand">{SAVINGS_CLAIM}, og du sparer tiden.</span>}
+      />
 
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border bg-muted/60 p-6">
+      <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <div className="rounded-2xl border bg-muted/60 p-6 sm:p-8">
           <h3 className="font-semibold text-muted-foreground">Uden os</h3>
           <ul className="mt-4 space-y-3">
             {WITHOUT.map((text) => (
@@ -60,7 +64,7 @@ export function BenefitsSection() {
             ))}
           </ul>
         </div>
-        <div className="rounded-2xl border-2 border-primary bg-card p-6 shadow-sm">
+        <div className="rounded-2xl border-2 border-primary bg-card p-6 shadow-lg shadow-primary/10 sm:p-8">
           <h3 className="font-semibold text-primary">Med Bliv Godt Forsikret</h3>
           <ul className="mt-4 space-y-3">
             {WITH.map((text) => (
@@ -74,21 +78,35 @@ export function BenefitsSection() {
           </ul>
         </div>
       </div>
+    </section>
+  );
+}
 
-      <h3 className="mt-12 font-heading text-xl font-semibold tracking-tight">Sådan får du mest ud af det</h3>
-      <ol className="mt-4 grid gap-4 sm:grid-cols-2">
-        {TIPS.map((tip, index) => (
-          <li key={tip.title} className="flex gap-4 rounded-xl border bg-card p-5">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary font-semibold text-primary">
-              {index + 1}
-            </span>
-            <div>
-              <h4 className="font-semibold">{tip.title}</h4>
-              <p className="text-muted-foreground">{tip.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+/**
+ * How to get the most out of the form, on a light blue card. General tips
+ * about the process only, never which insurance to choose (CLAUDE.md rule 7).
+ */
+export function TipsSection() {
+  return (
+    <section aria-labelledby="tips" className="px-2 sm:px-4">
+      <div className="rounded-[28px] bg-secondary">
+        <div className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+          <SectionHeading id="tips" eyebrow="Før du går i gang" title="Sådan får du mest ud af det" />
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2">
+            {TIPS.map((tip, index) => (
+              <li key={tip.title} className="flex gap-4 rounded-2xl bg-card p-5 shadow-sm sm:p-6">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground">
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 className="font-semibold">{tip.title}</h3>
+                  <p className="mt-1 text-muted-foreground">{tip.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
     </section>
   );
 }

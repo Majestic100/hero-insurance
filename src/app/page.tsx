@@ -1,13 +1,14 @@
 import { ScaleIcon } from "lucide-react";
 import Link from "next/link";
 
-import { BenefitsSection } from "@/components/marketing/benefits-section";
+import { BenefitsSection, TipsSection } from "@/components/marketing/benefits-section";
 import { ChallengesSection } from "@/components/marketing/challenges-section";
 import { FaqList, type FaqItem } from "@/components/marketing/faq-list";
 import { InsurancePicker } from "@/components/marketing/insurance-picker";
 import { ReviewsSection } from "@/components/marketing/reviews-section";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { SavingsHighlight } from "@/components/marketing/savings-highlight";
+import { SectionHeading } from "@/components/marketing/section-heading";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
 
 // Copy reviewed by the owner and legal (docs/huskeliste.md). Only claims we
@@ -64,42 +65,51 @@ export default function HomePage() {
 
       <UspHighlights />
 
+      {/* Sections in story order (owner, 2026-12-01: the page felt flat):
+          the problem, how it works, what you get, tips, why we exist,
+          reviews, questions. White sections alternate with blue cards. */}
+      <ChallengesSection />
+
       <HowItWorks />
 
       <BenefitsSection />
 
-      <ReviewsSection />
+      <TipsSection />
 
       {/* Mission. Never "we find the right insurance for you": that is
           advice (CLAUDE.md rule 7). The user chooses. */}
-      <section className="mx-auto w-full max-w-5xl px-4 pt-12 sm:pt-16">
-        <div className="flex flex-col gap-4 rounded-xl border p-6 sm:flex-row sm:items-start sm:gap-6 sm:p-8">
-          <ScaleIcon aria-hidden className="size-8 shrink-0 text-brand" />
-          <div className="space-y-2">
-            <h2 className="font-heading text-xl font-semibold tracking-tight">
-              Du har ret til at kende dine muligheder
-            </h2>
-            <p className="text-muted-foreground">
-              Vi vil ændre den måde, danskerne får tilbud på forsikringer. I dag
-              skal du ringe rundt og fortælle det samme igen og igen, og derfor
-              bliver mange hængende i forsikringer, der ikke længere passer til
-              deres liv. Hos os udfylder du én formular, og selskaberne kommer
-              til dig. Du vælger selv.{" "}
-              <Link
-                href="/om-os"
-                className="font-medium underline underline-offset-4"
-              >
-                Læs mere om os
-              </Link>
-            </p>
-          </div>
+      <section aria-labelledby="mission" className="mx-auto w-full max-w-5xl px-4 pt-16 sm:pt-24">
+        <div className="flex flex-col items-center text-center">
+          <span className="mb-6 flex size-14 items-center justify-center rounded-full bg-secondary text-brand">
+            <ScaleIcon aria-hidden className="size-7" />
+          </span>
+          <SectionHeading
+            id="mission"
+            align="center"
+            eyebrow="Vores mission"
+            title="Du har ret til at kende dine muligheder"
+            intro={
+              <>
+                Vi vil ændre den måde, danskerne får tilbud på forsikringer. I
+                dag skal du ringe rundt og fortælle det samme igen og igen, og
+                derfor bliver mange hængende i forsikringer, der ikke længere
+                passer til deres liv. Hos os udfylder du én formular, og
+                selskaberne kommer til dig. Du vælger selv.
+              </>
+            }
+          />
+          <Link
+            href="/om-os"
+            className="mt-6 inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-4"
+          >
+            Læs mere om os
+          </Link>
         </div>
       </section>
 
+      <ReviewsSection />
+
       <FaqList items={FAQ} />
-
-      <ChallengesSection />
-
     </main>
   );
 }
