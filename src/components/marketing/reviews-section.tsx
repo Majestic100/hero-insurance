@@ -15,10 +15,11 @@ const STAR_BODY = "M50.3 16.8 L58.6 42.2 L85.3 42.2 L50.3 67.4 L28.6 83.2 L36.6 
 const STAR_LEG = "M50.3 67.4 L65.5 63.6 L71.7 83.2 Z";
 
 /**
- * Trustpilot stars for a score, filled in halves as on Trustpilot. Only ever
- * show a real TrustScore: 0 gives grey stars (no rating yet). Showing green
- * stars without reviews would suggest a rating we don't have (misleading
- * under markedsføringsloven § 5, and against Trustpilot's brand rules).
+ * Trustpilot stars for a score, filled in halves as on Trustpilot. With a
+ * real TrustScore they show it. Before there are reviews the owner wants five
+ * green stars (2026-12-01), despite the risk that this reads as a 5-star
+ * rating (markedsføringsloven § 5, Trustpilot's brand rules); the lawyer
+ * reviews it, see docs/huskeliste.md.
  */
 export function TrustpilotStars({ value, className }: { value: number; className?: string }) {
   return (
@@ -52,7 +53,7 @@ function ReviewsInvite({ profileUrl }: { profileUrl: string }) {
     <section aria-labelledby="anmeldelser" className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
       <div className="flex flex-col gap-5 rounded-lg border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div className="space-y-2">
-          <TrustpilotStars value={0} />
+          <TrustpilotStars value={5} />
           <h2 id="anmeldelser" className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
             Det siger brugerne
           </h2>
