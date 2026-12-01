@@ -3,14 +3,12 @@ import Link from "next/link";
 
 import { BenefitsSection } from "@/components/marketing/benefits-section";
 import { ChallengesSection } from "@/components/marketing/challenges-section";
-import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList, type FaqItem } from "@/components/marketing/faq-list";
 import { InsurancePicker } from "@/components/marketing/insurance-picker";
 import { ReviewsSection } from "@/components/marketing/reviews-section";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { SavingsHighlight } from "@/components/marketing/savings-highlight";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
-import { SITE } from "@/config/site";
 
 // Copy reviewed by the owner and legal (docs/huskeliste.md). Only claims we
 // can document: no invented numbers, ratings or testimonials.
@@ -102,10 +100,6 @@ export default function HomePage() {
 
       <ChallengesSection />
 
-      <CtaBand
-        title="Klar til at tjekke dine forsikringer?"
-        text={`Det tager få minutter, og det er gratis at bruge ${SITE.name}.`}
-      />
     </main>
   );
 }
