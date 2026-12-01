@@ -1,5 +1,7 @@
 import { ArrowRightIcon, PhoneOffIcon, TrendingUpIcon, UserCheckIcon } from "lucide-react";
 
+import { SectionHeading } from "@/components/marketing/section-heading";
+
 /**
  * The customers' biggest problems with getting insurance offers, from
  * public sources (linked below the cards), and what we do about each.
@@ -47,15 +49,17 @@ const SOURCES = [
 
 export function ChallengesSection() {
   return (
-    <section aria-labelledby="udfordringer" className="border-y bg-cream">
-      <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
-        <h2 id="udfordringer" className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-          Derfor betaler mange for meget for deres forsikringer
-        </h2>
-        <p className="mt-2 max-w-2xl text-muted-foreground lg:max-w-none">Det er nemt at blive hængende i den samme forsikring.</p>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+    <section aria-labelledby="udfordringer">
+      <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
+        <SectionHeading
+          id="udfordringer"
+          eyebrow="Kender du det?"
+          title="Derfor betaler mange for meget for deres forsikringer"
+          intro="Det er nemt at blive hængende i den samme forsikring."
+        />
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
           {CHALLENGES.map(({ icon: Icon, problem, fact, help }) => (
-            <li key={problem} className="flex flex-col rounded-2xl border bg-card p-5">
+            <li key={problem} className="flex flex-col rounded-2xl border bg-card p-6 shadow-sm">
               <span className="flex size-11 items-center justify-center rounded-xl bg-secondary text-brand">
                 <Icon aria-hidden className="size-6" />
               </span>

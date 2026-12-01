@@ -48,7 +48,12 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
             <p className="text-lg text-muted-foreground">{page.intro}</p>
           </div>
           <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-10">
-            <Button asChild size="lg" variant="cta" className="h-12 text-base sm:px-8">
+            <Button
+              asChild
+              size="lg"
+              variant="cta"
+              className="h-12 text-base sm:px-8"
+            >
               <Link href={formHref}>
                 Få tilbud nu
                 <ArrowRightIcon aria-hidden />
@@ -60,39 +65,50 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
 
       <UspHighlights />
 
-      <HowItWorks />
+      <HowItWorks className="pt-6 sm:pt-10" />
 
-      <section className="border-y bg-cream">
-        <div className="mx-auto grid w-full max-w-5xl gap-10 px-4 py-12 sm:py-16 md:grid-cols-[3fr_2fr]">
-          <div>
-            <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
-              {page.coverage.title}
-            </h2>
-            <ul className="mt-6 space-y-4">
-              {page.coverage.items.map((item) => (
-                <li key={item.title} className="rounded-lg border bg-card p-4">
-                  <h3 className="font-semibold">{item.title}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{item.text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
-              {page.priceFactors.title}
-            </h2>
-            <ul className="mt-6 space-y-3">
-              {page.priceFactors.items.map((item) => (
-                <li key={item} className="flex gap-3">
-                  <CheckIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-sm text-muted-foreground">
-              Selskaberne vurderer prisen forskelligt. Derfor kan det betale
-              sig at få tilbud fra flere.
-            </p>
+      {/* A light blue card, like the tips on the homepage. */}
+      <section className="px-2 pt-2 sm:px-4 sm:pt-4">
+        <div className="rounded-[28px] bg-secondary">
+          <div className="mx-auto grid w-full max-w-5xl gap-10 px-4 py-14 sm:px-6 sm:py-20 md:grid-cols-[3fr_2fr]">
+            <div>
+              <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+                {page.coverage.title}
+              </h2>
+              <ul className="mt-6 space-y-4">
+                {page.coverage.items.map((item) => (
+                  <li
+                    key={item.title}
+                    className="rounded-2xl bg-card p-5 shadow-sm"
+                  >
+                    <h3 className="font-semibold">{item.title}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {item.text}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+                {page.priceFactors.title}
+              </h2>
+              <ul className="mt-6 space-y-3">
+                {page.priceFactors.items.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <CheckIcon
+                      aria-hidden
+                      className="mt-0.5 size-5 shrink-0 text-brand"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-sm text-muted-foreground">
+                Selskaberne vurderer prisen forskelligt. Derfor kan det betale
+                sig at få tilbud fra flere.
+              </p>
+            </div>
           </div>
         </div>
       </section>
