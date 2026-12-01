@@ -132,11 +132,11 @@
 
 /* Height of the floating header (top gap + bar), see site-header.tsx. */
 :root {
-  --header-h: 4.25rem;
+  --header-h: 4.5rem;
 }
 @media (min-width: 64rem) {
   :root {
-    --header-h: 5rem;
+    --header-h: 5.5rem;
   }
 }
 
