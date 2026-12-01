@@ -3,7 +3,7 @@
 import { ArrowRightIcon, MenuIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { INSURANCE_ICONS } from "@/components/insurance-icons";
 import { LogoMark } from "@/components/logo-mark";
@@ -70,12 +70,49 @@ const ON_BAR =
  * funnel. Its height is `--header-h` (globals.css), so a hero can slide
  * under it.
  */
+/**
+ * True while the user scrolls down past the header, false when they scroll
+ * up or are near the top (owner, 2026-12-01: the header only comes back on
+ * scrolling up). Small movements are ignored, so it does not flicker.
+ */
+function useHiddenOnScrollDown(): boolean {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      if (y < 80) setHidden(false);
+      else if (y > lastY + 8) setHidden(true);
+      else if (y < lastY - 8) setHidden(false);
+      else return; // too small to count: keep lastY until the move is clear
+      lastY = y;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+  return hidden;
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const inForm = pathname === "/tilbud" || pathname.startsWith("/tilbud/");
+  const hidden = useHiddenOnScrollDown();
 
   return (
-    <header className="sticky top-0 z-40 h-(--header-h) px-2 pt-3 sm:px-4 lg:pt-4">
+    // Slides out of view while scrolling down and back on scrolling up. It
+    // stays visible while a keyboard user is inside it (:focus-visible).
+    <header
+      data-hidden={hidden}
+      className="sticky top-0 z-40 h-(--header-h) px-2 pt-3 transition-transform duration-300 ease-out data-[hidden=true]:not-has-[:focus-visible]:-translate-y-full motion-reduce:transition-none sm:px-4 lg:pt-4"
+    >
       <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-3 rounded-[20px] border border-white/15 bg-primary/95 pr-2 pl-4 text-white shadow-lg shadow-primary/15 backdrop-blur-md supports-[backdrop-filter]:bg-primary/90 lg:h-16 lg:pr-3 lg:pl-6">
         <Wordmark />
         {!inForm && (
