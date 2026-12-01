@@ -69,14 +69,14 @@ export function UspHighlights() {
     reviews
       ? {
           key: "trustpilot",
-          visual: <TrustpilotStars value={reviews.trustScore} className="h-14 items-center [&>span]:size-8 [&_svg]:size-5" />,
+          visual: <TrustpilotStars value={reviews.trustScore} className="h-14 items-center gap-1 [&>svg]:size-8" />,
           value: `${reviews.trustScore.toLocaleString("da-DK", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ud af 5`,
           label: `på Trustpilot, baseret på ${reviews.totalReviews.toLocaleString("da-DK")} anmeldelser`,
           href: trustpilotUrl,
         }
       : {
           key: "trustpilot",
-          visual: <TrustpilotStars value={5} className="h-14 items-center [&>span]:size-8 [&_svg]:size-5" />,
+          visual: <TrustpilotStars value={0} className="h-14 items-center gap-1 [&>svg]:size-8" />,
           value: "Trustpilot",
           label: "Vi er nye. Har du brugt os, så fortæl, hvordan det gik",
           href: trustpilotUrl,

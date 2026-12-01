@@ -1,23 +1,39 @@
-import { ExternalLinkIcon, StarIcon } from "lucide-react";
+import { ExternalLinkIcon } from "lucide-react";
 
 import { REVIEWS, type ReviewsConfig } from "@/config/reviews";
 import { getReviewsToShow } from "@/lib/reviews/visibility";
 import { cn } from "@/lib/utils";
 
 const TRUSTPILOT_GREEN = "#00b67a";
+const TRUSTPILOT_GREY = "#dcdce6";
 
+/**
+ * Trustpilot's own star: square tile, white star with the notched lower-right
+ * leg (traced from the original asset the owner supplied, 2026-12-01).
+ */
+const STAR_BODY = "M50.3 16.8 L58.6 42.2 L85.3 42.2 L50.3 67.4 L28.6 83.2 L36.6 57.8 L15.2 42.2 L41.7 42.2 Z";
+const STAR_LEG = "M50.3 67.4 L65.5 63.6 L71.7 83.2 Z";
+
+/**
+ * Trustpilot stars for a score, filled in halves as on Trustpilot. Only ever
+ * show a real TrustScore: 0 gives grey stars (no rating yet). Showing green
+ * stars without reviews would suggest a rating we don't have (misleading
+ * under markedsføringsloven § 5, and against Trustpilot's brand rules).
+ */
 export function TrustpilotStars({ value, className }: { value: number; className?: string }) {
   return (
     <span className={cn("flex gap-0.5", className)} aria-hidden>
-      {[1, 2, 3, 4, 5].map((n) => (
-        <span
-          key={n}
-          className="flex size-5 items-center justify-center rounded-[3px]"
-          style={{ backgroundColor: n <= Math.round(value) ? TRUSTPILOT_GREEN : "#dcdce6" }}
-        >
-          <StarIcon className="size-3.5 fill-white stroke-white" />
-        </span>
-      ))}
+      {[1, 2, 3, 4, 5].map((n) => {
+        const fill = Math.round(Math.min(Math.max(value - (n - 1), 0), 1) * 2) / 2;
+        return (
+          <svg key={n} viewBox="0 0 100 100" className="size-5 shrink-0">
+            <rect width="100" height="100" fill={TRUSTPILOT_GREY} />
+            {fill > 0 && <rect width={fill * 100} height="100" fill={TRUSTPILOT_GREEN} />}
+            <path d={STAR_BODY} fill="#fff" />
+            <path d={STAR_LEG} fill="#fff" />
+          </svg>
+        );
+      })}
     </span>
   );
 }
@@ -36,7 +52,7 @@ function ReviewsInvite({ profileUrl }: { profileUrl: string }) {
     <section aria-labelledby="anmeldelser" className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
       <div className="flex flex-col gap-5 rounded-lg border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div className="space-y-2">
-          <TrustpilotStars value={5} />
+          <TrustpilotStars value={0} />
           <h2 id="anmeldelser" className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
             Det siger brugerne
           </h2>
