@@ -36,7 +36,7 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
       {/* The hero runs up under the floating header, as on saphe.com. */}
       <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
         <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16">
-          <div className="max-w-2xl space-y-4">
+          <div className="max-w-2xl space-y-4 lg:max-w-none">
             <p className="flex items-center gap-2 text-sm font-medium">
               <Icon aria-hidden className="size-5" />
               {info.label}

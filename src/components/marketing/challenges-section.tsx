@@ -52,7 +52,7 @@ export function ChallengesSection() {
         <h2 id="udfordringer" className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
           Derfor betaler mange for meget for deres forsikringer
         </h2>
-        <p className="mt-2 max-w-2xl text-muted-foreground">Det er nemt at blive hængende i den samme forsikring.</p>
+        <p className="mt-2 max-w-2xl text-muted-foreground lg:max-w-none">Det er nemt at blive hængende i den samme forsikring.</p>
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
           {CHALLENGES.map(({ icon: Icon, problem, fact, help }) => (
             <li key={problem} className="flex flex-col rounded-2xl border bg-card p-5">
