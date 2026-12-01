@@ -71,9 +71,10 @@ const ON_BAR =
  * under it.
  */
 /**
- * True while the user scrolls down past the header, false when they scroll
- * up or are near the top (owner, 2026-12-01: the header only comes back on
- * scrolling up). Small movements are ignored, so it does not flicker.
+ * True as soon as the user scrolls down (also from the very top), false when
+ * they scroll up or are back at the top (owner, 2026-12-01: hide at once on
+ * scrolling down, come back only on scrolling up). Moves under 4 px are
+ * ignored, so it does not flicker.
  */
 function useHiddenOnScrollDown(): boolean {
   const [hidden, setHidden] = useState(false);
@@ -83,9 +84,9 @@ function useHiddenOnScrollDown(): boolean {
     const update = () => {
       frame = 0;
       const y = window.scrollY;
-      if (y < 80) setHidden(false);
-      else if (y > lastY + 8) setHidden(true);
-      else if (y < lastY - 8) setHidden(false);
+      if (y <= 0) setHidden(false);
+      else if (y > lastY + 4) setHidden(true);
+      else if (y < lastY - 4) setHidden(false);
       else return; // too small to count: keep lastY until the move is clear
       lastY = y;
     };
