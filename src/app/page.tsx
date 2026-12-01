@@ -58,10 +58,11 @@ export default function HomePage() {
             <div className="mt-8">
               <InsurancePicker />
             </div>
-            <UspHighlights />
           </div>
         </div>
       </section>
+
+      <UspHighlights />
 
       <HowItWorks />
 

@@ -55,9 +55,10 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
               </Link>
             </Button>
           </div>
-          <UspHighlights />
         </div>
       </section>
+
+      <UspHighlights />
 
       <HowItWorks />
 

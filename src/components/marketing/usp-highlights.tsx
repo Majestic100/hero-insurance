@@ -30,9 +30,8 @@ function IconBubble({ children }: { children: ReactNode }) {
 }
 
 /**
- * Three selling points as a compact strip at the bottom of the hero, so
- * hero and points read as one section (owner, 2026-12-01): how many have
- * used us, the savings, and Trustpilot. Only true numbers: the user count and the
+ * Three selling points in a white band right under the hero (owner,
+ * 2026-12-01): how many have used us, the savings, and Trustpilot. Only true numbers: the user count and the
  * Trustpilot score show once they are filled in (config/site.ts and
  * config/reviews.ts); until then each card shows another true point.
  */
@@ -90,44 +89,44 @@ export function UspHighlights() {
   ];
 
   return (
-    <ul
-      aria-label="Derfor Bliv Godt Forsikret"
-      // One row of three, also on phones (owner, 2026-12-01: side by side,
-      // not stacked): icon above a short text there, icon beside it from sm.
-      className="mt-10 grid grid-cols-3 divide-x divide-primary/10 rounded-2xl bg-white/80 ring-1 ring-primary/10"
-    >
-      {highlights.map((item) => {
-        const body = (
-          <>
-            {item.visual}
-            <span className="min-w-0">
-              <span className="block text-sm leading-tight font-semibold text-foreground sm:text-base">
-                {item.value}
+    // A full-width white band right under the blue hero (owner, 2026-12-01),
+    // with the three points in one row, also on phones: icon above a short
+    // text there, icon beside it from sm.
+    <section aria-label="Derfor Bliv Godt Forsikret" className="border-b bg-white">
+      <ul className="mx-auto grid w-full max-w-5xl grid-cols-3 divide-x divide-primary/10 px-2 py-1 sm:px-4 sm:py-2">
+        {highlights.map((item) => {
+          const body = (
+            <>
+              {item.visual}
+              <span className="min-w-0">
+                <span className="block text-sm leading-tight font-semibold text-foreground sm:text-base">
+                  {item.value}
+                </span>
+                <span className="mt-0.5 block text-xs leading-snug text-muted-foreground sm:text-sm">
+                  {item.label}
+                </span>
               </span>
-              <span className="mt-0.5 block text-xs leading-snug text-muted-foreground sm:text-sm">
-                {item.label}
-              </span>
-            </span>
-          </>
-        );
-        return (
-          <li key={item.key}>
-            {item.href ? (
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(ITEM, "rounded-2xl transition-colors hover:bg-white focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none")}
-              >
-                {body}
-                <span className="sr-only"> (åbner Trustpilot i en ny fane)</span>
-              </a>
-            ) : (
-              <div className={ITEM}>{body}</div>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+            </>
+          );
+          return (
+            <li key={item.key}>
+              {item.href ? (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(ITEM, "rounded-xl transition-colors hover:bg-secondary/60 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none")}
+                >
+                  {body}
+                  <span className="sr-only"> (åbner Trustpilot i en ny fane)</span>
+                </a>
+              ) : (
+                <div className={ITEM}>{body}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
