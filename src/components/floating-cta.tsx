@@ -1,0 +1,65 @@
+"use client";
+
+import { ArrowRightIcon } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+
+/** How far down (px) the user must scroll before the button shows. */
+const SHOW_AFTER = 400;
+
+/**
+ * A small "Få tilbud" button fixed at the bottom of the screen (owner,
+ * 2026-12-01, after saphe.com's floating button), so the form is one tap
+ * away wherever the user is. It shows once the user has scrolled past the
+ * top, hides again when the footer comes into view (so it never covers its
+ * links), and is left out of the form itself.
+ */
+export function FloatingCta() {
+  const pathname = usePathname();
+  const inForm = pathname === "/tilbud" || pathname.startsWith("/tilbud/");
+  const [scrolled, setScrolled] = useState(false);
+  const [footerInView, setFooterInView] = useState(false);
+
+  useEffect(() => {
+    if (inForm) return;
+    const onScroll = () => setScrolled(window.scrollY > SHOW_AFTER);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const footer = document.querySelector("footer");
+    const observer = footer
+      ? new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting))
+      : null;
+    if (footer && observer) observer.observe(footer);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      observer?.disconnect();
+    };
+  }, [inForm, pathname]);
+
+  if (inForm) return null;
+  const visible = scrolled && !footerInView;
+
+  return (
+    <div
+      // Hidden: out of view, not clickable and not reachable by keyboard.
+      inert={!visible}
+      aria-hidden={!visible}
+      className={`pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-4 transition-all duration-300 ease-out motion-reduce:transition-none ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+      }`}
+    >
+      {/* White with a blue ring: stands out on both the white and the blue
+          sections (a blue button vanished on the blue bands). */}
+      <Link
+        href="/tilbud"
+        className="pointer-events-auto inline-flex h-12 items-center gap-2 rounded-full border-2 border-primary bg-white px-6 font-semibold text-primary shadow-xl shadow-primary/30 transition-colors hover:bg-secondary focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+      >
+        Få tilbud
+        <ArrowRightIcon aria-hidden className="size-4" />
+      </Link>
+    </div>
+  );
+}
