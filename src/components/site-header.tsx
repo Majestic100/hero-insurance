@@ -70,22 +70,65 @@ const ON_BAR =
  * funnel. Its height is `--header-h` (globals.css), so a hero can slide
  * under it.
  */
+/** Keys that scroll the page; pressing one counts as the user scrolling. */
+const SCROLL_KEYS = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "]);
+
 /**
- * True as soon as the user scrolls down (also from the very top), false when
- * they scroll up or are back at the top (owner, 2026-12-01: hide at once on
- * scrolling down, come back only on scrolling up). Moves under 4 px are
- * ignored, so it does not flicker.
+ * Whether the header is hidden (owner, 2026-12-01): it hides as soon as the
+ * user scrolls down and comes back only when the user scrolls up. Only the
+ * user's own scrolling counts (wheel, touch, scroll keys): the form's
+ * scroll to the top on "Næste" or a page change never brings it back.
+ * `hiddenAtStart` (the form) keeps it hidden on arrival, also at the top.
+ * Moves under 4 px are ignored, so it does not flicker.
  */
-function useHiddenOnScrollDown(): boolean {
-  const [hidden, setHidden] = useState(false);
+function useHeaderHidden(routeKey: string, hiddenAtStart: boolean): boolean {
+  const [state, setState] = useState({ routeKey, hidden: hiddenAtStart });
+  // A new page starts in its own state (reset during render, not in an effect).
+  if (state.routeKey !== routeKey) {
+    setState({ routeKey, hidden: hiddenAtStart });
+  }
   useEffect(() => {
     let lastY = window.scrollY;
+    let lastInput = -Infinity;
+    let touchStartY = 0;
     let frame = 0;
+    const setHidden = (hidden: boolean) => setState((current) => ({ ...current, hidden }));
+    const markInput = () => {
+      lastInput = performance.now();
+    };
+    // A tap or click ends any scroll gesture: the jump to the top that a
+    // click on "Næste" causes must not count as the user scrolling up.
+    const endInput = () => {
+      lastInput = -Infinity;
+    };
+    // At the very top the page cannot scroll further up, so no scroll event
+    // comes; an upward gesture there brings the header back directly.
+    const onWheel = (event: WheelEvent) => {
+      markInput();
+      if (event.deltaY < -4) setHidden(false);
+    };
+    const onTouchStart = (event: TouchEvent) => {
+      touchStartY = event.touches[0]?.clientY ?? 0;
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      markInput();
+      const dragDown = (event.touches[0]?.clientY ?? 0) - touchStartY;
+      if (window.scrollY <= 0 && dragDown > 12) setHidden(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (!SCROLL_KEYS.has(event.key)) return;
+      markInput();
+      if (window.scrollY <= 0 && ["ArrowUp", "PageUp", "Home"].includes(event.key)) setHidden(false);
+    };
     const update = () => {
       frame = 0;
       const y = window.scrollY;
-      if (y <= 0) setHidden(false);
-      else if (y > lastY + 4) setHidden(true);
+      if (performance.now() - lastInput > 400) {
+        // Not the user (the form scrolling to the top, a page change): ignore.
+        lastY = y;
+        return;
+      }
+      if (y > lastY + 4) setHidden(true);
       else if (y < lastY - 4) setHidden(false);
       else return; // too small to count: keep lastY until the move is clear
       lastY = y;
@@ -93,19 +136,29 @@ function useHiddenOnScrollDown(): boolean {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", endInput, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", endInput);
       window.removeEventListener("scroll", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
-  return hidden;
+  }, [routeKey]);
+  return state.hidden;
 }
 
 export function SiteHeader() {
   const pathname = usePathname();
   const inForm = pathname === "/tilbud" || pathname.startsWith("/tilbud/");
-  const hidden = useHiddenOnScrollDown();
+  const hidden = useHeaderHidden(pathname, inForm);
 
   return (
     // Slides out of view while scrolling down and back on scrolling up. It
