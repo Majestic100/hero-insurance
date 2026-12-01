@@ -1,5 +1,4 @@
 import { ScaleIcon } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
 import { BenefitsSection } from "@/components/marketing/benefits-section";
@@ -45,7 +44,7 @@ export default function HomePage() {
       {/* Hero: tick one or more types, then the form opens at the first. */}
       {/* The hero runs up under the floating header, as on saphe.com. */}
       <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
-        <div className="mx-auto grid w-full max-w-5xl gap-10 px-4 py-10 sm:py-16 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-center">
+        <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16">
           <div>
             <div className="max-w-2xl space-y-4">
               <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
@@ -62,23 +61,12 @@ export default function HomePage() {
               <InsurancePicker />
             </div>
           </div>
-          {/* The real form on a phone (desktop only; below lg it sits in
-              "Sådan virker det"). */}
-          <Image
-            src="/images/formular-paa-mobil.png"
-            alt="Formularen på en mobil: nummerpladen er skrevet ind, og bilen er fundet i Motorregistret."
-            width={478}
-            height={932}
-            sizes="17rem"
-            priority
-            className="hidden h-auto w-full lg:block"
-          />
         </div>
       </section>
 
       <UspHighlights />
 
-      <HowItWorks showPhone />
+      <HowItWorks />
 
       <BenefitsSection />
 
