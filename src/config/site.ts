@@ -66,3 +66,19 @@ export const SAVINGS_CLAIM = `Spar op til ${SAVINGS_UP_TO_KR.toLocaleString("da-
  * different, always true point instead.
  */
 export const USERS_COUNT: number | null = null;
+
+/**
+ * The white announcement bar above the header (owner, 2026-12-01, after
+ * saphe.com's green bar). Set to null to hide it. A visitor who closes it
+ * doesn't see it again until `id` changes, so give a new message a new id.
+ * Keep the wording within CLAUDE.md rule 7: no comparing, no advice.
+ */
+export const ANNOUNCEMENT: {
+  id: string;
+  text: string;
+  link?: { href: string; label: string };
+} | null = {
+  id: "2026-12-tre-tilbud",
+  text: "Få op til 3 tilbud på dine forsikringer med én formular. Gratis og uforpligtende.",
+  link: { href: "/tilbud", label: "Kom i gang" },
+};

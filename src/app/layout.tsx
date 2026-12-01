@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono, IBM_Plex_Sans } from "next/font/google";
+import { AnnouncementBar } from "@/components/announcement-bar";
 import { ConsentBanner } from "@/components/consent-banner";
 import { FloatingCta } from "@/components/floating-cta";
 import { SiteFooter } from "@/components/site-footer";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <ConsentProvider>
+          <AnnouncementBar />
           <SiteHeader />
           {children}
           <SiteFooter />
