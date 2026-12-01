@@ -98,6 +98,12 @@ rigtige leads.
 
 ## Juridisk (advokat eller GDPR-rådgiver)
 
+- [ ] **Fem Trustpilot-stjerner uden anmeldelser (2026-12-01):** forsiden
+  viser fem grønne stjerner ved "Vi er nye", før der er en eneste
+  anmeldelse. Det kan læses som en 5-stjernet vurdering (vildledende efter
+  markedsføringslovens § 5), og Trustpilots brandregler tillader kun
+  stjerner, der viser den faktiske score. Spørg advokaten, før lancering.
+  Kode: `TrustpilotStars` i `src/components/marketing/reviews-section.tsx`.
 - [x] **[Blokerer lancering] Gennemgå de juridiske sider (skrevet
   2026-11-10):** `/privatlivspolitik`, `/samtykke`, `/cookiepolitik`,
   `/betingelser`, `/om-os`, `/kontakt` og `/partnere` (kan ses på
@@ -417,6 +423,10 @@ lancering]** er løst.
 
 Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
 
+- 2026-12-01: Fem grønne Trustpilot-stjerner på forsiden (dit valg), også
+  før der er anmeldelser. Stjernerne er Trustpilots originale. Når I har en
+  rigtig TrustScore i `src/config/reviews.ts`, viser stjernerne den i
+  stedet. Risikoen står under "Juridisk".
 - 2026-11-18: Gennemgang før lancering (modul 10): ingen fejl i en
   automatisk tilgængelighedstest (WCAG 2.1 AA) af forsiden, formularen,
   en forsikringsside, kontakt, privatlivspolitik, takkesiden og fejlsiden,

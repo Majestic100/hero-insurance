@@ -76,7 +76,7 @@ export function UspHighlights() {
         }
       : {
           key: "trustpilot",
-          visual: <TrustpilotStars value={0} className="h-14 items-center gap-1 [&>svg]:size-8" />,
+          visual: <TrustpilotStars value={5} className="h-14 items-center gap-1 [&>svg]:size-8" />,
           value: "Trustpilot",
           label: "Vi er nye. Har du brugt os, så fortæl, hvordan det gik",
           href: trustpilotUrl,
