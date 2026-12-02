@@ -28,8 +28,8 @@ export default function PartnersPage() {
       intro={
         <p>
           Når du giver samtykke, sender vi din forespørgsel til op til 3 af
-          forsikringsselskaberne og forsikringsformidlerne på listen, som
-          tilbyder de forsikringer, du har valgt. Kun dem.
+          forsikringsselskaberne og forsikringsformidlerne på listen, der
+          tilbyder de forsikringer, du har valgt, og ikke til andre.
         </p>
       }
     >
