@@ -21,7 +21,7 @@ import { SITE } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Bliv partner",
-  description: `Modtag kvalificerede forespørgsler på forsikringer fra ${SITE.name}.`,
+  description: `Få forespørgsler fra private, der selv har bedt om tilbud på deres forsikringer hos ${SITE.name}.`,
 };
 
 const MAILTO = `mailto:${SITE.email}?subject=${encodeURIComponent("Bliv partner")}`;

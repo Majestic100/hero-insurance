@@ -45,7 +45,7 @@ export default function ThankYouPage() {
         <PhoneIncomingIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
         <p>
           <strong>Tag telefonen, også fra ukendte numre.</strong> Selskaberne
-          ringer ofte for at give dig det rigtige tilbud. Hold også øje med din
+          ringer ofte, når de giver dig et tilbud. Hold også øje med din
           indbakke og spam-mappen.
         </p>
       </div>

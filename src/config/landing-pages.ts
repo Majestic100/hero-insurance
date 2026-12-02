@@ -87,7 +87,7 @@ export const LANDING_PAGES = {
       "Få tilbud på indboforsikring, uanset om du bor til leje eller ejer. Gratis og uforpligtende.",
     heading: "Få tilbud på din indboforsikring",
     intro:
-      "Indboforsikringen dækker dine ting derhjemme, og den er en af de vigtigste forsikringer for alle husstande. Skriv din adresse, og svar på få spørgsmål.",
+      "Indboforsikringen dækker dine ting derhjemme, uanset om du bor til leje eller ejer. Skriv din adresse, og svar på få spørgsmål.",
     coverage: {
       title: "Hvad dækker en indboforsikring?",
       items: [
@@ -124,7 +124,7 @@ export const LANDING_PAGES = {
       {
         question: "Skal jeg have indboforsikring, når jeg bor til leje?",
         answer:
-          "Ja, det anbefales. Udlejers forsikring dækker bygningen, ikke dine ting og ikke dit ansvar.",
+          "Udlejers forsikring dækker kun bygningen. Dine ting og dit ansvar over for andre dækker den ikke. Det gør en indboforsikring.",
       },
       {
         question: "Er cyklen dækket?",
@@ -151,7 +151,7 @@ export const LANDING_PAGES = {
         },
         {
           title: "Rør og installationer",
-          text: "Skjulte rør og stikledninger er ofte et tilvalg. Det er dyre skader, så overvej det.",
+          text: "Skjulte rør og stikledninger er ofte et tilvalg. Skader på dem kan være dyre at udbedre.",
         },
         {
           title: "Svamp og insekter",
@@ -178,12 +178,12 @@ export const LANDING_PAGES = {
       {
         question: "Har jeg brug for indboforsikring også?",
         answer:
-          "Ja. Husforsikringen dækker bygningen, indboforsikringen dækker dine ting. Du kan få tilbud på begge i samme formular.",
+          "Husforsikringen dækker bygningen, og indboforsikringen dækker dine ting. Du kan få tilbud på begge i samme formular.",
       },
       {
         question: "Jeg skal købe hus. Kan jeg få tilbud nu?",
         answer:
-          "Ja. Vælg også ejerskifteforsikring, hvis du skal købe, så får du tilbud på begge dele.",
+          "Ja. Vælg også ejerskifteforsikring i formularen, så får du tilbud på begge dele.",
       },
     ],
   },
@@ -255,7 +255,7 @@ export const LANDING_PAGES = {
       items: [
         {
           title: "Sygdom og hjemtransport",
-          text: "Behandling og hjemtransport, hvis du bliver syg eller kommer til skade på rejsen. Det gule sygesikringskort dækker kun en del i Europa.",
+          text: "Behandling og hjemtransport, hvis du bliver syg eller kommer til skade på rejsen. Det blå sygesikringskort dækker kun en del, fx ikke hjemtransport.",
         },
         {
           title: "Bagage og forsinkelse",
@@ -446,7 +446,7 @@ export const LANDING_PAGES = {
       {
         question: "Er jollen eller kajakken dækket af indboforsikringen?",
         answer:
-          "Små både er nogle gange dækket af indboforsikringen. Tjek dine vilkår, eller vælg en bådforsikring for at være sikker.",
+          "Små både er nogle gange dækket af indboforsikringen. Det står i vilkårene for din indboforsikring.",
       },
       {
         question: "Sejler jeg til udlandet?",
@@ -469,7 +469,7 @@ export const LANDING_PAGES = {
       items: [
         {
           title: "Kasko",
-          text: "Skader på selve vognen, fx ved uheld, storm, brand og tyveri. Det er det vigtigste for en campingvogn.",
+          text: "Skader på selve vognen, fx ved uheld, storm, brand og tyveri.",
         },
         {
           title: "Ansvar",
@@ -521,7 +521,7 @@ export const LANDING_PAGES = {
       items: [
         {
           title: "Sygdom og dyrlæge",
-          text: "Dyrlægeregninger, hvis dyret bliver syg eller kommer til skade. Det er dyrt uden forsikring.",
+          text: "Dyrlægeregninger, hvis dyret bliver syg eller kommer til skade.",
         },
         {
           title: "Ansvar",
@@ -551,7 +551,7 @@ export const LANDING_PAGES = {
       {
         question: "Hvornår skal jeg forsikre mit dyr?",
         answer:
-          "Gerne mens det er ungt og rask. Sygdomme, dyret allerede har, er typisk ikke dækket.",
+          "Sygdomme, dyret allerede har, er typisk ikke dækket. Derfor forsikrer mange deres dyr, mens det er ungt og rask.",
       },
       {
         question: "Kan jeg forsikre en hest?",
@@ -603,7 +603,7 @@ export const LANDING_PAGES = {
       {
         question: "Hvor stort et beløb skal jeg vælge?",
         answer:
-          "En tommelfingerregel er nok til at betale boliglånet og nogle års udgifter for familien. Vælg \"Ved ikke\", så hjælper selskabet dig.",
+          "Mange vælger et beløb, der kan betale boliglånet og familiens udgifter i nogle år. Er du i tvivl, så vælg \"Ved ikke\", så hjælper selskabet dig.",
       },
       {
         question: "Hvorfor spørger I ikke om mit helbred?",
