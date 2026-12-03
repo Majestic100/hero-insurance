@@ -77,7 +77,9 @@ const SCROLL_KEYS = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home
  * user's own scrolling counts (wheel, touch, scroll keys): the form's
  * scroll to the top on "Næste" or a page change never brings it back.
  * `hiddenAtStart` (the form) keeps it hidden on arrival, also at the top.
- * Moves under 4 px are ignored, so it does not flicker.
+ * Moves under 4 px are ignored, so it does not flicker. It only hides once
+ * the page's headline (the first h1 in main) has scrolled up under it
+ * (owner, 2026-12-03), so a short scroll in the hero leaves no empty gap.
  */
 function useHeaderScroll(
   routeKey: string,
@@ -94,6 +96,13 @@ function useHeaderScroll(
     let touchStartY = 0;
     let frame = 0;
     const setHidden = (hidden: boolean) => setState((current) => ({ ...current, hidden }));
+    // True once the headline is fully under the header (or there is none).
+    const pastHeadline = () => {
+      const headline = document.querySelector("main h1");
+      if (!headline) return true;
+      const headerBottom = document.querySelector("header[data-hidden]")?.getBoundingClientRect().bottom ?? 0;
+      return headline.getBoundingClientRect().bottom <= Math.max(headerBottom, 0);
+    };
     const markInput = () => {
       lastInput = performance.now();
     };
@@ -133,8 +142,9 @@ function useHeaderScroll(
         lastY = y;
         return;
       }
-      if (y > lastY + 4) setHidden(true);
-      else if (y < lastY - 4) setHidden(false);
+      if (y > lastY + 4) {
+        if (pastHeadline()) setHidden(true);
+      } else if (y < lastY - 4) setHidden(false);
       else return; // too small to count: keep lastY until the move is clear
       lastY = y;
     };
