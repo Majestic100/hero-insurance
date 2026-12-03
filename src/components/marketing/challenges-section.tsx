@@ -53,7 +53,10 @@ export function ChallengesSection() {
       <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
         <SectionHeading
           id="udfordringer"
-          title="Derfor betaler mange for meget for deres forsikringer"
+          // Owner (2026-12-03) wanted an "X ud af 10" headline. No source
+          // says how many Danes pay too much, so this uses the newest
+          // documented share (YouGov for Gjensidige, December 2024, in SOURCES).
+          title="Hver anden dansker tjekker sine forsikringer for sjældent"
           intro="Det er nemt at blive hængende i den samme forsikring."
         />
         {/* Rows, not three equal cards (taste-skill): the problem on the
