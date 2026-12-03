@@ -11,7 +11,7 @@ export type FaqItem = { question: string; answer: string };
  */
 export function FaqList({
   items,
-  title = "Det spørger andre om",
+  title = "Spørgsmål og svar",
 }: {
   items: readonly FaqItem[];
   title?: string;
@@ -20,7 +20,7 @@ export function FaqList({
     <section aria-labelledby="faq" className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
       <div className="grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
         <div>
-          <SectionHeading id="faq" eyebrow="Spørgsmål og svar" title={title} />
+          <SectionHeading id="faq" title={title} />
           <p className="mt-4 text-muted-foreground">
             Fandt du ikke svaret?{" "}
             <Link href="/kontakt" className="font-medium text-brand underline underline-offset-4">

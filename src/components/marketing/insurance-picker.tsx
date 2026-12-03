@@ -28,7 +28,7 @@ export function InsurancePicker() {
             return (
               <label
                 key={type}
-                className="group relative flex min-h-22 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border bg-card px-2 py-3 text-center text-xs leading-tight font-medium shadow-xs transition-colors select-none hover:border-brand hover:bg-accent has-checked:border-brand has-checked:bg-accent has-checked:ring-2 has-checked:ring-brand has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 sm:text-sm"
+                className="group relative flex min-h-22 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border bg-card px-2 py-3 text-center text-xs leading-tight font-medium shadow-xs transition-colors select-none hover:border-brand hover:bg-accent has-checked:border-brand has-checked:bg-accent has-checked:ring-2 has-checked:ring-brand has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 sm:text-sm"
               >
                 <input
                   type="checkbox"

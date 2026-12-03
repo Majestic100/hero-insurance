@@ -34,7 +34,7 @@ export default function PartnersPage() {
       }
     >
       {PARTNERS.length === 0 ? (
-        <p className="rounded-lg border bg-cream p-4">
+        <p className="rounded-2xl border bg-cream p-4">
           Vi er ved at indgå aftaler med forsikringsselskaber og
           forsikringsformidlere. Listen bliver
           vist her, før vi sender oplysninger videre til nogen.

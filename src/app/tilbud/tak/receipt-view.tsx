@@ -48,7 +48,7 @@ export function ReceiptView() {
       </div>
 
       {receipt ? (
-        <section aria-labelledby="kvittering" className="rounded-lg border bg-card p-5">
+        <section aria-labelledby="kvittering" className="rounded-2xl border bg-card p-5">
           <h2 id="kvittering" className="font-semibold">
             Kvittering
           </h2>

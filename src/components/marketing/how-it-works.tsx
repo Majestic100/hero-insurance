@@ -36,23 +36,23 @@ export function HowItWorks({ className }: { className?: string }) {
             eyebrow="Sådan virker det"
             title="Tre trin, så kommer selskaberne til dig"
           />
-          <ol className="relative mt-10 grid gap-4 sm:grid-cols-3 sm:gap-6">
+          {/* Connected steps, not three equal cards (taste-skill): a line
+              joins the icons, across on desktop and down on phones. */}
+          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
             {STEPS.map(({ icon: Icon, title, text }, index) => (
-              <li key={title} className="flex flex-col gap-4 rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 sm:p-6">
-                <div className="flex items-center justify-between">
-                  <span className="flex size-12 items-center justify-center rounded-full bg-white text-primary">
-                    <Icon aria-hidden className="size-6" />
-                  </span>
-                  <span aria-hidden className="font-heading text-5xl font-semibold text-white/20">
-                    {index + 1}
-                  </span>
-                </div>
-                <div className="space-y-1">
-                  <h3 className="text-lg font-semibold">
-                    <span className="sr-only">{index + 1}. </span>
-                    {title}
-                  </h3>
-                  <p className="text-white/85">{text}</p>
+              <li key={title} className="relative flex gap-5 md:flex-col md:gap-6">
+                {index < STEPS.length - 1 ? (
+                  <span
+                    aria-hidden
+                    className="absolute top-14 bottom-[-2.5rem] left-7 w-px bg-white/25 md:top-7 md:right-[-2rem] md:bottom-auto md:left-16 md:h-px md:w-auto"
+                  />
+                ) : null}
+                <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-white text-primary shadow-lg shadow-black/10">
+                  <Icon aria-hidden className="size-6" />
+                </span>
+                <div className="space-y-2 pt-3 md:pt-0">
+                  <h3 className="text-xl font-semibold">{title}</h3>
+                  <p className="max-w-xs text-white/85">{text}</p>
                 </div>
               </li>
             ))}

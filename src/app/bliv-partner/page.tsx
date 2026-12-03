@@ -103,7 +103,7 @@ export default function BecomePartnerPage() {
         </h2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {BENEFITS.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="flex gap-4 rounded-lg border p-5">
+            <li key={title} className="flex gap-4 rounded-2xl border p-5">
               <Icon aria-hidden className="size-6 shrink-0 text-brand" />
               <div>
                 <h3 className="font-semibold">{title}</h3>

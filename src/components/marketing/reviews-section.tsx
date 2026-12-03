@@ -54,7 +54,6 @@ function ReviewsInvite({ profileUrl }: { profileUrl: string }) {
       <div className="flex flex-col gap-6 rounded-[28px] border bg-card p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-10">
         <div className="space-y-3">
           <TrustpilotStars value={5} className="[&>svg]:size-7" />
-          <p className="text-sm font-semibold tracking-wide text-brand uppercase">Anmeldelser</p>
           <h2 id="anmeldelser" className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
             Det siger brugerne
           </h2>
@@ -67,7 +66,7 @@ function ReviewsInvite({ profileUrl }: { profileUrl: string }) {
           href={profileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-md bg-cta px-5 py-2 text-center font-medium text-cta-foreground"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-cta px-5 py-2 text-center font-medium text-cta-foreground"
         >
           Skriv en anmeldelse på Trustpilot
           <ExternalLinkIcon aria-hidden className="size-4" />
@@ -90,7 +89,6 @@ export function ReviewsSection({ config = REVIEWS }: { config?: ReviewsConfig })
     <section aria-labelledby="anmeldelser" className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
-          <p className="text-sm font-semibold tracking-wide text-brand uppercase">Anmeldelser</p>
           <h2 id="anmeldelser" className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
             Det siger brugerne
           </h2>
@@ -116,7 +114,7 @@ export function ReviewsSection({ config = REVIEWS }: { config?: ReviewsConfig })
 
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shown.reviews.map((review) => (
-          <li key={review.url} className="flex flex-col gap-3 rounded-lg border bg-card p-5">
+          <li key={review.url} className="flex flex-col gap-3 rounded-2xl border bg-card p-5">
             <TrustpilotStars value={review.stars} />
             <span className="sr-only">{review.stars} ud af 5 stjerner</span>
             {review.title ? <h3 className="font-semibold">{review.title}</h3> : null}

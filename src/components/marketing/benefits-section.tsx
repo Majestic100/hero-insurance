@@ -47,8 +47,7 @@ export function BenefitsSection() {
     <section aria-labelledby="det-faar-du" className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
       <SectionHeading
         id="det-faar-du"
-        eyebrow="Derfor Bliv Godt Forsikret"
-        title="Det får du ud af at bruge os"
+        title="Det får du ud af at bruge Bliv Godt Forsikret"
         intro={<span className="font-medium text-brand">{SAVINGS_CLAIM}, og du sparer tiden.</span>}
       />
 
@@ -91,7 +90,7 @@ export function TipsSection() {
     <section aria-labelledby="tips" className="px-2 sm:px-4">
       <div className="rounded-[28px] bg-secondary">
         <div className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
-          <SectionHeading id="tips" eyebrow="Før du går i gang" title="Sådan får du mest ud af det" />
+          <SectionHeading id="tips" title="Sådan får du mest ud af det" />
           <ol className="mt-10 grid gap-4 sm:grid-cols-2">
             {TIPS.map((tip, index) => (
               <li key={tip.title} className="flex gap-4 rounded-2xl bg-card p-5 shadow-sm sm:p-6">
