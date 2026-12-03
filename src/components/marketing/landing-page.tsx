@@ -55,7 +55,7 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
               className="h-12 text-base sm:px-8"
             >
               <Link href={formHref}>
-                Få tilbud nu
+                Få tilbud
                 <ArrowRightIcon aria-hidden />
               </Link>
             </Button>

@@ -41,7 +41,7 @@ export default function ThankYouPage() {
         ))}
       </ol>
 
-      <div className="flex gap-3 rounded-lg border bg-cream p-4">
+      <div className="flex gap-3 rounded-2xl border bg-cream p-4">
         <PhoneIncomingIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
         <p>
           <strong>Tag telefonen, også fra ukendte numre.</strong> Selskaberne

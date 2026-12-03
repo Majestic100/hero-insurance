@@ -3,7 +3,7 @@ import { COMPANY, SITE } from "@/config/site";
 /** Company details for the legal pages: only the fields that are set. */
 export function CompanyDetails() {
   return (
-    <address className="rounded-lg border bg-cream p-4 not-italic">
+    <address className="rounded-2xl border bg-cream p-4 not-italic">
       <strong>{COMPANY.name}</strong>
       {COMPANY.address && (
         <>
