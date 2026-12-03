@@ -23,7 +23,7 @@ const kr = (amount: number) => `${amount.toLocaleString("da-DK")} kr.`;
 
 function IconBubble({ children }: { children: ReactNode }) {
   return (
-    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-brand sm:size-10 sm:rounded-xl">
+    <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-secondary text-brand sm:size-10">
       {children}
     </span>
   );

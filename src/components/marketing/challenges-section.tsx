@@ -53,20 +53,26 @@ export function ChallengesSection() {
       <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
         <SectionHeading
           id="udfordringer"
-          eyebrow="Kender du det?"
           title="Derfor betaler mange for meget for deres forsikringer"
           intro="Det er nemt at blive hængende i den samme forsikring."
         />
-        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+        {/* Rows, not three equal cards (taste-skill): the problem on the
+            left, what we do about it on the right. One column on phones. */}
+        <ul className="mt-10 border-b">
           {CHALLENGES.map(({ icon: Icon, problem, fact, help }) => (
-            <li key={problem} className="flex flex-col rounded-2xl border bg-card p-6 shadow-sm">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-secondary text-brand">
+            <li
+              key={problem}
+              className="grid gap-4 border-t py-6 sm:grid-cols-[auto_1fr] md:grid-cols-[auto_3fr_2fr] md:items-center md:gap-8 md:py-8"
+            >
+              <span className="flex size-12 items-center justify-center rounded-xl bg-secondary text-brand">
                 <Icon aria-hidden className="size-6" />
               </span>
-              <h3 className="mt-3 text-lg font-semibold">{problem}</h3>
-              <p className="mt-1 text-muted-foreground">{fact}</p>
-              <p className="mt-3 flex gap-2 border-t pt-3 font-medium">
-                <ArrowRightIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
+              <div>
+                <h3 className="text-xl font-semibold">{problem}</h3>
+                <p className="mt-1 text-muted-foreground">{fact}</p>
+              </div>
+              <p className="flex gap-2 font-medium text-brand sm:col-start-2 md:col-start-auto">
+                <ArrowRightIcon aria-hidden className="mt-0.5 size-5 shrink-0" />
                 <span>{help}</span>
               </p>
             </li>
