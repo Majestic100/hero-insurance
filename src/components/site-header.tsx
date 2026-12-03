@@ -139,7 +139,11 @@ function useHeaderScroll(
       frame = 0;
       const y = window.scrollY;
       setAtTop(y <= 8);
-      if (performance.now() - lastInput > 400) {
+      // 1.5 s covers the momentum after a flick on iPhone, so the header
+      // slides away as the headline passes, not at the next touch. Taps
+      // and clicks reset lastInput, so the form's scroll to the top still
+      // never counts.
+      if (performance.now() - lastInput > 1500) {
         // Not the user (the form scrolling to the top, a page change): ignore.
         lastY = y;
         return;
@@ -199,18 +203,20 @@ export function SiteHeader() {
     // On phones (below 768 px) it slides out of view while scrolling down
     // and back on scrolling up; on tablets and desktop it always stays
     // (owner, 2026-12-01). It stays visible while a keyboard user is inside
-    // it (:focus-visible).
+    // it (:focus-visible). No backdrop blur on phones (owner, 2026-12-03:
+    // it stuttered): blurring the page behind a moving bar is costly on
+    // iPhone, so the bar is near-opaque there instead.
     <header
       data-hidden={hidden}
-      className="sticky top-0 z-40 h-(--header-h) px-2 pt-3 transition-transform duration-300 ease-out max-md:data-[hidden=true]:not-has-[:focus-visible]:-translate-y-full motion-reduce:transition-none sm:px-4 lg:pt-4"
+      className="sticky top-0 z-40 h-(--header-h) px-2 pt-3 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform max-md:data-[hidden=true]:not-has-[:focus-visible]:-translate-y-full motion-reduce:transition-none sm:px-4 lg:pt-4"
     >
       <div
         data-solid={solid}
         className={cn(
-          "mx-auto flex h-15 w-full max-w-6xl items-center justify-between gap-3 rounded-[20px] border pr-2 pl-4 backdrop-blur-md transition-[background-color,border-color,box-shadow,color] duration-300 motion-reduce:transition-none lg:h-18 lg:pr-4 lg:pl-10",
+          "mx-auto flex h-15 w-full max-w-6xl items-center justify-between gap-3 rounded-[20px] border pr-2 pl-4 backdrop-blur-md transition-[background-color,border-color,color] duration-300 motion-reduce:transition-none max-md:backdrop-blur-none lg:h-18 lg:pr-4 lg:pl-10",
           solid
-            ? "border-white/15 bg-primary/95 text-white shadow-lg shadow-primary/15 supports-[backdrop-filter]:bg-primary/90"
-            : "border-white/70 bg-white/45 text-primary shadow-none",
+            ? "border-white/15 bg-primary/95 text-white shadow-lg shadow-primary/15 supports-[backdrop-filter]:bg-primary/90 max-md:bg-primary"
+            : "border-white/70 bg-white/45 text-primary shadow-none max-md:bg-white/85",
         )}
       >
         <Wordmark solid={solid} />
