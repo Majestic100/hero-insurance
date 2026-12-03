@@ -258,6 +258,11 @@ rigtige leads.
   I har den, og den ligger hos jer. Ordlyden på siden skal passe til
   dokumentationen ("op til" = det højeste, "i gennemsnit" = gennemsnittet).
   Kode: `SAVINGS_CLAIM` i `src/config/site.ts`.
+- [ ] **Advokat: tjek hastelinjen på forsiden** (2026-12-03): "Hver måned,
+  du venter, kan koste dig op til 275 kr." er 3.300 kr. delt med 12. Den
+  bygger på det højeste beløb i dokumentationen, ikke gennemsnittet, så
+  advokaten bør bekræfte, at den ikke er vildledende (markedsføringsloven).
+  Kode: `src/app/page.tsx`.
 - [ ] **Forsiden og siderne pr. forsikringstype** (`/bilforsikring`,
   `/indboforsikring`, `/husforsikring`, `/ulykkesforsikring`): gennemgå
   overskrifter, tekster og spørgsmål og svar. Kode: `src/app/page.tsx` og

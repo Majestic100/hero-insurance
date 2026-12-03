@@ -7,9 +7,9 @@ import { FaqList, type FaqItem } from "@/components/marketing/faq-list";
 import { InsurancePicker } from "@/components/marketing/insurance-picker";
 import { ReviewsSection } from "@/components/marketing/reviews-section";
 import { HowItWorks } from "@/components/marketing/how-it-works";
-import { SavingsHighlight } from "@/components/marketing/savings-highlight";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
+import { SAVINGS_CLAIM, SAVINGS_UP_TO_KR } from "@/config/site";
 
 // Copy reviewed by the owner and legal (docs/huskeliste.md). Only claims we
 // can document: no invented numbers, ratings or testimonials.
@@ -46,13 +46,21 @@ export default function HomePage() {
         <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16">
           <div>
             <div className="max-w-2xl space-y-4 lg:max-w-none">
+              {/* Headline after the four U's (owner, 2026-12-03): ultra
+                  specific (the documented kroner amount, "op til 3"), unique
+                  (one form for all types), urgent (what waiting costs). The
+                  urgency is only the documented maximum per month, never a
+                  fake deadline, and keeps "op til". */}
               <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-                Få tilbud på dine forsikringer. Udfyld kun én formular.
+                {SAVINGS_CLAIM} på dine forsikringer
               </h1>
-              <SavingsHighlight />
+              <p className="text-xl font-semibold text-brand sm:text-2xl">
+                Hver måned, du venter, kan koste dig op til{" "}
+                {Math.round(SAVINGS_UP_TO_KR / 12).toLocaleString("da-DK")} kr.
+              </p>
               <p className="text-lg text-muted-foreground">
-                Vælg de forsikringer, du vil have tilbud på, og lad
-                forsikringsselskaberne give dig et bud.
+                Vælg dine forsikringer, og udfyld én formular på få minutter.
+                Op til 3 forsikringsselskaber og formidlere giver dig et tilbud.
               </p>
             </div>
 
