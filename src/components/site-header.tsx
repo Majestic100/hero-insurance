@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -342,10 +342,23 @@ function MobileNav({
           <BurgerIcon />
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="w-full gap-0 overflow-y-auto sm:max-w-sm">
-        <SheetHeader className="border-b">
+      {/* Own close button (owner, 2026-12-07: check the menu for errors):
+          shadcn's is a 16 px icon, below the 44 px tap target (rule 5).
+          This one matches the burger. */}
+      <SheetContent side="right" showCloseButton={false} className="w-full gap-0 overflow-y-auto sm:max-w-sm">
+        <SheetHeader className="flex-row items-center justify-between gap-3 border-b py-3">
           <SheetTitle className="font-heading text-lg text-primary">{SITE.name}</SheetTitle>
           <SheetDescription className="sr-only">Menu</SheetDescription>
+          <SheetClose asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-11 shrink-0 rounded-full border-2 border-primary text-primary hover:bg-primary/10 hover:text-primary"
+              aria-label="Luk menu"
+            >
+              <XIcon aria-hidden className="size-5" />
+            </Button>
+          </SheetClose>
         </SheetHeader>
         <nav aria-label="Menu" className="flex flex-1 flex-col gap-6 p-4">
           <div>
@@ -357,7 +370,7 @@ function MobileNav({
                     <Link
                       href={href}
                       aria-current={pathname === href ? "page" : undefined}
-                      className="flex min-h-11 items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm font-medium hover:bg-accent aria-[current=page]:border-brand"
+                      className="flex h-full min-h-11 items-center gap-2 rounded-xl border bg-card px-3 py-2 text-sm font-medium hover:bg-accent aria-[current=page]:border-brand"
                     >
                       <Icon aria-hidden className="size-4 shrink-0 text-brand" />
                       {shortLabel}
@@ -381,15 +394,19 @@ function MobileNav({
               </li>
             ))}
           </ul>
+          {/* Stays at the bottom of the screen, also on small phones
+              where the menu scrolls (320x568: it was below the fold). */}
           {!inForm && (
-            <SheetClose asChild>
-              <Button asChild variant="cta" className="mt-auto h-12 w-full text-base">
-                <Link href="/tilbud">
-                  Få tilbud
-                  <ArrowRightIcon aria-hidden />
-                </Link>
-              </Button>
-            </SheetClose>
+            <div className="sticky bottom-0 -mx-4 mt-auto -mb-4 border-t bg-background px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              <SheetClose asChild>
+                <Button asChild variant="cta" className="h-12 w-full text-base">
+                  <Link href="/tilbud">
+                    Få tilbud
+                    <ArrowRightIcon aria-hidden />
+                  </Link>
+                </Button>
+              </SheetClose>
+            </div>
           )}
         </nav>
       </SheetContent>
