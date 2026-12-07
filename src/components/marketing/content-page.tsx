@@ -19,7 +19,7 @@ export function ContentPage({
 }) {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10 sm:py-16">
-      <h1 className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      <h1 className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-4xl">
         {title}
       </h1>
       {updated && (

@@ -79,7 +79,7 @@ export default function BecomePartnerPage() {
         <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16">
           <div className="max-w-2xl space-y-4 lg:max-w-none">
             <p className="text-sm font-medium">For forsikringsselskaber og forsikringsformidlere</p>
-            <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+            <h1 className="font-heading text-4xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-5xl">
               Få kunder, der selv har bedt om et tilbud
             </h1>
             <p className="text-lg text-muted-foreground">
@@ -98,7 +98,7 @@ export default function BecomePartnerPage() {
       </section>
 
       <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
-        <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
           Det får I
         </h2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -116,7 +116,7 @@ export default function BecomePartnerPage() {
 
       <section className="border-y bg-cream">
         <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
-          <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
             Forsikringer, I kan få forespørgsler på
           </h2>
           <ul className="mt-6 flex flex-wrap gap-2">
