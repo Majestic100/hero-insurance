@@ -41,7 +41,7 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
               <Icon aria-hidden className="size-5" />
               {info.label}
             </p>
-            <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+            <h1 className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance min-[360px]:text-4xl sm:text-5xl">
               {page.heading}
             </h1>
             <SavingsHighlight />
@@ -72,7 +72,7 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
         <div className="rounded-[28px] bg-secondary">
           <div className="mx-auto grid w-full max-w-5xl gap-10 px-4 py-14 sm:px-6 sm:py-20 md:grid-cols-[3fr_2fr]">
             <div>
-              <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+              <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
                 {page.coverage.title}
               </h2>
               <ul className="mt-6 space-y-4">
@@ -90,7 +90,7 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
               </ul>
             </div>
             <div>
-              <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+              <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
                 {page.priceFactors.title}
               </h2>
               <ul className="mt-6 space-y-3">

@@ -51,7 +51,7 @@ export default function HomePage() {
                   (one form for all types), urgent (what waiting costs). The
                   urgency is only the documented maximum per month, never a
                   fake deadline, and keeps "op til". */}
-              <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+              <h1 className="font-heading text-4xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-6xl">
                 {SAVINGS_CLAIM} på dine forsikringer
               </h1>
               <p className="text-xl font-semibold text-brand sm:text-2xl">
