@@ -5,7 +5,9 @@ import { cn } from "@/lib/utils";
  * intro line and, on a few sections only, a small label above (the
  * "eyebrow"). At most one eyebrow per three sections (taste-skill), so they
  * mark the key sections instead of every one. One component so the sections
- * share a rhythm (owner, 2026-12-01: the page felt flat).
+ * share a rhythm (owner, 2026-12-01: the page felt flat). Big headings use
+ * line-height 1.15 (owner, 2026-12-03): at Tailwind's 1.0 to 1.1 the Danish
+ * å and ø touched the descenders of the line above.
  */
 export function SectionHeading({
   id,
@@ -39,7 +41,7 @@ export function SectionHeading({
       ) : null}
       <h2
         id={id}
-        className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+        className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-4xl"
       >
         {title}
       </h2>

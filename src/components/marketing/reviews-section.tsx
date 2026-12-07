@@ -54,7 +54,7 @@ function ReviewsInvite({ profileUrl }: { profileUrl: string }) {
       <div className="flex flex-col gap-6 rounded-[28px] border bg-card p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-10">
         <div className="space-y-3">
           <TrustpilotStars value={5} className="[&>svg]:size-7" />
-          <h2 id="anmeldelser" className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h2 id="anmeldelser" className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight sm:text-4xl">
             Det siger brugerne
           </h2>
           <p className="text-muted-foreground">
@@ -89,7 +89,7 @@ export function ReviewsSection({ config = REVIEWS }: { config?: ReviewsConfig })
     <section aria-labelledby="anmeldelser" className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
-          <h2 id="anmeldelser" className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h2 id="anmeldelser" className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight sm:text-4xl">
             Det siger brugerne
           </h2>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
