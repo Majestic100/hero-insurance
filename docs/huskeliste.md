@@ -295,6 +295,20 @@ rigtige leads.
   fx antal forespørgsler), så kommer det på. Kode: `USERS_COUNT` og
   `SAVINGS_UP_TO_KR` i `src/config/site.ts`, Trustpilot fra
   `src/config/reviews.ts`.
+- [ ] **Prisstigningssiden og listicle'n (2026-12-08):** to nye sider til
+  den primære målgruppe (husstande med alle forsikringer samme sted i
+  mange år, se ICP-dokumentet): `/forsikringen-er-steget` og
+  `/guide/tid-til-nye-tilbud` ("7 tegn på, at det er tid til at hente nye
+  tilbud"). Forsiden åbner nu med, at forsikringer stiger automatisk, og
+  "Er der sket noget nyt?" starter med "Prisen på din forsikring er
+  steget". Tallene (425, 443 og 240 kr. for kunder med 10+ års
+  anciennitet, 9 ud af 10 har alt samme sted, 40 % og 27 % forhandlede)
+  er fra Konkurrence- og Forbrugerstyrelsens rapport fra april 2025 og
+  pressemødet, med kilde på siderne. **Vis advokaten begge sider:** de må
+  ikke kunne læses som råd om at skifte (Finanstilsynet), og påstanden
+  "betaler du ofte mere end en ny kunde" skal holde efter
+  markedsføringsloven. Tjek også om KFST's markedsefterforskning (startet
+  2025) har givet nye tal, før annoncerne starter.
 - [ ] **Nye sektioner på forsiden (2026-11-30, 2026-12-08):** "Er der
   sket noget nyt?" (genveje fra fx "Du har købt bil" og "Du flytter" ind
   i formularen med forsikringen valgt; erstattede sektionen med de tre

@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { LogoMark } from "@/components/logo-mark";
+import { GUIDE_PAGES } from "@/config/guides";
 import { LANDING_PAGE_LIST } from "@/config/landing-pages";
 import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
 import { COMPANY, SITE } from "@/config/site";
@@ -93,6 +94,13 @@ export function SiteFooter() {
                 Alle forsikringer
               </Link>
             </li>
+            {GUIDE_PAGES.map((page) => (
+              <li key={page.path}>
+                <Link href={page.path} className={linkClass}>
+                  {page.label}
+                </Link>
+              </li>
+            ))}
           </FooterGroup>
           <FooterGroup title="Om os">
             {ABOUT_LINKS.map((link) => (
