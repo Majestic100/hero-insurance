@@ -20,7 +20,8 @@ import { PRESELECT_PARAM } from "@/lib/form/url-params";
  * It names moments to look at one's options, never what to insure or which
  * insurer to choose, and ranks nobody (CLAUDE.md rule 7). Facts with a
  * number come from the KFST report (config/guides.ts). The images are
- * AI-generated illustrations with no identifiable people and no text.
+ * AI-generated photos (Nano Banana Pro, 2026-12-08) of made-up people;
+ * never present them as customers or put quotes next to them.
  */
 export const metadata: Metadata = {
   title: "7 tegn på, at det er tid til at hente nye tilbud på dine forsikringer",
@@ -69,7 +70,7 @@ const SIGNS: {
     ),
     image: {
       src: "/images/guides/brev-ved-koekkenbordet.webp",
-      alt: "En person ved køkkenbordet læser et brev med kaffe og bærbar computer ved siden af",
+      alt: "En kvinde ved køkkenbordet læser et brev med en kop kaffe og en stak post foran sig",
     },
     cta: { label: "Se, hvad andre selskaber vil tilbyde dig" },
   },
@@ -86,7 +87,7 @@ const SIGNS: {
     ),
     image: {
       src: "/images/guides/gamle-mapper.webp",
-      alt: "Gamle ringbind og mapper på en reol ved siden af en vægkalender",
+      alt: "En mand i sofaen gennemgår en stak gamle ringbind og mapper",
     },
     cta: { label: "Få op til 3 tilbud med én formular" },
   },
@@ -102,7 +103,7 @@ const SIGNS: {
     ),
     image: {
       src: "/images/guides/telefon-og-notesbog.webp",
-      alt: "En hånd tager en mobiltelefon fra et bord med en notesbog og en kop kaffe",
+      alt: "En mand ved køkkenbordet taler i telefon og tager noter",
     },
     cta: { label: "Hent et tilbud at holde op mod din pris" },
   },
@@ -118,7 +119,7 @@ const SIGNS: {
     ),
     image: {
       src: "/images/guides/parcelhus-med-bil.webp",
-      alt: "Et gult parcelhus i mursten med en bil i indkørslen",
+      alt: "Et gult parcelhus med børnecykler på plænen og en mørkeblå SUV i indkørslen",
     },
     cta: {
       label: "Få tilbud på hus, indbo og bil på én gang",
@@ -136,7 +137,7 @@ const SIGNS: {
     ),
     image: {
       src: "/images/guides/flyttekasser.webp",
-      alt: "Flyttekasser og et sammenrullet tæppe i en lys lejlighed, med nøgler i vindueskarmen",
+      alt: "Et par bærer flyttekasser op ad trappen i en gammel opgang",
     },
     cta: { label: "Få tilbud til din nye bolig", types: ["house", "home_contents"] },
   },
@@ -152,7 +153,7 @@ const SIGNS: {
     ),
     image: {
       src: "/images/guides/ny-bil.webp",
-      alt: "En hånd holder en bilnøgle foran en ny bil på en villavej",
+      alt: "En kvinde holder bilnøglen op ved siden af sin nye bil på en villavej",
     },
     cta: { label: "Få tilbud på din bilforsikring", types: ["car"] },
   },
@@ -167,7 +168,7 @@ const SIGNS: {
     ),
     image: {
       src: "/images/guides/tomt-vaerelse.webp",
-      alt: "Et ryddet ungdomsværelse med en flyttekasse på gulvet",
+      alt: "Et par står i døren til et tømt værelse med en flyttekasse",
     },
     cta: { label: "Se dine muligheder" },
   },
