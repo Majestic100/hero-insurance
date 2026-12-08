@@ -1,5 +1,6 @@
 import { CalendarClockIcon, LayersIcon, TrendingUpIcon } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { CtaBand } from "@/components/marketing/cta-band";
@@ -70,11 +71,23 @@ export default function PriceIncreasePage() {
 
       <section aria-labelledby="derfor-stiger-prisen">
         <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
-          <SectionHeading
-            id="derfor-stiger-prisen"
-            title="Derfor stiger prisen"
-            intro="Konkurrence- og Forbrugerstyrelsen har undersøgt markedet for private skadesforsikringer. Det fandt de blandt andet."
-          />
+          {/* AI-generated illustration (2026-12-08): no identifiable
+              person, no text, so it can't read as a real customer. */}
+          <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+            <SectionHeading
+              id="derfor-stiger-prisen"
+              title="Derfor stiger prisen"
+              intro="Konkurrence- og Forbrugerstyrelsen har undersøgt markedet for private skadesforsikringer. Det fandt de blandt andet."
+            />
+            <Image
+              src="/images/guides/brev-ved-koekkenbordet.webp"
+              alt="En person ved køkkenbordet læser et brev med kaffe og bærbar computer ved siden af"
+              width={1024}
+              height={576}
+              sizes="(min-width: 1024px) 480px, (min-width: 768px) 45vw, 100vw"
+              className="aspect-[16/9] w-full rounded-2xl object-cover"
+            />
+          </div>
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {REASONS.map(({ icon: Icon, title, text }) => (
               <li key={title} className="rounded-2xl border bg-card p-5 sm:p-6">
