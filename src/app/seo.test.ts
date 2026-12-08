@@ -1,6 +1,10 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { GUIDE_PAGES } from "@/config/guides";
+import { LIFE_EVENT_PAGES } from "@/config/life-events";
 import { LANDING_PAGE_LIST } from "@/config/landing-pages";
 
 /** robots.ts and sitemap.ts read VERCEL_ENV at import, so import fresh. */
@@ -58,6 +62,18 @@ describe("sitemap.xml", () => {
     const { sitemap } = await load("production");
     for (const entry of sitemap) {
       expect(entry.url).not.toMatch(/\/tilbud\/tak|\/api\//);
+    }
+  });
+});
+
+describe("guide pages", () => {
+  it("lists every life-event page, and each listed page exists", () => {
+    const listed = GUIDE_PAGES.map((page) => page.path as string);
+    for (const page of LIFE_EVENT_PAGES) {
+      expect(listed).toContain(page.path);
+    }
+    for (const page of GUIDE_PAGES) {
+      expect(existsSync(path.join(__dirname, page.path, "page.tsx"))).toBe(true);
     }
   });
 });

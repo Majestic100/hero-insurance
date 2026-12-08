@@ -5,9 +5,9 @@ import Link from "next/link";
 
 import { KfstSourceNote } from "@/components/marketing/source-note";
 import { Button } from "@/components/ui/button";
-import { INSURANCE_TYPE_INFO, type InsuranceType } from "@/config/forms/insurance-types";
+import type { InsuranceType } from "@/config/forms/insurance-types";
 import { SITE } from "@/config/site";
-import { PRESELECT_PARAM } from "@/lib/form/url-params";
+import { quoteFormHref } from "@/lib/form/url-params";
 
 /**
  * Listicle for problem-aware visitors (ICP doc, 2026-12-08), in the
@@ -33,11 +33,6 @@ export const metadata: Metadata = {
 /** Shown in the byline. Change it when the content changes. */
 const UPDATED = "8. december 2026";
 
-function formHref(types: InsuranceType[] = []) {
-  if (types.length === 0) return "/tilbud";
-  const slugs = types.map((type) => INSURANCE_TYPE_INFO[type].slug).join(",");
-  return `/tilbud?${new URLSearchParams({ [PRESELECT_PARAM]: slugs })}`;
-}
 
 const SUMMARY = [
   <>
@@ -243,7 +238,7 @@ export default function SignsGuidePage() {
               <p className="mt-3 leading-relaxed">{text}</p>
               <p className="mt-3">
                 <Link
-                  href={formHref(cta.types)}
+                  href={quoteFormHref(cta.types)}
                   className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline underline-offset-4"
                 >
                   <span aria-hidden>👉</span>

@@ -71,6 +71,9 @@ src/
                               landing pages per type (config/landing-pages.ts)
     forsikringen-er-steget/, guide/
                               funnel pages by awareness stage (config/guides.ts)
+    forsikring-ved-boligkoeb/, forsikring-til-ny-bil/, forsikring-ved-sammenflytning/
+                              life-event pages (config/life-events.ts); the hub
+                              is guide/hvornaar-skifte-forsikring
     api/                      server endpoints (route handlers)
       health/route.ts         Supabase health check
       leads/route.ts          POST: validates and saves a lead, then delivers it
@@ -93,6 +96,7 @@ src/
     site.ts                   brand, company details, savings claim
     landing-pages.ts          content of the landing pages per type
     guides.ts                 funnel and guide pages, and their KFST source
+    life-events.ts            content of the life-event pages, with sources
     retention.ts              how long leads are kept (privacy policy, cron)
   lib/
     db/                       Supabase server client, queries, generated DB types

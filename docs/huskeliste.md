@@ -313,6 +313,24 @@ rigtige leads.
   Banana Pro) af opdigtede personer. Sæt aldrig citater, navne eller
   "kunde" ved dem, så de ikke kan læses som rigtige kunder. Skift dem
   gerne ud med egne fotos senere.
+- [ ] **Sider om livsbegivenheder (2026-12-08):** `/forsikring-ved-boligkoeb`,
+  `/forsikring-til-ny-bil` (med et afsnit om elbiler),
+  `/forsikring-ved-sammenflytning` og oversigten
+  `/guide/hvornaar-skifte-forsikring` med alle de typiske anledninger.
+  Fakta har kilde på siden (Bolius, borger.dk, FDM, Danmarks Statistik,
+  KFST). **Vis advokaten siderne** sammen med de to ovenfor, især
+  overskriften "Hvornår skal du skifte forsikring?" (siden svarer bevidst
+  ikke for læseren) og afsnittet om ejerskifteforsikring. Billederne er
+  AI-fotos af opdigtede personer (samme regel som ovenfor). Bevidst
+  udeladt indtil partnerne har sagt ja: skader, opsagte kunder og unge
+  bilister.
+- [ ] **Spørgsmålet "Hvad fik dig til at søge tilbud i dag?" (2026-12-08):**
+  valgfrit, sidst på kontakttrinnet, gemmes i `leads.search_reason`.
+  Migrationen `20261208120000_search_reason.sql` er kørt på dev og testet.
+  **Kræver dit OK til produktion**; indtil da gemmes svaret ikke i
+  produktionen (formularen virker som før). Bagefter sender vi svaret
+  med til partnerne og GoHighLevel. Efter 4 til 6 uger med trafik kan vi
+  se, hvilke anledninger der giver leads.
 - [ ] **Nye sektioner på forsiden (2026-11-30, 2026-12-08):** "Er der
   sket noget nyt?" (genveje fra fx "Du har købt bil" og "Du flytter" ind
   i formularen med forsikringen valgt; erstattede sektionen med de tre
@@ -444,6 +462,9 @@ lancering]** er løst.
    så https://blivgodtforsikret.dk/robots.txt (skal sige `Allow: /`). Tilføj domænet i Google Search Console og indsend
    https://blivgodtforsikret.dk/sitemap.xml. Test-adressen holdes uden for
    Google automatisk.
+   Sæt også `hero-insurance-rho.vercel.app` til at viderestille til
+   blivgodtforsikret.dk i Vercel (Settings > Domains > Edit > Redirect),
+   så Google ikke ser de samme sider på to adresser.
 6. [ ] **Meta:** verificer domænet i Business Manager (Brand Safety >
    Domains), og tjek i Events Manager, at Pixel og Conversions API sender
    fra det nye domæne.

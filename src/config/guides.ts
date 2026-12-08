@@ -5,8 +5,13 @@
  * advice on what to choose, no rankings or comparisons of insurers.
  */
 export const GUIDE_PAGES = [
+  { path: "/guide/hvornaar-skifte-forsikring", label: "Hvornår skal du skifte forsikring?" },
   { path: "/forsikringen-er-steget", label: "Er din forsikring steget?" },
   { path: "/guide/tid-til-nye-tilbud", label: "Tid til nye tilbud?" },
+  // Life events (config/life-events.ts). Paths kept in sync by seo.test.ts.
+  { path: "/forsikring-ved-boligkoeb", label: "Har du købt bolig?" },
+  { path: "/forsikring-til-ny-bil", label: "Har du købt bil?" },
+  { path: "/forsikring-ved-sammenflytning", label: "Flytter I sammen?" },
 ] as const;
 
 /**

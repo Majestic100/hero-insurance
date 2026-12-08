@@ -6,6 +6,7 @@ import { formConfig } from "@/config/forms";
 import { QuoteForm } from "./quote-form";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/tilbud" },
   title: "Få tilbud",
   description: "Vælg dine forsikringer og få tilbud.",
 };
