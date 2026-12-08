@@ -105,6 +105,9 @@ X-Lead-Signature: t=1793633295,v1=5f0c...e9
 - `contact.membership`: union or association for member discounts (codes
   in `src/config/forms/steps/membership.ts`), or `null`. A trade union is
   only sent when the user gave the separate membership consent.
+- `contact.search_reason`: why the user looked for offers, if they
+  answered (codes in `src/config/forms/steps/search-reason.ts`, e.g.
+  `bought_home`, `moving_in_together`), or `null`. Added 2026-12-08.
 - Vehicles looked up by license plate: `answers.registry.<field>.summary`
   has fixed fields (`make`, `model`, `variant`, `model_year`,
   `model_year_source` = `register` | `vin` | `first_registration`,

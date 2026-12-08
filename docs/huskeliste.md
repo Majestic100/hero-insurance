@@ -326,10 +326,10 @@ rigtige leads.
   bilister.
 - [ ] **Spørgsmålet "Hvad fik dig til at søge tilbud i dag?" (2026-12-08):**
   valgfrit, sidst på kontakttrinnet, gemmes i `leads.search_reason`.
-  Migrationen `20261208120000_search_reason.sql` er kørt på dev og testet.
-  **Kræver dit OK til produktion**; indtil da gemmes svaret ikke i
-  produktionen (formularen virker som før). Bagefter sender vi svaret
-  med til partnerne og GoHighLevel. Efter 4 til 6 uger med trafik kan vi
+  Migrationen `20261208120000_search_reason.sql` er kørt på dev og
+  produktion (dit OK 2026-12-08) og testet begge steder. Svaret sendes med
+  til partnerne (`contact.search_reason`) og GoHighLevel (`search_reason`);
+  lav gerne et felt til det i GHL. Efter 4 til 6 uger med trafik kan vi
   se, hvilke anledninger der giver leads.
 - [ ] **Nye sektioner på forsiden (2026-11-30, 2026-12-08):** "Er der
   sket noget nyt?" (genveje fra fx "Du har købt bil" og "Du flytter" ind

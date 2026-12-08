@@ -18,3 +18,9 @@ export const SEARCH_REASON_OPTIONS = [
   { value: "new_in_family", label: "Der er kommet nyt i familien" },
   { value: "other", label: "Andet" },
 ] as const satisfies readonly ChoiceOption[];
+
+/** Danish label for a stored code, for partner e-mails and GoHighLevel. */
+export function searchReasonLabel(code: string | null): string | undefined {
+  if (!code) return undefined;
+  return SEARCH_REASON_OPTIONS.find((option) => option.value === code)?.label ?? code;
+}

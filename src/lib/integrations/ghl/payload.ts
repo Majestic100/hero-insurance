@@ -3,6 +3,7 @@ import {
   isInsuranceType,
 } from "@/config/forms/insurance-types";
 import { MEMBERSHIP_OPTIONS } from "@/config/forms/steps/membership";
+import { searchReasonLabel } from "@/config/forms/steps/search-reason";
 import { buildAnswersSummary, type StoredInsurance } from "./summary";
 
 /**
@@ -29,6 +30,7 @@ export type GhlLeadInput = {
   birth_year: number | null;
   rki_status: string | null;
   membership: string | null;
+  search_reason: string | null;
   insurances: readonly StoredInsurance[];
   marketing_consent: boolean;
 };
@@ -55,6 +57,8 @@ export type GhlContactPayload = {
   rki: string;
   /** Union or association, e.g. "FOA", or "". */
   membership: string;
+  /** Why the person looked for offers, e.g. "Vi flytter sammen", or "". */
+  search_reason: string;
   /** Readable Danish summary of all answers, one block per insurance. */
   answers_summary: string;
   /** All answers as JSON text (codes), per insurance type. */
@@ -84,6 +88,7 @@ export function buildGhlContactPayload(lead: GhlLeadInput): GhlContactPayload {
     membership: lead.membership
       ? (MEMBERSHIP_OPTIONS.find((option) => option.value === lead.membership)?.label ?? lead.membership)
       : "",
+    search_reason: searchReasonLabel(lead.search_reason) ?? "",
     answers_summary: buildAnswersSummary(lead.insurances),
     answers_json: JSON.stringify(
       Object.fromEntries(lead.insurances.map((row) => [row.insurance_type, row.answers])),

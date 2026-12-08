@@ -225,6 +225,9 @@ belongs there.
     (owner's OK, 2026-11-10, through the connector; only `service_role`
     may run it). The cron calls it on every run; on an error it logs
     `retention_failed` and goes on.
+  - `leads.search_reason` (`20261208120000_search_reason.sql`, optional
+    "Hvad fik dig til at søge tilbud i dag?") is applied on dev and
+    production (owner's OK, 2026-12-08, through the connector).
 - **Vercel:** Pro plan (2026-11-18). Project connected to the repo, functions in `fra1`. Builds
   `main` (Production) and `preview` (test.blivgodtforsikret.dk) only.
   `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set separately for
