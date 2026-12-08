@@ -38,7 +38,12 @@ export default function HomePage() {
                 Hver måned, du venter, kan koste dig op til{" "}
                 {Math.round(SAVINGS_UP_TO_KR / 12).toLocaleString("da-DK")} kr.
               </p>
+              {/* Opens with the "why" for problem-aware visitors (ICP doc,
+                  2026-12-08): automatic yearly increases and the loyalty
+                  margin, both documented by KFST (config/guides.ts). */}
               <p className="text-lg text-muted-foreground">
+                Forsikringer stiger automatisk hvert år, og har du været
+                kunde længe, betaler du ofte mere end en ny kunde.
                 Vælg dine forsikringer, og udfyld én formular på få minutter.
                 Op til 3 forsikringsselskaber og formidlere giver dig et tilbud.
               </p>
