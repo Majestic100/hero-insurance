@@ -309,9 +309,10 @@ rigtige leads.
   "betaler du ofte mere end en ny kunde" skal holde efter
   markedsføringsloven. Tjek også om KFST's markedsefterforskning (startet
   2025) har givet nye tal, før annoncerne starter.
-  Billederne på de to sider (2026-12-08) er AI-genererede illustrationer
-  uden genkendelige personer og uden tekst, så de ikke kan forveksles med
-  rigtige kunder. Skift dem gerne ud med egne fotos senere.
+  Billederne på de to sider (2026-12-08) er AI-genererede fotos (Nano
+  Banana Pro) af opdigtede personer. Sæt aldrig citater, navne eller
+  "kunde" ved dem, så de ikke kan læses som rigtige kunder. Skift dem
+  gerne ud med egne fotos senere.
 - [ ] **Nye sektioner på forsiden (2026-11-30, 2026-12-08):** "Er der
   sket noget nyt?" (genveje fra fx "Du har købt bil" og "Du flytter" ind
   i formularen med forsikringen valgt; erstattede sektionen med de tre
