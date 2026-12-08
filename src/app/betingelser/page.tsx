@@ -6,6 +6,7 @@ import { ContentPage } from "@/components/marketing/content-page";
 import { COMPANY, SITE } from "@/config/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/betingelser" },
   title: "Betingelser",
   description: `Betingelser for brug af ${SITE.name}.`,
 };

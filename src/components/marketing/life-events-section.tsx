@@ -12,7 +12,7 @@ import Link from "next/link";
 
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { INSURANCE_TYPE_INFO, type InsuranceType } from "@/config/forms/insurance-types";
-import { PRESELECT_PARAM } from "@/lib/form/url-params";
+import { quoteFormHref } from "@/lib/form/url-params";
 
 /**
  * Shortcuts into the form from the moments people typically get new
@@ -34,11 +34,6 @@ const EVENTS: { icon: LucideIcon; title: string; types: InsuranceType[] }[] = [
   { icon: PawPrintIcon, title: "Du har fået hund eller kat", types: ["pet"] },
 ];
 
-function href(types: InsuranceType[]) {
-  if (types.length === 0) return "/tilbud";
-  const slugs = types.map((type) => INSURANCE_TYPE_INFO[type].slug).join(",");
-  return `/tilbud?${new URLSearchParams({ [PRESELECT_PARAM]: slugs })}`;
-}
 
 function subtitle(types: InsuranceType[]) {
   if (types.length === 0) return "Vælg selv forsikringerne";
@@ -61,7 +56,7 @@ export function LifeEventsSection() {
           {EVENTS.map(({ icon: Icon, title, types }) => (
             <li key={title}>
               <Link
-                href={href(types)}
+                href={quoteFormHref(types)}
                 className="group flex h-full items-center gap-4 rounded-2xl border bg-card p-4 transition-colors hover:border-brand hover:bg-accent/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none sm:p-5"
               >
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-secondary text-brand">
@@ -79,6 +74,14 @@ export function LifeEventsSection() {
             </li>
           ))}
         </ul>
+        <p className="mt-6">
+          <Link
+            href="/guide/hvornaar-skifte-forsikring"
+            className="font-medium text-brand underline underline-offset-4"
+          >
+            Se flere anledninger til at hente nye tilbud
+          </Link>
+        </p>
       </div>
     </section>
   );

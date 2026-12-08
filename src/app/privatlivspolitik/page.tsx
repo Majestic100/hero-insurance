@@ -7,6 +7,7 @@ import { RETENTION } from "@/config/retention";
 import { COMPANY, SITE } from "@/config/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privatlivspolitik" },
   title: "Privatlivspolitik",
   description: `Sådan behandler ${SITE.name} dine personoplysninger.`,
 };
@@ -48,6 +49,11 @@ export default function PrivacyPolicyPage() {
           <strong>Oplysninger om det, der skal forsikres:</strong> de svar, du
           giver om fx din bil, bolig, rejser eller dyr, og hvilket selskab du
           er forsikret i i dag.
+        </li>
+        <li>
+          <strong>Hvad fik dig til at søge tilbud</strong>, hvis du svarer på
+          det (fx at du har købt bolig eller flytter sammen med nogen). Det er
+          frivilligt.
         </li>
         <li>
           <strong>Oplysninger fra offentlige registre:</strong> skriver du en

@@ -19,6 +19,7 @@ describe("buildGhlContactPayload", () => {
       birth_year: 1985,
       rki_status: "no",
       membership: "fdm",
+      search_reason: "moving_in_together",
       insurances: [
         {
           insurance_type: "car",
@@ -50,6 +51,7 @@ describe("buildGhlContactPayload", () => {
       birth_year: "1985",
       rki: "Nej",
       membership: "FDM",
+      search_reason: "Vi flytter sammen",
       marketing_consent: false,
       source: "blivgodtforsikret",
     });

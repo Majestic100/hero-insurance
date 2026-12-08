@@ -1,4 +1,5 @@
 import { ScaleIcon } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BenefitsSection, TipsSection } from "@/components/marketing/benefits-section";
@@ -11,6 +12,11 @@ import { SectionHeading } from "@/components/marketing/section-heading";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
 import { HOME_FAQ } from "@/config/faq";
 import { SAVINGS_CLAIM, SAVINGS_UP_TO_KR } from "@/config/site";
+
+/** Title and description come from the layout. */
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 // Copy reviewed by the owner and legal (docs/huskeliste.md). Only claims we
 // can document: no invented numbers, ratings or testimonials.
