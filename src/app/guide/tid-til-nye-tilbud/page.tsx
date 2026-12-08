@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { ContentPage } from "@/components/marketing/content-page";
@@ -18,7 +19,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/guide/tid-til-nye-tilbud" },
 };
 
-const SIGNS: { title: string; text: React.ReactNode }[] = [
+/** AI-generated illustrations (2026-12-08): no people, no text. */
+const IMAGE_CLASS = "aspect-[16/9] w-full rounded-2xl object-cover";
+const IMAGE_SIZES = "(min-width: 672px) 640px, 100vw";
+
+const SIGNS: {
+  title: string;
+  text: React.ReactNode;
+  image?: { src: string; alt: string };
+}[] = [
   {
     title: "Prisen er steget, uden at du har haft en skade",
     text: (
@@ -65,6 +74,10 @@ const SIGNS: { title: string; text: React.ReactNode }[] = [
   },
   {
     title: "Du er flyttet eller har købt bolig",
+    image: {
+      src: "/images/guides/flyttekasser.webp",
+      alt: "Flyttekasser og et sammenrullet tæppe i en lys lejlighed, med nøgler i vindueskarmen",
+    },
     text: (
       <>
         Prisen på husforsikring og indboforsikring afhænger blandt andet af,
@@ -114,12 +127,31 @@ export default function SignsGuidePage() {
           </p>
         }
       >
-        {SIGNS.map(({ title, text }, index) => (
+        <Image
+          src="/images/guides/parcelhus-med-bil.webp"
+          alt="Et gult parcelhus i mursten med en bil i indkørslen"
+          width={1024}
+          height={576}
+          sizes={IMAGE_SIZES}
+          priority
+          className={IMAGE_CLASS}
+        />
+        {SIGNS.map(({ title, text, image }, index) => (
           <section key={title}>
             <h2>
               {index + 1}. {title}
             </h2>
             <p className="mt-2">{text}</p>
+            {image ? (
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={1024}
+                height={576}
+                sizes={IMAGE_SIZES}
+                className={`mt-6 ${IMAGE_CLASS}`}
+              />
+            ) : null}
           </section>
         ))}
 
