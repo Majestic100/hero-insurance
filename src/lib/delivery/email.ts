@@ -1,5 +1,6 @@
 import { INSURANCE_TYPE_INFO, isInsuranceType } from "@/config/forms/insurance-types";
 import { MEMBERSHIP_OPTIONS } from "@/config/forms/steps/membership";
+import { searchReasonLabel } from "@/config/forms/steps/search-reason";
 import { SITE } from "@/config/site";
 import { buildAnswersSummary } from "@/lib/integrations/ghl/summary";
 import type { DeliveryPayload } from "./payload";
@@ -49,6 +50,7 @@ export function buildLeadEmail(payload: DeliveryPayload): LeadEmail {
     ["Fødselsår", contact.birth_year ? String(contact.birth_year) : undefined],
     ["Registreret i RKI", contact.rki_status ? (RKI_LABELS[contact.rki_status] ?? contact.rki_status) : undefined],
     ["Medlemskab", membership],
+    ["Søger tilbud, fordi", searchReasonLabel(contact.search_reason)],
   ];
   const shownContact = contactLines.filter((line): line is [string, string] => Boolean(line[1]));
   const summary = buildAnswersSummary(

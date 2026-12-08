@@ -27,6 +27,8 @@ export type StoredLead = {
   rki_status: string | null;
   /** Union or association code; a union only with the membership consent. */
   membership: string | null;
+  /** Why the person looked for offers (code), optional. */
+  search_reason: string | null;
   lead_insurances: { insurance_type: string; answers: Json; form_version: string }[];
   consents: {
     consent_type: string;
@@ -55,6 +57,8 @@ export type DeliveryPayload = {
     rki_status: string | null;
     /** Code from src/config/forms/steps/membership.ts, or null. */
     membership: string | null;
+    /** Code from src/config/forms/steps/search-reason.ts, or null. */
+    search_reason: string | null;
   };
   insurances: { type: string; answers: Json; form_version: string }[];
   consent: { text: string; version: string; given_at: string };
@@ -88,6 +92,7 @@ export function buildDeliveryPayload(
       birth_year: lead.birth_year,
       rki_status: lead.rki_status,
       membership: lead.membership,
+      search_reason: lead.search_reason,
     },
     insurances: insuranceTypes.flatMap((type) => {
       const item = lead.lead_insurances.find((row) => row.insurance_type === type);
