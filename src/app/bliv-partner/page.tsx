@@ -20,6 +20,7 @@ import {
 import { SITE } from "@/config/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/bliv-partner" },
   title: "Bliv partner",
   description: `Få forespørgsler fra private, der selv har bedt om tilbud på deres forsikringer hos ${SITE.name}.`,
 };
