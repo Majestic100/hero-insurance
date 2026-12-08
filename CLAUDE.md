@@ -69,6 +69,8 @@ src/
                               config/partners.ts), page for new partners
     bilforsikring/, indboforsikring/, ... (one per insurance type, 12)
                               landing pages per type (config/landing-pages.ts)
+    forsikringen-er-steget/, guide/
+                              funnel pages by awareness stage (config/guides.ts)
     api/                      server endpoints (route handlers)
       health/route.ts         Supabase health check
       leads/route.ts          POST: validates and saves a lead, then delivers it
@@ -90,6 +92,7 @@ src/
     partners.ts               partners and which insurance types each gets
     site.ts                   brand, company details, savings claim
     landing-pages.ts          content of the landing pages per type
+    guides.ts                 funnel and guide pages, and their KFST source
     retention.ts              how long leads are kept (privacy policy, cron)
   lib/
     db/                       Supabase server client, queries, generated DB types

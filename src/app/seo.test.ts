@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { GUIDE_PAGES } from "@/config/guides";
 import { LANDING_PAGE_LIST } from "@/config/landing-pages";
 
 /** robots.ts and sitemap.ts read VERCEL_ENV at import, so import fresh. */
@@ -42,12 +43,12 @@ describe("robots.txt", () => {
 });
 
 describe("sitemap.xml", () => {
-  it("lists the homepage, the form and every landing page, once each", async () => {
+  it("lists the homepage, the form, every landing page and guide, once each", async () => {
     const { sitemap } = await load("production");
     const paths = sitemap.map((entry) => new URL(entry.url).pathname);
     expect(paths).toContain("/");
     expect(paths).toContain("/tilbud");
-    for (const page of LANDING_PAGE_LIST) {
+    for (const page of [...LANDING_PAGE_LIST, ...GUIDE_PAGES]) {
       expect(paths).toContain(page.path);
     }
     expect(new Set(paths).size).toBe(paths.length);

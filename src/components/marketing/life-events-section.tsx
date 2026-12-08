@@ -1,10 +1,10 @@
 import {
-  CalendarClockIcon,
   CarIcon,
   ChevronRightIcon,
   HouseIcon,
   PawPrintIcon,
   PlaneIcon,
+  TrendingUpIcon,
   TruckIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -25,12 +25,13 @@ import { PRESELECT_PARAM } from "@/lib/form/url-params";
  * (CLAUDE.md rule 7), only which insurance the card opens.
  */
 const EVENTS: { icon: LucideIcon; title: string; types: InsuranceType[] }[] = [
+  // First: the moment of the primary ICP (ICP doc, 2026-12-08).
+  { icon: TrendingUpIcon, title: "Prisen på din forsikring er steget", types: [] },
   { icon: CarIcon, title: "Du har købt bil", types: ["car"] },
   { icon: TruckIcon, title: "Du flytter", types: ["home_contents"] },
   { icon: HouseIcon, title: "Du køber hus", types: ["house", "home_contents"] },
   { icon: PlaneIcon, title: "Du skal ud at rejse", types: ["travel"] },
   { icon: PawPrintIcon, title: "Du har fået hund eller kat", types: ["pet"] },
-  { icon: CalendarClockIcon, title: "Din forsikring skal fornyes", types: [] },
 ];
 
 function href(types: InsuranceType[]) {
