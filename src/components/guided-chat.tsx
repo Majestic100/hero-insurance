@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRightIcon, CheckIcon, XIcon } from "lucide-react";
+import { ArrowRightIcon, CheckIcon, MessageCircleMoreIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -27,7 +27,7 @@ const GREETING: Message[] = [
 
 /**
  * A guided chat in the bottom right corner on computers (owner,
- * 2026-12-08): a round button with our logo opens a short conversation
+ * 2026-12-08): a round button with a speech bubble opens a short conversation
  * that asks which insurances the visitor wants offers on and then opens
  * the form with them chosen. It can also answer the first questions of the
  * homepage FAQ.
@@ -232,7 +232,7 @@ export function GuidedChat({ visible }: { visible: boolean }) {
         {open ? (
           <XIcon aria-hidden className="size-7 text-white" />
         ) : (
-          <LogoMark inverse className="size-9" />
+          <MessageCircleMoreIcon aria-hidden className="size-8 text-white" />
         )}
       </button>
     </div>
