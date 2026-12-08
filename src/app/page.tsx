@@ -2,9 +2,9 @@ import { ScaleIcon } from "lucide-react";
 import Link from "next/link";
 
 import { BenefitsSection, TipsSection } from "@/components/marketing/benefits-section";
-import { ChallengesSection } from "@/components/marketing/challenges-section";
 import { FaqList } from "@/components/marketing/faq-list";
 import { InsurancePicker } from "@/components/marketing/insurance-picker";
+import { LifeEventsSection } from "@/components/marketing/life-events-section";
 import { ReviewsSection } from "@/components/marketing/reviews-section";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { SectionHeading } from "@/components/marketing/section-heading";
@@ -54,9 +54,9 @@ export default function HomePage() {
       <UspHighlights />
 
       {/* Sections in story order (owner, 2026-12-01: the page felt flat):
-          the problem, how it works, what you get, tips, why we exist,
-          reviews, questions. White sections alternate with blue cards. */}
-      <ChallengesSection />
+          shortcuts from life events (owner, 2026-12-08), how it works, what
+          you get, tips, why we exist, reviews, questions. White sections alternate with blue cards. */}
+      <LifeEventsSection />
 
       <HowItWorks />
 
