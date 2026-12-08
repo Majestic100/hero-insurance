@@ -119,7 +119,7 @@ const SIGNS: {
     ),
     image: {
       src: "/images/guides/parcelhus-med-bil.webp",
-      alt: "Et gult parcelhus med børnecykler på plænen og en bil i carporten",
+      alt: "Et gult parcelhus med børnecykler på plænen og en mørkeblå SUV i indkørslen",
     },
     cta: {
       label: "Få tilbud på hus, indbo og bil på én gang",
