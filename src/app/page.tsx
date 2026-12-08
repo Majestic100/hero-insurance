@@ -3,39 +3,19 @@ import Link from "next/link";
 
 import { BenefitsSection, TipsSection } from "@/components/marketing/benefits-section";
 import { ChallengesSection } from "@/components/marketing/challenges-section";
-import { FaqList, type FaqItem } from "@/components/marketing/faq-list";
+import { FaqList } from "@/components/marketing/faq-list";
 import { InsurancePicker } from "@/components/marketing/insurance-picker";
 import { ReviewsSection } from "@/components/marketing/reviews-section";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
+import { HOME_FAQ } from "@/config/faq";
 import { SAVINGS_CLAIM, SAVINGS_UP_TO_KR } from "@/config/site";
 
 // Copy reviewed by the owner and legal (docs/huskeliste.md). Only claims we
 // can document: no invented numbers, ratings or testimonials.
 
-const FAQ: FaqItem[] = [
-  {
-    question: "Koster det noget?",
-    answer:
-      "Nej. Det er gratis for dig og helt uforpligtende. Du bestemmer selv, om du vil tage imod et tilbud.",
-  },
-  {
-    question: "Hvem kontakter mig?",
-    answer:
-      "De forsikringsselskaber og forsikringsformidlere, du giver samtykke til, kontakter dig på telefon eller e-mail med et tilbud. Vi sender ikke din forespørgsel til andre.",
-  },
-  {
-    question: "Hvilke oplysninger skal jeg give?",
-    answer:
-      "Kun det, selskaberne skal bruge for at give en pris: fx din adresse, dit fødselsår og oplysninger om bilen eller boligen. Vi spørger aldrig om dit helbred.",
-  },
-  {
-    question: "Hvad sker der med mine oplysninger?",
-    answer:
-      "Vi gemmer dem i EU og sender dem kun til de selskaber, du giver samtykke til. Har du sagt ja til marketingcookies, sender vi også dine kontaktoplysninger i hashet form til Meta, så vi kan måle vores annoncer. Du kan læse mere i vores privatlivspolitik.",
-  },
-];
+
 
 export default function HomePage() {
   return (
@@ -117,7 +97,7 @@ export default function HomePage() {
 
       <ReviewsSection />
 
-      <FaqList items={FAQ} />
+      <FaqList items={HOME_FAQ} />
     </main>
   );
 }

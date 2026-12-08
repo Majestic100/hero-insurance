@@ -315,10 +315,11 @@ rigtige leads.
   at vi sender en kvittering (almindelig servicemail, intet samtykke
   krævet).
 
-- [ ] **Chat på siden** (2026-12-08): I ønsker en chat i højre hjørne,
-  der viser "online". Indtil nogen kan svare, viser vi kun et "Få tilbud"-kort
-  i hjørnet på computer (ingen chat, intet "online", det ville være
-  vildledende). Før en chat kommer på: hvem svarer og hvornår, værktøj
+- [ ] **Chat med et rigtigt menneske** (2026-12-08): På computer er der nu
+  en guidet chat i højre hjørne (rund knap med logoet). Den spørger, hvad
+  man vil have tilbud på, svarer på tre faste spørgsmål og sender videre
+  til formularen. Der svarer ingen person, så den har intet ansigt og intet
+  "online" (det ville være vildledende). Før en rigtig chat kommer på: hvem svarer og hvornår, værktøj
   (fx GoHighLevels webchat, som I allerede har), cookiesamtykke til den og
   en kort guide om aldrig at give råd om, hvilken forsikring man skal vælge
   (ellers kræver det tilladelse fra Finanstilsynet). "Online" må kun vises,
