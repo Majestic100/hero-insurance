@@ -490,6 +490,16 @@ lancering]** er løst.
 6. [ ] **Meta:** verificer domænet i Business Manager (Brand Safety >
    Domains), og tjek i Events Manager, at Pixel og Conversions API sender
    fra det nye domæne.
+   Status 2026-12-09: domænet er verificeret under Hero Media. Pixlen
+   sender PageView fra blivgodtforsikret.dk, først når den besøgende har
+   trykket "Accepter" (tjekket uden at sende data til Meta). Lead kan først
+   tjekkes med testleadet i punkt 8.
+   **Slå "Automatisk avanceret matchning" fra for e-mail** (Events Manager
+   > datasættet 2223771328169512 > Indstillinger). Lige nu læser pixlen
+   kontakt@blivgodtforsikret.dk i bunden af siden og sender den som
+   den besøgendes e-mail med hver hændelse, så Meta kan koble alle
+   besøgende til den samme e-mail. Den rigtige e-mail sendes stadig med
+   Lead fra serveren (Conversions API).
 7. [ ] **Delingsbillede:** indsæt adressen i Facebooks Sharing Debugger
    (developers.facebook.com/tools/debug) og tryk "Scrape Again".
 8. [ ] **Et rigtigt testlead fra mobilen:** udfyld formularen på
