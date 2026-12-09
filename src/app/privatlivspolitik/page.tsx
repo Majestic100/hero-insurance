@@ -5,6 +5,7 @@ import { CompanyDetails } from "@/components/marketing/company-details";
 import { ContentPage } from "@/components/marketing/content-page";
 import { RETENTION } from "@/config/retention";
 import { COMPANY, SITE } from "@/config/site";
+import { STATISTICS_ENABLED } from "@/lib/tracking/consent";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privatlivspolitik" },
@@ -80,6 +81,14 @@ export default function PrivacyPolicyPage() {
           og <code>_fbc</code>), som vi gemmer sammen med din forespørgsel.
           Læs mere i vores <Link href="/cookiepolitik">cookiepolitik</Link>.
         </li>
+        {STATISTICS_ENABLED ? (
+          <li>
+            Siger du ja til statistik: hvordan du bruger siden (klik, scroll,
+            hvilke sider du ser, din browser og enhed) via Microsoft Clarity.
+            Det, du skriver eller vælger i formularen, og din kvittering bliver
+            skjult og sendes ikke til Microsoft.
+          </li>
+        ) : null}
         <li>
           Dine svar og kontaktoplysninger gemmes midlertidigt i din egen
           browser, mens du udfylder formularen, så du ikke skal udfylde dem
@@ -112,6 +121,13 @@ export default function PrivacyPolicyPage() {
           Instagram</strong>, hvis du har sagt ja til marketingcookies (artikel
           6, stk. 1, litra a). Se afsnittet om Meta nedenfor.
         </li>
+        {STATISTICS_ENABLED ? (
+          <li>
+            <strong>For at se, hvordan siden bliver brugt, og gøre den
+            bedre</strong>, hvis du har sagt ja til statistik (artikel 6, stk.
+            1, litra a). Se afsnittet om Microsoft Clarity nedenfor.
+          </li>
+        ) : null}
         <li>
           <strong>For at forbedre kvaliteten af vores tjeneste.</strong>{" "}
           Vores partnere fortæller os, hvordan det gik med din
@@ -166,6 +182,25 @@ export default function PrivacyPolicyPage() {
         </a>
         .
       </p>
+      {STATISTICS_ENABLED ? (
+        <>
+          <h3>Microsoft Clarity</h3>
+          <p>
+            Siger du ja til statistik, bruger vi Microsoft Clarity fra
+            Microsoft Ireland Operations Ltd. Clarity registrerer, hvordan du
+            bruger siden: klik, scroll, hvilke sider du ser, din browser,
+            enhed og omtrentlige placering ud fra IP-adressen. Det, du skriver
+            eller vælger i formularen, og din kvittering bliver skjult i din
+            browser og sendes ikke til Microsoft. Vi bruger det kun til at
+            finde og rette det, der gør siden svær at bruge. Clarity må ikke
+            dele oplysningerne med Microsoft Advertising. Læs mere i{" "}
+            <a href="https://privacy.microsoft.com/privacystatement" rel="noopener noreferrer">
+              Microsofts privatlivspolitik
+            </a>
+            .
+          </p>
+        </>
+      ) : null}
       <h3>Databehandlere</h3>
       <p>
         Vi bruger leverandører, der behandler oplysninger på vores vegne og
@@ -205,7 +240,7 @@ export default function PrivacyPolicyPage() {
 
       <h2>Overførsel til lande uden for EU</h2>
       <p>
-        Vercel, Meta og GoHighLevel er en del af koncerner med hovedsæde i USA, og
+        Vercel, Meta{STATISTICS_ENABLED ? ", GoHighLevel og Microsoft" : " og GoHighLevel"} er en del af koncerner med hovedsæde i USA, og
         oplysninger kan derfor blive overført dertil. Overførslen sker på
         grundlag af EU-Kommissionens afgørelse om EU-US Data Privacy Framework
         eller EU-Kommissionens standardkontraktbestemmelser.
