@@ -229,6 +229,11 @@ belongs there.
   - `leads.search_reason` (`20261208120000_search_reason.sql`, optional
     "Hvad fik dig til at søge tilbud i dag?") is applied on dev and
     production (owner's OK, 2026-12-08, through the connector).
+  - `leads.attribution` (`20261209120000_lead_attribution.sql`: UTM
+    parameters and landing page, from `src/lib/tracking/attribution.ts`)
+    also restores the `lead_deliveries` insert in `create_lead`, which the
+    rki_status migration had dropped (no leads were affected). Applied on
+    dev (tested, rolled back) and production (owner's OK, 2026-12-09).
 - **Vercel:** Pro plan (2026-11-18). Project connected to the repo, functions in `fra1`. Builds
   `main` (Production) and `preview` (test.blivgodtforsikret.dk) only.
   `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set separately for
@@ -268,8 +273,8 @@ belongs there.
   Nemforsikringstilbud) on `blivgodtforsikret.dk` (bought), connected to
   Production as the main domain on 2026-12-09 (www redirects to it; robots
   allow, sitemap and canonicals on the domain, verified live). The
-  `hero-insurance-rho.vercel.app` address still serves the site without a
-  redirect. The test address is
+  `hero-insurance-rho.vercel.app` address, `www` and `http` redirect (308)
+  to it (verified 2026-12-09). The test address is
   `test.blivgodtforsikret.dk` (2026-12-01, a CNAME at Simply.com, Preview
   only, behind Vercel login); it replaced `test.nemforsikringstilbud.dk`.
   The domain has a wildcard `*` record at Simply, so an unconfigured

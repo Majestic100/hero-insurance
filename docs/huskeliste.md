@@ -328,10 +328,10 @@ rigtige leads.
   sammenflytning har sin egen side. Annoncetekster og UTM-links ligger i
   dokumentet "Meta-annoncer til listicles". **Vis advokaten artiklerne og
   annoncerne**, før de kører. Start dem først, når CVR og adresse står på
-  siden. **Bemærk:** UTM-parametrene gemmes ikke på leadet i dag. Meta ser
-  dem, men vi kan ikke selv se, hvilken artikel et lead kom fra, ud over
-  svaret på "Hvad fik dig til at søge tilbud i dag?". Det kræver en lille
-  migration (også på produktion), hvis du vil have det.
+  siden. UTM-parametrene og landingssiden gemmes nu på leadet
+  (`leads.attribution`, 2026-12-09), kun i hukommelsen i browseren, ingen
+  cookie. **Spørg advokaten**, om privatlivspolitikken skal nævne, at vi
+  gemmer, hvilken annonce eller side forespørgslen kom fra.
 - [ ] **Sider om livsbegivenheder (2026-12-08):** `/forsikring-ved-boligkoeb`,
   `/forsikring-til-ny-bil` (med et afsnit om elbiler),
   `/forsikring-ved-sammenflytning` og oversigten
@@ -402,7 +402,7 @@ rigtige leads.
   test.blivgodtforsikret.dk har kørt uden problemer: i Vercel (Settings >
   Domains) fjern `test.nemforsikringstilbud.dk`, og hos Simply fjern
   `test`-posten i DNS for nemforsikringstilbud.dk.
-- [ ] **Kobl blivgodtforsikret.dk på Production ved lanceringen** (ikke
+- [x] **Kobl blivgodtforsikret.dk på Production ved lanceringen** (koblet på 2026-12-09; ikke
   før samtykketekst, privatlivspolitik og første partner er på plads).
   Vercel > projektet >
   Settings > Domains > Add, tilføj både `blivgodtforsikret.dk` og
@@ -484,6 +484,9 @@ lancering]** er løst.
    Sæt også `hero-insurance-rho.vercel.app` til at viderestille til
    blivgodtforsikret.dk i Vercel (Settings > Domains > Edit > Redirect),
    så Google ikke ser de samme sider på to adresser.
+   Tjekket udefra 2026-12-09: robots.txt siger `Allow: /`, sitemap og
+   canonical bruger blivgodtforsikret.dk, og vercel.app-adressen, www og
+   http viderestiller (308). Mangler kun Google Search Console.
 6. [ ] **Meta:** verificer domænet i Business Manager (Brand Safety >
    Domains), og tjek i Events Manager, at Pixel og Conversions API sender
    fra det nye domæne.
