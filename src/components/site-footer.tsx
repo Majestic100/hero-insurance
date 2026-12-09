@@ -9,6 +9,7 @@ import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
 import { COMPANY, SITE } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { ConsentSettingsButton } from "./consent-banner";
+import { SocialIcon } from "./social-icons";
 
 /** Links on the dark footer card: large, white, a 44 px tap target. */
 const linkClass =
@@ -74,14 +75,49 @@ function FooterCard({ children, className }: { children: React.ReactNode; classN
 /**
  * The same full footer on every page, also in the form (owner, 2026-12-01):
  * links to every page and the profiles. Answers in the form survive
- * leaving it (draft).
+ * leaving it (draft). Insurance types and guides are separate groups
+ * (owner, 2026-12-09), and the profiles are logos next to the brand.
  */
 export function SiteFooter() {
   return (
     <FooterCard>
       <div className="mx-auto w-full max-w-5xl px-6 pt-12 pb-8 sm:px-10 sm:pt-16">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-5">
-          <FooterGroup title="Forsikringer" className="col-span-2" listClassName="grid grid-cols-2 gap-x-6">
+        <div className="flex flex-wrap items-center justify-between gap-6 border-b border-white/15 pb-10">
+          <Link
+            href="/"
+            className="flex min-h-11 items-center gap-3 font-heading text-xl font-semibold text-white transition-opacity hover:opacity-80"
+          >
+            <LogoMark inverse className="size-9" />
+            {SITE.name}
+          </Link>
+          <nav aria-label="Følg os">
+            <ul className="flex gap-3">
+              {SITE.profiles.map((profile) => (
+                <li key={profile.href}>
+                  <a
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${profile.label} (åbner i et nyt vindue)`}
+                    title={profile.label}
+                    className="flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:ring-[3px] focus-visible:ring-white/50 focus-visible:outline-none"
+                  >
+                    {/* All white: Trustpilot's green on the blue is 2.7:1, under
+                        the 3:1 WCAG asks of icons. */}
+                    <SocialIcon network={profile.label} className="size-5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:grid-cols-12">
+          <FooterGroup
+            title="Forsikringer"
+            className="col-span-2 lg:col-span-5"
+            listClassName="grid grid-cols-2 gap-x-6"
+          >
             {LANDING_PAGE_LIST.map((page) => (
               <li key={page.path}>
                 <Link href={page.path} className={linkClass}>
@@ -90,10 +126,12 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
-              <Link href="/tilbud" className={linkClass}>
+              <Link href="/tilbud" className={cn(linkClass, "font-semibold")}>
                 Alle forsikringer
               </Link>
             </li>
+          </FooterGroup>
+          <FooterGroup title="Guides" className="col-span-2 lg:col-span-3">
             {GUIDE_PAGES.map((page) => (
               <li key={page.path}>
                 <Link href={page.path} className={linkClass}>
@@ -102,7 +140,7 @@ export function SiteFooter() {
               </li>
             ))}
           </FooterGroup>
-          <FooterGroup title="Om os">
+          <FooterGroup title="Om os" className="lg:col-span-2">
             {ABOUT_LINKS.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClass}>
@@ -111,7 +149,7 @@ export function SiteFooter() {
               </li>
             ))}
           </FooterGroup>
-          <FooterGroup title="Dine data">
+          <FooterGroup title="Dine data" className="lg:col-span-2">
             {LEGAL_LINKS.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClass}>
@@ -123,22 +161,16 @@ export function SiteFooter() {
               <ConsentSettingsButton />
             </li>
           </FooterGroup>
-          <FooterGroup title="Følg os">
-            {SITE.profiles.map((profile) => (
-              <li key={profile.href}>
-                <a href={profile.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  {profile.label}
-                </a>
-              </li>
-            ))}
-          </FooterGroup>
         </div>
 
         <p className="mt-14 border-t border-white/15 pt-5 text-sm text-white/60">
           © {SITE.name} · Drevet af {COMPANY.name}
           {COMPANY.cvr && <> · CVR {COMPANY.cvr}</>}
           {COMPANY.address && <> · {COMPANY.address}</>} ·{" "}
-          <a href={`mailto:${SITE.email}`} className="underline-offset-4 hover:underline">
+          <a
+            href={`mailto:${SITE.email}`}
+            className="underline-offset-4 hover:underline"
+          >
             {SITE.email}
           </a>
         </p>
