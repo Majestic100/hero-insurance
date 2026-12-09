@@ -50,7 +50,7 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
       <article className="mx-auto w-full max-w-4xl px-4 py-10 sm:py-16">
         {/* Byline: the site's own editors, no invented author. */}
         <div className="flex items-center gap-3 text-sm">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-brand">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground">
             <NewspaperIcon aria-hidden className="size-5" />
           </span>
           <div>
@@ -67,13 +67,13 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
 
         <aside
           aria-label="Kort fortalt"
-          className="mt-6 rounded-2xl border-l-4 border-brand bg-secondary p-5 sm:p-6 md:text-lg"
+          className="mt-6 rounded-2xl border-l-4 border-foreground bg-secondary p-5 sm:p-6 md:text-lg"
         >
           <p className="font-semibold">Kort fortalt</p>
           <ul className="mt-3 space-y-2">
             {content.summary.map((point, i) => (
               <li key={i} className="flex gap-2">
-                <CheckIcon aria-hidden className="mt-1 size-4 shrink-0 text-brand" />
+                <CheckIcon aria-hidden className="mt-1 size-4 shrink-0 text-foreground" />
                 <span>{point}</span>
               </li>
             ))}
@@ -121,7 +121,7 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
             proof: everything on it is always true. */}
         <section
           aria-labelledby="faa-tilbud"
-          className="mt-16 rounded-[28px] border-2 border-brand bg-card p-6 shadow-sm sm:p-8"
+          className="mt-16 rounded-[28px] border-2 border-foreground bg-card p-6 shadow-sm sm:p-8"
         >
           <h2
             id="faa-tilbud"
@@ -132,7 +132,7 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
           <ul className="mt-5 grid gap-4 md:grid-cols-2 md:gap-x-8">
             {VALUE_POINTS.map((point) => (
               <li key={point.title} className="flex gap-3">
-                <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-brand">
+                <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground">
                   <CheckIcon aria-hidden className="size-4" />
                 </span>
                 <span>

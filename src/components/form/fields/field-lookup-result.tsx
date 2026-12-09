@@ -44,7 +44,7 @@ export function FieldLookupResult({ lookup, value }: { lookup: FieldLookup; valu
     <p aria-live="polite" className="min-h-5 text-sm">
       {current?.status === "found" && (
         <span className="flex items-center gap-1.5 font-medium">
-          <CheckIcon aria-hidden className="size-4 shrink-0 text-primary" />
+          <CheckIcon aria-hidden className="size-4 shrink-0 text-success" />
           {current.text}
         </span>
       )}

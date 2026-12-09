@@ -28,7 +28,7 @@ const kr = (amount: number) => `${amount.toLocaleString("da-DK")} kr.`;
 
 function IconBubble({ children }: { children: ReactNode }) {
   return (
-    <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-secondary text-brand lg:size-14">
+    <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-secondary text-foreground lg:size-14">
       {children}
     </span>
   );
@@ -107,7 +107,7 @@ export function UspHighlights() {
             <>
               <span className={VISUAL_SLOT}>{item.visual}</span>
               <span className="min-w-0">
-                <span className="block font-heading text-xl leading-tight font-semibold text-brand lg:text-2xl">
+                <span className={cn("block font-heading text-xl leading-tight font-semibold lg:text-2xl", item.href ? "text-brand" : "text-foreground")}>
                   {item.value}
                 </span>
                 <span className="mt-1 block text-base leading-snug text-muted-foreground">
@@ -123,7 +123,7 @@ export function UspHighlights() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(ITEM, "rounded-xl transition-colors hover:bg-secondary/60 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none")}
+                  className={cn(ITEM, "rounded-xl transition-colors hover:bg-secondary/60 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none")}
                 >
                   {body}
                   <span className="sr-only"> (åbner Trustpilot i en ny fane)</span>

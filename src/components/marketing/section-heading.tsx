@@ -33,7 +33,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mb-2 text-sm font-semibold tracking-wide uppercase",
-            inverse ? "text-white/75" : "text-brand",
+            inverse ? "text-white/75" : "text-muted-foreground",
           )}
         >
           {eyebrow}

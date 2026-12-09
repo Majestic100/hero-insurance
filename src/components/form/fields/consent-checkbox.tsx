@@ -49,7 +49,7 @@ export function ConsentCheckbox({
 
   return (
     <div className="space-y-2">
-      <div className="flex gap-3 rounded-lg border bg-card p-4 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-secondary/40 has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50">
+      <div className="flex gap-3 rounded-lg border border-border-control bg-card p-4 transition-colors hover:border-muted-foreground has-[[data-state=checked]]:border-brand has-[[data-state=checked]]:bg-selected has-focus-visible:ring-2 has-focus-visible:ring-offset-2 has-focus-visible:ring-ring">
         <Checkbox
           ref={inputRef}
           id={ids.input}
@@ -68,7 +68,7 @@ export function ConsentCheckbox({
           {short ? (
             <>
               <p className="flex items-center gap-1.5 text-muted-foreground">
-                <CheckIcon aria-hidden className="size-4 shrink-0 text-brand" />
+                <CheckIcon aria-hidden className="size-4 shrink-0 text-foreground" />
                 Dit samtykke kan altid trækkes tilbage.
               </p>
               <Dialog open={open} onOpenChange={setOpen}>
@@ -83,7 +83,7 @@ export function ConsentCheckbox({
                 <DialogContent className="flex max-h-[85dvh] flex-col gap-0 overflow-hidden p-0">
                   <div className="space-y-4 overflow-y-auto p-6 pb-4">
                     <DialogHeader className="text-left">
-                      <DialogTitle className="pr-8 font-heading text-xl leading-tight text-primary">
+                      <DialogTitle className="pr-8 font-heading text-xl leading-tight text-foreground">
                         {field.label}
                       </DialogTitle>
                       <DialogDescription className="text-[0.95rem] leading-relaxed text-foreground">
@@ -107,7 +107,7 @@ export function ConsentCheckbox({
                       </Button>
                     </DialogClose>
                     <Button
-                      className="h-11 bg-cta text-cta-foreground hover:bg-cta/90"
+                      className="h-11 bg-cta text-cta-foreground hover:bg-cta-hover active:bg-cta-pressed"
                       onClick={() => {
                         onChange(true);
                         setOpen(false);

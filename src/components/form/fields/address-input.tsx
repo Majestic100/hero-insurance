@@ -161,7 +161,7 @@ export function AddressInput({
         {picked && (
           <CheckIcon
             aria-label="Adressen er fundet"
-            className="absolute top-1/2 right-3 size-5 -translate-y-1/2 text-primary"
+            className="absolute top-1/2 right-3 size-5 -translate-y-1/2 text-foreground"
           />
         )}
         <ul

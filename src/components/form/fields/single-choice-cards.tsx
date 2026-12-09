@@ -64,10 +64,10 @@ export function SingleChoiceCards({
               key={option.value}
               htmlFor={optionId}
               className={cn(
-                "flex cursor-pointer items-center rounded-lg border bg-card transition-colors hover:bg-accent has-[[data-state=checked]]:border-primary has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50",
+                "flex cursor-pointer items-center rounded-lg border border-border-control bg-card transition-colors hover:border-muted-foreground has-[[data-state=checked]]:border-brand has-focus-visible:ring-2 has-focus-visible:ring-offset-2 has-focus-visible:ring-ring",
                 isInline
-                  ? "min-h-11 justify-center px-2 font-medium has-[[data-state=checked]]:bg-primary has-[[data-state=checked]]:text-primary-foreground"
-                  : "min-h-14 gap-4 px-4 py-3 has-[[data-state=checked]]:bg-accent",
+                  ? "min-h-11 justify-center px-2 font-medium has-[[data-state=checked]]:bg-brand has-[[data-state=checked]]:text-primary-foreground"
+                  : "min-h-14 gap-4 px-4 py-3 has-[[data-state=checked]]:bg-selected",
               )}
             >
               <RadioGroupItem

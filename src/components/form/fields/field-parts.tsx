@@ -1,3 +1,5 @@
+import { CircleAlertIcon } from "lucide-react";
+
 import { Label } from "@/components/ui/label";
 import type { FieldConfig } from "@/config/forms/types";
 import { cn } from "@/lib/utils";
@@ -94,8 +96,10 @@ export function FieldError({ ids, error }: { ids: FieldIds; error?: string }) {
     return null;
   }
   return (
-    <p id={ids.error} role="alert" className="text-sm text-destructive">
-      {error}
+    // Never colour alone: an icon and the text (colour brief, 2026-12-09).
+    <p id={ids.error} role="alert" className="flex items-start gap-1.5 text-sm font-medium text-destructive">
+      <CircleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+      <span>{error}</span>
     </p>
   );
 }

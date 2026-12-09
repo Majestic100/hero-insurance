@@ -54,7 +54,7 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
                     key={type}
                     className="flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-sm font-medium"
                   >
-                    <Icon aria-hidden className="size-4 text-brand" />
+                    <Icon aria-hidden className="size-4 text-foreground" />
                     {INSURANCE_TYPE_INFO[type].label}
                   </li>
                 );
@@ -94,7 +94,7 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
           <ol className="mt-10 grid gap-4 md:grid-cols-2">
             {page.checklist.map((item, index) => (
               <li key={item.title} className="rounded-2xl border bg-card p-5 sm:p-6">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-secondary font-heading text-lg font-semibold text-brand">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-secondary font-heading text-lg font-semibold text-foreground">
                   {index + 1}
                 </span>
                 <h3 className="mt-4 text-lg font-semibold">{item.title}</h3>
@@ -118,7 +118,7 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
             <ul className="mt-6 space-y-4">
               {page.extra.paragraphs.map((text) => (
                 <li key={text} className="flex gap-3">
-                  <CheckIcon aria-hidden className="mt-1 size-5 shrink-0 text-brand" />
+                  <CheckIcon aria-hidden className="mt-1 size-5 shrink-0 text-foreground" />
                   <span>{text}</span>
                 </li>
               ))}

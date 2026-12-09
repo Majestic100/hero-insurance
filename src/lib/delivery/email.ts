@@ -85,18 +85,18 @@ export function buildLeadEmail(payload: DeliveryPayload): LeadEmail {
   ].join("\n");
 
   const html = `<!doctype html><html lang="da"><body style="font-family:Arial,sans-serif;color:#0f2233;line-height:1.5">
-<h2 style="color:#004a7c;margin:0 0 4px">Ny forespørgsel: ${escapeHtml(types.join(", "))}</h2>
+<h2 style="color:#0f2233;margin:0 0 4px">Ny forespørgsel: ${escapeHtml(types.join(", "))}</h2>
 <p style="margin:0 0 16px;color:#475a6b">Fra ${escapeHtml(SITE.name)}, sendt ${escapeHtml(submitted)}. Ref. ${escapeHtml(reference)}</p>
-<h3 style="color:#004a7c">Kontaktoplysninger</h3>
+<h3 style="color:#0f2233">Kontaktoplysninger</h3>
 <table cellpadding="4" style="border-collapse:collapse">${shownContact
     .map(
       ([label, value]) =>
         `<tr><td style="color:#475a6b;padding-right:16px">${escapeHtml(label)}</td><td><strong>${escapeHtml(value)}</strong></td></tr>`,
     )
     .join("")}</table>
-<h3 style="color:#004a7c">Svar</h3>
+<h3 style="color:#0f2233">Svar</h3>
 <pre style="font-family:inherit;white-space:pre-wrap;margin:0">${escapeHtml(summary)}</pre>
-<h3 style="color:#004a7c">Samtykke</h3>
+<h3 style="color:#0f2233">Samtykke</h3>
 <p style="color:#475a6b;margin:0 0 4px">Version ${escapeHtml(payload.consent.version)}, givet ${escapeHtml(consentGiven)}</p>
 <p style="margin:0">${escapeHtml(payload.consent.text)}</p>
 <p style="color:#475a6b;font-size:12px;margin-top:24px">Lead-id ${escapeHtml(payload.lead_id)} · Leverings-id ${escapeHtml(payload.delivery_id)}<br>Oplysningerne må kun bruges til at give kunden et tilbud på de valgte forsikringer.</p>

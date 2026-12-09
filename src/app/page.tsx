@@ -38,7 +38,7 @@ export default function HomePage() {
               <h1 className="font-heading text-4xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-6xl">
                 {SAVINGS_CLAIM} på dine forsikringer
               </h1>
-              <p className="text-xl font-semibold text-brand sm:text-2xl">
+              <p className="text-xl font-semibold text-foreground sm:text-2xl">
                 Hver måned, du venter, kan koste dig op til{" "}
                 {Math.round(SAVINGS_UP_TO_KR / 12).toLocaleString("da-DK")} kr.
               </p>
@@ -77,7 +77,7 @@ export default function HomePage() {
           advice (CLAUDE.md rule 7). The user chooses. */}
       <section aria-labelledby="mission" className="mx-auto w-full max-w-5xl px-4 pt-16 sm:pt-24">
         <div className="flex flex-col items-center text-center">
-          <span className="mb-6 flex size-14 items-center justify-center rounded-full bg-secondary text-brand">
+          <span className="mb-6 flex size-14 items-center justify-center rounded-full bg-secondary text-foreground">
             <ScaleIcon aria-hidden className="size-7" />
           </span>
           <SectionHeading
