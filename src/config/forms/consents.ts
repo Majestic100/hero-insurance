@@ -18,9 +18,10 @@ export const consentFields: readonly FieldConfig[] = [
     consentType: "partner_contact",
     // 2026-11-30.1: same text, now shown as a short version with the full
     // text in a dialog (layered, like Findforsikring).
-    // 2026-12-09.1: same text; the partner list now names the first
-    // partner (Tryg Forsikring A/S), so the proof points at that list.
-    version: "2026-12-09.1",
+    // 2026-12-09.2: same text; the partner list now names the first
+    // partner, BA Agentur (formidler for Tryg). 2026-12-09.1 named Tryg
+    // Forsikring A/S by mistake for a few minutes.
+    version: "2026-12-09.2",
     // Market practice (Findforsikring, Forsikringsportalen, 2026-11-10):
     // named recipients via the partner list, "op til 3", phone, e-mail and
     // SMS, our own follow-up, and how to withdraw. MAX_PARTNERS_PER_LEAD in

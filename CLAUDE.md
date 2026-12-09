@@ -312,7 +312,7 @@ We build one module at a time. Do not start work belonging to a later module.
 | 5  | Submission                    | done   |
 | 6  | Registers and APIs            | done (postal code, address, BBR; plates via MotorAPI until our own DMR copy) |
 | 7  | Tracking                      | done (Meta Pixel + Conversions API live) |
-| 8  | Delivery                      | foundation done (outbox, webhook, retries, outcomes to Meta, status buttons in the e-mail); first partner Tryg Forsikring A/S (e-mail, all types, 2026-12-09), waits for `PARTNER_TRYG_EMAIL` and SMTP |
+| 8  | Delivery                      | foundation done (outbox, webhook, retries, outcomes to Meta, status buttons in the e-mail); first partner BA Agentur, CVR 44711230, intermediary for Tryg (e-mail, all types, 2026-12-09), waits for `PARTNER_TRYG_EMAIL` and SMTP |
 | 9  | Survey                        | foundation done (leads to GoHighLevel, answers back to `lead_feedback`); GHL workflows and keys to set up |
 | 10 | Testing and launch            | in progress (404 and error pages, robots, sitemap, share image, launch-day checklist in docs/huskeliste.md; axe WCAG 2.1 AA and 375px overflow audit clean on 2026-11-18; responsive pass 320 to 1920px on 2026-11-30) |
 
