@@ -46,8 +46,13 @@ Our side is two small pieces, both off until their env var is set:
 
   Our server calls the GHL API directly: `POST /contacts/upsert` (by
   e-mail and phone, so it is the contact the follow-up created), then
-  `POST /opportunities/upsert`, remembering the opportunity id
-  (`lead_deliveries.ghl_opportunity_id`). Right after a status click, and
+  `POST /opportunities/` for a delivery's first sync and
+  `PUT /opportunities/{id}` after that, remembering the opportunity id
+  (`lead_deliveries.ghl_opportunity_id`). Each delivery gets its own card,
+  also when the same customer asks again; `/opportunities/upsert` would
+  reuse and overwrite the contact's existing card. This needs "Allow
+  duplicate opportunities" switched on in the sub-account's opportunity
+  settings (on since 2026-12-09). Right after a status click, and
   from the cron for the rest (`ghl_status = 'pending'`, 10 attempts, then
   `error`). Env: `GHL_API_TOKEN` (Private Integration token, scopes
   `contacts.write`, `opportunities.readonly`, `opportunities.write`) and

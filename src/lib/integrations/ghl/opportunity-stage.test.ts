@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { findStage, ghlPhone, opportunityTarget } from "./opportunity-stage";
+import { findStage, ghlPhone, opportunityRequest, opportunityTarget } from "./opportunity-stage";
 
 const pipelines = [
   {
@@ -34,5 +34,31 @@ describe("GHL opportunity stage", () => {
   it("formats phone numbers like the follow-up payload", () => {
     expect(ghlPhone("12 34 56 78")).toBe("+4512345678");
     expect(ghlPhone("+46 701234567")).toBe("+46701234567");
+  });
+});
+
+describe("opportunityRequest", () => {
+  const fields = {
+    locationId: "loc",
+    pipelineId: "p1",
+    pipelineStageId: "s0",
+    status: "open" as const,
+    name: "Indbo (ref. 12345678)",
+  };
+
+  it("creates a new card for a delivery's first sync, never an upsert", () => {
+    expect(opportunityRequest(null, "c1", fields)).toEqual({
+      method: "POST",
+      path: "/opportunities/",
+      body: { ...fields, contactId: "c1" },
+    });
+  });
+
+  it("moves the remembered card after that", () => {
+    expect(opportunityRequest("opp 1", "c1", { ...fields, pipelineStageId: "s2" })).toEqual({
+      method: "PUT",
+      path: "/opportunities/opp%201",
+      body: { pipelineId: "p1", pipelineStageId: "s2", status: "open", name: "Indbo (ref. 12345678)" },
+    });
   });
 });
