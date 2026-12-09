@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ContentPage } from "@/components/marketing/content-page";
+import { STATISTICS_ENABLED } from "@/lib/tracking/consent";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/cookiepolitik" },
@@ -36,6 +37,22 @@ const NECESSARY: CookieRow[] = [
     provider: "Vercel",
     purpose: "Beskytter formularen mod automatiske forespørgsler fra robotter.",
     duration: "Under besøget",
+  },
+];
+
+/** Only listed while Microsoft Clarity is on (NEXT_PUBLIC_CLARITY_PROJECT_ID). */
+const STATISTICS: CookieRow[] = [
+  {
+    name: "_clck",
+    provider: "Microsoft Clarity",
+    purpose: "Genkender din browser, så vi kan se, hvordan siden bliver brugt over flere besøg.",
+    duration: "1 år",
+  },
+  {
+    name: "_clsk",
+    provider: "Microsoft Clarity",
+    purpose: "Samler de sider, du ser under ét besøg, til én optagelse.",
+    duration: "1 dag",
   },
 ];
 
@@ -81,7 +98,9 @@ export default function CookiePolicyPage() {
       intro={
         <p>
           Cookies er små filer, som hjemmesider gemmer i din browser. Vi
-          bruger så få som muligt, og marketingcookies kun, hvis du siger ja.
+          bruger så få som muligt, og{" "}
+          {STATISTICS_ENABLED ? "statistik- og marketingcookies" : "marketingcookies"}{" "}
+          kun, hvis du siger ja.
         </p>
       }
     >
@@ -92,10 +111,31 @@ export default function CookiePolicyPage() {
       </p>
       <CookieTable rows={NECESSARY} />
 
+      {STATISTICS_ENABLED ? (
+        <>
+          <h2>Statistik</h2>
+          <p>
+            Bruges kun, hvis du siger ja til statistik. Microsoft Clarity viser
+            os, hvordan siden bliver brugt: hvor der bliver klikket og scrollet,
+            og optagelser af besøg, så vi kan finde det, der driller. Det, du
+            skriver eller vælger i formularen, og din kvittering bliver skjult
+            og sendes ikke til Microsoft. Siger du nej, indlæser vi slet ikke
+            Clarity. Microsofts egen kode kan også sætte cookies på Microsofts
+            domæner; læs mere i{" "}
+            <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-list" rel="noopener noreferrer">
+              Microsofts liste over Clarity-cookies
+            </a>
+            .
+          </p>
+          <CookieTable rows={STATISTICS} />
+        </>
+      ) : null}
+
       <h2>Marketing</h2>
       <p>
-        Bruges kun, hvis du trykker &quot;Accepter&quot;. Trykker du
-        &quot;Afvis&quot;, indlæser vi slet ikke Metas kode. Metas egen kode
+        {STATISTICS_ENABLED
+          ? "Bruges kun, hvis du siger ja til marketing. Siger du nej, indlæser vi slet ikke Metas kode."
+          : <>Bruges kun, hvis du trykker &quot;Accepter&quot;. Trykker du &quot;Afvis&quot;, indlæser vi slet ikke Metas kode.</>} Metas egen kode
         kan også sætte cookies på Metas domæner, fx <code>fr</code>; læs mere
         i{" "}
         <a href="https://www.facebook.com/privacy/policies/cookies/" rel="noopener noreferrer">

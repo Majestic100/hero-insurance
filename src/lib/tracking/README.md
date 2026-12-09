@@ -30,3 +30,20 @@ lead (`src/lib/delivery/outcome-meta.ts`: custom events such as
 
 **Testing with real keys:** set `META_TEST_EVENT_CODE` and watch Events
 Manager > Test events, then remove it.
+
+## Microsoft Clarity (off until `NEXT_PUBLIC_CLARITY_PROJECT_ID` is set)
+
+`clarity.tsx` loads Clarity (heatmaps, session recordings) only after a yes
+to the "statistics" consent category, and tells it `analytics_Storage:
+granted`, `ad_Storage: denied`. Withdrawing consent calls
+`clarity("consent", false)`, which stops it and erases its cookies.
+
+- The category exists only while the project id is set
+  (`STATISTICS_ENABLED` in `consent.ts`). The consent cookie then moves to
+  version 2 (`v2.marketing-X.statistics-X`), so everyone is asked again
+  when Clarity is switched on or off.
+- The form and the receipt carry `data-clarity-mask="true"`. Anything new
+  that shows personal data must too. The Clarity project itself must use
+  Strict masking as a second layer.
+- The cookie and privacy policies show their Clarity sections only while it
+  is on. Switching it on needs legal review first (docs/huskeliste.md).

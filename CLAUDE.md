@@ -74,6 +74,7 @@ src/
     forsikring-ved-boligkoeb/, forsikring-til-ny-bil/, forsikring-ved-sammenflytning/
                               life-event pages (config/life-events.ts); the hub
                               is guide/hvornaar-skifte-forsikring
+    artikel/                  listicles for paid traffic, noindex (config/listicles.tsx)
     api/                      server endpoints (route handlers)
       health/route.ts         Supabase health check
       leads/route.ts          POST: validates and saves a lead, then delivers it
@@ -138,8 +139,7 @@ belongs there.
   `main`. `main` is the production branch: Vercel deploys it automatically.
 - **Merge without asking (owner, 2026-11-10).** When a piece of work is
   done, open the PR and merge it yourself (squash) once the GitHub checks
-  are green and the change is verified locally; then bring `preview` up to
-  date. Do not ask first. Exceptions that still need the owner's OK in the
+  are green and the change is verified locally. Do not ask first. Exceptions that still need the owner's OK in the
   conversation: production database migrations or writes, and anything
   the checklist marks as a launch blocker being switched on (e.g. the
   brand domain). After a squash merge, bring the work branch up to date
@@ -147,23 +147,18 @@ belongs there.
 - **Finish properly.** A module is done when `lint`, `typecheck` and `build`
   pass, the result is verified in the running app, the module status below
   is updated, and the PR is merged.
-- **Show visible changes on the fixed preview address.**
-  `https://test.blivgodtforsikret.dk` is a Vercel Preview domain bound
-  to the `preview` branch. After pushing a change the owner can see (pages,
-  form, copy, design), also push it there (`git push origin HEAD:preview`,
-  owner's permission 2026-11-10) and point the owner to that address. No
-  screenshots (owner, 2026-11-10). If the push is rejected because
-  `preview` has other history (e.g. after a squash merge, or another
-  session's branch), the owner allows replacing its content (2026-11-10).
-  Do it without a force push: add a commit on top of `origin/preview`
-  with the tree of `HEAD`
-  (`git commit-tree HEAD^{tree} -p origin/preview -p HEAD -m "..."`) and
-  push that commit to `preview` normally. `preview` is never merged; `main` stays the
-  production branch.
-- **Vercel only builds `main` and `preview`.** `vercel.json` disables
-  deployments for `claude/**` branches (owner, 2026-11-10), because builds
-  each deployment costs build time. GitHub Actions still runs every check on
-  pull requests.
+- **No test address: visible changes go straight to the main domain
+  (owner, 2026-12-09).** Do not push to the `preview` branch, and do not
+  point the owner to `test.blivgodtforsikret.dk`; it is no longer used.
+  The owner sees a change on `https://blivgodtforsikret.dk` once it is
+  merged and deployed. Because every merge goes live, verify visible
+  changes locally before merging (`next start` and Playwright from 320 to
+  1920px, the overlap check, e2e when the form changes). Features that
+  need someone's sign-off first (legal texts, new tracking) are built
+  switched off behind an env var. No screenshots (owner, 2026-11-10).
+- **Vercel only builds `main`.** `vercel.json` disables deployments for
+  `claude/**` branches (owner, 2026-11-10), because each deployment costs
+  build time. GitHub Actions still runs every check on pull requests.
 - **End with a summary:** what was built, and what the owner must do
   themselves (keys, dashboards, manual steps).
 - **Keep `docs/huskeliste.md` current.** Whenever something needs the
@@ -228,8 +223,14 @@ belongs there.
   - `leads.search_reason` (`20261208120000_search_reason.sql`, optional
     "Hvad fik dig til at søge tilbud i dag?") is applied on dev and
     production (owner's OK, 2026-12-08, through the connector).
+  - `leads.attribution` (`20261209120000_lead_attribution.sql`: UTM
+    parameters and landing page, from `src/lib/tracking/attribution.ts`)
+    also restores the `lead_deliveries` insert in `create_lead`, which the
+    rki_status migration had dropped (no leads were affected). Applied on
+    dev (tested, rolled back) and production (owner's OK, 2026-12-09).
 - **Vercel:** Pro plan (2026-11-18). Project connected to the repo, functions in `fra1`. Builds
-  `main` (Production) and `preview` (test.blivgodtforsikret.dk) only.
+  `main` (Production) only; the `preview` branch and its test address are
+  no longer used (owner, 2026-12-09). Preview env vars still exist.
   `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set separately for
   Production (production project) and Preview (dev project). The Supabase
   Vercel integration is deliberately not installed (it uses different
@@ -267,10 +268,10 @@ belongs there.
   Nemforsikringstilbud) on `blivgodtforsikret.dk` (bought), connected to
   Production as the main domain on 2026-12-09 (www redirects to it; robots
   allow, sitemap and canonicals on the domain, verified live). The
-  `hero-insurance-rho.vercel.app` address still serves the site without a
-  redirect. The test address is
-  `test.blivgodtforsikret.dk` (2026-12-01, a CNAME at Simply.com, Preview
-  only, behind Vercel login); it replaced `test.nemforsikringstilbud.dk`.
+  `hero-insurance-rho.vercel.app` address, `www` and `http` redirect (308)
+  to it (verified 2026-12-09). The former test address
+  `test.blivgodtforsikret.dk` (a CNAME at Simply.com, bound to the
+  `preview` branch) is no longer used (owner, 2026-12-09).
   The domain has a wildcard `*` record at Simply, so an unconfigured
   subdomain shows Simply's 404 page. Contact e-mail
   `kontakt@blivgodtforsikret.dk` (Simply.com, 2026-11-18); profiles on

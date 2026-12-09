@@ -109,6 +109,14 @@ describe("toLeadPayload tracking", () => {
       fbc: null,
     });
   });
+
+  it("keeps the campaign attribution, also without consent", () => {
+    const attribution = { utm_source: "meta", utm_campaign: "listicle_bil" };
+    expect(toLeadPayload(formConfig, parsed, id, { consent: false, attribution })).toMatchObject({
+      attribution,
+    });
+    expect(toLeadPayload(formConfig, parsed, id)).toMatchObject({ attribution: null });
+  });
 });
 
 describe("toLeadPayload search reason", () => {

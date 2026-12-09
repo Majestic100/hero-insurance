@@ -220,6 +220,7 @@ export type Database = {
         Row: {
           address_id: string | null
           answers_purged_at: string | null
+          attribution: Json | null
           birth_year: number | null
           rki_status: string | null
           city: string | null
@@ -243,6 +244,7 @@ export type Database = {
         Insert: {
           address_id?: string | null
           answers_purged_at?: string | null
+          attribution?: Json | null
           birth_year?: number | null
           rki_status?: string | null
           city?: string | null
@@ -266,6 +268,7 @@ export type Database = {
         Update: {
           address_id?: string | null
           answers_purged_at?: string | null
+          attribution?: Json | null
           birth_year?: number | null
           rki_status?: string | null
           city?: string | null

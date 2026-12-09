@@ -249,7 +249,9 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-1 flex-col">
+    // data-clarity-mask: Microsoft Clarity never records what is typed or
+    // chosen here (see src/lib/tracking/clarity.tsx).
+    <form onSubmit={onSubmit} noValidate data-clarity-mask="true" className="flex flex-1 flex-col">
       <StepProgress index={index} total={steps.length} value={progressValue} />
 
       <div className="flex-1 sm:flex-none">

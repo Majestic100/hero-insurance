@@ -17,21 +17,17 @@ export default function AboutPage() {
       title={`Om ${SITE.name}`}
       intro={
         <p>
-          Vi gør det nemt at få tilbud på dine forsikringer. Du udfylder én
-          formular, og forsikringsselskaber og forsikringsformidlere kontakter
-          dig med et bud.
+          Du udfylder én formular, og op til 3 forsikringsselskaber og
+          forsikringsformidlere kontakter dig med et tilbud på dine
+          forsikringer.
         </p>
       }
     >
       <h2>Vores mission</h2>
       <p>
         Vi vil ændre den måde, danskerne får tilbud på forsikringer. Du har
-        ret til at kende dine muligheder, og du fortjener forsikringer, der
-        passer til dit liv, som det ser ud i dag.
-      </p>
-      <p>
-        Alligevel bliver mange hængende i den samme forsikring i årevis,
-        fordi det tager tid at ringe rundt og udfylde de samme oplysninger
+        ret til at kende dine muligheder, men mange bliver hængende i den
+        samme forsikring i årevis, fordi det tager tid at ringe rundt og udfylde de samme oplysninger
         igen og igen. Hos os udfylder du det hele én gang, og vi henter så
         meget som muligt i de offentlige registre for dig: boligens data i
         BBR og bilens data i Motorregistret. Så kommer selskaberne til dig.

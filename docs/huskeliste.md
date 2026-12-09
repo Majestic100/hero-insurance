@@ -98,6 +98,12 @@ rigtige leads.
 
 ## Juridisk (advokat eller GDPR-rådgiver)
 
+- [ ] **Fakta på forsikringssiderne (2026-12-09):** to linjer bygger på
+  regler, vi ikke har en kilde til på siden: at ansvarsforsikring er
+  lovpligtig for "motorbåde, der kan sejle hurtigt" (`/baadforsikring`),
+  og at hundeansvar "kan være med i din indboforsikring"
+  (`/dyreforsikring`). Bed en partner eller advokaten bekræfte ordlyden.
+  Kode: `src/config/landing-pages.ts`.
 - [ ] **Fem Trustpilot-stjerner uden anmeldelser (2026-12-01):** forsiden
   viser fem grønne stjerner ved "Vi er nye", før der er en eneste
   anmeldelse. Det kan læses som en 5-stjernet vurdering (vildledende efter
@@ -107,7 +113,7 @@ rigtige leads.
 - [x] **[Blokerer lancering] Gennemgå de juridiske sider (skrevet
   2026-11-10):** `/privatlivspolitik`, `/samtykke`, `/cookiepolitik`,
   `/betingelser`, `/om-os`, `/kontakt` og `/partnere` (kan ses på
-  test.blivgodtforsikret.dk). Skrevet ud fra, hvad siden faktisk gør i
+  blivgodtforsikret.dk). Skrevet ud fra, hvad siden faktisk gør i
   dag. Særlige spørgsmål til advokaten:
   - Privatlivspolitikken lover sletning af forespørgslen efter **12
     måneder** og af samtykkebevis (navn, e-mail, telefon og samtykker)
@@ -313,6 +319,19 @@ rigtige leads.
   Banana Pro) af opdigtede personer. Sæt aldrig citater, navne eller
   "kunde" ved dem, så de ikke kan læses som rigtige kunder. Skift dem
   gerne ud med egne fotos senere.
+- [ ] **Listicles til annoncer (2026-12-09):** tre artikler kun til
+  betalt trafik, med `noindex`, så de ikke konkurrerer med siderne ovenfor
+  i Google: `/artikel/derfor-stiger-din-forsikring` (for dyre priser),
+  `/artikel/forsikring-naar-du-koeber-bil` (bilskifte) og
+  `/artikel/forsikring-naar-du-koeber-bolig` (boligkøb). Flytning har
+  ingen egen artikel: lejere, der flytter, har typisk kun indbo, og
+  sammenflytning har sin egen side. Annoncetekster og UTM-links ligger i
+  dokumentet "Meta-annoncer til listicles". **Vis advokaten artiklerne og
+  annoncerne**, før de kører. Start dem først, når CVR og adresse står på
+  siden. UTM-parametrene og landingssiden gemmes nu på leadet
+  (`leads.attribution`, 2026-12-09), kun i hukommelsen i browseren, ingen
+  cookie. **Spørg advokaten**, om privatlivspolitikken skal nævne, at vi
+  gemmer, hvilken annonce eller side forespørgslen kom fra.
 - [ ] **Sider om livsbegivenheder (2026-12-08):** `/forsikring-ved-boligkoeb`,
   `/forsikring-til-ny-bil` (med et afsnit om elbiler),
   `/forsikring-ved-sammenflytning` og oversigten
@@ -375,15 +394,13 @@ rigtige leads.
   (2026-11-10, efter test på dev). Sletningen kører hver dag.
 - [x] **Databaseændringen for RKI er kørt** på dev og produktion
   (2026-11-10). RKI-svaret gemmes nu på leadet og sendes med til partnerne.
-- [x] **Fast test-adresse:** `https://test.blivgodtforsikret.dk` virker
-  (2026-12-01, afløser test.nemforsikringstilbud.dk) og viser altid det
-  nyeste, vi arbejder på (branchen `preview`). Kræver login på Vercel. Til folk uden Vercel-konto (partnere,
-  advokat): brug "Share" på en deployment i Vercel.
-- [ ] **Fjern den gamle test-adresse** om et par dage, når
-  test.blivgodtforsikret.dk har kørt uden problemer: i Vercel (Settings >
-  Domains) fjern `test.nemforsikringstilbud.dk`, og hos Simply fjern
-  `test`-posten i DNS for nemforsikringstilbud.dk.
-- [ ] **Kobl blivgodtforsikret.dk på Production ved lanceringen** (ikke
+- [x] **Ingen test-adresse længere** (2026-12-09, dit valg): ændringer
+  vises kun på blivgodtforsikret.dk, når de er merget.
+- [ ] **Ryd op efter test-adresserne (valgfrit, 5 minutter):** i Vercel
+  (Settings > Domains) fjern `test.blivgodtforsikret.dk` og
+  `test.nemforsikringstilbud.dk`. Hos Simply fjern `test`-posten i DNS for
+  begge domæner. Rør ikke de andre poster.
+- [x] **Kobl blivgodtforsikret.dk på Production ved lanceringen** (koblet på 2026-12-09; ikke
   før samtykketekst, privatlivspolitik og første partner er på plads).
   Vercel > projektet >
   Settings > Domains > Add, tilføj både `blivgodtforsikret.dk` og
@@ -440,6 +457,23 @@ rigtige leads.
   sendes som `LeadContacted`, `LeadQuoted` og `LeadSold`. I Events Manager
   laves en tilpasset konvertering på den, vi vælger (anbefaling:
   `LeadQuoted`, fordi den kommer hurtigt og siger noget om kvaliteten).
+- [ ] **Microsoft Clarity (bygget 2026-12-09, slået fra):** heatmaps og
+  optagelser af besøg. Koden er klar: cookiebanneret får en ekstra kategori
+  "Statistik" og en knap "Vælg selv", og Clarity indlæses kun efter et ja.
+  Formularen og kvitteringen er skjult i optagelserne. Sådan slår du det til:
+  1. Opret et projekt på clarity.microsoft.com for blivgodtforsikret.dk.
+  2. Under Settings > Masking: vælg **Strict**. Så skjules al tekst, også
+     hvis vi glemmer at markere et felt.
+  3. Slå Clarity's forbindelse til Microsoft Advertising og Google Analytics
+     **fra** (Settings > Setup). Vi har kun samtykke til statistik.
+  4. **Advokaten godkender** teksterne først: banneret, afsnittet
+     "Statistik" i cookiepolitikken og afsnittet om Microsoft Clarity i
+     privatlivspolitikken. De vises først på siden, når Clarity er slået
+     til, så bed Claude samle dem i et dokument til advokaten.
+  5. Sæt `NEXT_PUBLIC_CLARITY_PROJECT_ID` (projekt-id'et fra Settings >
+     Overview) i Vercel for Production, og redeploy. Alle bliver spurgt om
+     cookies igen, fordi der er en ny kategori.
+  6. Opdater datoen "Opdateret" på cookie- og privatlivspolitikken.
 - [ ] **Andre tracking-værktøjer (modul 7):** skal vi bruge GA4 eller andet
   end Meta?
 
@@ -465,9 +499,22 @@ lancering]** er løst.
    Sæt også `hero-insurance-rho.vercel.app` til at viderestille til
    blivgodtforsikret.dk i Vercel (Settings > Domains > Edit > Redirect),
    så Google ikke ser de samme sider på to adresser.
+   Tjekket udefra 2026-12-09: robots.txt siger `Allow: /`, sitemap og
+   canonical bruger blivgodtforsikret.dk, og vercel.app-adressen, www og
+   http viderestiller (308). Mangler kun Google Search Console.
 6. [ ] **Meta:** verificer domænet i Business Manager (Brand Safety >
    Domains), og tjek i Events Manager, at Pixel og Conversions API sender
    fra det nye domæne.
+   Status 2026-12-09: domænet er verificeret under Hero Media. Pixlen
+   sender PageView fra blivgodtforsikret.dk, først når den besøgende har
+   trykket "Accepter" (tjekket uden at sende data til Meta). Lead kan først
+   tjekkes med testleadet i punkt 8.
+   **Gjort 2026-12-09, tjekket: e-mailen sendes ikke længere.** Slå "Automatisk avanceret matchning" fra for e-mail (Events Manager
+   > datasættet 2223771328169512 > Indstillinger). Lige nu læser pixlen
+   kontakt@blivgodtforsikret.dk i bunden af siden og sender den som
+   den besøgendes e-mail med hver hændelse, så Meta kan koble alle
+   besøgende til den samme e-mail. Den rigtige e-mail sendes stadig med
+   Lead fra serveren (Conversions API).
 7. [ ] **Delingsbillede:** indsæt adressen i Facebooks Sharing Debugger
    (developers.facebook.com/tools/debug) og tryk "Scrape Again".
 8. [ ] **Et rigtigt testlead fra mobilen:** udfyld formularen på
@@ -481,6 +528,10 @@ lancering]** er løst.
 
 Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
 
+- 2026-12-09: Ingen test-adresse. Ændringer vises kun på
+  blivgodtforsikret.dk, når de er merget. Til gengæld tjekkes alt synligt
+  lokalt før merge, og ting, der skal godkendes først (juridiske tekster,
+  ny sporing), bygges slået fra.
 - 2026-12-01: Fem grønne Trustpilot-stjerner på forsiden (dit valg), også
   før der er anmeldelser. Stjernerne er Trustpilots originale. Når I har en
   rigtig TrustScore i `src/config/reviews.ts`, viser stjernerne den i

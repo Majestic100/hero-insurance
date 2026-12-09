@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { GUIDE_PAGES } from "@/config/guides";
 import { LIFE_EVENT_PAGES } from "@/config/life-events";
+import { listicleMetadata, PAID_LISTICLES } from "@/config/listicles";
 import { LANDING_PAGE_LIST } from "@/config/landing-pages";
 
 /** robots.ts and sitemap.ts read VERCEL_ENV at import, so import fresh. */
@@ -74,6 +75,20 @@ describe("guide pages", () => {
     }
     for (const page of GUIDE_PAGES) {
       expect(existsSync(path.join(__dirname, page.path, "page.tsx"))).toBe(true);
+    }
+  });
+});
+
+describe("paid listicles", () => {
+  it("exist, are noindex and stay out of the sitemap and the guide list", async () => {
+    const { sitemap } = await load("production");
+    const paths = sitemap.map((entry) => new URL(entry.url).pathname);
+    const guides = GUIDE_PAGES.map((page) => page.path as string);
+    for (const page of PAID_LISTICLES) {
+      expect(existsSync(path.join(__dirname, page.path, "page.tsx"))).toBe(true);
+      expect(listicleMetadata(page).robots).toEqual({ index: false, follow: true });
+      expect(paths).not.toContain(page.path);
+      expect(guides).not.toContain(page.path);
     }
   });
 });
