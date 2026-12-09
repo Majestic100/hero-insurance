@@ -102,7 +102,7 @@ export const BOUGHT_HOME: LifeEventContent = {
     alt: "Et par låser døren op til et rødt murstenshus med flyttekasser på trappen",
   },
   checklistTitle: "Det skal på plads, når du køber bolig",
-  checklistIntro: "Tre forsikringer hænger sammen med selve boligkøbet. Den fjerde er en god anledning.",
+  checklistIntro: "Tre forsikringer hænger sammen med selve boligkøbet. Den fjerde kan du tage med i samme formular.",
   checklist: [
     {
       title: "Husforsikring",
@@ -186,7 +186,7 @@ export const NEW_CAR: LifeEventContent = {
     id: "elbil",
     title: "Har du fået din første elbil?",
     paragraphs: [
-      "Så er du langt fra den eneste. I 2025 var 68,2 % af alle nye personbiler i Danmark elbiler.",
+      "I 2025 var 68,2 % af alle nye personbiler i Danmark elbiler.",
       "FDM har fulgt prisen på bilforsikring for de samme biler siden 2023. På to år steg forsikringen til elbilerne med 13 % og til benzinbilerne med 19 %.",
       "Ladekablet og ladeboksen på huset er ikke nødvendigvis dækket af bilforsikringen. Det står i betingelserne, og du kan spørge til det, når du får tilbuddene.",
     ],
@@ -255,7 +255,7 @@ export const MOVING_IN_TOGETHER: LifeEventContent = {
     {
       question: "Er vi dækket af den samme indboforsikring, hvis vi ikke er gift?",
       answer:
-        "En indboforsikring dækker typisk alle, der bor fast i husstanden. Det afgørende er betingelserne, så spørg selskabet, hvis du er i tvivl.",
+        "En indboforsikring dækker typisk alle, der bor fast i husstanden. Det står i betingelserne, så spørg selskabet, hvis du er i tvivl.",
     },
     {
       question: "Skal vi udfylde formularen to gange?",
