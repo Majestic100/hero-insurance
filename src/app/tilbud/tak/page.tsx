@@ -30,7 +30,7 @@ export default function ThankYouPage() {
       <ol className="space-y-4">
         {RECEIPT_STEPS.map((step, index) => (
           <li key={step.title} className="flex gap-4">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-white">
               {index + 1}
             </span>
             <div>
@@ -42,7 +42,7 @@ export default function ThankYouPage() {
       </ol>
 
       <div className="flex gap-3 rounded-2xl border bg-cream p-4">
-        <PhoneIncomingIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
+        <PhoneIncomingIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-foreground" />
         <p>
           <strong>Tag telefonen, også fra ukendte numre.</strong> Selskaberne
           ringer ofte, når de giver dig et tilbud. Hold også øje med din
@@ -59,7 +59,7 @@ export default function ThankYouPage() {
               <li key={type}>
                 <Link
                   href={`/tilbud?forsikring=${INSURANCE_TYPE_INFO[type].slug}`}
-                  className="flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors hover:bg-accent"
+                  className="flex min-h-11 items-center gap-2 rounded-full border border-border-control px-4 text-sm font-medium text-brand transition-colors hover:border-brand"
                 >
                   <Icon aria-hidden className="size-4 text-brand" />
                   {INSURANCE_TYPE_INFO[type].shortLabel}

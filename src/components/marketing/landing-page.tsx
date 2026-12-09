@@ -99,7 +99,7 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
                   <li key={item} className="flex gap-3">
                     <CheckIcon
                       aria-hidden
-                      className="mt-0.5 size-5 shrink-0 text-brand"
+                      className="mt-0.5 size-5 shrink-0 text-foreground"
                     />
                     {item}
                   </li>

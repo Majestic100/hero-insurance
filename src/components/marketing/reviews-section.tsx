@@ -66,7 +66,7 @@ function ReviewsInvite({ profileUrl }: { profileUrl: string }) {
           href={profileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-cta px-5 py-2 text-center font-medium text-cta-foreground"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-cta px-5 py-2 text-center font-medium text-cta-foreground transition-colors hover:bg-cta-hover active:bg-cta-pressed"
         >
           Skriv en anmeldelse på Trustpilot
           <ExternalLinkIcon aria-hidden className="size-4" />

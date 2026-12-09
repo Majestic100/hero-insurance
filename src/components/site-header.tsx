@@ -50,8 +50,8 @@ function Wordmark({ solid }: { solid: boolean }) {
     <Link
       href="/"
       className={cn(
-        "flex min-h-11 shrink-0 items-center gap-2.5 rounded-full font-heading text-lg font-semibold tracking-tight transition-colors focus-visible:ring-[3px] focus-visible:outline-none",
-        solid ? "text-white focus-visible:ring-white/50" : "text-primary focus-visible:ring-ring/50",
+        "flex min-h-11 shrink-0 items-center gap-2.5 rounded-full font-heading text-lg font-semibold tracking-tight transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
+        solid ? "text-white focus-visible:ring-white focus-visible:ring-offset-primary" : "text-brand focus-visible:ring-ring",
       )}
     >
       <LogoMark inverse={solid} />
@@ -62,11 +62,12 @@ function Wordmark({ solid }: { solid: boolean }) {
 
 /** Nav items on the solid blue bar: white text, light pill on hover/open. */
 const ON_SOLID =
-  "h-10 rounded-full bg-transparent px-4 text-white hover:bg-white/10 hover:text-white focus:bg-white/10 focus:text-white focus-visible:ring-white/50 data-[state=open]:bg-white/15 data-[state=open]:text-white data-[state=open]:hover:bg-white/15 data-[state=open]:focus:bg-white/15 data-[active=true]:bg-white/15 data-[active=true]:text-white data-[active=true]:hover:bg-white/15 data-[active=true]:focus:bg-white/15";
+  "h-10 rounded-full bg-transparent px-4 text-white hover:bg-white/10 hover:text-white focus:bg-white/10 focus:text-white focus-visible:ring-white focus-visible:ring-offset-primary data-[state=open]:bg-white/15 data-[state=open]:text-white data-[state=open]:hover:bg-white/15 data-[state=open]:focus:bg-white/15 data-[active=true]:bg-white/15 data-[active=true]:text-white data-[active=true]:hover:bg-white/15 data-[active=true]:focus:bg-white/15";
 
-/** The same on the clear bar at the top of the page: dark text. */
+/** The same on the clear bar: dark text, blue on hover, open or current
+ *  (colour brief, 2026-12-09: menu links are --foreground). */
 const ON_CLEAR =
-  "h-10 rounded-full bg-transparent px-4 text-primary hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary data-[state=open]:bg-primary/10 data-[state=open]:text-primary data-[state=open]:hover:bg-primary/10 data-[state=open]:focus:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:hover:bg-primary/10 data-[active=true]:focus:bg-primary/10";
+  "h-10 rounded-full bg-transparent px-4 text-foreground hover:bg-brand/10 hover:text-brand focus:bg-brand/10 focus:text-brand data-[state=open]:bg-brand/10 data-[state=open]:text-brand data-[state=open]:hover:bg-brand/10 data-[state=open]:focus:bg-brand/10 data-[active=true]:bg-brand/10 data-[active=true]:text-brand data-[active=true]:hover:bg-brand/10 data-[active=true]:focus:bg-brand/10";
 
 /** Keys that scroll the page; pressing one counts as the user scrolling. */
 const SCROLL_KEYS = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "]);
@@ -216,7 +217,7 @@ export function SiteHeader() {
           "mx-auto flex h-15 w-full max-w-6xl items-center justify-between gap-3 rounded-[20px] border pr-2 pl-4 backdrop-blur-md transition-[background-color,border-color,color] duration-300 motion-reduce:transition-none max-md:backdrop-blur-none lg:h-18 lg:pr-4 lg:pl-10",
           solid
             ? "border-white/15 bg-primary/95 text-white shadow-lg shadow-primary/15 supports-[backdrop-filter]:bg-primary/90 max-md:bg-primary"
-            : "border-white/70 bg-white/45 text-primary shadow-none max-md:bg-white/85",
+            : "border-white/70 bg-white/45 text-foreground shadow-none max-md:bg-white/85",
         )}
       >
         <Wordmark solid={solid} />
@@ -231,8 +232,8 @@ export function SiteHeader() {
               className={cn(
                 "hidden h-11 rounded-full px-5 font-semibold transition-colors sm:inline-flex",
                 solid
-                  ? "bg-white text-primary hover:bg-white/90 focus-visible:ring-white/50"
-                  : "bg-primary text-white hover:bg-primary/90",
+                  ? "bg-white text-brand hover:bg-cream focus-visible:ring-white focus-visible:ring-offset-primary"
+                  : "bg-brand text-white hover:bg-cta-hover active:bg-cta-pressed",
               )}
             >
               <Link href="/tilbud">
@@ -271,16 +272,16 @@ function DesktopNav({ pathname, solid }: { pathname: string; solid: boolean }) {
               ))}
             </ul>
             <div className="m-2 mt-0 flex items-center justify-between gap-4 rounded-md bg-secondary px-4 py-3">
-              <p className="text-sm text-secondary-foreground">
+              <p className="text-sm text-foreground">
                 Vil du have tilbud på flere forsikringer på én gang?
               </p>
               <NavigationMenuLink asChild>
                 <Link
                   href="/tilbud"
-                  className="flex-row items-center gap-1 font-semibold text-primary underline-offset-4 hover:underline"
+                  className="flex-row items-center gap-1 font-semibold text-brand underline-offset-4 hover:underline"
                 >
                   Vælg flere
-                  <ArrowRightIcon aria-hidden className="size-4 text-primary" />
+                  <ArrowRightIcon aria-hidden className="size-4 text-brand" />
                 </Link>
               </NavigationMenuLink>
             </div>
@@ -334,8 +335,8 @@ function MobileNav({
           className={cn(
             "size-11 rounded-full border-2 transition-colors lg:hidden",
             solid
-              ? "border-white text-white hover:bg-white/10 hover:text-white focus-visible:ring-white/50"
-              : "border-primary text-primary hover:bg-primary/10 hover:text-primary",
+              ? "border-white text-white hover:bg-white/10 hover:text-white focus-visible:ring-white focus-visible:ring-offset-primary"
+              : "border-brand text-brand hover:bg-brand/10 hover:text-brand",
           )}
           aria-label="Åbn menu"
         >
@@ -347,13 +348,13 @@ function MobileNav({
           This one matches the burger. */}
       <SheetContent side="right" showCloseButton={false} className="w-full gap-0 overflow-y-auto sm:max-w-sm">
         <SheetHeader className="flex-row items-center justify-between gap-3 border-b py-3">
-          <SheetTitle className="font-heading text-lg text-primary">{SITE.name}</SheetTitle>
+          <SheetTitle className="font-heading text-lg text-foreground">{SITE.name}</SheetTitle>
           <SheetDescription className="sr-only">Menu</SheetDescription>
           <SheetClose asChild>
             <Button
               variant="ghost"
               size="icon"
-              className="size-11 shrink-0 rounded-full border-2 border-primary text-primary hover:bg-primary/10 hover:text-primary"
+              className="size-11 shrink-0 rounded-full border-2 border-brand text-brand hover:bg-brand/10 hover:text-brand"
               aria-label="Luk menu"
             >
               <XIcon aria-hidden className="size-5" />
@@ -370,7 +371,7 @@ function MobileNav({
                     <Link
                       href={href}
                       aria-current={pathname === href ? "page" : undefined}
-                      className="flex h-full min-h-11 items-center gap-2 rounded-xl border bg-card px-3 py-2 text-sm font-medium hover:bg-accent aria-[current=page]:border-brand"
+                      className="flex h-full min-h-11 items-center gap-2 rounded-xl border border-border-control bg-card px-3 py-2 text-sm font-medium transition-colors hover:border-brand aria-[current=page]:border-brand aria-[current=page]:bg-selected"
                     >
                       <Icon aria-hidden className="size-4 shrink-0 text-brand" />
                       {shortLabel}
@@ -386,7 +387,8 @@ function MobileNav({
                 <SheetClose asChild>
                   <Link
                     href={link.href}
-                    className="flex min-h-12 items-center border-b text-base font-medium"
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    className="flex min-h-12 items-center border-b text-base font-medium transition-colors hover:text-brand aria-[current=page]:text-brand aria-[current=page]:underline aria-[current=page]:underline-offset-4"
                   >
                     {link.label}
                   </Link>

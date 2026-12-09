@@ -30,10 +30,10 @@ export function FaqList({
         </div>
         <div className="space-y-3">
           {items.map(({ question, answer }) => (
-            <details key={question} className="group rounded-2xl border bg-card shadow-sm">
+            <details key={question} className="group rounded-2xl border border-border-control bg-card shadow-sm transition-colors hover:border-muted-foreground">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 font-medium [&::-webkit-details-marker]:hidden">
                 {question}
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-brand">
                   <ChevronDownIcon aria-hidden className="size-4 transition-transform group-open:rotate-180" />
                 </span>
               </summary>

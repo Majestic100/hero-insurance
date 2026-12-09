@@ -87,7 +87,7 @@ export function SiteFooter() {
           <div className="footer-reveal space-y-6" style={{ "--reveal-step": 0 } as React.CSSProperties}>
             <Link
               href="/"
-              className="inline-flex min-h-11 items-center gap-3 font-heading text-xl font-semibold text-primary transition-opacity hover:opacity-80"
+              className="inline-flex min-h-11 items-center gap-3 font-heading text-xl font-semibold text-brand transition-opacity hover:opacity-80"
             >
               <LogoMark className="size-9" />
               {SITE.name}
@@ -105,7 +105,7 @@ export function SiteFooter() {
                       rel="noopener noreferrer"
                       aria-label={`${profile.label} (åbner i et nyt vindue)`}
                       title={profile.label}
-                      className="flex size-11 items-center justify-center rounded-full border bg-card text-primary transition-colors hover:border-brand hover:text-brand focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                      className="flex size-11 items-center justify-center rounded-full border border-border-control bg-card text-brand transition-colors hover:border-brand hover:text-primary focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
                       <SocialIcon network={profile.label} className="size-5" />
                     </a>
@@ -125,7 +125,7 @@ export function SiteFooter() {
                 </li>
               ))}
               <li>
-                <Link href="/tilbud" className={cn(linkClass, "font-semibold text-primary")}>
+                <Link href="/tilbud" className={cn(linkClass, "font-semibold text-brand hover:text-primary")}>
                   Alle forsikringer
                 </Link>
               </li>

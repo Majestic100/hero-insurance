@@ -73,7 +73,7 @@ export function TextInput({
         // Looks like a Danish plate: the EU band on the left. The box shows
         // focus and errors; the input inside has no border of its own. Always
         // white with black text, like a real plate, whatever the page colors.
-        <div className="flex max-w-sm overflow-hidden rounded-md border-2 border-black/80 bg-white text-black shadow-xs focus-within:ring-[3px] focus-within:ring-ring/50 has-[[aria-invalid=true]]:border-destructive">
+        <div className="flex max-w-sm overflow-hidden rounded-md border-2 border-black/80 bg-white text-black shadow-xs focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-ring has-[[aria-invalid=true]]:border-destructive">
           <EuPlateBand />
           <input
             {...inputProps}
@@ -87,7 +87,7 @@ export function TextInput({
           {...inputProps}
           ref={inputRef as Ref<HTMLTextAreaElement>}
           rows={4}
-          className="w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
+          className="w-full min-w-0 rounded-md border border-input hover:border-muted-foreground bg-transparent px-3 py-2 text-base shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive"
         />
       ) : (
         <Input

@@ -88,9 +88,9 @@ export function buildReceiptEmail(receipt: Receipt): { subject: string; text: st
     `<tr><td style="color:#475a6b;padding:4px 16px 4px 0;vertical-align:top">${label}</td><td style="padding:4px 0"><strong>${escapeHtml(value)}</strong></td></tr>`;
   const html = `<!doctype html><html lang="da"><body style="margin:0;background:#fafafa;font-family:Arial,sans-serif;color:#0f2233;line-height:1.5">
 <div style="max-width:560px;margin:0 auto;padding:24px 16px">
-<p style="font-weight:bold;color:#004a7c;font-size:18px;margin:0 0 20px">${SITE.name}</p>
+<p style="font-weight:bold;color:#0f2233;font-size:18px;margin:0 0 20px">${SITE.name}</p>
 <div style="background:#fff;border:1px solid #d3e3ea;border-radius:8px;padding:24px">
-<h1 style="font-size:22px;color:#004a7c;margin:0 0 8px">Tak for din forespørgsel, ${escapeHtml(receipt.firstName)}</h1>
+<h1 style="font-size:22px;color:#0f2233;margin:0 0 8px">Tak for din forespørgsel, ${escapeHtml(receipt.firstName)}</h1>
 <p style="margin:0 0 16px;color:#475a6b">Vi har modtaget den ${escapeHtml(when)}.</p>
 <table cellpadding="0" style="border-collapse:collapse;margin-bottom:16px">
 ${row("Referencenummer", receipt.reference)}
@@ -98,7 +98,7 @@ ${row("Forsikringer", types.join(", "))}
 ${row("Telefon", receipt.phone)}
 ${row("E-mail", receipt.email)}
 </table>
-<h2 style="font-size:16px;color:#004a7c;margin:16px 0 8px">Det sker nu</h2>
+<h2 style="font-size:16px;color:#0f2233;margin:16px 0 8px">Det sker nu</h2>
 <ol style="padding-left:20px;margin:0 0 16px">${RECEIPT_STEPS.map((step) => `<li style="margin-bottom:6px"><strong>${step.title}.</strong> ${step.text}</li>`).join("")}</ol>
 <p style="margin:0 0 16px;background:#e8f1f5;border-radius:6px;padding:12px"><strong>Tag telefonen, også fra ukendte numre,</strong> og hold øje med din indbakke og spam-mappen.</p>
 <p style="margin:0 0 8px">Er dit telefonnummer eller din e-mail forkert, eller vil du trække dit samtykke tilbage, så svar på denne e-mail eller skriv til <a href="mailto:${SITE.email}" style="color:#005691">${SITE.email}</a>, og oplys dit referencenummer.</p>

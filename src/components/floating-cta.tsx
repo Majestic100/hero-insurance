@@ -61,7 +61,7 @@ export function FloatingCta() {
       >
         <Link
           href="/tilbud"
-          className="pointer-events-auto inline-flex h-12 items-center gap-2 rounded-full border-2 border-primary bg-white px-6 font-semibold text-primary shadow-xl shadow-primary/30 transition-colors hover:bg-secondary focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="pointer-events-auto inline-flex h-12 items-center gap-2 rounded-full border-2 border-brand bg-white px-6 font-semibold text-brand shadow-xl shadow-primary/30 transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           Få tilbud
           <ArrowRightIcon aria-hidden className="size-4" />

@@ -38,7 +38,10 @@ export function ReceiptView() {
   return (
     <>
       <div className="space-y-3">
-        <CheckCircle2Icon aria-hidden className="size-12 text-brand" />
+        {/* A status, so the status colour (colour brief, 2026-12-09). */}
+        <span className="flex size-16 items-center justify-center rounded-full bg-success-soft">
+          <CheckCircle2Icon aria-hidden className="size-10 text-success" />
+        </span>
         <h1 data-clarity-mask="true" className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight sm:text-4xl">
           {receipt?.firstName ? `Tak, ${receipt.firstName}` : "Tak for din forespørgsel"}
         </h1>
@@ -70,7 +73,7 @@ export function ReceiptView() {
           </p>
           {receipt.receiptEmail ? (
             <p className="mt-3 flex items-center gap-2 text-sm">
-              <MailCheckIcon aria-hidden className="size-4 shrink-0 text-brand" />
+              <MailCheckIcon aria-hidden className="size-4 shrink-0 text-foreground" />
               Vi har også sendt kvitteringen til din e-mail.
             </p>
           ) : null}

@@ -47,7 +47,7 @@ export function HowItWorks({ className }: { className?: string }) {
                     className="absolute top-14 bottom-[-2.5rem] left-7 w-px bg-white/25 md:top-7 md:right-[-2rem] md:bottom-auto md:left-16 md:h-px md:w-auto"
                   />
                 ) : null}
-                <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-white text-primary shadow-lg shadow-black/10">
+                <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-white text-foreground shadow-lg">
                   <Icon aria-hidden className="size-6" />
                 </span>
                 <div className="space-y-2 pt-3 md:pt-0">

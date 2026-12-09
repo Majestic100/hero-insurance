@@ -378,6 +378,17 @@ identifiers it needs.
   or page that reads no runtime data is prerendered at build time. Call
   `await connection()` (from `next/server`) in handlers that must run per
   request, as `/api/health` does.
+- **Colours (owner's colour brief, 2026-12-09).** Colours come from the
+  colour roles in `:root` (`src/app/globals.css`). Blue (`--brand`/`--cta`,
+  #005691) only for what can be clicked; `--primary` (#004A7C) only as a
+  surface and as button hover (`--cta-hover`). Text that cannot be clicked is
+  `--foreground` or `--muted-foreground`. Clickable fields and cards have a
+  `--border-control` border (at least 3:1). Red, green and yellow
+  (`--destructive`, `--success`, `--warning`, with `-soft` backgrounds) only
+  for status, and never colour alone: errors have an icon and text,
+  selections a check. Focus is a solid 2px `--ring` with a 2px offset.
+  Shadows are tinted (`--shadow-color`), never black. No hex values or new
+  colours in components.
 - **shadcn/ui** components live in `src/components/ui` and are added with
   `npx shadcn@latest add <name>`. They use the `cn` package (shadcn's
   replacement for clsx + tailwind-merge) via `@/lib/utils`. Prefer composing

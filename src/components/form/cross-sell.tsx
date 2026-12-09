@@ -46,8 +46,8 @@ export function CrossSell({ current, selected, addedLater, onChange }: CrossSell
                 aria-pressed={added}
                 onClick={() => onChange(type, !added)}
                 className={cn(
-                  "flex h-full min-h-14 w-full items-center gap-3 rounded-lg border bg-card px-3 py-2 text-left transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
-                  added && "border-primary bg-accent",
+                  "flex h-full min-h-14 w-full items-center gap-3 rounded-lg border border-border-control bg-card px-3 py-2 text-left transition-colors hover:border-muted-foreground focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none",
+                  added && "border-brand bg-selected",
                 )}
               >
                 <Icon aria-hidden className="size-5 shrink-0 text-brand" />
