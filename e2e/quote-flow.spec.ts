@@ -314,3 +314,35 @@ test("the homepage picker takes several types, or none", async ({ page }) => {
   await expect(page).toHaveURL(/\/tilbud\?trin=indbo$/);
   await expect(page.getByRole("heading", { name: "Indboforsikring" })).toBeVisible();
 });
+
+test("the UTM parameters of an ad click go with the lead", async ({ page }) => {
+  const bodies = await mockLeadsApi(page);
+
+  await page.goto(
+    "/artikel/derfor-stiger-din-forsikring?utm_source=meta&utm_medium=paid_social&utm_campaign=listicle_pris&utm_content=pris_a_loyal",
+  );
+  // A client-side link, as all the article's links to the form are.
+  await page
+    .getByRole("article")
+    .getByRole("link", { name: "Få op til 3 tilbud", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/tilbud/);
+  await page.getByRole("checkbox", { name: "Rejse" }).check();
+  await next(page);
+  await fillTravel(page);
+  await fillContact(page);
+  await page.getByRole("checkbox", { name: /blive kontaktet med tilbud/ }).check();
+  await page.getByRole("button", { name: /Send forespørgsel/ }).click();
+  await expect(page).toHaveURL(/\/tilbud\/tak/);
+
+  expect(bodies).toHaveLength(1);
+  expect(bodies[0]).toMatchObject({
+    attribution: {
+      utm_source: "meta",
+      utm_medium: "paid_social",
+      utm_campaign: "listicle_pris",
+      utm_content: "pris_a_loyal",
+      landing_page: "/artikel/derfor-stiger-din-forsikring",
+    },
+  });
+});

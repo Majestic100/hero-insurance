@@ -1,10 +1,13 @@
 import { initBotId } from "botid/client/core";
 
+import { rememberAttribution } from "./lib/tracking/attribution";
 import { rememberClickId } from "./lib/tracking/meta-ids";
 
 // Keep a Meta click id (?fbclid=) in memory; it is only stored as a cookie
 // once the user gives marketing consent (src/lib/tracking/meta-ids.ts).
 rememberClickId();
+// The UTM parameters of the visit, in memory only (attribution.ts).
+rememberAttribution();
 
 /**
  * Vercel BotID: runs an invisible check in the browser and attaches its
