@@ -225,24 +225,13 @@ rigtige leads.
   skal gennemgås, også fordi vi med samtykke sender hashede kontaktdata
   (e-mail, telefon, navn, postnummer og by) til Meta for at måle og optimere
   annoncer. Aldrig forsikringssvarene. Kode: `src/components/consent-banner.tsx`. Godkendt af advokaten (2026-11-18).
-- [ ] **Cookie-dialog midt på skærmen (2026-12-09, efter dit ønske, som
-  totteland.dk):** bygget, men slået fra. "Accepter" er en udfyldt knap,
-  "Kun nødvendige" har kun kant, og "Tilpas cookies" er et link. Datatilsynet
-  kræver, at det er lige så nemt at afvise som at acceptere, og en mere
-  fremtrædende "Accepter" er en gråzone, som advokaten ikke har set. Teksten
-  nævner stadig formål, Meta og Microsoft, og hvad knapperne gør. Når
-  advokaten har sagt ok: sæt `NEXT_PUBLIC_CONSENT_MODAL=1` i Vercel for
-  Production og redeploy. Kode: `src/components/consent-banner.tsx`.
-- [ ] **Kortere bannertekst (2026-12-09, efter dit ønske):** "Med dit
-  samtykke bruger vi cookies til statistik (Microsoft Clarity) og til at
-  måle vores annoncer på Facebook og Instagram (Meta). Læs mere". Den
-  nævner stadig formål, firmaer og samtykke; detaljerne står i
-  cookiepolitikken og under "Vælg selv". Sætningen om nødvendige cookies
-  er flyttet til cookiepolitikken. Vis advokaten den nye ordlyd, når du
-  alligevel har kontakt.
-
-## Dig (forretning og indhold)
-
+- [x] **Cookie-dialog midt på skærmen (2026-12-09, efter dit ønske, som
+  totteland.dk):** slået til 2026-12-09, efter at advokaten har set den.
+  "Accepter" er en udfyldt knap, "Kun nødvendige" har kant, og "Tilpas
+  cookies" er et link. Teksten er i Tottelands stil og nævner Meta og
+  Microsoft som eksempler på tredjeparter. `NEXT_PUBLIC_CONSENT_MODAL=0` i
+  Vercel giver den gamle bjælke nederst tilbage. Kode:
+  `src/components/consent-banner.tsx`.
 - [ ] **Brand:** navnet er Bliv Godt Forsikret (2026-11-18), og
   blivgodtforsikret.dk er købt. Farver og logo er valgt (huset med
   udhæng og flueben, 2026-11-23). Logoet er på testsiden og venter på dit
