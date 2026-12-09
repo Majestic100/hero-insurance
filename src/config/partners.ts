@@ -62,11 +62,12 @@ export const MAX_PARTNERS_PER_LEAD = 3;
 export const PARTNERS: readonly PartnerConfig[] = [
   {
     // First partner (owner, 2026-12-09): gets every lead, whatever the
-    // types, by e-mail (PARTNER_TRYG_EMAIL). Recipient: Tryg Forsikring
-    // A/S, CVR 24260666, Klausdalsbrovej 601, 2750 Ballerup (CVR register).
+    // types, by e-mail (PARTNER_TRYG_EMAIL). Recipient: BA Agentur, CVR
+    // 44711230, Aarhus N (CVR register), a self-employed intermediary who
+    // sells Tryg's insurance; Tryg agrees (owner). The id stays "tryg".
     id: "tryg",
-    name: "Tryg Forsikring A/S",
-    kind: "insurer",
+    name: "BA Agentur (formidler for Tryg)",
+    kind: "intermediary",
     delivery: "email",
     insuranceTypes: INSURANCE_TYPES,
     ghlPipeline: "Leads Tryg",

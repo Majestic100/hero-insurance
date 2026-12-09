@@ -415,12 +415,12 @@ rigtige leads.
      tegn), `GHL_API_TOKEN` (GHL > Settings > Private Integrations, med
      adgang til Contacts (skriv) og Opportunities (læs og skriv)) og
      `GHL_LOCATION_ID` = `uMqqzJwUq21AUMFdWR6D`.
-  3. ~~Partneren lagt ind~~ (2026-12-09): Tryg Forsikring A/S (CVR
-     24260666) står på partnerlisten som forsikringsselskab, får alle
-     typer på e-mail, pipeline "Leads Tryg". Mangler `PARTNER_TRYG_EMAIL`
-     i Vercel (Production) og SMTP. Test først med din egen adresse, skift
-     så til formidlerens. Bekræft, at Tryg (ikke kun formidleren selv) er
-     med på at stå med navn på partnerlisten.
+  3. ~~Partneren lagt ind~~ (2026-12-09): BA Agentur (CVR 44711230,
+     Aarhus N), selvstændig formidler for Tryg, står på partnerlisten som
+     forsikringsformidler, får alle typer på e-mail, pipeline "Leads Tryg".
+     Tryg er indforstået (dig). Mangler `PARTNER_TRYG_EMAIL` i Vercel
+     (Production) og SMTP. Test først med din egen adresse, skift så til
+     formidlerens.
 - [x] **Databaseændringerne for GHL og medlemskab er kørt i produktion**
   (2026-11-10, efter test på dev).
 - [ ] **Sæt opfølgningen op i GoHighLevel (modul 9, til sidst):** brugerdefinerede
