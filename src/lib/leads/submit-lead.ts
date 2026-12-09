@@ -7,7 +7,7 @@ import { routeLead } from "@/lib/delivery/routing";
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
 import { buildFormSchema } from "@/lib/schemas/build-schema";
 import { addRegistryData } from "./registry-data";
-import { toLeadPayload, type LeadTracking } from "./to-payload";
+import { toLeadPayload, type BrowserContext, type LeadTracking } from "./to-payload";
 
 export type SubmitLeadResult =
   | {
@@ -62,6 +62,9 @@ export async function submitLead(
     console.error("[leads] create_lead failed:", error.code, error.message);
     return { ok: false, reason: "error" };
   }
+  if (tracking.consent && tracking.browser) {
+    await saveBrowserContext(leadId, tracking.browser);
+  }
   return {
     ok: true,
     leadId,
@@ -75,4 +78,25 @@ export async function submitLead(
       insuranceTypes: getSelectedTypes(result.data),
     },
   };
+}
+
+/**
+ * Stores the browser's IP, user agent and page url with the lead (only with
+ * marketing consent), so partner outcomes can be sent to Meta as website
+ * events. A failure is logged and does not affect the lead.
+ */
+async function saveBrowserContext(leadId: string, browser: BrowserContext) {
+  const clip = (value: string | undefined, max: number) =>
+    value ? value.slice(0, max) : null;
+  const { error } = await getSupabaseServerClient()
+    .from("leads")
+    .update({
+      meta_ip_address: clip(browser.ipAddress, 64),
+      meta_user_agent: clip(browser.userAgent, 500),
+      meta_source_url: clip(browser.sourceUrl, 500),
+    })
+    .eq("id", leadId);
+  if (error) {
+    console.error("[leads] saving the Meta browser context failed:", error.code);
+  }
 }

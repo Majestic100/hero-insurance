@@ -71,12 +71,18 @@ export async function POST(request: Request) {
 
   // Tracking: marketing consent and Meta ids come from first-party cookies.
   const cookieHeader = request.headers.get("cookie");
+  const browser = {
+    ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim(),
+    userAgent: request.headers.get("user-agent") ?? undefined,
+    sourceUrl: request.headers.get("referer") ?? new URL("/tilbud", request.url).href,
+  };
   const tracking = {
     consent:
       parseConsent(readCookie(cookieHeader, CONSENT_COOKIE))?.marketing === true,
     fbc: readCookie(cookieHeader, "_fbc") ?? parseFbc(parsed.data.fbc),
     fbp: readCookie(cookieHeader, "_fbp"),
     attribution: cleanAttribution(parsed.data.attribution),
+    browser,
   };
 
   try {
@@ -105,12 +111,10 @@ export async function POST(request: Request) {
           sendMetaLeadEvent({
             eventId: submissionId,
             eventTime: new Date(),
-            sourceUrl: request.headers.get("referer") ?? new URL("/tilbud", request.url).href,
             ...result.lead,
+            ...browser,
             fbc: tracking.fbc,
             fbp: tracking.fbp,
-            ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim(),
-            userAgent: request.headers.get("user-agent") ?? undefined,
           }),
         );
       }
