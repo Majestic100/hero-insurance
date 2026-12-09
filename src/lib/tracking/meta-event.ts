@@ -116,6 +116,40 @@ export function buildMetaLeadEvent(input: MetaLeadInput) {
   };
 }
 
+export type MetaPageEventInput = {
+  eventName: string;
+  eventId: string;
+  eventTime: Date;
+  sourceUrl: string;
+  customData?: Record<string, string | number>;
+  fbc?: string;
+  fbp?: string;
+  ipAddress?: string;
+  userAgent?: string;
+};
+
+/**
+ * A browser event (PageView, QuoteStepViewed) sent again by the server with
+ * the pixel's event id. There is no contact data yet, so the match keys are
+ * the browser's IP, user agent and Meta's cookie ids.
+ */
+export function buildMetaPageEvent(input: MetaPageEventInput) {
+  return {
+    event_name: input.eventName,
+    event_time: Math.floor(input.eventTime.getTime() / 1000),
+    event_id: input.eventId,
+    action_source: "website",
+    event_source_url: input.sourceUrl,
+    user_data: {
+      ...(input.fbc && { fbc: input.fbc }),
+      ...(input.fbp && { fbp: input.fbp }),
+      ...(input.ipAddress && { client_ip_address: input.ipAddress }),
+      ...(input.userAgent && { client_user_agent: input.userAgent }),
+    },
+    ...(input.customData && { custom_data: input.customData }),
+  };
+}
+
 export type MetaOutcomeInput = MetaUserInput & {
   /** Custom event name, e.g. LeadQuoted. */
   eventName: string;

@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
       title="Privatlivspolitik"
       // The Clarity sections (legal review 2026-12-09) show only while
       // Clarity is on, so the date follows them.
-      updated={STATISTICS_ENABLED ? "9. december 2026" : "30. november 2026"}
+      updated="9. december 2026"
       intro={
         <p>
           Her kan du læse, hvilke oplysninger vi indsamler, hvorfor, hvem vi
@@ -189,6 +189,13 @@ export default function PrivacyPolicyPage() {
           Metas privatlivspolitik
         </a>
         .
+      </p>
+      <p>
+        Med samme samtykke får Meta også besked, når du ser en side eller et
+        trin i formularen: sidens adresse, din IP-adresse, din browsertype og
+        Metas cookie-id&apos;er. Beskeden sendes både fra din browser og fra
+        vores server, så den også kommer frem, hvis din browser blokerer
+        Metas kode.
       </p>
       {STATISTICS_ENABLED ? (
         <>
