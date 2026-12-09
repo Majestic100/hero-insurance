@@ -148,3 +148,25 @@
     @apply bg-background text-foreground;
   }
 }
+/*
+ * Footer reveal (site-footer.tsx): each group fades in from a slight blur
+ * as it scrolls into view, one step after the other. Scroll-driven CSS, so
+ * no JavaScript. Browsers without scroll timelines, and anyone who prefers
+ * reduced motion, see the footer as it is.
+ */
+@keyframes footer-reveal {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 -8px;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-reveal {
+      animation: footer-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--reveal-step, 0) * 8%) entry calc(50% + var(--reveal-step, 0) * 8%);
+    }
+  }
+}

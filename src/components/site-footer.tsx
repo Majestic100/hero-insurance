@@ -11,9 +11,12 @@ import { cn } from "@/lib/utils";
 import { ConsentSettingsButton } from "./consent-banner";
 import { SocialIcon } from "./social-icons";
 
-/** Links on the dark footer card: large, white, a 44 px tap target. */
+/**
+ * Links: muted, brand blue on hover. A 44 px tap target on phones, tighter
+ * from sm up (CLAUDE.md rule 5).
+ */
 const linkClass =
-  "flex min-h-11 items-center text-base text-white underline-offset-4 transition-opacity hover:opacity-70 sm:min-h-10";
+  "inline-flex min-h-11 items-center text-[15px] text-muted-foreground transition-colors hover:text-brand sm:min-h-8";
 
 const ABOUT_LINKS = [
   { href: "/om-os", label: "Om os" },
@@ -29,152 +32,146 @@ const LEGAL_LINKS = [
   { href: "/betingelser", label: "Betingelser" },
 ];
 
+/**
+ * A group of links. Fades in from a slight blur as it scrolls into view
+ * (`footer-reveal` in globals.css), each group a little after the one
+ * before (`index`).
+ */
 function FooterGroup({
   title,
+  index,
   children,
   className,
   listClassName,
 }: {
   title: string;
+  index: number;
   children: React.ReactNode;
   className?: string;
   listClassName?: string;
 }) {
   return (
-    <nav aria-label={title} className={className}>
-      <h2 className="text-base font-semibold text-white/60">{title}</h2>
-      <ul className={cn("mt-3", listClassName)}>{children}</ul>
+    <nav
+      aria-label={title}
+      className={cn("footer-reveal", className)}
+      style={{ "--reveal-step": index } as React.CSSProperties}
+    >
+      <h2 className="text-sm font-semibold text-foreground">{title}</h2>
+      <ul className={cn("mt-3 sm:mt-4 sm:space-y-1", listClassName)}>{children}</ul>
     </nav>
-  );
-}
-
-/**
- * The card both footers sit on (after saphe.com, owner 2026-12-01): a dark
- * brand-blue card with rounded corners, inset from the screen edges, with the
- * house mark large and faint in the background.
- */
-function FooterCard({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <footer className="px-2 pt-2 pb-2 sm:px-4 sm:pt-4 sm:pb-4">
-      <div
-        className={cn(
-          "relative isolate overflow-hidden rounded-[28px] bg-primary text-primary-foreground",
-          className,
-        )}
-      >
-        <LogoMark
-          inverse
-          className="pointer-events-none absolute -right-16 -bottom-10 -z-10 size-[26rem] opacity-[0.07] sm:size-[34rem]"
-        />
-        {children}
-      </div>
-    </footer>
   );
 }
 
 /**
  * The same full footer on every page, also in the form (owner, 2026-12-01):
  * links to every page and the profiles. Answers in the form survive
- * leaving it (draft). Insurance types and guides are separate groups
- * (owner, 2026-12-09), and the profiles are logos next to the brand.
+ * leaving it (draft).
+ *
+ * Light, after a reference the owner sent (2026-12-09): rounded top corners
+ * on the page background, a soft brand-blue glow along the top edge, the
+ * brand and profiles on the left and the link groups on the right. Built
+ * with our tokens and fonts, and with a CSS-only reveal instead of the
+ * reference's animation library, so the footer adds no JavaScript.
  */
 export function SiteFooter() {
   return (
-    <FooterCard>
-      <div className="mx-auto w-full max-w-5xl px-6 pt-12 pb-8 sm:px-10 sm:pt-16">
-        <div className="flex flex-wrap items-center justify-between gap-6 border-b border-white/15 pb-10">
-          <Link
-            href="/"
-            className="flex min-h-11 items-center gap-3 font-heading text-xl font-semibold text-white transition-opacity hover:opacity-80"
-          >
-            <LogoMark inverse className="size-9" />
-            {SITE.name}
-          </Link>
-          <nav aria-label="Følg os">
-            <ul className="flex gap-3">
-              {SITE.profiles.map((profile) => (
-                <li key={profile.href}>
-                  <a
-                    href={profile.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${profile.label} (åbner i et nyt vindue)`}
-                    title={profile.label}
-                    className="flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:ring-[3px] focus-visible:ring-white/50 focus-visible:outline-none"
-                  >
-                    {/* All white: Trustpilot's green on the blue is 2.7:1, under
-                        the 3:1 WCAG asks of icons. */}
-                    <SocialIcon network={profile.label} className="size-5" />
-                  </a>
+    <footer className="px-2 pt-8 sm:px-4 sm:pt-12">
+      <div className="relative mx-auto w-full max-w-6xl rounded-t-[2rem] border-x border-t bg-[radial-gradient(40%_140px_at_50%_0%,color-mix(in_oklab,var(--brand)_10%,transparent),transparent)] px-6 pt-12 pb-8 sm:px-10 md:rounded-t-[3rem] lg:pt-16">
+        {/* The glowing line on the top edge. */}
+        <div
+          aria-hidden
+          className="absolute top-0 left-1/2 h-px w-1/3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/60 blur-[2px]"
+        />
+
+        <div className="grid w-full gap-12 xl:grid-cols-3 xl:gap-8">
+          <div className="footer-reveal space-y-6" style={{ "--reveal-step": 0 } as React.CSSProperties}>
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center gap-3 font-heading text-xl font-semibold text-primary transition-opacity hover:opacity-80"
+            >
+              <LogoMark className="size-9" />
+              {SITE.name}
+            </Link>
+            <p className="max-w-xs text-[15px] text-muted-foreground">
+              Én formular for alle dine forsikringer. Op til 3 forsikringsselskaber og formidlere giver dig et tilbud.
+            </p>
+            <nav aria-label="Følg os">
+              <ul className="flex gap-2">
+                {SITE.profiles.map((profile) => (
+                  <li key={profile.href}>
+                    <a
+                      href={profile.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${profile.label} (åbner i et nyt vindue)`}
+                      title={profile.label}
+                      className="flex size-11 items-center justify-center rounded-full border bg-card text-primary transition-colors hover:border-brand hover:text-brand focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                    >
+                      <SocialIcon network={profile.label} className="size-5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 xl:col-span-2">
+            <FooterGroup title="Forsikringer" index={1} className="col-span-2 md:col-span-1" listClassName="grid grid-cols-2 gap-x-6 md:grid-cols-1">
+              {LANDING_PAGE_LIST.map((page) => (
+                <li key={page.path}>
+                  <Link href={page.path} className={linkClass}>
+                    {INSURANCE_TYPE_INFO[page.insuranceType].shortLabel}
+                  </Link>
                 </li>
               ))}
-            </ul>
-          </nav>
+              <li>
+                <Link href="/tilbud" className={cn(linkClass, "font-semibold text-primary")}>
+                  Alle forsikringer
+                </Link>
+              </li>
+            </FooterGroup>
+            <FooterGroup title="Guides" index={2} className="col-span-2 md:col-span-1">
+              {GUIDE_PAGES.map((page) => (
+                <li key={page.path}>
+                  <Link href={page.path} className={cn(linkClass, "py-1 sm:py-0.5")}>
+                    {page.label}
+                  </Link>
+                </li>
+              ))}
+            </FooterGroup>
+            <FooterGroup title="Om os" index={3}>
+              {ABOUT_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </FooterGroup>
+            <FooterGroup title="Dine data" index={4}>
+              {LEGAL_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+              <li className="text-[15px] text-muted-foreground transition-colors hover:text-brand [&_button]:sm:min-h-8">
+                <ConsentSettingsButton />
+              </li>
+            </FooterGroup>
+          </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:grid-cols-12">
-          <FooterGroup
-            title="Forsikringer"
-            className="col-span-2 lg:col-span-5"
-            listClassName="grid grid-cols-2 gap-x-6"
-          >
-            {LANDING_PAGE_LIST.map((page) => (
-              <li key={page.path}>
-                <Link href={page.path} className={linkClass}>
-                  {INSURANCE_TYPE_INFO[page.insuranceType].shortLabel}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/tilbud" className={cn(linkClass, "font-semibold")}>
-                Alle forsikringer
-              </Link>
-            </li>
-          </FooterGroup>
-          <FooterGroup title="Guides" className="col-span-2 lg:col-span-3">
-            {GUIDE_PAGES.map((page) => (
-              <li key={page.path}>
-                <Link href={page.path} className={linkClass}>
-                  {page.label}
-                </Link>
-              </li>
-            ))}
-          </FooterGroup>
-          <FooterGroup title="Om os" className="lg:col-span-2">
-            {ABOUT_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className={linkClass}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </FooterGroup>
-          <FooterGroup title="Dine data" className="lg:col-span-2">
-            {LEGAL_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className={linkClass}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-            <li className="text-base text-white [&_button]:transition-opacity [&_button:hover]:opacity-70">
-              <ConsentSettingsButton />
-            </li>
-          </FooterGroup>
-        </div>
-
-        <p className="mt-14 border-t border-white/15 pt-5 text-sm text-white/60">
+        <p className="mt-14 border-t pt-6 text-sm text-muted-foreground">
           © {SITE.name} · Drevet af {COMPANY.name}
           {COMPANY.cvr && <> · CVR {COMPANY.cvr}</>}
           {COMPANY.address && <> · {COMPANY.address}</>} ·{" "}
-          <a
-            href={`mailto:${SITE.email}`}
-            className="underline-offset-4 hover:underline"
-          >
+          <a href={`mailto:${SITE.email}`} className="underline-offset-4 hover:text-brand hover:underline">
             {SITE.email}
           </a>
         </p>
       </div>
-    </FooterCard>
+    </footer>
   );
 }

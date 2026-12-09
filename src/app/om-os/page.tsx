@@ -17,9 +17,9 @@ export default function AboutPage() {
       title={`Om ${SITE.name}`}
       intro={
         <p>
-          Du udfylder én formular, og op til 3 forsikringsselskaber og
-          forsikringsformidlere kontakter dig med et tilbud på dine
-          forsikringer.
+          Vi gør det nemt at få tilbud på dine forsikringer. Du udfylder én
+          formular, og forsikringsselskaber og forsikringsformidlere kontakter
+          dig med et bud.
         </p>
       }
     >
