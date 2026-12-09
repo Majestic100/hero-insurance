@@ -80,8 +80,8 @@ export type MetaUserInput = {
   city: string;
   fbc?: string | null;
   fbp?: string | null;
-  ipAddress?: string;
-  userAgent?: string;
+  ipAddress?: string | null;
+  userAgent?: string | null;
 };
 
 /** The hashed match keys, the same for every event about one lead. */
@@ -136,6 +136,9 @@ export function buildMetaLeadEvent(input: MetaLeadInput) {
 export type MetaOutcomeInput = MetaUserInput & {
   /** Custom event name, e.g. LeadQuoted. */
   eventName: string;
+  /** The page the lead was sent from; with userAgent it makes this a
+   *  website event, which Meta can use for conversions and optimization. */
+  sourceUrl?: string | null;
   /** The partner's status, e.g. quoted. */
   status: string;
   occurredAt: Date;
@@ -144,15 +147,20 @@ export type MetaOutcomeInput = MetaUserInput & {
 /**
  * A later stage of the same lead, reported by a partner (module 8). The
  * event id is the lead and the status, so the same stage reported twice
- * (or by two partners) is deduplicated by Meta. Sent from our system, not
- * from a browser, so there is no IP, user agent or page url.
+ * (or by two partners) is deduplicated by Meta. Sent by our server with the
+ * IP, user agent and page url saved from the browser that sent the lead
+ * (with consent), so it is a website event; without them, system_generated.
  */
 export function buildMetaOutcomeEvent(input: MetaOutcomeInput) {
+  // A website event needs the browser's user agent and page url (Meta's
+  // rule for server events); without them it can only be system_generated.
+  const website = Boolean(input.userAgent && input.sourceUrl);
   return {
     event_name: input.eventName,
     event_time: Math.floor(input.occurredAt.getTime() / 1000),
     event_id: `${input.submissionId}:${input.status}`,
-    action_source: "system_generated",
+    action_source: website ? "website" : "system_generated",
+    ...(website && { event_source_url: input.sourceUrl }),
     user_data: buildMetaUserData(input),
     custom_data: { lead_status: input.status },
   };

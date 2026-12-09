@@ -99,6 +99,14 @@ rigtige leads.
 
 ## Juridisk (advokat eller GDPR-rådgiver)
 
+- [ ] **Partner-status som hjemmeside-events i Meta (2026-12-09, ikke en
+  blokering):** med marketingsamtykke gemmer vi nu kundens IP-adresse,
+  browsertype og sideadresse sammen med forespørgslen (slettes efter 12
+  måneder med resten af forespørgslen), så "kontaktet", "tilbud givet" og
+  "solgt" kan sendes til Meta som hjemmeside-events og bruges til at
+  optimere annoncerne. Privatlivspolitikken er opdateret (afsnittet om
+  Meta og om sletning). Bed advokaten se teksten igennem, og om formålet
+  er dækket af samtykket. Kode: `src/lib/delivery/outcome-meta.ts`.
 - [ ] **Trin-tælleren uden samtykke (2026-12-09, ikke en blokering):**
   formularen sender "trin X blev vist" til vores server for alle besøgende
   uden at spørge, fordi der intet gemmes på eller læses fra brugerens

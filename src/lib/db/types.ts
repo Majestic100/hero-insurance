@@ -282,6 +282,9 @@ export type Database = {
           email: string
           fbc: string | null
           fbp: string | null
+          meta_ip_address: string | null
+          meta_source_url: string | null
+          meta_user_agent: string | null
           ghl_synced_at: string | null
           first_name: string
           id: string
@@ -306,6 +309,9 @@ export type Database = {
           email: string
           fbc?: string | null
           fbp?: string | null
+          meta_ip_address?: string | null
+          meta_source_url?: string | null
+          meta_user_agent?: string | null
           ghl_synced_at?: string | null
           first_name: string
           id?: string
@@ -330,6 +336,9 @@ export type Database = {
           email?: string
           fbc?: string | null
           fbp?: string | null
+          meta_ip_address?: string | null
+          meta_source_url?: string | null
+          meta_user_agent?: string | null
           ghl_synced_at?: string | null
           first_name?: string
           id?: string

@@ -24,12 +24,21 @@ const CONTACT_COLUMNS = {
   searchReason: "search_reason",
 } as const;
 
+export type BrowserContext = {
+  ipAddress?: string;
+  userAgent?: string;
+  sourceUrl?: string;
+};
+
 export type LeadTracking = {
   /** Marketing consent from the cookie banner. */
   consent: boolean;
   /** Meta click id and browser id (_fbc, _fbp); ignored without consent. */
   fbc?: string;
   fbp?: string;
+  /** The browser that sent the form (IP, user agent, page url), for Meta
+   *  website events about this lead later; only stored with consent. */
+  browser?: BrowserContext;
   /** UTM parameters and landing page, already cleaned. Kept without
    *  consent: campaign data, read from the URL, not stored on the device. */
   attribution?: Attribution;

@@ -102,6 +102,22 @@ describe("buildMetaOutcomeEvent", () => {
     expect(outcome.user_data.em).toEqual(lead.user_data.em);
     expect(outcome.user_data.fbc).toBe(input.fbc);
     expect(outcome.user_data).not.toHaveProperty("client_ip_address");
+    expect(outcome).not.toHaveProperty("event_source_url");
+  });
+
+  it("is a website event when the browser's user agent and page url were saved", () => {
+    const outcome = buildMetaOutcomeEvent({
+      ...input,
+      submissionId: input.eventId,
+      eventName: "LeadSold",
+      status: "sold",
+      occurredAt: new Date("2026-11-04T09:00:00Z"),
+    });
+    expect(outcome).toMatchObject({
+      action_source: "website",
+      event_source_url: input.sourceUrl,
+      user_data: { client_ip_address: input.ipAddress, client_user_agent: input.userAgent },
+    });
   });
 });
 
