@@ -248,8 +248,9 @@ export default function PrivacyPolicyPage() {
 
       <h2>Overførsel til lande uden for EU</h2>
       <p>
-        Vercel, Meta{STATISTICS_ENABLED ? ", GoHighLevel og Microsoft" : " og GoHighLevel"} er en del af koncerner med hovedsæde i USA, og
-        oplysninger kan derfor blive overført dertil. Overførslen sker på
+        Supabase, Vercel, Meta{STATISTICS_ENABLED ? ", GoHighLevel og Microsoft" : " og GoHighLevel"} er en del af koncerner med hovedsæde i USA, og
+        oplysninger kan derfor blive overført dertil, fx ved support og
+        drift. GoHighLevel gemmer oplysningerne i USA. Overførslen sker på
         grundlag af EU-Kommissionens afgørelse om EU-US Data Privacy Framework
         eller EU-Kommissionens standardkontraktbestemmelser.
       </p>
