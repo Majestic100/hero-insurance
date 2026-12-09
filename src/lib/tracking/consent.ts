@@ -3,34 +3,58 @@
  * (to load the Meta Pixel) and the server (to send Conversions API events)
  * can read it. Shared by client and server; no secrets here.
  *
- * Only one optional category for now: "marketing" (measuring and
- * optimizing ads on Meta). Necessary storage (the form draft, BotID) needs
- * no consent.
+ * Optional categories: "marketing" (measuring and optimizing ads on Meta)
+ * and, once Microsoft Clarity is switched on, "statistics" (how the site is
+ * used: heatmaps and session recordings). Necessary storage (the form
+ * draft, BotID) needs no consent.
  */
 
 export const CONSENT_COOKIE = "hi_consent";
 
-/** Bump when the banner text or categories change: everyone is asked again. */
-export const CONSENT_VERSION = "1";
+/**
+ * Microsoft Clarity project id (public, it is in the page anyway). Unset:
+ * Clarity is off and the banner does not ask about statistics.
+ */
+export const CLARITY_PROJECT_ID = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || undefined;
+
+/** Whether the "statistics" category exists (i.e. Clarity is on). */
+export const STATISTICS_ENABLED = Boolean(CLARITY_PROJECT_ID);
+
+/**
+ * Bump when the banner text or categories change: everyone is asked again.
+ * Version 2 adds statistics, so switching Clarity on asks everyone again.
+ */
+export function consentVersion(withStatistics = STATISTICS_ENABLED): string {
+  return withStatistics ? "2" : "1";
+}
 
 /** About six months, then the user is asked again. */
 export const CONSENT_MAX_AGE_SECONDS = 60 * 60 * 24 * 182;
 
-export type TrackingConsent = { marketing: boolean };
+/** statistics is always false while Clarity is off. */
+export type TrackingConsent = { marketing: boolean; statistics: boolean };
 
-export function serializeConsent(consent: TrackingConsent): string {
-  return `v${CONSENT_VERSION}.marketing-${consent.marketing ? 1 : 0}`;
+export function serializeConsent(
+  consent: TrackingConsent,
+  withStatistics = STATISTICS_ENABLED,
+): string {
+  const base = `v${consentVersion(withStatistics)}.marketing-${consent.marketing ? 1 : 0}`;
+  return withStatistics ? `${base}.statistics-${consent.statistics ? 1 : 0}` : base;
 }
 
 /** undefined when there is no (current) choice yet. */
 export function parseConsent(
   value: string | undefined,
+  withStatistics = STATISTICS_ENABLED,
 ): TrackingConsent | undefined {
-  const match = value?.match(/^v(\d+)\.marketing-([01])$/);
-  if (!match || match[1] !== CONSENT_VERSION) {
+  const match = value?.match(/^v(\d+)\.marketing-([01])(?:\.statistics-([01]))?$/);
+  if (!match || match[1] !== consentVersion(withStatistics)) {
     return undefined;
   }
-  return { marketing: match[2] === "1" };
+  if (withStatistics !== (match[3] !== undefined)) {
+    return undefined;
+  }
+  return { marketing: match[2] === "1", statistics: match[3] === "1" };
 }
 
 /** Reads one cookie from a Cookie header or document.cookie string. */
