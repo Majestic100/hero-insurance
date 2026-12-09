@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import type { InsuranceType } from "@/config/forms/insurance-types";
 import { SOURCES } from "@/config/life-events";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 /**
  * Listicles: top-of-funnel articles that lead to the quote form, one per
@@ -30,6 +31,8 @@ export type ListicleContent = {
   path: string;
   metaTitle: string;
   metaDescription: string;
+  /** 1200x630 share image in public/og (Facebook, Messenger). */
+  shareImage: string;
   /** Paid-only pages are noindex and left out of the sitemap. */
   indexed: boolean;
   heading: string;
@@ -50,12 +53,13 @@ export type ListicleContent = {
 };
 
 export function listicleMetadata(content: ListicleContent): Metadata {
-  return {
+  return pageMetadata({
+    path: content.path,
     title: content.metaTitle,
     description: content.metaDescription,
-    alternates: { canonical: content.path },
-    ...(content.indexed ? {} : { robots: { index: false, follow: true } }),
-  };
+    image: { src: content.shareImage },
+    robots: content.indexed ? undefined : { index: false, follow: true },
+  });
 }
 
 const IMG = {
@@ -104,6 +108,7 @@ const IMG = {
 /** Organic listicle for problem-aware visitors (ICP doc, 2026-12-08). */
 export const SIGNS_LISTICLE: ListicleContent = {
   path: "/guide/tid-til-nye-tilbud",
+  shareImage: "/og/gamle-mapper.jpg",
   metaTitle: "7 tegn på, at det er tid til at hente nye tilbud på dine forsikringer",
   metaDescription:
     "Prisen er steget, du har været kunde i mange år, eller dit liv har ændret sig? Her er 7 gode anledninger til at se, hvad andre selskaber vil tilbyde dig.",
@@ -228,6 +233,7 @@ export const SIGNS_LISTICLE: ListicleContent = {
 /** Paid funnel "for dyre priser": price-increase ads land here. */
 export const PRICE_LISTICLE: ListicleContent = {
   path: "/artikel/derfor-stiger-din-forsikring",
+  shareImage: "/og/brev-ved-koekkenbordet.jpg",
   metaTitle: "6 ting, du bør vide, når din forsikring stiger igen",
   metaDescription:
     "Din forsikring stiger hvert år, også uden skader. Her er seks ting om, hvordan prisen bliver sat, og hvad du kan gøre.",
@@ -349,6 +355,7 @@ export const PRICE_LISTICLE: ListicleContent = {
  */
 export const CAR_LISTICLE: ListicleContent = {
   path: "/artikel/forsikring-naar-du-koeber-bil",
+  shareImage: "/og/ny-bil.jpg",
   metaTitle: "Har du købt ny bil? Sådan får du en god pris på forsikringen",
   metaDescription:
     "Du behøver ikke tage den første forsikring, du bliver tilbudt. Fem ting, der giver dig et bedre udgangspunkt for pris og dækning på din nye bil.",
@@ -451,6 +458,7 @@ export const CAR_LISTICLE: ListicleContent = {
 /** Paid funnel "bolig": people who are buying or just bought a home. */
 export const HOME_LISTICLE: ListicleContent = {
   path: "/artikel/forsikring-naar-du-koeber-bolig",
+  shareImage: "/og/noegler-til-nyt-hus.jpg",
   metaTitle: "Skal du købe bolig? 5 ting om forsikringerne",
   metaDescription:
     "Husforsikring før lånet, ejerskifteforsikring og indbo på den nye adresse. Fem ting om forsikringerne, når du køber bolig.",

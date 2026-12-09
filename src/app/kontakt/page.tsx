@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CompanyDetails } from "@/components/marketing/company-details";
 import { ContentPage } from "@/components/marketing/content-page";
 import { SITE } from "@/config/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/kontakt" },
+export const metadata = pageMetadata({
+  path: "/kontakt",
   title: "Kontakt",
   description: `Kontakt ${SITE.name}.`,
-};
+});
 
 export default function ContactPage() {
   return (

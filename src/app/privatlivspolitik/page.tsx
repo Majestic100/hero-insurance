@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CompanyDetails } from "@/components/marketing/company-details";
@@ -6,12 +5,13 @@ import { ContentPage } from "@/components/marketing/content-page";
 import { RETENTION } from "@/config/retention";
 import { COMPANY, SITE } from "@/config/site";
 import { STATISTICS_ENABLED } from "@/lib/tracking/consent";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/privatlivspolitik" },
+export const metadata = pageMetadata({
+  path: "/privatlivspolitik",
   title: "Privatlivspolitik",
   description: `Sådan behandler ${SITE.name} dine personoplysninger.`,
-};
+});
 
 /**
  * Privacy policy. Must describe what the code actually does: update it

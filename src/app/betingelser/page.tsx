@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CompanyDetails } from "@/components/marketing/company-details";
 import { ContentPage } from "@/components/marketing/content-page";
 import { COMPANY, SITE } from "@/config/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/betingelser" },
+export const metadata = pageMetadata({
+  path: "/betingelser",
   title: "Betingelser",
   description: `Betingelser for brug af ${SITE.name}.`,
-};
+});
 
 export default function TermsPage() {
   return (

@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { FormWizardSkeleton } from "@/components/form/form-wizard";
 import { formConfig } from "@/config/forms";
 import { QuoteForm } from "./quote-form";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/tilbud" },
+export const metadata = pageMetadata({
+  path: "/tilbud",
   title: "Få tilbud",
   description: "Vælg dine forsikringer og få tilbud.",
-};
+});
 
 export default function QuotePage() {
   return (
