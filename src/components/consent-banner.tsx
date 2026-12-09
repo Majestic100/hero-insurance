@@ -121,9 +121,10 @@ export function ConsentBanner() {
 
 /**
  * The consent dialog in the middle of the screen (CONSENT_MODAL). It cannot
- * be closed without a choice; the page behind it is dimmed. The text still
- * names the purposes, the companies and what each button does: without
- * that the consent is not valid, and neither is what we send to Meta.
+ * be closed without a choice; the page behind it is dimmed. Wording in the
+ * style of totteland.dk (owner, 2026-12-09, seen by the lawyer); keep the
+ * purposes and the named companies (Meta, Microsoft) in it, the details are
+ * on /cookiepolitik and under "Tilpas cookies".
  */
 function ConsentDialog({
   consent,
@@ -155,7 +156,7 @@ function ConsentDialog({
         <DialogHeader className="text-left sm:text-left">
           <DialogTitle className="flex items-center gap-2.5 font-heading text-xl font-semibold">
             <ShieldCheckIcon aria-hidden className="size-6 shrink-0" />
-            Vi passer på dit privatliv
+            Vi respekterer dit privatliv
           </DialogTitle>
         </DialogHeader>
         {choosing ? (
@@ -163,22 +164,25 @@ function ConsentDialog({
         ) : (
           <>
             <DialogDescription className="text-sm leading-relaxed text-foreground">
-              {SITE.name} bruger cookies og lignende teknologier, så siden virker
-              og er sikker. Med dit samtykke bruger vi dem også til
+              {SITE.name} bruger cookies og andre teknologier til at holde siden
+              pålidelig og sikker
+              {STATISTICS_ENABLED ? ", til at se, hvordan den bliver brugt," : ""} og
+              til at måle og forbedre vores annoncer. For at gøre det indsamler vi
+              oplysninger om besøgende, deres adfærd og deres enheder. Hvis du
+              vælger &quot;Accepter&quot;, accepterer du dette og accepterer, at vi
+              må dele disse oplysninger med tredjeparter, såsom
+              {STATISTICS_ENABLED ? " Microsoft og Meta" : " Meta"}. Hvis du
+              vælger &quot;Kun nødvendige&quot;, bruger vi kun de cookies, siden
+              skal bruge for at virke.
               {STATISTICS_ENABLED
-                ? " at se, hvordan siden bliver brugt (Microsoft Clarity), og til"
+                ? " Vælg \"Tilpas cookies\" for flere detaljer og for at vælge selv."
                 : ""}{" "}
-              at måle og forbedre vores annoncer på Facebook og Instagram (Meta).
-              Så deler vi oplysninger om dit besøg og din enhed med
-              {STATISTICS_ENABLED ? " Microsoft og Meta" : " Meta"}. Vælger du
-              &quot;Kun nødvendige&quot;, bruger vi kun de cookies, siden skal
-              bruge for at virke.
-              {STATISTICS_ENABLED ? " Vælg \"Tilpas cookies\" for at vælge selv." : ""} Du kan
-              altid ændre dit valg under &quot;Cookieindstillinger&quot; nederst på
-              siden.{" "}
+              Du kan til enhver tid ændre dit valg. For mere information kan du
+              læse vores{" "}
               <Link href="/cookiepolitik" className="text-brand underline underline-offset-4 hover:text-cta-hover">
-                Læs vores cookiepolitik
+                cookiepolitik
               </Link>
+              .
             </DialogDescription>
             <div className="grid grid-cols-2 gap-3 sm:flex sm:items-center sm:justify-end">
               {STATISTICS_ENABLED ? (
