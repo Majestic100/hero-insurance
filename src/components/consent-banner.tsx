@@ -2,6 +2,7 @@
 
 import { ShieldCheckIcon } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useId, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -41,10 +42,18 @@ const BUTTON = "h-11";
  * on /cookiepolitik ("Læs mere") and in "Vælg selv". Changing the wording
  * needs a new review.
  */
+/**
+ * Pages for partners, not visitors: no banner unless opened from the
+ * footer. Without a choice nothing is tracked there either.
+ */
+const NO_BANNER_PREFIXES = ["/partner/"];
+
 export function ConsentBanner() {
   const { ready, consent, setConsent, settingsOpen } = useConsent();
   const [choosing, setChoosing] = useState(false);
-  if (!ready || (consent && !settingsOpen)) {
+  const pathname = usePathname();
+  const partnerPage = NO_BANNER_PREFIXES.some((prefix) => `${pathname}/`.startsWith(prefix));
+  if (!ready || (consent && !settingsOpen) || (partnerPage && !settingsOpen)) {
     return null;
   }
 

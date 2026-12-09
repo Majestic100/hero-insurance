@@ -55,3 +55,20 @@ describe("buildLeadEmail", () => {
     expect(email.html).not.toContain("<Hansen>");
   });
 });
+
+describe("status buttons", () => {
+  it("adds the status links to both versions only when given", () => {
+    const links = [
+      { label: "Kontaktet", url: "https://example.dk/partner/status?t=abc.def&valg=kontaktet" },
+      { label: "Dårligt lead", url: "https://example.dk/partner/status?t=abc.def&valg=daarligt" },
+    ];
+    const withLinks = buildLeadEmail(payload, { statusLinks: links });
+    expect(withLinks.text).toContain("Kontaktet: https://example.dk/partner/status?t=abc.def&valg=kontaktet");
+    expect(withLinks.html).toContain('href="https://example.dk/partner/status?t=abc.def&amp;valg=daarligt"');
+    expect(withLinks.subject).toBe(buildLeadEmail(payload).subject);
+
+    const without = buildLeadEmail(payload);
+    expect(without.html).not.toContain("/partner/status/");
+    expect(without.text).not.toContain("OPDATER STATUS");
+  });
+});

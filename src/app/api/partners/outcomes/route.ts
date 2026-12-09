@@ -4,6 +4,7 @@ import { findPartnerByAuthorization } from "@/lib/delivery/partner-auth";
 import { outcomeRequestSchema } from "@/lib/delivery/outcomes";
 import { sendPendingOutcomeEvents } from "@/lib/delivery/outcome-meta";
 import { recordOutcomes } from "@/lib/delivery/record-outcomes";
+import { syncGhlOpportunities } from "@/lib/integrations/ghl/opportunity";
 
 /** 100 outcomes are about 15 kB. */
 const MAX_BODY_BYTES = 64 * 1024;
@@ -57,9 +58,11 @@ export async function POST(request: Request) {
 
   try {
     const results = await recordOutcomes(partnerId, parsed.data.outcomes, new Date());
-    if (results.some((item) => item.result === "accepted")) {
-      after(() => sendPendingOutcomeEvents());
-    }
+    const accepted = results.some((item) => item.result === "accepted");
+    after(async () => {
+      if (accepted) await sendPendingOutcomeEvents();
+      await syncGhlOpportunities();
+    });
     return json({ results }, 200);
   } catch (error) {
     console.error(

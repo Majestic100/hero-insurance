@@ -29,7 +29,17 @@ function typeLabel(type: string): string {
   return isInsuranceType(type) ? INSURANCE_TYPE_INFO[type].label : type;
 }
 
-export function buildLeadEmail(payload: DeliveryPayload): LeadEmail {
+export type StatusLink = { label: string; url: string };
+
+/**
+ * `statusLinks`: the one-click status buttons (status-link.ts), shown at
+ * the top and bottom, so the partner can report without logging in.
+ */
+export function buildLeadEmail(
+  payload: DeliveryPayload,
+  options: { statusLinks?: readonly StatusLink[] } = {},
+): LeadEmail {
+  const links = options.statusLinks ?? [];
   const { contact } = payload;
   const types = payload.insurances.map((item) => typeLabel(item.type));
   const reference = payload.delivery_id.slice(0, 8);
@@ -79,14 +89,37 @@ export function buildLeadEmail(payload: DeliveryPayload): LeadEmail {
     `Kunden har givet dette samtykke (version ${payload.consent.version}, givet ${consentGiven}):`,
     payload.consent.text,
     "",
+    ...(links.length > 0
+      ? [
+          "OPDATER STATUS (et klik, intet login)",
+          ...links.map((link) => `${link.label}: ${link.url}`),
+          "",
+        ]
+      : []),
     `Lead-id: ${payload.lead_id}`,
     `Leverings-id: ${payload.delivery_id}`,
     "Kontakt kunden hurtigst muligt. Oplysningerne må kun bruges til at give kunden et tilbud på de valgte forsikringer.",
   ].join("\n");
 
+  // Table-based buttons render in every mail client, also Outlook.
+  const statusButtons =
+    links.length === 0
+      ? ""
+      : `<div style="margin:16px 0;padding:12px 16px;background:#f2f6f9;border-radius:8px">
+<p style="margin:0 0 8px;font-weight:bold">Hvordan gik det? Opdater status med et klik:</p>
+<table cellpadding="0" cellspacing="0" role="presentation"><tr>${links
+          .map(
+            (link) =>
+              `<td style="padding:4px 8px 4px 0"><a href="${escapeHtml(link.url)}" style="display:inline-block;padding:10px 14px;background:#005691;color:#ffffff;text-decoration:none;border-radius:6px;font-weight:bold">${escapeHtml(link.label)}</a></td>`,
+          )
+          .join("")}</tr></table>
+<p style="margin:8px 0 0;font-size:12px;color:#475a6b">Du kan altid ændre status senere via de samme knapper.</p>
+</div>`;
+
   const html = `<!doctype html><html lang="da"><body style="font-family:Arial,sans-serif;color:#0f2233;line-height:1.5">
 <h2 style="color:#0f2233;margin:0 0 4px">Ny forespørgsel: ${escapeHtml(types.join(", "))}</h2>
 <p style="margin:0 0 16px;color:#475a6b">Fra ${escapeHtml(SITE.name)}, sendt ${escapeHtml(submitted)}. Ref. ${escapeHtml(reference)}</p>
+${statusButtons}
 <h3 style="color:#0f2233">Kontaktoplysninger</h3>
 <table cellpadding="4" style="border-collapse:collapse">${shownContact
     .map(
@@ -99,6 +132,7 @@ export function buildLeadEmail(payload: DeliveryPayload): LeadEmail {
 <h3 style="color:#0f2233">Samtykke</h3>
 <p style="color:#475a6b;margin:0 0 4px">Version ${escapeHtml(payload.consent.version)}, givet ${escapeHtml(consentGiven)}</p>
 <p style="margin:0">${escapeHtml(payload.consent.text)}</p>
+${statusButtons}
 <p style="color:#475a6b;font-size:12px;margin-top:24px">Lead-id ${escapeHtml(payload.lead_id)} · Leverings-id ${escapeHtml(payload.delivery_id)}<br>Oplysningerne må kun bruges til at give kunden et tilbud på de valgte forsikringer.</p>
 </body></html>`;
 

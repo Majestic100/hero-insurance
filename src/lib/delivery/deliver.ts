@@ -4,10 +4,17 @@ import { PARTNERS } from "@/config/partners";
 import { getSupabaseServerClient } from "@/lib/db/server";
 import type { Database } from "@/lib/db/types";
 import { sendEmail } from "@/lib/email/send";
-import { getAlertEmail, getPartnerEmail, getPartnerWebhookEnv } from "@/lib/env/server";
+import { SITE_URL } from "@/config/site";
+import {
+  getAlertEmail,
+  getLeadStatusSecret,
+  getPartnerEmail,
+  getPartnerWebhookEnv,
+} from "@/lib/env/server";
 import { buildLeadEmail } from "./email";
 import { buildDeliveryPayload, type StoredLead } from "./payload";
 import { nextRetryAt } from "./retry";
+import { buildStatusLinks } from "./status-link";
 import { postToWebhook, type WebhookResult } from "./webhook";
 
 type DeliveryRow = Database["public"]["Tables"]["lead_deliveries"]["Row"];
@@ -101,6 +108,8 @@ async function deliverOne(
         sent_at: now.toISOString(),
         partner_reference: attempt.reference ?? null,
         last_error: null,
+        // The partner's GoHighLevel opportunity starts in "Ny lead".
+        ...(delivery.ghl_status === null ? { ghl_status: "pending" } : {}),
       })
       .eq("id", delivery.id);
     if (error) {
@@ -186,7 +195,10 @@ async function attemptDelivery(
     return { ok: false, error: "no_partner_consent" };
   }
   if (email) {
-    const message = buildLeadEmail(payload);
+    const secret = getLeadStatusSecret();
+    const message = buildLeadEmail(payload, {
+      statusLinks: secret ? buildStatusLinks(secret, SITE_URL, delivery.id) : [],
+    });
     const sent = await sendEmail({ to: email, replyTo: payload.contact.email, ...message });
     return sent.ok ? { ok: true } : sent;
   }

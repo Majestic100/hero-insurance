@@ -404,6 +404,19 @@ rigtige leads.
   så `https://blivgodtforsikret.dk/intern/tragt?key=<nøglen>`. Gem linket
   som bogmærke, og del det ikke: tallene er anonyme, men ikke offentlige.
 
+- [ ] **Statusknapper i partnerens e-mail og automatisk flytning i GHL
+  (2026-12-09):** partneren får fire knapper i hver lead-e-mail (Kontaktet,
+  Tilbud givet, Solgt, Dårligt lead). Et klik åbner en lille side, hvor de
+  bekræfter (og kan skrive en grund ved Dårligt lead). Status gemmes,
+  Tilbud givet/Kontaktet/Solgt sendes til Meta, og leadet flyttes selv i
+  pipelinen "Leads Tryg" i GHL (oprettet 2026-12-09). Mangler:
+  1. Dit OK til databaseændringen i produktion (kørt og testet på dev).
+  2. Vercel (Production): `LEAD_STATUS_SECRET` (mindst 32 tilfældige
+     tegn), `GHL_API_TOKEN` (GHL > Settings > Private Integrations, med
+     adgang til Contacts (skriv) og Opportunities (læs og skriv)) og
+     `GHL_LOCATION_ID` = `uMqqzJwUq21AUMFdWR6D`.
+  3. Når partneren lægges ind: sæt `ghlPipeline: "Leads Tryg"`, hvis
+     partnerens navn i koden ikke er "Tryg".
 - [x] **Databaseændringerne for GHL og medlemskab er kørt i produktion**
   (2026-11-10, efter test på dev).
 - [ ] **Sæt opfølgningen op i GoHighLevel (modul 9, til sidst):** brugerdefinerede

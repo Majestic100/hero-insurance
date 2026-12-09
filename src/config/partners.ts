@@ -39,7 +39,17 @@ export type PartnerConfig = {
    */
   delivery?: "webhook" | "email";
   insuranceTypes: readonly InsuranceType[];
+  /**
+   * The GoHighLevel pipeline the partner's leads are tracked in (exact
+   * name). Defaults to "Leads <name>". Its stages are named in
+   * src/lib/integrations/ghl/opportunity-stage.ts.
+   */
+  ghlPipeline?: string;
 };
+
+export function partnerGhlPipeline(partner: PartnerConfig): string {
+  return partner.ghlPipeline ?? `Leads ${partner.name}`;
+}
 
 /**
  * At most this many partners get one lead ("op til 3", the market

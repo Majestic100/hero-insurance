@@ -83,13 +83,20 @@ export type Database = {
         Row: {
           attempts: number
           created_at: string
+          ghl_attempts: number
+          ghl_opportunity_id: string | null
+          ghl_status: string | null
+          ghl_synced_at: string | null
           id: string
           insurance_types: string[]
           last_error: string | null
           lead_id: string
           next_attempt_at: string
           partner_id: string
+          partner_note: string | null
           partner_reference: string | null
+          partner_status: string | null
+          partner_status_at: string | null
           sent_at: string | null
           status: string
           updated_at: string
@@ -97,13 +104,20 @@ export type Database = {
         Insert: {
           attempts?: number
           created_at?: string
+          ghl_attempts?: number
+          ghl_opportunity_id?: string | null
+          ghl_status?: string | null
+          ghl_synced_at?: string | null
           id?: string
           insurance_types: string[]
           last_error?: string | null
           lead_id: string
           next_attempt_at?: string
           partner_id: string
+          partner_note?: string | null
           partner_reference?: string | null
+          partner_status?: string | null
+          partner_status_at?: string | null
           sent_at?: string | null
           status?: string
           updated_at?: string
@@ -111,13 +125,20 @@ export type Database = {
         Update: {
           attempts?: number
           created_at?: string
+          ghl_attempts?: number
+          ghl_opportunity_id?: string | null
+          ghl_status?: string | null
+          ghl_synced_at?: string | null
           id?: string
           insurance_types?: string[]
           last_error?: string | null
           lead_id?: string
           next_attempt_at?: string
           partner_id?: string
+          partner_note?: string | null
           partner_reference?: string | null
+          partner_status?: string | null
+          partner_status_at?: string | null
           sent_at?: string | null
           status?: string
           updated_at?: string
@@ -209,8 +230,10 @@ export type Database = {
           lead_id: string
           meta_sent_at: string | null
           meta_status: string
+          note: string | null
           occurred_at: string
           partner_id: string
+          source: string
           status: string
         }
         Insert: {
@@ -219,8 +242,10 @@ export type Database = {
           lead_id: string
           meta_sent_at?: string | null
           meta_status?: string
+          note?: string | null
           occurred_at: string
           partner_id: string
+          source: string
           status: string
         }
         Update: {
@@ -229,8 +254,10 @@ export type Database = {
           lead_id?: string
           meta_sent_at?: string | null
           meta_status?: string
+          note?: string | null
           occurred_at?: string
           partner_id?: string
+          source?: string
           status?: string
         }
         Relationships: [
@@ -328,13 +355,20 @@ export type Database = {
         Returns: {
           attempts: number
           created_at: string
+          ghl_attempts: number
+          ghl_opportunity_id: string | null
+          ghl_status: string | null
+          ghl_synced_at: string | null
           id: string
           insurance_types: string[]
           last_error: string | null
           lead_id: string
           next_attempt_at: string
           partner_id: string
+          partner_note: string | null
           partner_reference: string | null
+          partner_status: string | null
+          partner_status_at: string | null
           sent_at: string | null
           status: string
           updated_at: string
