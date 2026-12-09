@@ -56,11 +56,11 @@ export function AnnouncementBar() {
   };
 
   return (
-    <div role="region" aria-label="Besked" className="relative border-b bg-white text-primary">
+    <div role="region" aria-label="Besked" className="relative border-b bg-white text-foreground">
       <p className="mx-auto max-w-5xl px-12 py-3 text-center text-sm leading-snug">
         {announcement.text}{" "}
         {announcement.link && (
-          <Link href={announcement.link.href} className="font-semibold whitespace-nowrap underline underline-offset-4">
+          <Link href={announcement.link.href} className="font-semibold whitespace-nowrap text-brand underline underline-offset-4 hover:text-primary">
             {announcement.link.label}
           </Link>
         )}
@@ -69,7 +69,7 @@ export function AnnouncementBar() {
         type="button"
         onClick={close}
         aria-label="Luk besked"
-        className="absolute top-1/2 right-1 flex size-11 -translate-y-1/2 items-center justify-center rounded-full hover:bg-primary/5 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none sm:right-3"
+        className="absolute top-1/2 right-1 flex size-11 -translate-y-1/2 items-center justify-center rounded-full hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none sm:right-3"
       >
         <XIcon aria-hidden className="size-5" />
       </button>

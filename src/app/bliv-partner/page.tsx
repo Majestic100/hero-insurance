@@ -105,7 +105,7 @@ export default function BecomePartnerPage() {
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {BENEFITS.map(({ icon: Icon, title, text }) => (
             <li key={title} className="flex gap-4 rounded-2xl border p-5">
-              <Icon aria-hidden className="size-6 shrink-0 text-brand" />
+              <Icon aria-hidden className="size-6 shrink-0 text-foreground" />
               <div>
                 <h3 className="font-semibold">{title}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{text}</p>
@@ -128,7 +128,7 @@ export default function BecomePartnerPage() {
                   key={type}
                   className="flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 text-sm"
                 >
-                  <Icon aria-hidden className="size-4 text-brand" />
+                  <Icon aria-hidden className="size-4 text-foreground" />
                   {INSURANCE_TYPE_INFO[type].shortLabel}
                 </li>
               );

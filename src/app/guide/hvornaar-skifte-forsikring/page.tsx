@@ -204,7 +204,7 @@ export default function WhenToSwitchPage() {
           className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover"
         />
 
-        <nav aria-label="Indhold" className="mt-8 rounded-2xl border-l-4 border-brand bg-secondary p-5 sm:p-6">
+        <nav aria-label="Indhold" className="mt-8 rounded-2xl border-l-4 border-foreground bg-secondary p-5 sm:p-6">
           <p className="font-semibold">Indhold</p>
           <ul className="mt-3 space-y-2">
             {[...GROUPS, { id: "saadan-skifter-du", title: "Sådan foregår et skifte" }].map((group) => (
@@ -246,12 +246,12 @@ export default function WhenToSwitchPage() {
 
         <section aria-labelledby="saadan-skifter-du" className="mt-14 scroll-mt-24">
           <SectionHeading id="saadan-skifter-du" title="Sådan foregår et skifte" />
-          <ol className="mt-6 list-decimal space-y-3 pl-5 marker:font-semibold marker:text-brand">
+          <ol className="mt-6 list-decimal space-y-3 pl-5 marker:font-semibold marker:text-foreground">
             {HOW_TO_SWITCH.map((text) => (
               <li key={text}>{text}</li>
             ))}
           </ol>
-          <div className="mt-8 rounded-2xl border-2 border-brand p-5 sm:p-6">
+          <div className="mt-8 rounded-2xl border-2 border-foreground p-5 sm:p-6">
             <p className="font-heading text-xl font-semibold">Få op til 3 tilbud med én formular</p>
             <p className="mt-2 text-muted-foreground">
               Vælg de forsikringer, du vil have tilbud på. Gratis og uforpligtende, og du vælger selv.

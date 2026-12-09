@@ -48,7 +48,7 @@ export function BenefitsSection() {
       <SectionHeading
         id="det-faar-du"
         title="Det får du ud af at bruge Bliv Godt Forsikret"
-        intro={<span className="font-medium text-brand">{SAVINGS_CLAIM}, og du sparer tiden.</span>}
+        intro={<span className="font-medium text-foreground">{SAVINGS_CLAIM}, og du sparer tiden.</span>}
       />
 
       <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -57,18 +57,18 @@ export function BenefitsSection() {
           <ul className="mt-4 space-y-3">
             {WITHOUT.map((text) => (
               <li key={text} className="flex gap-3 text-muted-foreground">
-                <XIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-red-600" strokeWidth={2.5} />
+                <XIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-destructive" strokeWidth={2.5} />
                 {text}
               </li>
             ))}
           </ul>
         </div>
-        <div className="rounded-2xl border-2 border-primary bg-card p-6 shadow-lg shadow-primary/10 sm:p-8">
-          <h3 className="font-semibold text-primary">Med Bliv Godt Forsikret</h3>
+        <div className="rounded-2xl border-2 border-foreground bg-card p-6 shadow-lg shadow-primary/10 sm:p-8">
+          <h3 className="font-semibold text-foreground">Med Bliv Godt Forsikret</h3>
           <ul className="mt-4 space-y-3">
             {WITH.map((text) => (
               <li key={text} className="flex gap-3 font-medium">
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-success text-white">
                   <CheckIcon aria-hidden className="size-3.5" strokeWidth={3} />
                 </span>
                 {text}
@@ -94,7 +94,7 @@ export function TipsSection() {
           <ol className="mt-10 grid gap-4 sm:grid-cols-2">
             {TIPS.map((tip, index) => (
               <li key={tip.title} className="flex gap-4 rounded-2xl bg-card p-5 shadow-sm sm:p-6">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-foreground font-semibold text-white">
                   {index + 1}
                 </span>
                 <div>

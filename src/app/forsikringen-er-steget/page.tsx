@@ -92,7 +92,7 @@ export default function PriceIncreasePage() {
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {REASONS.map(({ icon: Icon, title, text }) => (
               <li key={title} className="rounded-2xl border bg-card p-5 sm:p-6">
-                <span className="flex size-12 items-center justify-center rounded-xl bg-secondary text-brand">
+                <span className="flex size-12 items-center justify-center rounded-xl bg-secondary text-foreground">
                   <Icon aria-hidden className="size-6" />
                 </span>
                 <h3 className="mt-4 text-lg font-semibold">{title}</h3>

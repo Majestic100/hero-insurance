@@ -69,7 +69,7 @@ export function ChoiceCards({
               key={option.value}
               htmlFor={optionId}
               className={cn(
-                "relative flex cursor-pointer rounded-lg border bg-card transition-colors hover:bg-accent has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-accent has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50",
+                "relative flex cursor-pointer rounded-lg border border-border-control bg-card transition-colors hover:border-muted-foreground has-[[data-state=checked]]:border-brand has-[[data-state=checked]]:bg-selected has-focus-visible:ring-2 has-focus-visible:ring-offset-2 has-focus-visible:ring-ring",
                 isGrid
                   ? "min-h-24 flex-col items-center justify-center gap-2 px-3 pt-5 pb-3 text-center"
                   : "min-h-14 items-center gap-4 px-4 py-3",

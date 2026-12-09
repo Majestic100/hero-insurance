@@ -4,22 +4,25 @@ import { cn } from "cn"
 import { Slot } from "radix-ui"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        // The main call to action on a page (amber, 10% of the palette).
-        cta: "bg-cta font-semibold text-cta-foreground shadow-xs hover:bg-cta/85",
+        default:
+          "bg-cta text-cta-foreground hover:bg-cta-hover active:bg-cta-pressed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none",
+        // The main call to action on a page. One blue for everything clickable
+        // (#005691), the deep blue only on hover, darker when pressed, and a
+        // grey surface when disabled (colour brief, 2026-12-09).
+        cta: "bg-cta font-semibold text-cta-foreground shadow-xs hover:bg-cta-hover active:bg-cta-pressed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none",
         destructive:
-          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
+          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
         outline:
-          "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+          "border border-border-control bg-card text-brand shadow-xs hover:bg-muted disabled:text-muted-foreground disabled:opacity-100 dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+          "bg-secondary text-brand hover:bg-muted",
         ghost:
-          "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
-        link: "text-primary underline-offset-4 hover:underline",
+          "text-brand hover:bg-muted dark:hover:bg-accent/50",
+        link: "text-brand underline underline-offset-4 hover:text-cta-hover",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",

@@ -9,7 +9,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { ChevronDownIcon, ShieldCheckIcon } from "lucide-react";
+import { ChevronDownIcon, CircleAlertIcon, ShieldCheckIcon } from "lucide-react";
 import { useForm, useWatch, type Control, type Resolver } from "react-hook-form";
 
 import { INSURANCE_SELECTION_FIELD } from "@/config/forms";
@@ -273,7 +273,7 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
           {isLast && <SelectedSummary types={selected} />}
           <FieldGrid step={step} fields={mainFields} control={form.control} />
           {advancedFields.length > 0 && (
-            <details className="group rounded-lg border">
+            <details className="group rounded-lg border border-border-control transition-colors hover:border-muted-foreground">
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 font-medium [&::-webkit-details-marker]:hidden">
                 Vis flere detaljer (valgfrit)
                 <ChevronDownIcon
@@ -291,7 +291,7 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
               <h2 className="font-semibold">Sidste skridt: godkend og modtag tilbud</h2>
               <FieldGrid step={step} fields={consentFieldsShown} control={form.control} />
               <p className="flex items-start gap-2 text-sm text-muted-foreground">
-                <ShieldCheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+                <ShieldCheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-foreground" />
                 Gratis og uforpligtende. Dine oplysninger deles kun med de
                 selskaber, der skal give dig tilbud.
               </p>
@@ -308,9 +308,10 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
           {completeError && (
             <p
               role="alert"
-              className="rounded-lg border border-destructive/50 bg-destructive/5 p-4 text-sm text-destructive"
+              className="flex items-start gap-2 rounded-lg border border-destructive bg-destructive-soft p-4 text-sm font-medium text-destructive"
             >
-              {completeError}
+              <CircleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+              <span>{completeError}</span>
             </p>
           )}
         </div>

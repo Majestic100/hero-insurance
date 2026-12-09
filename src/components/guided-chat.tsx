@@ -125,7 +125,7 @@ export function GuidedChat({ visible }: { visible: boolean }) {
               launcher.current?.focus();
             }}
             aria-label="Luk chat"
-            className="flex size-9 shrink-0 items-center justify-center rounded-full hover:bg-white/15 focus-visible:ring-[3px] focus-visible:ring-white/50 focus-visible:outline-none"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white focus-visible:ring-offset-primary focus-visible:outline-none"
           >
             <XIcon aria-hidden className="size-5" />
           </button>
@@ -153,7 +153,7 @@ export function GuidedChat({ visible }: { visible: boolean }) {
               <Link
                 href={formHref}
                 onClick={() => setOpen(false)}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-primary-foreground transition-colors hover:bg-cta-hover active:bg-cta-pressed focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 Start formularen
                 <ArrowRightIcon aria-hidden className="size-4" />
@@ -178,7 +178,7 @@ export function GuidedChat({ visible }: { visible: boolean }) {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => toggle(type)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors hover:border-brand aria-pressed:border-brand aria-pressed:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border-control px-3 text-sm font-medium transition-colors hover:border-brand aria-pressed:border-brand aria-pressed:bg-selected focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
                       {selected ? (
                         <CheckIcon aria-hidden className="size-4 text-brand" strokeWidth={3} />
@@ -194,7 +194,7 @@ export function GuidedChat({ visible }: { visible: boolean }) {
                 type="button"
                 onClick={confirm}
                 disabled={chosen.length === 0}
-                className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-40"
+                className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-brand px-6 font-semibold text-primary-foreground transition-colors hover:bg-cta-hover active:bg-cta-pressed focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-40"
               >
                 Videre
                 <ArrowRightIcon aria-hidden className="size-4" />
@@ -225,7 +225,7 @@ export function GuidedChat({ visible }: { visible: boolean }) {
         aria-label={open ? "Luk chat" : "Start chat"}
         inert={!showLauncher}
         className={cn(
-          "flex size-16 items-center justify-center rounded-full bg-primary shadow-xl shadow-primary/30 ring-4 ring-white transition-all duration-300 ease-out hover:scale-105 focus-visible:ring-[6px] focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none",
+          "flex size-16 items-center justify-center rounded-full bg-brand shadow-xl shadow-primary/30 ring-4 ring-white transition-all duration-300 ease-out hover:scale-105 focus-visible:ring-[6px] focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none",
           showLauncher ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0",
         )}
       >

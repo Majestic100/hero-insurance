@@ -57,7 +57,7 @@ export function LifeEventsSection() {
             <li key={title}>
               <Link
                 href={quoteFormHref(types)}
-                className="group flex h-full items-center gap-4 rounded-2xl border bg-card p-4 transition-colors hover:border-brand hover:bg-accent/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none sm:p-5"
+                className="group flex h-full items-center gap-4 rounded-2xl border border-border-control bg-card p-4 shadow-control transition-colors hover:border-brand hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none sm:p-5"
               >
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-secondary text-brand">
                   <Icon aria-hidden className="size-6" />

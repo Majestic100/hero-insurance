@@ -31,7 +31,7 @@ export default function ConsentPage() {
       {consents.map((consent) => (
         <section key={consent.name} className="space-y-3">
           <h2>{consent.label}</h2>
-          <blockquote className="border-l-4 border-brand bg-cream p-4">
+          <blockquote className="border-l-4 border-foreground bg-cream p-4">
             {consent.text}
           </blockquote>
           <p className="text-sm text-muted-foreground">
