@@ -10,6 +10,7 @@ import { RECEIPT_STORAGE_KEY, type StoredReceipt } from "@/lib/form/receipt-stor
 import { receiptReference } from "@/lib/leads/receipt";
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
 import { getAttribution } from "@/lib/tracking/attribution";
+import { fbcFromClickId } from "@/lib/tracking/meta-ids";
 import { countStepViewed, countSubmitted } from "@/lib/tracking/funnel";
 import { trackLead, trackStepViewed } from "@/lib/tracking/track";
 
@@ -39,7 +40,13 @@ export function QuoteForm({ config }: { config: FormConfig }) {
       response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ submissionId, values, attribution: getAttribution() }),
+        body: JSON.stringify({
+          submissionId,
+          values,
+          attribution: getAttribution(),
+          // The ad click, for when the _fbc cookie could not be set.
+          fbc: fbcFromClickId(),
+        }),
       });
     } catch {
       return "Vi kunne ikke få forbindelse. Tjek din internetforbindelse, og prøv igen.";
