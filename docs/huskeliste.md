@@ -408,10 +408,9 @@ rigtige leads.
 
 - [ ] **Slå tællingen af trin i tilbudsformularen til (2026-12-09):** tal
   for, hvor mange der starter, ser hvert trin og sender, for alle
-  besøgende, også dem der afviser cookies. To ting: (1) dit OK til at køre
-  databaseændringen `20261209150000_funnel_step_counts.sql` i produktion
-  (den er testet på dev), og (2) en nøgle i Vercel (Production):
-  `STATS_KEY`, mindst 24 tegn (fx fra en adgangskodegenerator). Siden er
+  besøgende, også dem der afviser cookies. Databaseændringen er kørt i
+  produktion (dit OK, 2026-12-09), og tællingen kører. Mangler: en nøgle i
+  Vercel (Production): `STATS_KEY`, mindst 24 tegn (fx fra en adgangskodegenerator). Siden er
   så `https://blivgodtforsikret.dk/intern/tragt?key=<nøglen>`. Gem linket
   som bogmærke, og del det ikke: tallene er anonyme, men ikke offentlige.
 
