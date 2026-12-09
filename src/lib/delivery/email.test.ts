@@ -66,6 +66,8 @@ describe("status buttons", () => {
     expect(withLinks.text).toContain("Kontaktet: https://example.dk/partner/status?t=abc.def&valg=kontaktet");
     expect(withLinks.html).toContain('href="https://example.dk/partner/status?t=abc.def&amp;valg=daarligt"');
     expect(withLinks.subject).toBe(buildLeadEmail(payload).subject);
+    // The buttons are shown once, at the top.
+    expect(withLinks.html.split("Opdater status med et klik").length).toBe(2);
 
     const without = buildLeadEmail(payload);
     expect(without.html).not.toContain("/partner/status/");
