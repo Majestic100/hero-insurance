@@ -22,7 +22,9 @@ export default function PrivacyPolicyPage() {
   return (
     <ContentPage
       title="Privatlivspolitik"
-      updated="9. december 2026"
+      // The Clarity sections (legal review 2026-12-09) show only while
+      // Clarity is on, so the date follows them.
+      updated={STATISTICS_ENABLED ? "9. december 2026" : "30. november 2026"}
       intro={
         <p>
           Her kan du læse, hvilke oplysninger vi indsamler, hvorfor, hvem vi
@@ -90,10 +92,10 @@ export default function PrivacyPolicyPage() {
           </li>
         ) : null}
         <li>
-          Hvilken annonce eller side du kom fra (fx kampagnens navn i linket
-          fra en annonce), som vi gemmer sammen med din forespørgsel, så vi kan
-          se, hvilke annoncer og sider der giver forespørgsler. Det gemmes ikke
-          i en cookie.
+          Hvilken annonce eller side du kom fra (kampagneoplysninger i
+          linket, fx <code>utm_campaign</code>), som vi gemmer sammen med din
+          forespørgsel, så vi kan se, hvilke annoncer der giver forespørgsler.
+          Det gemmes ikke i din browser.
         </li>
         <li>
           Dine svar og kontaktoplysninger gemmes midlertidigt i din egen
