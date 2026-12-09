@@ -7,6 +7,7 @@ import { syncLeadsToGhl } from "@/lib/integrations/ghl/sync";
 import { receiptReference } from "@/lib/leads/receipt";
 import { canSendReceipt, sendLeadReceipt } from "@/lib/leads/send-receipt";
 import { submitLead } from "@/lib/leads/submit-lead";
+import { cleanAttribution } from "@/lib/tracking/attribution";
 import { CONSENT_COOKIE, parseConsent, readCookie } from "@/lib/tracking/consent";
 import { sendMetaLeadEvent } from "@/lib/tracking/meta-capi";
 
@@ -17,6 +18,8 @@ const requestSchema = z.object({
   /** Generated once per form session by the client, reused on retries. */
   submissionId: z.uuid(),
   values: z.record(z.string(), z.unknown()),
+  /** UTM parameters and landing page; cleaned below, never trusted. */
+  attribution: z.unknown().optional(),
 });
 
 function json(body: unknown, status: number) {
@@ -70,6 +73,7 @@ export async function POST(request: Request) {
       parseConsent(readCookie(cookieHeader, CONSENT_COOKIE))?.marketing === true,
     fbc: readCookie(cookieHeader, "_fbc"),
     fbp: readCookie(cookieHeader, "_fbp"),
+    attribution: cleanAttribution(parsed.data.attribution),
   };
 
   try {
