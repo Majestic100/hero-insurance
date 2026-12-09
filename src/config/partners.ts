@@ -1,4 +1,4 @@
-import type { InsuranceType } from "./forms/insurance-types";
+import { INSURANCE_TYPES, type InsuranceType } from "./forms/insurance-types";
 
 /**
  * The partners that receive leads, and which insurance types each one gets.
@@ -59,4 +59,16 @@ export function partnerGhlPipeline(partner: PartnerConfig): string {
 export const MAX_PARTNERS_PER_LEAD = 3;
 
 /** In priority order: earlier partners get a lead first. */
-export const PARTNERS: readonly PartnerConfig[] = [];
+export const PARTNERS: readonly PartnerConfig[] = [
+  {
+    // First partner (owner, 2026-12-09): gets every lead, whatever the
+    // types, by e-mail (PARTNER_TRYG_EMAIL). Recipient: Tryg Forsikring
+    // A/S, CVR 24260666, Klausdalsbrovej 601, 2750 Ballerup (CVR register).
+    id: "tryg",
+    name: "Tryg Forsikring A/S",
+    kind: "insurer",
+    delivery: "email",
+    insuranceTypes: INSURANCE_TYPES,
+    ghlPipeline: "Leads Tryg",
+  },
+];
