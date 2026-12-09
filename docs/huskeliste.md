@@ -113,7 +113,7 @@ rigtige leads.
 - [x] **[Blokerer lancering] Gennemgå de juridiske sider (skrevet
   2026-11-10):** `/privatlivspolitik`, `/samtykke`, `/cookiepolitik`,
   `/betingelser`, `/om-os`, `/kontakt` og `/partnere` (kan ses på
-  test.blivgodtforsikret.dk). Skrevet ud fra, hvad siden faktisk gør i
+  blivgodtforsikret.dk). Skrevet ud fra, hvad siden faktisk gør i
   dag. Særlige spørgsmål til advokaten:
   - Privatlivspolitikken lover sletning af forespørgslen efter **12
     måneder** og af samtykkebevis (navn, e-mail, telefon og samtykker)
@@ -319,19 +319,15 @@ rigtige leads.
   Banana Pro) af opdigtede personer. Sæt aldrig citater, navne eller
   "kunde" ved dem, så de ikke kan læses som rigtige kunder. Skift dem
   gerne ud med egne fotos senere.
-- [ ] **Listicles til annoncer (2026-12-09):** tre artikler kun til
+- [x] **Listicles til annoncer (2026-12-09):** tre artikler kun til
   betalt trafik, med `noindex`, så de ikke konkurrerer med siderne ovenfor
   i Google: `/artikel/derfor-stiger-din-forsikring` (for dyre priser),
   `/artikel/forsikring-naar-du-koeber-bil` (bilskifte) og
-  `/artikel/forsikring-naar-du-koeber-bolig` (boligkøb). Flytning har
-  ingen egen artikel: lejere, der flytter, har typisk kun indbo, og
-  sammenflytning har sin egen side. Annoncetekster og UTM-links ligger i
-  dokumentet "Meta-annoncer til listicles". **Vis advokaten artiklerne og
-  annoncerne**, før de kører. Start dem først, når CVR og adresse står på
-  siden. UTM-parametrene og landingssiden gemmes nu på leadet
-  (`leads.attribution`, 2026-12-09), kun i hukommelsen i browseren, ingen
-  cookie. **Spørg advokaten**, om privatlivspolitikken skal nævne, at vi
-  gemmer, hvilken annonce eller side forespørgslen kom fra.
+  `/artikel/forsikring-naar-du-koeber-bolig` (boligkøb). Annoncetekster og
+  UTM-links ligger i "Meta-annoncer til listicles". Godkendt af advokaten
+  (2026-12-09). UTM'er og landingsside gemmes på leadet
+  (`leads.attribution`), og privatlivspolitikken nævner det. Annoncerne
+  starter, når CVR og adresse står på siden.
 - [ ] **Sider om livsbegivenheder (2026-12-08):** `/forsikring-ved-boligkoeb`,
   `/forsikring-til-ny-bil` (med et afsnit om elbiler),
   `/forsikring-ved-sammenflytning` og oversigten
@@ -394,14 +390,12 @@ rigtige leads.
   (2026-11-10, efter test på dev). Sletningen kører hver dag.
 - [x] **Databaseændringen for RKI er kørt** på dev og produktion
   (2026-11-10). RKI-svaret gemmes nu på leadet og sendes med til partnerne.
-- [x] **Fast test-adresse:** `https://test.blivgodtforsikret.dk` virker
-  (2026-12-01, afløser test.nemforsikringstilbud.dk) og viser altid det
-  nyeste, vi arbejder på (branchen `preview`). Kræver login på Vercel. Til folk uden Vercel-konto (partnere,
-  advokat): brug "Share" på en deployment i Vercel.
-- [ ] **Fjern den gamle test-adresse** om et par dage, når
-  test.blivgodtforsikret.dk har kørt uden problemer: i Vercel (Settings >
-  Domains) fjern `test.nemforsikringstilbud.dk`, og hos Simply fjern
-  `test`-posten i DNS for nemforsikringstilbud.dk.
+- [x] **Ingen test-adresse længere** (2026-12-09, dit valg): ændringer
+  vises kun på blivgodtforsikret.dk, når de er merget.
+- [ ] **Ryd op efter test-adresserne (valgfrit, 5 minutter):** i Vercel
+  (Settings > Domains) fjern `test.blivgodtforsikret.dk` og
+  `test.nemforsikringstilbud.dk`. Hos Simply fjern `test`-posten i DNS for
+  begge domæner. Rør ikke de andre poster.
 - [x] **Kobl blivgodtforsikret.dk på Production ved lanceringen** (koblet på 2026-12-09; ikke
   før samtykketekst, privatlivspolitik og første partner er på plads).
   Vercel > projektet >
@@ -470,9 +464,8 @@ rigtige leads.
      **fra** (Settings > Setup). Vi har kun samtykke til statistik.
   4. **Advokaten godkender** teksterne først: banneret, afsnittet
      "Statistik" i cookiepolitikken og afsnittet om Microsoft Clarity i
-     privatlivspolitikken (de vises på siden, så snart Clarity er slået til;
-     sæt `NEXT_PUBLIC_CLARITY_PROJECT_ID` på Preview først, så advokaten kan
-     læse dem på test-adressen).
+     privatlivspolitikken. De vises først på siden, når Clarity er slået
+     til, så bed Claude samle dem i et dokument til advokaten.
   5. Sæt `NEXT_PUBLIC_CLARITY_PROJECT_ID` (projekt-id'et fra Settings >
      Overview) i Vercel for Production, og redeploy. Alle bliver spurgt om
      cookies igen, fordi der er en ny kategori.
@@ -531,6 +524,10 @@ lancering]** er løst.
 
 Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
 
+- 2026-12-09: Ingen test-adresse. Ændringer vises kun på
+  blivgodtforsikret.dk, når de er merget. Til gengæld tjekkes alt synligt
+  lokalt før merge, og ting, der skal godkendes først (juridiske tekster,
+  ny sporing), bygges slået fra.
 - 2026-12-01: Fem grønne Trustpilot-stjerner på forsiden (dit valg), også
   før der er anmeldelser. Stjernerne er Trustpilots originale. Når I har en
   rigtig TrustScore i `src/config/reviews.ts`, viser stjernerne den i
