@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 import { useConsent } from "./consent-context";
+import { trackPageView } from "./track";
 
 type Fbq = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
@@ -51,7 +52,8 @@ function loadPixel(pixelId: string) {
 /**
  * The Meta Pixel. Loaded only when a pixel id is configured
  * (NEXT_PUBLIC_META_PIXEL_ID) and the user has given marketing consent.
- * Sends a PageView on every page. Renders nothing.
+ * Sends a PageView on every page (also through our server, track.ts).
+ * Renders nothing.
  */
 export function MetaPixel() {
   const { consent } = useConsent();
@@ -70,7 +72,7 @@ export function MetaPixel() {
 
   useEffect(() => {
     if (enabled) {
-      window.fbq?.("track", "PageView");
+      trackPageView();
     }
   }, [enabled, pathname]);
 

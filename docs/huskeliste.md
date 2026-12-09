@@ -99,6 +99,14 @@ rigtige leads.
 
 ## Juridisk (advokat eller GDPR-rådgiver)
 
+- [ ] **Sidevisninger og formulartrin til Meta fra vores server (2026-12-09,
+  ikke en blokering):** med marketingsamtykke sendes PageView og
+  QuoteStepViewed nu både af Metas kode i browseren og af vores server
+  (samme event-id, så Meta tæller én gang), så de også kommer frem, når en
+  adblocker stopper Metas kode. Serveren sender sidens adresse, IP-adresse,
+  browsertype og Metas cookie-id'er. Privatlivspolitikken har fået et
+  afsnit om det. Bed advokaten se det igennem. Kode:
+  `src/app/api/meta-event/route.ts`.
 - [ ] **Partner-status som hjemmeside-events i Meta (2026-12-09, ikke en
   blokering):** med marketingsamtykke gemmer vi nu kundens IP-adresse,
   browsertype og sideadresse sammen med forespørgslen (slettes efter 12
