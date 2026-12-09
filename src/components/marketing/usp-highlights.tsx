@@ -15,15 +15,20 @@ type Highlight = {
   href?: string;
 };
 
-/** Stacked and centred on phones, side by side from sm. */
-const ITEM =
-  "flex h-full flex-col items-center gap-2 px-2 py-3 text-center sm:flex-row sm:gap-3 sm:px-5 sm:py-4 sm:text-left";
+/** One row per point on phones (icon left, text right), three columns from md. */
+const ITEM = "flex h-full items-center gap-3 px-1 py-3 text-left md:px-5 md:py-4";
+
+/**
+ * A fixed-width slot on phones, so the text of all three rows starts at the
+ * same line although the Trustpilot stars are wider than the icon bubbles.
+ */
+const VISUAL_SLOT = "flex w-20 shrink-0 justify-center md:w-auto md:justify-start";
 
 const kr = (amount: number) => `${amount.toLocaleString("da-DK")} kr.`;
 
 function IconBubble({ children }: { children: ReactNode }) {
   return (
-    <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-secondary text-brand sm:size-10">
+    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-brand sm:size-10">
       {children}
     </span>
   );
@@ -45,7 +50,7 @@ export function UspHighlights() {
           key: "users",
           visual: (
             <IconBubble>
-              <UsersIcon aria-hidden className="size-4 sm:size-5" />
+              <UsersIcon aria-hidden className="size-[18px] sm:size-5" />
             </IconBubble>
           ),
           value: `${USERS_COUNT.toLocaleString("da-DK")}+`,
@@ -55,7 +60,7 @@ export function UspHighlights() {
           key: "offers",
           visual: (
             <IconBubble>
-              <ClipboardCheckIcon aria-hidden className="size-4 sm:size-5" />
+              <ClipboardCheckIcon aria-hidden className="size-[18px] sm:size-5" />
             </IconBubble>
           ),
           value: "Op til 3 tilbud",
@@ -65,7 +70,7 @@ export function UspHighlights() {
       key: "savings",
       visual: (
         <IconBubble>
-          <CoinsIcon aria-hidden className="size-4 sm:size-5" />
+          <CoinsIcon aria-hidden className="size-[18px] sm:size-5" />
         </IconBubble>
       ),
       value: `Op til ${kr(SAVINGS_UP_TO_KR)}`,
@@ -74,14 +79,14 @@ export function UspHighlights() {
     reviews
       ? {
           key: "trustpilot",
-          visual: <TrustpilotStars value={reviews.trustScore} className="h-8 shrink-0 items-center [&>svg]:size-3.5 sm:h-10 sm:[&>svg]:size-5" />,
+          visual: <TrustpilotStars value={reviews.trustScore} className="h-9 shrink-0 items-center [&>svg]:size-3.5 sm:h-10 sm:[&>svg]:size-5" />,
           value: `${reviews.trustScore.toLocaleString("da-DK", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ud af 5`,
           label: `på Trustpilot, baseret på ${reviews.totalReviews.toLocaleString("da-DK")} anmeldelser`,
           href: trustpilotUrl,
         }
       : {
           key: "trustpilot",
-          visual: <TrustpilotStars value={5} className="h-8 shrink-0 items-center [&>svg]:size-3.5 sm:h-10 sm:[&>svg]:size-5" />,
+          visual: <TrustpilotStars value={5} className="h-9 shrink-0 items-center [&>svg]:size-3.5 sm:h-10 sm:[&>svg]:size-5" />,
           value: "Trustpilot",
           label: "Vi er nye. Del din oplevelse",
           href: trustpilotUrl,
@@ -89,20 +94,22 @@ export function UspHighlights() {
   ];
 
   return (
-    // A full-width white band right under the blue hero (owner, 2026-12-01),
-    // with the three points in one row, also on phones: icon above a short
-    // text there, icon beside it from sm.
+    // A full-width white band right under the blue hero (owner, 2026-12-01).
+    // Phones: the three points as a list, one under the other (owner,
+    // 2026-12-09), so the text is readable instead of squeezed into three
+    // narrow columns (at 640px the columns were 150px tall).
+    // From md: one row of three.
     <section aria-label="Derfor Bliv Godt Forsikret" className="border-b bg-white">
-      <ul className="mx-auto grid w-full max-w-5xl grid-cols-3 divide-x divide-primary/10 px-2 py-1 sm:px-4 sm:py-2">
+      <ul className="mx-auto grid w-full max-w-5xl grid-cols-1 divide-y divide-primary/10 px-4 py-1 md:grid-cols-3 md:divide-x md:divide-y-0 md:py-2">
         {highlights.map((item) => {
           const body = (
             <>
-              {item.visual}
+              <span className={VISUAL_SLOT}>{item.visual}</span>
               <span className="min-w-0">
-                <span className="block text-sm leading-tight font-semibold text-foreground sm:text-base">
+                <span className="block text-[15px] leading-tight font-semibold text-foreground sm:text-base">
                   {item.value}
                 </span>
-                <span className="mt-0.5 block text-xs leading-snug text-muted-foreground sm:text-sm">
+                <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">
                   {item.label}
                 </span>
               </span>
