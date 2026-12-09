@@ -319,6 +319,19 @@ rigtige leads.
   Banana Pro) af opdigtede personer. Sæt aldrig citater, navne eller
   "kunde" ved dem, så de ikke kan læses som rigtige kunder. Skift dem
   gerne ud med egne fotos senere.
+- [ ] **Listicles til annoncer (2026-12-09):** tre artikler kun til
+  betalt trafik, med `noindex`, så de ikke konkurrerer med siderne ovenfor
+  i Google: `/artikel/derfor-stiger-din-forsikring` (for dyre priser),
+  `/artikel/forsikring-naar-du-koeber-bil` (bilskifte) og
+  `/artikel/forsikring-naar-du-koeber-bolig` (boligkøb). Flytning har
+  ingen egen artikel: lejere, der flytter, har typisk kun indbo, og
+  sammenflytning har sin egen side. Annoncetekster og UTM-links ligger i
+  dokumentet "Meta-annoncer til listicles". **Vis advokaten artiklerne og
+  annoncerne**, før de kører. Start dem først, når CVR og adresse står på
+  siden. **Bemærk:** UTM-parametrene gemmes ikke på leadet i dag. Meta ser
+  dem, men vi kan ikke selv se, hvilken artikel et lead kom fra, ud over
+  svaret på "Hvad fik dig til at søge tilbud i dag?". Det kræver en lille
+  migration (også på produktion), hvis du vil have det.
 - [ ] **Sider om livsbegivenheder (2026-12-08):** `/forsikring-ved-boligkoeb`,
   `/forsikring-til-ny-bil` (med et afsnit om elbiler),
   `/forsikring-ved-sammenflytning` og oversigten
