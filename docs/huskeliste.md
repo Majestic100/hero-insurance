@@ -98,6 +98,12 @@ rigtige leads.
 
 ## Juridisk (advokat eller GDPR-rådgiver)
 
+- [ ] **Fakta på forsikringssiderne (2026-12-09):** to linjer bygger på
+  regler, vi ikke har en kilde til på siden: at ansvarsforsikring er
+  lovpligtig for "motorbåde, der kan sejle hurtigt" (`/baadforsikring`),
+  og at hundeansvar "kan være med i din indboforsikring"
+  (`/dyreforsikring`). Bed en partner eller advokaten bekræfte ordlyden.
+  Kode: `src/config/landing-pages.ts`.
 - [ ] **Fem Trustpilot-stjerner uden anmeldelser (2026-12-01):** forsiden
   viser fem grønne stjerner ved "Vi er nye", før der er en eneste
   anmeldelse. Det kan læses som en 5-stjernet vurdering (vildledende efter
