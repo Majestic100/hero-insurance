@@ -32,7 +32,7 @@ export const LANDING_PAGES = {
       "Få tilbud på bilforsikring fra forsikringsselskaberne. Skriv din nummerplade, så finder vi bilen. Gratis og uforpligtende.",
     heading: "Få tilbud på din bilforsikring",
     intro:
-      "Skriv din nummerplade, så henter vi bilens oplysninger i Motorregistret. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+      "Skriv din nummerplade, så henter vi bilens oplysninger i Motorregistret. Svar på få spørgsmål, og lad forsikringsselskaberne give dig et bud.",
     coverage: {
       title: "Hvad dækker en bilforsikring?",
       items: [
@@ -46,7 +46,7 @@ export const LANDING_PAGES = {
         },
         {
           title: "Tilvalg",
-          text: "Fx vejhjælp, glasskade, førerpladsdækning og lånebil. Hvad der er med som standard, varierer fra selskab til selskab.",
+          text: "Fx vejhjælp, glasskade, førerpladsdækning og lånebil. Vælg kun det, du har brug for.",
         },
       ],
     },
@@ -70,12 +70,12 @@ export const LANDING_PAGES = {
       {
         question: "Kan jeg skifte bilforsikring når som helst?",
         answer:
-          "De fleste forsikringer kan opsiges med mindst en måneds varsel til udløbet af forsikringsåret, eller med 30 dages varsel til udgangen af en måned mod et gebyr. Flytter du forsikringen til et andet selskab, sørger det nye selskab som regel for opsigelsen.",
+          "Det afhænger af dine nuværende vilkår. Mange forsikringer kan opsiges med kort varsel, og det nye selskab kan ofte hjælpe med at opsige den gamle.",
       },
       {
-        question: "Hvad hvis jeg leaser bilen?",
+        question: "Hvad hvis jeg kører i en firmabil eller leasingbil?",
         answer:
-          "Du kan stadig få tilbud. Leasingaftalen kræver som regel kasko, og det kan du vælge i formularen.",
+          "Du kan stadig få tilbud. Ved leasing kræver leasingselskabet som regel kasko, så husk at vælge det.",
       },
     ],
   },
@@ -119,7 +119,7 @@ export const LANDING_PAGES = {
       {
         question: "Hvor meget er mit indbo værd?",
         answer:
-          "Tænk på, hvad det ville koste at købe alt nyt: møbler, tøj, køkkenting og elektronik. Vælger du for lav en sum, kan du få mindre udbetalt ved en skade.",
+          "Mange undervurderer det. Tænk på, hvad det ville koste at købe alt nyt: møbler, tøj, køkkenting og elektronik. Vælger du for lav en sum, kan du få mindre udbetalt ved en skade.",
       },
       {
         question: "Skal jeg have indboforsikring, når jeg bor til leje?",
@@ -129,7 +129,7 @@ export const LANDING_PAGES = {
       {
         question: "Er cyklen dækket?",
         answer:
-          "Ofte kun op til et bestemt beløb. Har du en dyr cykel, kan du spørge til en udvidet cykeldækning, når du får tilbuddene.",
+          "Ofte kun op til et bestemt beløb. Har du en dyr cykel, så spørg om en udvidet cykeldækning, når du får tilbud.",
       },
     ],
   },
@@ -195,7 +195,7 @@ export const LANDING_PAGES = {
       "Få tilbud på ulykkes- og sundhedsforsikring til dig og din familie. Gratis og uforpligtende.",
     heading: "Få tilbud på ulykkesforsikring",
     intro:
-      "En ulykkesforsikring giver dig et beløb, hvis du kommer til skade og får varigt mén. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud. Vi spørger aldrig om dit helbred.",
+      "En ulykkesforsikring giver dig et beløb, hvis du kommer til skade og får varigt mén. Svar på få spørgsmål, og lad forsikringsselskaberne give dig et bud. Vi spørger aldrig om dit helbred.",
     coverage: {
       title: "Hvad dækker en ulykkesforsikring?",
       items: [
@@ -249,7 +249,7 @@ export const LANDING_PAGES = {
       "Få tilbud på rejseforsikring til en enkelt rejse eller hele året, i Europa eller hele verden. Gratis og uforpligtende.",
     heading: "Få tilbud på din rejseforsikring",
     intro:
-      "Vælg, om du rejser én gang eller flere gange om året, hvor du skal hen, og hvem der skal med. Så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+      "Vælg, om du rejser én gang eller flere gange om året, hvor du skal hen, og hvem der skal med. Så giver forsikringsselskaberne dig et bud.",
     coverage: {
       title: "Hvad dækker en rejseforsikring?",
       items: [
@@ -281,17 +281,17 @@ export const LANDING_PAGES = {
       {
         question: "Har jeg allerede en rejseforsikring?",
         answer:
-          "Måske. Nogle indboforsikringer og kreditkort har rejsedækning. Det står i vilkårene.",
+          "Måske. Nogle indboforsikringer og kreditkort har rejsedækning. Tjek dine vilkår, før du køber en ny.",
       },
       {
-        question: "Hvad er forskellen på helårs- og enkeltrejseforsikring?",
+        question: "Hvornår kan en helårsrejseforsikring betale sig?",
         answer:
-          "En helårsrejseforsikring dækker alle dine rejser i et år, typisk med en grænse for, hvor længe hver rejse må vare. En enkeltrejseforsikring dækker kun den ene rejse.",
+          "Ofte allerede ved to rejser om året. Den dækker alle rejser i et år, typisk med en grænse for, hvor længe hver rejse må vare.",
       },
       {
         question: "Hvad med det blå sygesikringskort?",
         answer:
-          "Det dækker nødvendig behandling på offentlige hospitaler i EU, men ikke fx hjemtransport. Det kan en rejseforsikring dække.",
+          "Det dækker nødvendig behandling på offentlige hospitaler i EU, men ikke fx hjemtransport. En rejseforsikring dækker mere.",
       },
     ],
   },
@@ -356,7 +356,7 @@ export const LANDING_PAGES = {
       "Få tilbud på forsikring til motorcykel, ATV eller knallert. Skriv nummerpladen, så henter vi køretøjets data.",
     heading: "Få tilbud på forsikring til MC, ATV eller knallert",
     intro:
-      "Skriv nummerpladen, så henter vi køretøjets oplysninger i Motorregistret. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+      "Skriv nummerpladen, så henter vi køretøjets oplysninger i Motorregistret. Svar på få spørgsmål, og lad forsikringsselskaberne give dig et bud.",
     coverage: {
       title: "Hvad dækker forsikringen?",
       items: [
@@ -409,7 +409,7 @@ export const LANDING_PAGES = {
       "Få tilbud på forsikring til sejlbåd, motorbåd eller speedbåd. Gratis og uforpligtende.",
     heading: "Få tilbud på din bådforsikring",
     intro:
-      "Fortæl os om din båd, hvor den ligger, og hvor du sejler. Så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+      "Fortæl os om din båd, hvor den ligger, og hvor du sejler. Så giver forsikringsselskaberne dig et bud.",
     coverage: {
       title: "Hvad dækker en bådforsikring?",
       items: [
@@ -515,7 +515,7 @@ export const LANDING_PAGES = {
       "Få tilbud på syge-, livs- og ansvarsforsikring til din hund, kat eller hest. Gratis og uforpligtende.",
     heading: "Få tilbud på forsikring til dit dyr",
     intro:
-      "Fortæl os om dit dyr, og hvad du vil have dækket. Så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+      "Fortæl os om dit dyr, og hvad du vil have dækket. Så giver forsikringsselskaberne dig et bud.",
     coverage: {
       title: "Hvad dækker en dyreforsikring?",
       items: [
@@ -551,7 +551,7 @@ export const LANDING_PAGES = {
       {
         question: "Hvornår skal jeg forsikre mit dyr?",
         answer:
-          "Sygdomme, dyret allerede har, når forsikringen bliver tegnet, er typisk ikke dækket. Mange selskaber har også en aldersgrænse for, hvornår et dyr kan forsikres første gang.",
+          "Sygdomme, dyret allerede har, er typisk ikke dækket. Derfor forsikrer mange deres dyr, mens det er ungt og rask.",
       },
       {
         question: "Kan jeg forsikre en hest?",
@@ -577,7 +577,7 @@ export const LANDING_PAGES = {
         },
         {
           title: "Boliglån",
-          text: "Beløbet kan fx svare til restgælden på boliglånet, så familien kan blive boende.",
+          text: "Mange vælger et beløb, der kan betale boliglånet, så familien ikke skal sælge huset.",
         },
         {
           title: "Kritisk sygdom",
@@ -598,12 +598,12 @@ export const LANDING_PAGES = {
       {
         question: "Har jeg allerede en livsforsikring?",
         answer:
-          "Mange pensionsordninger på arbejdet har en livsforsikring med. Det kan du se i din pensionsordning eller på PensionsInfo.",
+          "Mange har en gennem deres pensionsordning på arbejdet. Tjek den, før du køber en ny, så du ikke betaler to gange.",
       },
       {
         question: "Hvor stort et beløb skal jeg vælge?",
         answer:
-          "Det bestemmer du selv. Nogle tager udgangspunkt i restgælden på boliglånet og familiens faste udgifter. Er du i tvivl, så vælg \"Ved ikke\", så hjælper selskabet dig.",
+          "Mange vælger et beløb, der kan betale boliglånet og familiens udgifter i nogle år. Er du i tvivl, så vælg \"Ved ikke\", så hjælper selskabet dig.",
       },
       {
         question: "Hvorfor spørger I ikke om mit helbred?",
@@ -620,7 +620,7 @@ export const LANDING_PAGES = {
       "Få tilbud på ejerskifteforsikring, når du sælger eller køber hus. Gratis og uforpligtende.",
     heading: "Få tilbud på ejerskifteforsikring",
     intro:
-      "Skal du sælge eller købe hus? Fortæl os om boligen, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud på ejerskifteforsikringen.",
+      "Skal du sælge eller købe hus? Fortæl os om boligen, så giver forsikringsselskaberne dig et bud på ejerskifteforsikringen.",
     coverage: {
       title: "Hvad dækker en ejerskifteforsikring?",
       items: [
@@ -634,7 +634,7 @@ export const LANDING_PAGES = {
         },
         {
           title: "Udvidet dækning",
-          text: "Dækningen kan udvides, fx til stikledninger. Det koster mere, men dækker flere typer skader.",
+          text: "Dækningen kan udvides, fx til stikledninger. Det koster mere, men dyre skader dækkes.",
         },
       ],
     },

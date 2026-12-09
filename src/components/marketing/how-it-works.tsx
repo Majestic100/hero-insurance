@@ -17,7 +17,7 @@ const STEPS = [
   {
     icon: PhoneCallIcon,
     title: "Modtag tilbud",
-    text: "Op til 3 forsikringsselskaber og formidlere kontakter dig med et tilbud. Du vælger selv, om du vil tage imod det.",
+    text: "Forsikringsselskaber og forsikringsformidlere kontakter dig med et tilbud. Du vælger selv, om du vil tage imod det.",
   },
 ];
 

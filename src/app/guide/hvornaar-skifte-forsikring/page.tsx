@@ -167,7 +167,7 @@ const FAQ: FaqItem[] = [
   {
     question: "Hvor ofte skifter danskerne forsikring?",
     answer:
-      "Ikke ret ofte. Konkurrence- og Forbrugerstyrelsen fandt, at ni ud af ti kunder med to eller flere af de store forsikringer har dem alle i samme selskab.",
+      "Ikke ret ofte. Konkurrence- og Forbrugerstyrelsen fandt, at omkring 11 % af kunderne skiftede selskab om året fra 2020 til 2022: ca. 15 % på husforsikringen, 13 % på bilforsikringen og 8 % på indboforsikringen. Ni ud af ti kunder med to eller flere af de store forsikringer har dem alle i samme selskab.",
   },
   {
     question: "Kan jeg få tilbud på flere forsikringer på én gang?",
