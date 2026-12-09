@@ -228,8 +228,9 @@ rigtige leads.
 - [x] **Cookie-dialog midt på skærmen (2026-12-09, efter dit ønske, som
   totteland.dk):** slået til 2026-12-09, efter at advokaten har set den.
   "Accepter" er en udfyldt knap, "Kun nødvendige" har kant, og "Tilpas
-  cookies" er et link. Teksten er i Tottelands stil og nævner Meta og
-  Microsoft som eksempler på tredjeparter. `NEXT_PUBLIC_CONSENT_MODAL=0` i
+  cookies" er et link. Teksten er i Tottelands stil og skriver "tredjeparter,
+  såsom vores marketingpartnere" (dit valg); Meta og Microsoft nævnes under
+  "Tilpas cookies" og i cookiepolitikken. `NEXT_PUBLIC_CONSENT_MODAL=0` i
   Vercel giver den gamle bjælke nederst tilbage. Kode:
   `src/components/consent-banner.tsx`.
 - [ ] **Brand:** navnet er Bliv Godt Forsikret (2026-11-18), og

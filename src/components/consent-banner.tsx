@@ -122,9 +122,9 @@ export function ConsentBanner() {
 /**
  * The consent dialog in the middle of the screen (CONSENT_MODAL). It cannot
  * be closed without a choice; the page behind it is dimmed. Wording in the
- * style of totteland.dk (owner, 2026-12-09, seen by the lawyer); keep the
- * purposes and the named companies (Meta, Microsoft) in it, the details are
- * on /cookiepolitik and under "Tilpas cookies".
+ * style of totteland.dk (owner, 2026-12-09, seen by the lawyer). The
+ * companies (Meta, Microsoft) are named under "Tilpas cookies" and on
+ * /cookiepolitik, not in this first layer (owner's choice).
  */
 function ConsentDialog({
   consent,
@@ -170,8 +170,8 @@ function ConsentDialog({
               til at måle og forbedre vores annoncer. For at gøre det indsamler vi
               oplysninger om besøgende, deres adfærd og deres enheder. Hvis du
               vælger &quot;Accepter&quot;, accepterer du dette og accepterer, at vi
-              må dele disse oplysninger med tredjeparter, såsom
-              {STATISTICS_ENABLED ? " Microsoft og Meta" : " Meta"}. Hvis du
+              må dele disse oplysninger med tredjeparter, såsom vores
+              marketingpartnere. Hvis du
               vælger &quot;Kun nødvendige&quot;, bruger vi kun de cookies, siden
               skal bruge for at virke.
               {STATISTICS_ENABLED
