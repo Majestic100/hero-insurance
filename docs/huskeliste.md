@@ -394,6 +394,12 @@ rigtige leads.
   (ellers kræver det tilladelse fra Finanstilsynet). "Online" må kun vises,
   når nogen faktisk er logget ind.
 
+- [ ] **Værdi pr. lead i Meta (2026-12-09):** skriv, hvad et lead er værd
+  for os i kr. ved hvert trin: Lead (formular sendt), LeadContacted,
+  LeadQuoted og LeadSold. Beløbene sendes til Meta som konverteringsværdi
+  (bruges til værdibaseret budgivning og ses i Ads Manager). Indtil de er
+  sat, sendes ingen værdi. Indsættes i `src/config/meta-values.ts`.
+
 ## Konti og adgang
 
 - [ ] **Slå tællingen af trin i tilbudsformularen til (2026-12-09):** tal

@@ -7,6 +7,8 @@
  * the same event with the same id (Conversions API), so Meta counts it once.
  */
 
+import { metaEventValue } from "@/config/meta-values";
+
 /** A step of the quote form was shown (funnel: where do people drop off?). */
 export function trackStepViewed(stepId: string, stepNumber: number) {
   window.fbq?.("trackCustom", "QuoteStepViewed", {
@@ -20,7 +22,7 @@ export function trackLead(eventId: string, insuranceTypes: readonly string[]) {
   window.fbq?.(
     "track",
     "Lead",
-    { content_category: insuranceTypes.join(",") },
+    { content_category: insuranceTypes.join(","), ...metaEventValue("Lead") },
     { eventID: eventId },
   );
 }

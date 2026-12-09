@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 
+import { metaEventValue } from "@/config/meta-values";
+
 /**
  * Builds a Meta Conversions API event. Pure (no network, no env), so it is
  * unit tested; sending happens in meta-capi.ts. Server only (node:crypto).
@@ -100,6 +102,21 @@ export function buildMetaUserData(input: MetaUserInput) {
     ...(input.ipAddress && { client_ip_address: input.ipAddress }),
     ...(input.userAgent && { client_user_agent: input.userAgent }),
   };
+}
+
+/**
+ * Adds the stage's value in DKK (src/config/meta-values.ts) to an event's
+ * custom_data. Events without a configured value are returned unchanged.
+ */
+export function withMetaEventValue<T extends { event_name: string; custom_data?: object }>(
+  event: T,
+  values?: Readonly<Record<string, number | undefined>>,
+): T {
+  const value = metaEventValue(event.event_name, values);
+  if (!value.value) {
+    return event;
+  }
+  return { ...event, custom_data: { ...event.custom_data, ...value } };
 }
 
 export function buildMetaLeadEvent(input: MetaLeadInput) {

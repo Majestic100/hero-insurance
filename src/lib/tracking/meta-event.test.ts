@@ -6,6 +6,7 @@ import {
   buildMetaOutcomeEvent,
   normalizeForMeta,
   sha256,
+  withMetaEventValue,
 } from "./meta-event";
 
 const input = {
@@ -131,5 +132,29 @@ describe("describeMetaResponse", () => {
 
   it("copes with a body that is not JSON", () => {
     expect(describeMetaResponse(events, {})).toBe("events=Lead");
+  });
+});
+
+describe("withMetaEventValue", () => {
+  const values = { Lead: 150, LeadSold: 0, LeadQuoted: undefined };
+
+  it("adds the configured value in DKK and keeps custom_data", () => {
+    const event = { event_name: "Lead", custom_data: { content_category: "car" } };
+    expect(withMetaEventValue(event, values)).toEqual({
+      event_name: "Lead",
+      custom_data: { content_category: "car", value: 150, currency: "DKK" },
+    });
+  });
+
+  it("leaves events without a positive value unchanged", () => {
+    for (const name of ["LeadSold", "LeadQuoted", "PageView"]) {
+      const event = { event_name: name, custom_data: { lead_status: "x" } };
+      expect(withMetaEventValue(event, values)).toBe(event);
+    }
+  });
+
+  it("sends no value while the amounts are not set", () => {
+    const event = { event_name: "Lead" };
+    expect(withMetaEventValue(event)).toBe(event);
   });
 });
