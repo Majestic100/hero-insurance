@@ -459,6 +459,24 @@ rigtige leads.
   sendes som `LeadContacted`, `LeadQuoted` og `LeadSold`. I Events Manager
   laves en tilpasset konvertering på den, vi vælger (anbefaling:
   `LeadQuoted`, fordi den kommer hurtigt og siger noget om kvaliteten).
+- [ ] **Microsoft Clarity (bygget 2026-12-09, slået fra):** heatmaps og
+  optagelser af besøg. Koden er klar: cookiebanneret får en ekstra kategori
+  "Statistik" og en knap "Vælg selv", og Clarity indlæses kun efter et ja.
+  Formularen og kvitteringen er skjult i optagelserne. Sådan slår du det til:
+  1. Opret et projekt på clarity.microsoft.com for blivgodtforsikret.dk.
+  2. Under Settings > Masking: vælg **Strict**. Så skjules al tekst, også
+     hvis vi glemmer at markere et felt.
+  3. Slå Clarity's forbindelse til Microsoft Advertising og Google Analytics
+     **fra** (Settings > Setup). Vi har kun samtykke til statistik.
+  4. **Advokaten godkender** teksterne først: banneret, afsnittet
+     "Statistik" i cookiepolitikken og afsnittet om Microsoft Clarity i
+     privatlivspolitikken (de vises på siden, så snart Clarity er slået til;
+     sæt `NEXT_PUBLIC_CLARITY_PROJECT_ID` på Preview først, så advokaten kan
+     læse dem på test-adressen).
+  5. Sæt `NEXT_PUBLIC_CLARITY_PROJECT_ID` (projekt-id'et fra Settings >
+     Overview) i Vercel for Production, og redeploy. Alle bliver spurgt om
+     cookies igen, fordi der er en ny kategori.
+  6. Opdater datoen "Opdateret" på cookie- og privatlivspolitikken.
 - [ ] **Andre tracking-værktøjer (modul 7):** skal vi bruge GA4 eller andet
   end Meta?
 

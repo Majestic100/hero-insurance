@@ -39,7 +39,7 @@ export function ReceiptView() {
     <>
       <div className="space-y-3">
         <CheckCircle2Icon aria-hidden className="size-12 text-brand" />
-        <h1 className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight sm:text-4xl">
+        <h1 data-clarity-mask="true" className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight sm:text-4xl">
           {receipt?.firstName ? `Tak, ${receipt.firstName}` : "Tak for din forespørgsel"}
         </h1>
         <p className="text-lg text-muted-foreground">
@@ -48,7 +48,8 @@ export function ReceiptView() {
       </div>
 
       {receipt ? (
-        <section aria-labelledby="kvittering" className="rounded-2xl border bg-card p-5">
+        // data-clarity-mask: the name and contact details stay out of Clarity.
+        <section aria-labelledby="kvittering" data-clarity-mask="true" className="rounded-2xl border bg-card p-5">
           <h2 id="kvittering" className="font-semibold">
             Kvittering
           </h2>

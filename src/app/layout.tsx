@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { IS_INDEXABLE, SITE, SITE_URL } from "@/config/site";
 import { ConsentProvider } from "@/lib/tracking/consent-context";
+import { MicrosoftClarity } from "@/lib/tracking/clarity";
 import { MetaPixel } from "@/lib/tracking/meta-pixel";
 import "./globals.css";
 
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <FloatingCta />
           <ConsentBanner />
           <MetaPixel />
+          <MicrosoftClarity />
         </ConsentProvider>
       </body>
     </html>
