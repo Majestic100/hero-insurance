@@ -69,6 +69,11 @@ src/
                               config/partners.ts), page for new partners
     bilforsikring/, indboforsikring/, ... (one per insurance type, 12)
                               landing pages per type (config/landing-pages.ts)
+    forsikringen-er-steget/, guide/
+                              funnel pages by awareness stage (config/guides.ts)
+    forsikring-ved-boligkoeb/, forsikring-til-ny-bil/, forsikring-ved-sammenflytning/
+                              life-event pages (config/life-events.ts); the hub
+                              is guide/hvornaar-skifte-forsikring
     api/                      server endpoints (route handlers)
       health/route.ts         Supabase health check
       leads/route.ts          POST: validates and saves a lead, then delivers it
@@ -90,6 +95,8 @@ src/
     partners.ts               partners and which insurance types each gets
     site.ts                   brand, company details, savings claim
     landing-pages.ts          content of the landing pages per type
+    guides.ts                 funnel and guide pages, and their KFST source
+    life-events.ts            content of the life-event pages, with sources
     retention.ts              how long leads are kept (privacy policy, cron)
   lib/
     db/                       Supabase server client, queries, generated DB types
@@ -218,6 +225,9 @@ belongs there.
     (owner's OK, 2026-11-10, through the connector; only `service_role`
     may run it). The cron calls it on every run; on an error it logs
     `retention_failed` and goes on.
+  - `leads.search_reason` (`20261208120000_search_reason.sql`, optional
+    "Hvad fik dig til at søge tilbud i dag?") is applied on dev and
+    production (owner's OK, 2026-12-08, through the connector).
 - **Vercel:** Pro plan (2026-11-18). Project connected to the repo, functions in `fra1`. Builds
   `main` (Production) and `preview` (test.blivgodtforsikret.dk) only.
   `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set separately for

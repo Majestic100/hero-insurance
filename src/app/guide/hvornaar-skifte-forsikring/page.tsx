@@ -1,0 +1,292 @@
+import { ArrowRightIcon, NewspaperIcon } from "lucide-react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+
+import { CtaBand } from "@/components/marketing/cta-band";
+import { FaqList, type FaqItem } from "@/components/marketing/faq-list";
+import { SectionHeading } from "@/components/marketing/section-heading";
+import { KfstSourceNote } from "@/components/marketing/source-note";
+import { Button } from "@/components/ui/button";
+import { SITE } from "@/config/site";
+import { BOUGHT_HOME, MOVING_IN_TOGETHER, NEW_CAR, SOURCES } from "@/config/life-events";
+
+/**
+ * Hub page for the trigger map (2026-12-08): every moment that makes
+ * people look for new insurance, grouped, with a link to the page that
+ * covers it in depth. Triggers too thin for a page of their own get a
+ * section here instead. Left out on purpose: claims, cancelled policies
+ * and young drivers (partners must agree first), death and illness.
+ *
+ * The title asks "when should you switch", the copy never answers it for
+ * the reader: it names moments and what changes, not what to choose
+ * (CLAUDE.md rule 7). Image: AI-generated photo of a made-up person.
+ */
+export const metadata: Metadata = {
+  title: "Hvornår skal du skifte forsikring? De typiske anledninger",
+  description:
+    "Prisstigning, boligkøb, ny bil, sammenflytning eller nyt i familien. Her er de øjeblikke, hvor mange ser deres forsikringer efter, og hvad der ændrer sig.",
+  alternates: { canonical: "/guide/hvornaar-skifte-forsikring" },
+};
+
+/** Shown in the byline. Change it when the content changes. */
+const UPDATED = "8. december 2026";
+
+type Moment = {
+  title: string;
+  text: string;
+  link?: { href: string; label: string };
+};
+
+const GROUPS: { id: string; title: string; moments: Moment[] }[] = [
+  {
+    id: "prisen",
+    title: "Prisen og din aftale",
+    moments: [
+      {
+        title: "Prisen er steget",
+        text: "De fleste forsikringer stiger automatisk hvert år i takt med lønudviklingen, også selv om du ikke har haft en skade. Stigningen står i betingelserne og skal ikke varsles.",
+        link: { href: "/forsikringen-er-steget", label: "Læs, hvorfor prisen stiger" },
+      },
+      {
+        title: "Du har været kunde i mange år",
+        text: "Konkurrence- og Forbrugerstyrelsen har fundet, at selskaberne tjener mere på kunder, der har været hos dem længe, end på nye kunder.",
+        link: { href: "/guide/tid-til-nye-tilbud", label: "Se 7 tegn på, at det er tid til nye tilbud" },
+      },
+      {
+        title: "Myndighederne undersøger priserne",
+        text: "Konkurrence- og Forbrugerstyrelsen er i gang med en markedsefterforskning af private skadesforsikringer, blandt andet af den automatiske indeksregulering af priserne. Efter planen skal den være afsluttet i 2027. Indtil da gælder reglerne, som de er.",
+      },
+    ],
+  },
+  {
+    id: "bolig",
+    title: "Bolig",
+    moments: [
+      {
+        title: "Du har købt hus eller lejlighed",
+        text: "Husforsikring, ejerskifteforsikring og indbo på den nye adresse skal på plads, og banken vil typisk se, at huset er brandforsikret, før lånet bliver udbetalt.",
+        link: { href: BOUGHT_HOME.path, label: "Læs om forsikring ved boligkøb" },
+      },
+      {
+        title: "Du flytter til en lejebolig",
+        text: "Indboforsikringen skal have den nye adresse, og prisen afhænger blandt andet af, hvor du bor. Flytter du til noget større, kan forsikringssummen også have brug for et eftersyn.",
+        link: { href: "/indboforsikring", label: "Om indboforsikring" },
+      },
+      {
+        title: "Du har købt sommerhus",
+        text: "Et sommerhus står tomt en stor del af året og har sin egen forsikring. Den kan du få tilbud på sammen med dine andre forsikringer.",
+        link: { href: "/fritidshusforsikring", label: "Om fritidshusforsikring" },
+      },
+      {
+        title: "Der er kommet noget nyt i hjemmet",
+        text: "Solceller, en varmepumpe, en ladeboks eller en dyr elcykel kan ændre, hvad hus- og indboforsikringen skal dække. Nogle ting har særlige regler i betingelserne, fx ved tyveri.",
+        link: { href: "/husforsikring", label: "Om husforsikring" },
+      },
+      {
+        title: "Du lejer boligen ud",
+        text: "Udlejning af boligen eller sommerhuset, fx gennem en udlejningsplatform, kan påvirke dækningen. Det står i betingelserne.",
+      },
+    ],
+  },
+  {
+    id: "koeretoejer",
+    title: "Bil og andre køretøjer",
+    moments: [
+      {
+        title: "Du har købt bil, også en elbil",
+        text: "Bilen skal have en ansvarsforsikring, før den må køre, og har du lånt til den, er kasko normalt et krav. Næsten 7 ud af 10 nye biler i 2025 var elbiler.",
+        link: { href: NEW_CAR.path, label: "Læs om forsikring til ny bil" },
+      },
+      {
+        title: "Du afleverer firmabilen",
+        text: "En firmabil er forsikret gennem arbejdsgiveren. Køber du din egen bil i stedet, skal den have sin egen forsikring.",
+        link: { href: "/bilforsikring", label: "Om bilforsikring" },
+      },
+      {
+        title: "Motorcyklen eller knallerten skal frem",
+        text: "Mange køber eller sætter motorcykel, knallert og ATV i stand om foråret.",
+        link: { href: "/mc-forsikring", label: "Om MC-, ATV- og knallertforsikring" },
+      },
+      {
+        title: "Båden skal i vandet, eller campingvognen på vejen",
+        text: "Båd og campingvogn har hver deres forsikring, og foråret er, når de fleste gør dem klar.",
+        link: { href: "/baadforsikring", label: "Om bådforsikring" },
+      },
+    ],
+  },
+  {
+    id: "familie",
+    title: "Familie og hverdag",
+    moments: [
+      {
+        title: "I flytter sammen",
+        text: "To husstande bliver til én, og I har måske to indboforsikringer, der dækker det samme hjem.",
+        link: { href: MOVING_IN_TOGETHER.path, label: "Læs om forsikring ved sammenflytning" },
+      },
+      {
+        title: "Der er kommet et barn i familien",
+        text: "Når familien bliver større, ser mange på ulykkes- og livsforsikringen og på, om indboforsikringen stadig passer til husstanden.",
+        link: { href: "/ulykkesforsikring", label: "Om ulykkesforsikring" },
+      },
+      {
+        title: "Børnene flytter hjemmefra",
+        text: "Et barn, der flytter hjemmefra, er ikke altid dækket af forældrenes indboforsikring længere. Det afhænger af betingelserne, fx af alder, og om barnet er under uddannelse.",
+        link: { href: "/indboforsikring", label: "Om indboforsikring" },
+      },
+      {
+        title: "I går hver til sit",
+        text: "Når én husstand bliver til to, skal I begge have styr på indbo og måske bil. Står forsikringerne i den enes navn, skal den anden have sine egne.",
+      },
+      {
+        title: "Du har fået hund eller kat",
+        text: "Hunde skal efter hundeloven have en ansvarsforsikring. Derudover kan både hund og kat få en sygeforsikring.",
+        link: { href: "/dyreforsikring", label: "Om dyreforsikring" },
+      },
+      {
+        title: "Du skal ud at rejse",
+        text: "Mange har en rejseforsikring gennem indboforsikringen eller et betalingskort, men dækningen varierer.",
+        link: { href: "/rejseforsikring", label: "Om rejseforsikring" },
+      },
+    ],
+  },
+];
+
+const HOW_TO_SWITCH = [
+  "Det nye selskab sørger som regel for at opsige dine gamle forsikringer, når du flytter dem.",
+  "De fleste forsikringer kan opsiges med mindst en måneds varsel til udløbet af forsikringsåret, eller med 30 dages varsel til udgangen af en måned mod et gebyr. I det første år koster det ekstra at opsige.",
+  "Et tilbud forpligter dig ikke til noget. Du beslutter først, når du har tilbuddene.",
+];
+
+const FAQ: FaqItem[] = [
+  {
+    question: "Skal jeg skifte forsikring?",
+    answer:
+      "Det kan vi ikke svare på for dig, og vi giver ikke råd om, hvad du skal vælge. Det, vi kan, er at skaffe dig op til 3 tilbud med én formular, så du har noget at sammenligne med din nuværende pris og dækning.",
+  },
+  {
+    question: "Hvor ofte skifter danskerne forsikring?",
+    answer:
+      "Ikke ret ofte. Konkurrence- og Forbrugerstyrelsen fandt, at ni ud af ti kunder med to eller flere af de store forsikringer har dem alle i samme selskab.",
+  },
+  {
+    question: "Kan jeg få tilbud på flere forsikringer på én gang?",
+    answer:
+      "Ja. Du vælger de forsikringer, du vil have tilbud på, og udfylder én formular. Op til 3 forsikringsselskaber og formidlere kontakter dig med et tilbud.",
+  },
+];
+
+export default function WhenToSwitchPage() {
+  return (
+    <main className="flex flex-1 flex-col">
+      <article className="mx-auto w-full max-w-3xl px-4 py-10 sm:py-14">
+        <p className="flex items-center gap-2 text-sm text-muted-foreground">
+          <NewspaperIcon aria-hidden className="size-4" />
+          Redaktionen hos {SITE.name} · Sidst opdateret {UPDATED}
+        </p>
+        <h1 className="mt-4 font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance min-[360px]:text-4xl sm:text-5xl">
+          Hvornår skal du skifte forsikring?
+        </h1>
+        <p className="mt-4 text-lg text-muted-foreground">
+          Vi kan ikke sige, om du skal skifte. Men der er nogle øjeblikke, hvor mange ser deres
+          forsikringer efter, fordi prisen eller behovet har ændret sig. Her er de typiske, og hvad
+          der ændrer sig.
+        </p>
+        {/* AI-generated photo of a made-up person: never a customer. */}
+        <Image
+          src="/images/guides/papirer-ved-bordet.webp"
+          alt="En kvinde ved spisebordet om aftenen gennemgår en mappe med papirer ved siden af en bærbar computer"
+          width={1024}
+          height={576}
+          priority
+          sizes="(min-width: 768px) 720px, 100vw"
+          className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover"
+        />
+
+        <nav aria-label="Indhold" className="mt-8 rounded-2xl border-l-4 border-brand bg-secondary p-5 sm:p-6">
+          <p className="font-semibold">Indhold</p>
+          <ul className="mt-3 space-y-2">
+            {[...GROUPS, { id: "saadan-skifter-du", title: "Sådan foregår et skifte" }].map((group) => (
+              <li key={group.id}>
+                <a href={`#${group.id}`} className="text-brand underline underline-offset-4">
+                  {group.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {GROUPS.map((group) => (
+          <section key={group.id} aria-labelledby={group.id} className="mt-14 scroll-mt-24">
+            <h2 id={group.id} className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+              {group.title}
+            </h2>
+            <div className="mt-6 space-y-8">
+              {group.moments.map((moment) => (
+                <div key={moment.title}>
+                  <h3 className="text-lg font-semibold">{moment.title}</h3>
+                  <p className="mt-2 text-muted-foreground">{moment.text}</p>
+                  {moment.link && (
+                    <p className="mt-2">
+                      <Link
+                        href={moment.link.href}
+                        className="inline-flex items-center gap-1 font-medium text-brand underline underline-offset-4"
+                      >
+                        {moment.link.label}
+                        <ArrowRightIcon aria-hidden className="size-4" />
+                      </Link>
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+
+        <section aria-labelledby="saadan-skifter-du" className="mt-14 scroll-mt-24">
+          <SectionHeading id="saadan-skifter-du" title="Sådan foregår et skifte" />
+          <ol className="mt-6 list-decimal space-y-3 pl-5 marker:font-semibold marker:text-brand">
+            {HOW_TO_SWITCH.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ol>
+          <div className="mt-8 rounded-2xl border-2 border-brand p-5 sm:p-6">
+            <p className="font-heading text-xl font-semibold">Få op til 3 tilbud med én formular</p>
+            <p className="mt-2 text-muted-foreground">
+              Vælg de forsikringer, du vil have tilbud på. Gratis og uforpligtende, og du vælger selv.
+            </p>
+            <Button asChild size="lg" variant="cta" className="mt-5 h-12 w-full text-base sm:w-auto sm:px-8">
+              <Link href="/tilbud">
+                Få tilbud
+                <ArrowRightIcon aria-hidden />
+              </Link>
+            </Button>
+          </div>
+        </section>
+
+        <p className="mt-10 text-sm text-muted-foreground">
+          Kilder:{" "}
+          {[SOURCES.kfstInvestigation, SOURCES.fdmCancel, SOURCES.dstNewCars, SOURCES.boliusFire, SOURCES.lexDog].map(
+            (source, index) => (
+              <span key={source.href}>
+                {index > 0 && "; "}
+                <a href={source.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                  {source.label}
+                </a>
+              </span>
+            ),
+          )}
+          .
+        </p>
+        <KfstSourceNote className="mt-2 text-sm text-muted-foreground" />
+      </article>
+
+      <FaqList items={FAQ} />
+
+      <CtaBand
+        title="Er der sket noget nyt?"
+        text="Én formular, op til 3 tilbud. Gratis og uforpligtende, og du vælger selv."
+      />
+    </main>
+  );
+}

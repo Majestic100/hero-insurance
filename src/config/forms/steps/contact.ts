@@ -1,5 +1,6 @@
 import type { FieldConfig } from "../types";
 import { MEMBERSHIP_OPTIONS } from "./membership";
+import { SEARCH_REASON_OPTIONS } from "./search-reason";
 
 /**
  * Contact details, asked once for the whole lead and stored in the `leads`
@@ -104,5 +105,16 @@ export const contactFields: readonly FieldConfig[] = [
       { value: "yes", label: "Ja" },
       { value: "unknown", label: "Ved ikke" },
     ],
+  },
+  {
+    // Optional, last, so it never stands between the person and the
+    // submit button. A dropdown keeps the step short on mobile.
+    type: "select",
+    name: "searchReason",
+    label: "Hvad fik dig til at søge tilbud i dag?",
+    description: "Valgfrit. Det hjælper selskaberne med at forstå, hvad du har brug for.",
+    optional: true,
+    placeholder: "Vælg",
+    options: [...SEARCH_REASON_OPTIONS],
   },
 ];

@@ -19,6 +19,7 @@ const payload: DeliveryPayload = {
     birth_year: 1980,
     rki_status: "no",
     membership: null,
+    search_reason: "bought_home",
   },
   insurances: [{ type: "travel", answers: { tripType: "annual", area: "europe" }, form_version: "v1" }],
   consent: {
@@ -46,6 +47,7 @@ describe("buildLeadEmail", () => {
     expect(email.text).toContain("version 2026-11-18.4");
     expect(email.text).toContain("Jeg giver samtykke til ...");
     expect(email.text).not.toContain("Medlemskab");
+    expect(email.text).toContain("Søger tilbud, fordi: Jeg har købt bolig");
   });
 
   it("escapes user input in the HTML", () => {

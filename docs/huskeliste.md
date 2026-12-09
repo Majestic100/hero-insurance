@@ -295,6 +295,42 @@ rigtige leads.
   fx antal forespørgsler), så kommer det på. Kode: `USERS_COUNT` og
   `SAVINGS_UP_TO_KR` i `src/config/site.ts`, Trustpilot fra
   `src/config/reviews.ts`.
+- [ ] **Prisstigningssiden og listicle'n (2026-12-08):** to nye sider til
+  den primære målgruppe (husstande med alle forsikringer samme sted i
+  mange år, se ICP-dokumentet): `/forsikringen-er-steget` og
+  `/guide/tid-til-nye-tilbud` ("7 tegn på, at det er tid til at hente nye
+  tilbud"). Forsiden åbner nu med, at forsikringer stiger automatisk, og
+  "Er der sket noget nyt?" starter med "Prisen på din forsikring er
+  steget". Tallene (425, 443 og 240 kr. for kunder med 10+ års
+  anciennitet, 9 ud af 10 har alt samme sted, 40 % og 27 % forhandlede)
+  er fra Konkurrence- og Forbrugerstyrelsens rapport fra april 2025 og
+  pressemødet, med kilde på siderne. **Vis advokaten begge sider:** de må
+  ikke kunne læses som råd om at skifte (Finanstilsynet), og påstanden
+  "betaler du ofte mere end en ny kunde" skal holde efter
+  markedsføringsloven. Tjek også om KFST's markedsefterforskning (startet
+  2025) har givet nye tal, før annoncerne starter.
+  Billederne på de to sider (2026-12-08) er AI-genererede fotos (Nano
+  Banana Pro) af opdigtede personer. Sæt aldrig citater, navne eller
+  "kunde" ved dem, så de ikke kan læses som rigtige kunder. Skift dem
+  gerne ud med egne fotos senere.
+- [ ] **Sider om livsbegivenheder (2026-12-08):** `/forsikring-ved-boligkoeb`,
+  `/forsikring-til-ny-bil` (med et afsnit om elbiler),
+  `/forsikring-ved-sammenflytning` og oversigten
+  `/guide/hvornaar-skifte-forsikring` med alle de typiske anledninger.
+  Fakta har kilde på siden (Bolius, borger.dk, FDM, Danmarks Statistik,
+  KFST). **Vis advokaten siderne** sammen med de to ovenfor, især
+  overskriften "Hvornår skal du skifte forsikring?" (siden svarer bevidst
+  ikke for læseren) og afsnittet om ejerskifteforsikring. Billederne er
+  AI-fotos af opdigtede personer (samme regel som ovenfor). Bevidst
+  udeladt indtil partnerne har sagt ja: skader, opsagte kunder og unge
+  bilister.
+- [ ] **Spørgsmålet "Hvad fik dig til at søge tilbud i dag?" (2026-12-08):**
+  valgfrit, sidst på kontakttrinnet, gemmes i `leads.search_reason`.
+  Migrationen `20261208120000_search_reason.sql` er kørt på dev og
+  produktion (dit OK 2026-12-08) og testet begge steder. Svaret sendes med
+  til partnerne (`contact.search_reason`) og GoHighLevel (`search_reason`);
+  lav gerne et felt til det i GHL. Efter 4 til 6 uger med trafik kan vi
+  se, hvilke anledninger der giver leads.
 - [ ] **Nye sektioner på forsiden (2026-11-30, 2026-12-08):** "Er der
   sket noget nyt?" (genveje fra fx "Du har købt bil" og "Du flytter" ind
   i formularen med forsikringen valgt; erstattede sektionen med de tre
@@ -426,6 +462,9 @@ lancering]** er løst.
    så https://blivgodtforsikret.dk/robots.txt (skal sige `Allow: /`). Tilføj domænet i Google Search Console og indsend
    https://blivgodtforsikret.dk/sitemap.xml. Test-adressen holdes uden for
    Google automatisk.
+   Sæt også `hero-insurance-rho.vercel.app` til at viderestille til
+   blivgodtforsikret.dk i Vercel (Settings > Domains > Edit > Redirect),
+   så Google ikke ser de samme sider på to adresser.
 6. [ ] **Meta:** verificer domænet i Business Manager (Brand Safety >
    Domains), og tjek i Events Manager, at Pixel og Conversions API sender
    fra det nye domæne.

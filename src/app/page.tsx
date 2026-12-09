@@ -1,4 +1,5 @@
 import { ScaleIcon } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BenefitsSection, TipsSection } from "@/components/marketing/benefits-section";
@@ -11,6 +12,11 @@ import { SectionHeading } from "@/components/marketing/section-heading";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
 import { HOME_FAQ } from "@/config/faq";
 import { SAVINGS_CLAIM, SAVINGS_UP_TO_KR } from "@/config/site";
+
+/** Title and description come from the layout. */
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 // Copy reviewed by the owner and legal (docs/huskeliste.md). Only claims we
 // can document: no invented numbers, ratings or testimonials.
@@ -38,7 +44,12 @@ export default function HomePage() {
                 Hver måned, du venter, kan koste dig op til{" "}
                 {Math.round(SAVINGS_UP_TO_KR / 12).toLocaleString("da-DK")} kr.
               </p>
+              {/* Opens with the "why" for problem-aware visitors (ICP doc,
+                  2026-12-08): automatic yearly increases and the loyalty
+                  margin, both documented by KFST (config/guides.ts). */}
               <p className="text-lg text-muted-foreground">
+                Forsikringer stiger automatisk hvert år, og har du været
+                kunde længe, betaler du ofte mere end en ny kunde.
                 Vælg dine forsikringer, og udfyld én formular på få minutter.
                 Op til 3 forsikringsselskaber og formidlere giver dig et tilbud.
               </p>

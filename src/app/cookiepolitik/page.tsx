@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ContentPage } from "@/components/marketing/content-page";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/cookiepolitik" },
   title: "Cookiepolitik",
   description: "Hvilke cookies vi bruger, og hvordan du ændrer dit valg.",
 };

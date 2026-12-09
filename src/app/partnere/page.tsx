@@ -11,6 +11,7 @@ const PARTNER_KIND_LABEL: Record<PartnerConfig["kind"], string> = {
 };
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/partnere" },
   title: "Partnere",
   description:
     "De forsikringsselskaber og forsikringsformidlere, der kan modtage din forespørgsel, og hvilke forsikringer de tilbyder.",

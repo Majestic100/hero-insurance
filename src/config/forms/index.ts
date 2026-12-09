@@ -64,7 +64,7 @@ function insuranceStep(type: InsuranceType): StepConfig {
 }
 
 export const formConfig = {
-  version: "2026-11-10.8",
+  version: "2026-12-08.1",
   steps: [
     {
       id: "forsikringer",

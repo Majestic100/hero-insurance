@@ -20,6 +20,7 @@ const CONTACT_COLUMNS = {
   birthYear: "birth_year",
   rkiRegistered: "rki_status",
   membership: "membership",
+  searchReason: "search_reason",
 } as const;
 
 export type LeadTracking = {

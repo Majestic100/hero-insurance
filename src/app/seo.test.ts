@@ -1,5 +1,10 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { GUIDE_PAGES } from "@/config/guides";
+import { LIFE_EVENT_PAGES } from "@/config/life-events";
 import { LANDING_PAGE_LIST } from "@/config/landing-pages";
 
 /** robots.ts and sitemap.ts read VERCEL_ENV at import, so import fresh. */
@@ -42,12 +47,12 @@ describe("robots.txt", () => {
 });
 
 describe("sitemap.xml", () => {
-  it("lists the homepage, the form and every landing page, once each", async () => {
+  it("lists the homepage, the form, every landing page and guide, once each", async () => {
     const { sitemap } = await load("production");
     const paths = sitemap.map((entry) => new URL(entry.url).pathname);
     expect(paths).toContain("/");
     expect(paths).toContain("/tilbud");
-    for (const page of LANDING_PAGE_LIST) {
+    for (const page of [...LANDING_PAGE_LIST, ...GUIDE_PAGES]) {
       expect(paths).toContain(page.path);
     }
     expect(new Set(paths).size).toBe(paths.length);
@@ -57,6 +62,18 @@ describe("sitemap.xml", () => {
     const { sitemap } = await load("production");
     for (const entry of sitemap) {
       expect(entry.url).not.toMatch(/\/tilbud\/tak|\/api\//);
+    }
+  });
+});
+
+describe("guide pages", () => {
+  it("lists every life-event page, and each listed page exists", () => {
+    const listed = GUIDE_PAGES.map((page) => page.path as string);
+    for (const page of LIFE_EVENT_PAGES) {
+      expect(listed).toContain(page.path);
+    }
+    for (const page of GUIDE_PAGES) {
+      expect(existsSync(path.join(__dirname, page.path, "page.tsx"))).toBe(true);
     }
   });
 });

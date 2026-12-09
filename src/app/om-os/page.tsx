@@ -6,6 +6,7 @@ import { ContentPage } from "@/components/marketing/content-page";
 import { COMPANY, SITE } from "@/config/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/om-os" },
   title: "Om os",
   description: `Hvem står bag ${SITE.name}, og hvad vil vi?`,
 };

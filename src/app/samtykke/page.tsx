@@ -6,6 +6,7 @@ import { consentFields } from "@/config/forms/consents";
 import { SITE } from "@/config/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/samtykke" },
   title: "Samtykke",
   description: "De samtykker, du kan give, når du beder om tilbud.",
 };

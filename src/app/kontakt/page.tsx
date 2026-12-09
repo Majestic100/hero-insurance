@@ -6,6 +6,7 @@ import { ContentPage } from "@/components/marketing/content-page";
 import { SITE } from "@/config/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/kontakt" },
   title: "Kontakt",
   description: `Kontakt ${SITE.name}.`,
 };
