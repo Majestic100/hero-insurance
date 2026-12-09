@@ -2,6 +2,7 @@ import type { InsuranceType } from "@/config/forms/insurance-types";
 import type { ConsentField, FormConfig } from "@/config/forms/types";
 import type { Json } from "@/lib/db/types";
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
+import type { Attribution } from "@/lib/tracking/attribution";
 
 /**
  * Turns form values that have passed the generated schema into the payload
@@ -29,6 +30,9 @@ export type LeadTracking = {
   /** Meta click id and browser id (_fbc, _fbp); ignored without consent. */
   fbc?: string;
   fbp?: string;
+  /** UTM parameters and landing page, already cleaned. Kept without
+   *  consent: campaign data, read from the URL, not stored on the device. */
+  attribution?: Attribution;
 };
 
 export type LeadPayload = {
@@ -36,6 +40,7 @@ export type LeadPayload = {
   tracking_consent: boolean;
   fbc: string | null;
   fbp: string | null;
+  attribution: Attribution | null;
   insurances: {
     insurance_type: InsuranceType;
     answers: Json;
@@ -74,6 +79,7 @@ export function toLeadPayload(
     // Meta ids are personal data for ads: only kept with consent.
     fbc: tracking.consent ? (tracking.fbc ?? null) : null,
     fbp: tracking.consent ? (tracking.fbp ?? null) : null,
+    attribution: tracking.attribution ?? null,
     insurances: [],
     consents: [],
   };

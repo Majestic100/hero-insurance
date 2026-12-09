@@ -229,6 +229,11 @@ belongs there.
   - `leads.search_reason` (`20261208120000_search_reason.sql`, optional
     "Hvad fik dig til at søge tilbud i dag?") is applied on dev and
     production (owner's OK, 2026-12-08, through the connector).
+  - `leads.attribution` (`20261209120000_lead_attribution.sql`: UTM
+    parameters and landing page, from `src/lib/tracking/attribution.ts`)
+    also restores the `lead_deliveries` insert in `create_lead`, which the
+    rki_status migration had dropped (no leads were affected). Applied on
+    dev (tested, rolled back) and production (owner's OK, 2026-12-09).
 - **Vercel:** Pro plan (2026-11-18). Project connected to the repo, functions in `fra1`. Builds
   `main` (Production) and `preview` (test.blivgodtforsikret.dk) only.
   `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set separately for

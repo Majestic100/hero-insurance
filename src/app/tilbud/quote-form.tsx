@@ -9,6 +9,7 @@ import { clearDraft } from "@/lib/form/draft";
 import { RECEIPT_STORAGE_KEY, type StoredReceipt } from "@/lib/form/receipt-storage";
 import { receiptReference } from "@/lib/leads/receipt";
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
+import { getAttribution } from "@/lib/tracking/attribution";
 import { trackLead, trackStepViewed } from "@/lib/tracking/track";
 
 /**
@@ -30,7 +31,7 @@ export function QuoteForm({ config }: { config: FormConfig }) {
       response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ submissionId, values }),
+        body: JSON.stringify({ submissionId, values, attribution: getAttribution() }),
       });
     } catch {
       return "Vi kunne ikke få forbindelse. Tjek din internetforbindelse, og prøv igen.";
