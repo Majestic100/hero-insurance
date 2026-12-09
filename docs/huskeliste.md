@@ -253,12 +253,12 @@ rigtige leads.
 - [ ] **Brug ikke "Nemforsikring..." som navn** (2026-11-18):
   nemforsikring.dk ejes af Gjensidige. nemforsikringstilbud.dk kan
   beholdes og sendes videre til blivgodtforsikret.dk, eller udløbe.
-- [ ] **[Blokerer lancering] Firmaoplysninger:** siderne skriver kun "Hero
-  Media" (dit valg indtil videre, 2026-11-10). E-handelsloven § 7 kræver
-  det fulde firmanavn (fx "Hero Media ApS"), CVR-nummer og adresse, og
-  privatlivspolitikken skal sige, hvem der er dataansvarlig. Adressen kan
-  være firmaets adresse fra CVR-registret. Tages til sidst, før
-  lancering. Kode: `COMPANY` i `src/config/site.ts`.
+- [x] **Firmaoplysninger (2026-12-09, dit valg: Hero Media indtil videre):**
+  siderne viser nu Hero Media, CVR 42472808, Grønnegade 111, 9. th., 8000
+  Aarhus C (fra CVR-registret). Hero Media er en enkeltmandsvirksomhed, så
+  du hæfter personligt, og adressen står offentligt på siden. Skal et ApS
+  stå for siden senere, er det én linje: `COMPANY` i `src/config/site.ts`.
+  Tjek, at adressen stadig er den rigtige i CVR-registret.
 - [x] **E-mailen kontakt@nemforsikringstilbud.dk er oprettet** (2026-11-10).
 - [x] **Dokumentation for "Spar op til 3.300 kr. om året"** (2026-11-18):
   I har den, og den ligger hos jer. Ordlyden på siden skal passe til
