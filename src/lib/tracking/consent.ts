@@ -22,11 +22,10 @@ export const STATISTICS_ENABLED = Boolean(CLARITY_PROJECT_ID);
 
 /**
  * The consent dialog in the middle of the screen (owner, 2026-12-09,
- * modelled on totteland.dk) instead of the bar at the bottom. Off until the
- * owner switches it on after legal review: "Accepter" is more prominent than
- * "Kun nødvendige" there, which the lawyer has not approved.
+ * modelled on totteland.dk, seen by the lawyer) instead of the bar at the
+ * bottom. On by default; NEXT_PUBLIC_CONSENT_MODAL=0 brings the bar back.
  */
-export const CONSENT_MODAL = process.env.NEXT_PUBLIC_CONSENT_MODAL === "1";
+export const CONSENT_MODAL = process.env.NEXT_PUBLIC_CONSENT_MODAL !== "0";
 
 /**
  * Bump when the banner text or categories change: everyone is asked again.
