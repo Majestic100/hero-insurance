@@ -74,6 +74,7 @@ src/
     forsikring-ved-boligkoeb/, forsikring-til-ny-bil/, forsikring-ved-sammenflytning/
                               life-event pages (config/life-events.ts); the hub
                               is guide/hvornaar-skifte-forsikring
+    artikel/                  listicles for paid traffic, noindex (config/listicles.tsx)
     api/                      server endpoints (route handlers)
       health/route.ts         Supabase health check
       leads/route.ts          POST: validates and saves a lead, then delivers it
