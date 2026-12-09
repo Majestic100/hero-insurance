@@ -2,6 +2,7 @@ import { INSURANCE_TYPE_INFO, isInsuranceType } from "@/config/forms/insurance-t
 import { MEMBERSHIP_OPTIONS } from "@/config/forms/steps/membership";
 import { searchReasonLabel } from "@/config/forms/steps/search-reason";
 import { SITE } from "@/config/site";
+import { formatDanishPhone } from "@/lib/format-phone";
 import { buildAnswersSummary } from "@/lib/integrations/ghl/summary";
 import type { DeliveryPayload } from "./payload";
 
@@ -54,7 +55,7 @@ export function buildLeadEmail(
     .join(", ");
   const contactLines: [string, string | undefined][] = [
     ["Navn", `${contact.first_name} ${contact.last_name}`],
-    ["Telefon", contact.phone],
+    ["Telefon", formatDanishPhone(contact.phone)],
     ["E-mail", contact.email],
     ["Adresse", address || undefined],
     ["Fødselsår", contact.birth_year ? String(contact.birth_year) : undefined],

@@ -39,7 +39,7 @@ describe("buildLeadEmail", () => {
 
   it("has the contact details, readable answers and the consent", () => {
     expect(email.text).toContain("Navn: Søren <Hansen>");
-    expect(email.text).toContain("Telefon: 12345678");
+    expect(email.text).toContain("Telefon: +45 12 34 56 78");
     expect(email.text).toContain("Adresse: Vej 1, 2100 København Ø");
     expect(email.text).toContain("Registreret i RKI: Nej");
     expect(email.text).toContain("Rejseforsikring");
