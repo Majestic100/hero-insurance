@@ -71,7 +71,8 @@ rigtige leads.
   `PARTNER_<ID>_EMAIL`, når Claude har sat partneren op. Send ikke
   kodeordet til Claude.
 - [ ] **Første partner: forsikringsformidler hos Tryg (aftale indgået,
-  2026-11-18).** Claude mangler for at sætte dem op: det navn, der skal stå
+  2026-11-18).** Partneren skal have alle leads, uanset forsikringstype
+  (dit valg, 2026-12-09), og leads sendes på e-mail. Claude mangler for at sætte dem op: det navn, der skal stå
   på partnerlisten, deres registrering hos Finanstilsynet, hvilke af de 12
   forsikringstyper de vil have, og hvordan de vil modtage leads. Vi har
   bygget levering som signeret JSON til en HTTPS-adresse; kan de ikke tage
@@ -108,8 +109,10 @@ rigtige leads.
   viser fem grønne stjerner ved "Vi er nye", før der er en eneste
   anmeldelse. Det kan læses som en 5-stjernet vurdering (vildledende efter
   markedsføringslovens § 5), og Trustpilots brandregler tillader kun
-  stjerner, der viser den faktiske score. Spørg advokaten, før lancering.
-  Kode: `TrustpilotStars` i `src/components/marketing/reviews-section.tsx`. Godkendt af advokaten (2026-12-09).
+  stjerner, der viser den faktiske score. Godkendt af advokaten, og du
+  beholder dem (dit valg, 2026-12-09). Claudes forbehold: Trustpilot kan
+  selv kræve dem fjernet. Kode: `TrustpilotStars` i
+  `src/components/marketing/reviews-section.tsx`.
 - [x] **[Blokerer lancering] Gennemgå de juridiske sider (skrevet
   2026-11-10):** `/privatlivspolitik`, `/samtykke`, `/cookiepolitik`,
   `/betingelser`, `/om-os`, `/kontakt` og `/partnere` (kan ses på
@@ -233,16 +236,9 @@ rigtige leads.
   (Google Drive) og i Canva Brand Kit, så alle henter logoet samme sted.
   godtforsikret.dk er registreret med DNS hos Simply.com, men uden side:
   tjek, om det er dit, så kan det sendes videre til blivgodtforsikret.dk.
-- [ ] **[Blokerer lancering] Varemærketjek og advokat på "Bliv Godt
-  Forsikret":** søg på [dkpto.dk](https://www.dkpto.dk) og
-  [TMview](https://www.tmdn.org/tmview), også efter lignende navne inden
-  for forsikring. Claudes forbehold (2026-11-18): navnet kan lyde som et
-  forsikringsselskabs slogan, "bliv godt forsikret" kan læses som et løfte
-  om kundens dækning (regel 7: ingen rådgivning), og en almindelig sætning
-  er svær at beskytte som varemærke. Derfor skal siden og annoncerne altid
-  sige, at forsikringen og tilbuddene kommer fra selskaberne, fx med
-  undertitlen "vi sender din forespørgsel til 3 forsikringsselskaber".
-  Bed advokaten se på navnet sammen med de juridiske sider.
+- [x] **Varemærketjek på "Bliv Godt Forsikret":** droppet (dit valg,
+  2026-12-09); ikke en bekymring for dig. Siden og annoncerne skal stadig
+  sige, at forsikringen og tilbuddene kommer fra selskaberne.
 - [x] **kontakt@blivgodtforsikret.dk er oprettet** (2026-11-18, hos
   Simply.com). Siden og samtykketeksterne bruger den nu (samtykket til
   partnerne har version 2026-11-18.3, samtykket om medlemskab
@@ -290,7 +286,10 @@ rigtige leads.
   https://dk.trustpilot.com/review/blivgodtforsikret.dk. Linket i bunden
   af siden og på kontaktsiden. Undersøgelsen i modul 9 (GoHighLevel) beder
   tilfredse brugere om en anmeldelse; linket står i
-  `src/lib/integrations/ghl/README.md`. Vis først stjerner på siden, når
+  `src/lib/integrations/ghl/README.md`. GHL får nu også `search_reason`
+  og kampagnen (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`,
+  `landing_page`, 2026-12-09), så du kan se pr. kontakt, hvilken annonce
+  den kom fra. Vis først stjerner på siden, når
   der er rigtige anmeldelser.
 - [ ] **Anmeldelser på forsiden (live 2026-11-30):** sektionen "Det siger
   brugerne" står under "Sådan virker det". Indtil der er anmeldelser,
