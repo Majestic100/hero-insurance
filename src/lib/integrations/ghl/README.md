@@ -30,6 +30,31 @@ Our side is two small pieces, both off until their env var is set:
   `lead_id` (from the contact), `contacted` and `quoted` ("Ja"/"Nej") and
   `satisfaction` (1-5). Saved in `lead_feedback` (latest answer wins).
 
+- **Partner pipeline** (`opportunity.ts`): every delivered lead gets an
+  opportunity in the partner's pipeline (`Leads <partner name>`, or
+  `ghlPipeline` in `src/config/partners.ts`), and it moves when the
+  partner reports a status (status buttons in the e-mail or the outcomes
+  API). Stages, by exact name (`opportunity-stage.ts`):
+
+  | Partner status                          | Stage        | Opportunity |
+  | --------------------------------------- | ------------ | ----------- |
+  | delivered, nothing reported yet         | Ny lead      | open        |
+  | contacted                               | Kontaktet    | open        |
+  | quoted                                  | Tilbud givet | open        |
+  | sold                                    | Solgt        | won         |
+  | invalid, not_interested, unreachable    | Dårligt lead | lost        |
+
+  Our server calls the GHL API directly: `POST /contacts/upsert` (by
+  e-mail and phone, so it is the contact the follow-up created), then
+  `POST /opportunities/upsert`, remembering the opportunity id
+  (`lead_deliveries.ghl_opportunity_id`). Right after a status click, and
+  from the cron for the rest (`ghl_status = 'pending'`, 10 attempts, then
+  `error`). Env: `GHL_API_TOKEN` (Private Integration token, scopes
+  `contacts.write`, `opportunities.readonly`, `opportunities.write`) and
+  `GHL_LOCATION_ID`. Without them nothing moves and the rows wait.
+  The pipeline "Leads Tryg" with these stages was created in the "Bliv
+  Godt Forsikret" sub-account on 2026-12-09.
+
 ## Setting it up in GHL (owner)
 
 1. **Custom fields** on the contact: `lead_id`, `insurance_types`,

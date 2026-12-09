@@ -76,10 +76,13 @@ src/
                               is guide/hvornaar-skifte-forsikring
     artikel/                  listicles for paid traffic, noindex (config/listicles.tsx)
     intern/tragt/             step counter report, ?key=STATS_KEY, noindex
+    partner/status/           partner confirms a status from the e-mail buttons
+                              (?t=<signed token>), noindex
     api/                      server endpoints (route handlers)
       health/route.ts         Supabase health check
       leads/route.ts          POST: validates and saves a lead, then delivers it
       partners/outcomes/      POST: partners report outcomes (API key)
+      partner/status/         POST: status from the e-mail confirmation page (token)
       cron/deliver-leads/     GET: Vercel Cron: retries deliveries and GHL sync,
                               outcomes to Meta, retention (CRON_SECRET)
       ghl/feedback/           POST: survey answers from GoHighLevel (?key=)
@@ -260,6 +263,14 @@ belongs there.
   `count_funnel_step` (`20261209150000_funnel_step_counts.sql`), applied on
   dev (tested, rolled back) and production (owner's OK, 2026-12-09). Report at
   `/intern/tragt?key=` with `STATS_KEY` (Production, not set yet).
+- **Partner status links and GHL pipeline** (2026-12-09): migration
+  `20261209180000_partner_status_links.sql` (current partner status and GHL
+  sync state on `lead_deliveries`, `source`/`note` on `lead_outcomes`) is
+  applied on dev (tested, rolled back); production waits for the owner's
+  OK. Env `LEAD_STATUS_SECRET`, `GHL_API_TOKEN`, `GHL_LOCATION_ID`
+  (`uMqqzJwUq21AUMFdWR6D`, sub-account "Bliv Godt Forsikret"), not set
+  yet. Pipeline "Leads Tryg" (stages Ny lead, Kontaktet, Tilbud givet,
+  Solgt, Dårligt lead) created in GHL through the GHL connector.
 - **E-mail (SMTP)**: `SMTP_USER`, `SMTP_PASSWORD` (Simply.com), optional
   `SMTP_HOST`, `SMTP_PORT`, `MAIL_FROM`, `ALERT_EMAIL`; per e-mail partner
   `PARTNER_<ID>_EMAIL`. Not set yet. Used for partners with

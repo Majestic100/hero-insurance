@@ -227,3 +227,36 @@ export function getStatsKey(): string | undefined {
   const key = process.env.STATS_KEY;
   return key && key.length >= 24 ? key : undefined;
 }
+
+/**
+ * Signs the one-click status links in the partner e-mail
+ * (src/lib/delivery/status-link.ts). At least 32 characters. Without it
+ * the e-mail has no status buttons and the status page refuses every
+ * link. Changing it makes every link already sent invalid.
+ */
+export function getLeadStatusSecret(): string | undefined {
+  const secret = process.env.LEAD_STATUS_SECRET;
+  return secret && secret.length >= 32 ? secret : undefined;
+}
+
+/**
+ * GoHighLevel API (moving the partner's opportunity between pipeline
+ * stages). A Private Integration token of the sub-account with the scopes
+ * contacts.write, opportunities.readonly and opportunities.write, and the
+ * sub-account (location) id. Optional: without them, statuses are saved
+ * and sent to Meta, and the opportunities wait (ghl_status pending).
+ */
+const ghlApiEnvSchema = z.object({
+  token: z.string().min(20),
+  locationId: z.string().regex(/^[A-Za-z0-9]{10,40}$/),
+});
+
+export type GhlApiEnv = z.infer<typeof ghlApiEnvSchema>;
+
+export function getGhlApiEnv(): GhlApiEnv | undefined {
+  const result = ghlApiEnvSchema.safeParse({
+    token: process.env.GHL_API_TOKEN || undefined,
+    locationId: process.env.GHL_LOCATION_ID || undefined,
+  });
+  return result.success ? result.data : undefined;
+}
