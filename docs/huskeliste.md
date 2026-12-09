@@ -494,7 +494,7 @@ lancering]** er løst.
    sender PageView fra blivgodtforsikret.dk, først når den besøgende har
    trykket "Accepter" (tjekket uden at sende data til Meta). Lead kan først
    tjekkes med testleadet i punkt 8.
-   **Slå "Automatisk avanceret matchning" fra for e-mail** (Events Manager
+   **Gjort 2026-12-09, tjekket: e-mailen sendes ikke længere.** Slå "Automatisk avanceret matchning" fra for e-mail (Events Manager
    > datasættet 2223771328169512 > Indstillinger). Lige nu læser pixlen
    kontakt@blivgodtforsikret.dk i bunden af siden og sender den som
    den besøgendes e-mail med hver hændelse, så Meta kan koble alle
