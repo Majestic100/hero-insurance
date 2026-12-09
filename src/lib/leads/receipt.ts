@@ -1,5 +1,6 @@
 import { INSURANCE_TYPE_INFO, isInsuranceType } from "@/config/forms/insurance-types";
 import { SITE, SITE_URL } from "@/config/site";
+import { formatDanishPhone } from "@/lib/format-phone";
 
 /**
  * The receipt shown on the thank-you page and e-mailed to the user after a
@@ -69,7 +70,7 @@ export function buildReceiptEmail(receipt: Receipt): { subject: string; text: st
     "",
     `Referencenummer: ${receipt.reference}`,
     `Du har bedt om tilbud på: ${types.join(", ")}`,
-    `Vi kontakter dig på: ${receipt.phone} og ${receipt.email}`,
+    `Vi kontakter dig på: ${formatDanishPhone(receipt.phone)} og ${receipt.email}`,
     "",
     "Det sker nu:",
     ...RECEIPT_STEPS.map((step, index) => `${index + 1}. ${step.title}. ${step.text}`),
@@ -95,7 +96,7 @@ export function buildReceiptEmail(receipt: Receipt): { subject: string; text: st
 <table cellpadding="0" style="border-collapse:collapse;margin-bottom:32px">
 ${row("Referencenummer", receipt.reference)}
 ${row("Forsikringer", types.join(", "))}
-${row("Telefon", receipt.phone)}
+${row("Telefon", formatDanishPhone(receipt.phone))}
 ${row("E-mail", receipt.email)}
 </table>
 <h2 style="font-size:16px;color:#0f2233;margin:0 0 12px">Det sker nu</h2>
