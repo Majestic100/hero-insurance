@@ -4,7 +4,7 @@ import { INSURANCE_TYPE_INFO, isInsuranceType } from "@/config/forms/insurance-t
 import { PARTNERS, partnerGhlPipeline } from "@/config/partners";
 import { getSupabaseServerClient } from "@/lib/db/server";
 import { getGhlApiEnv, type GhlApiEnv } from "@/lib/env/server";
-import { findStage, ghlPhone, opportunityTarget } from "./opportunity-stage";
+import { findStage, ghlPhone, opportunityRequest, opportunityTarget } from "./opportunity-stage";
 
 const API = "https://services.leadconnectorhq.com";
 const API_VERSION = "2021-07-28";
@@ -31,7 +31,11 @@ type PendingRow = {
 
 type Pipeline = { id: string; name: string; stages: { id: string; name: string }[] };
 
-class GhlError extends Error {}
+class GhlError extends Error {
+  constructor(readonly status: number, path: string) {
+    super(`HTTP ${status} ${path}`);
+  }
+}
 
 async function ghlFetch(env: GhlApiEnv, path: string, init: RequestInit = {}): Promise<unknown> {
   const response = await fetch(`${API}${path}`, {
@@ -45,7 +49,7 @@ async function ghlFetch(env: GhlApiEnv, path: string, init: RequestInit = {}): P
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!response.ok) {
-    throw new GhlError(`HTTP ${response.status} ${path.split("?")[0]}`);
+    throw new GhlError(response.status, path.split("?")[0]);
   }
   return response.json();
 }
@@ -178,18 +182,31 @@ async function syncOne(
       .filter(isInsuranceType)
       .map((type) => INSURANCE_TYPE_INFO[type].shortLabel)
       .join(", ");
-    const opportunity = (await ghlFetch(env, "/opportunities/upsert", {
-      method: "POST",
-      body: JSON.stringify({
-        ...(row.ghl_opportunity_id ? { id: row.ghl_opportunity_id } : {}),
-        locationId: env.locationId,
-        pipelineId: stage.pipelineId,
-        pipelineStageId: stage.stageId,
-        contactId,
-        status: target.status,
-        name: `${types} (ref. ${row.id.slice(0, 8)})`,
-      }),
-    })) as { opportunity?: { id?: string } };
+    const fields = {
+      locationId: env.locationId,
+      pipelineId: stage.pipelineId,
+      pipelineStageId: stage.stageId,
+      status: target.status,
+      name: `${types} (ref. ${row.id.slice(0, 8)})`,
+    };
+    const send = async (existingId: string | null) => {
+      const request = opportunityRequest(existingId, contactId, fields);
+      return (await ghlFetch(env, request.path, {
+        method: request.method,
+        body: JSON.stringify(request.body),
+      })) as { opportunity?: { id?: string } };
+    };
+    let opportunity: { opportunity?: { id?: string } };
+    try {
+      opportunity = await send(row.ghl_opportunity_id);
+    } catch (cause) {
+      // The card was deleted in GHL: give the delivery a new one.
+      if (row.ghl_opportunity_id && cause instanceof GhlError && cause.status === 404) {
+        opportunity = await send(null);
+      } else {
+        throw cause;
+      }
+    }
     const opportunityId = opportunity.opportunity?.id;
     if (!opportunityId) {
       return { ok: false, error: "no_opportunity_id" };

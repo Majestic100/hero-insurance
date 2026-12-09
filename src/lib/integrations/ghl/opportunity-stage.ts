@@ -57,3 +57,35 @@ export function ghlPhone(phone: string): string {
   const digits = phone.replace(/\D/g, "");
   return digits.length === 8 ? `+45${digits}` : `+${digits}`;
 }
+
+export type GhlOpportunityFields = {
+  locationId: string;
+  pipelineId: string;
+  pipelineStageId: string;
+  status: GhlOpportunityTarget["status"];
+  name: string;
+};
+
+/**
+ * The GHL call that puts one delivery on the board. A delivery without an
+ * opportunity yet gets a new one (POST /opportunities/), so a customer who
+ * asks twice gets two cards; `/opportunities/upsert` would instead reuse
+ * the contact's existing card in the pipeline and overwrite it. After that
+ * only the remembered card is moved (PUT /opportunities/{id}).
+ */
+export function opportunityRequest(
+  existingId: string | null,
+  contactId: string,
+  fields: GhlOpportunityFields,
+): { method: "POST" | "PUT"; path: string; body: Record<string, string> } {
+  if (existingId) {
+    // The update endpoint takes no locationId or contactId.
+    const { pipelineId, pipelineStageId, status, name } = fields;
+    return {
+      method: "PUT",
+      path: `/opportunities/${encodeURIComponent(existingId)}`,
+      body: { pipelineId, pipelineStageId, status, name },
+    };
+  }
+  return { method: "POST", path: "/opportunities/", body: { ...fields, contactId } };
+}
