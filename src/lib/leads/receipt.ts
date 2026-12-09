@@ -103,7 +103,7 @@ ${row("E-mail", receipt.email)}
 <p style="margin:0 0 28px;background:#e8f1f5;border-radius:6px;padding:16px"><strong>Tag telefonen, også fra ukendte numre,</strong> og hold øje med din indbakke og spam-mappen.</p>
 <p style="margin:0">Er dit telefonnummer eller din e-mail forkert, eller vil du trække dit samtykke tilbage, så svar på denne e-mail eller skriv til <a href="mailto:${SITE.email}" style="color:#005691">${SITE.email}</a>, og oplys dit referencenummer.</p>
 <hr style="border:0;border-top:1px solid #d3e3ea;margin:28px 0 20px">
-<p style="margin:0"><a href="${privacyUrl}" style="color:#005691">Sådan behandler vi dine oplysninger</a></p>
+<p style="margin:0;font-size:13px"><a href="${privacyUrl}" style="color:#005691">Sådan behandler vi dine oplysninger</a></p>
 </div>
 <p style="font-size:13px;color:#475a6b;margin:20px 0 0">Du får denne e-mail, fordi du har udfyldt formularen på ${SITE.domain}.</p>
 </div></body></html>`;
