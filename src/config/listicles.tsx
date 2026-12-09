@@ -340,86 +340,98 @@ export const PRICE_LISTICLE: ListicleContent = {
   sources: [SOURCES.fdmCancel, SOURCES.kfstInvestigation],
 };
 
-/** Paid funnel "bilskifte": people who are buying or just bought a car. */
+/**
+ * Paid funnel "bilskifte": people who just bought a car and need it
+ * insured. Built toward getting offers (owner, 2026-12-09); it does not
+ * explain what a car insurance covers. Never promise "the best price":
+ * the facts are that new customers are cheaper to the insurers than loyal
+ * ones and that most who negotiate get a lower price (KFST).
+ */
 export const CAR_LISTICLE: ListicleContent = {
   path: "/artikel/forsikring-naar-du-koeber-bil",
-  metaTitle: "Skal du have ny bil? 5 ting om forsikringen",
+  metaTitle: "Har du købt ny bil? Sådan får du en god pris på forsikringen",
   metaDescription:
-    "Ansvarsforsikring, kasko ved billån og frit valg af selskab. Fem ting om bilforsikringen, når du køber ny eller brugt bil.",
+    "Du behøver ikke tage den første forsikring, du bliver tilbudt. Fem ting, der giver dig et bedre udgangspunkt for pris og dækning på din nye bil.",
   indexed: false,
-  heading: "Skal du have ny bil? 5 ting, du skal vide om forsikringen",
+  heading: "Har du købt ny bil? 5 ting, der giver dig en bedre forsikring til den",
   updated: "9. december 2026",
   readMinutes: 3,
   summary: [
     <>
-      Bilen skal have en <strong>ansvarsforsikring</strong>, før den må køre på vejen.
+      Du må selv vælge, hvor bilen skal forsikres, <strong>også når forhandleren tilbyder en
+      forsikring</strong>.
     </>,
     <>
-      Du må selv <strong>vælge selskab</strong>, også når forhandleren tilbyder en forsikring.
+      Med flere tilbud kan du se <strong>pris og dækning side om side</strong>, før du vælger.
     </>,
     <>
-      Med nummerpladen kan du <strong>få op til 3 tilbud</strong> med én formular.
+      Skriv nummerpladen, og <strong>få op til 3 tilbud</strong> med én formular.
     </>,
   ],
   intro: (
     <>
-      Bilen skal være forsikret, før den må køre på vejen. Her er fem
-      ting, der er gode at vide, uanset om bilen er ny eller brugt, benzin eller el.
+      En ny bil skal forsikres, og ofte sker det med den forsikring, der lige er ved hånden. Her
+      er fem ting, der giver dig et bedre udgangspunkt, før du skriver under.
     </>
   ),
   types: ["car"],
   items: [
     {
-      title: "Ansvarsforsikringen skal være på plads, før du kører",
+      title: "Du behøver ikke tage den første forsikring, du bliver tilbudt",
       text: (
         <>
-          Alle biler på offentlig vej skal have en ansvarsforsikring. Den dækker de skader, du gør
-          på andre. Bliver den ikke betalt, <strong>kan politiet inddrage nummerpladerne</strong>.
+          Forhandleren tilbyder ofte en forsikring med i handlen, og det er nemt bare at sige ja.
+          Men du må gerne <strong>forsikre bilen et andet sted</strong>. Leaser du bilen, kan
+          leasingaftalen dog stille krav til forsikringen.
         </>
       ),
       image: IMG.newCar,
-    },
-    {
-      title: "Har du lånt til bilen, er kasko normalt et krav",
-      text: (
-        <>
-          Kasko dækker skader på din egen bil og tyveri. Den er frivillig, men har du lånt penge
-          til bilen eller købt den på afbetaling, <strong>vil långiver normalt kræve den</strong>.
-        </>
-      ),
-      cta: { label: "Få tilbud på bilforsikringen" },
-    },
-    {
-      title: "Du må selv vælge, hvor bilen skal forsikres",
-      text: (
-        <>
-          Forhandleren tilbyder ofte en forsikring med i handlen, men du må gerne{" "}
-          <strong>forsikre bilen et andet sted</strong>. Leaser du bilen, kan leasingaftalen dog
-          stille krav til forsikringen.
-        </>
-      ),
-      image: IMG.phone,
       cta: { label: "Se, hvad andre selskaber vil tilbyde" },
     },
     {
-      title: "Ny bil betyder et nyt grundlag for prisen",
+      title: "Som ny kunde står du stærkt",
       text: (
         <>
-          Prisen afhænger blandt andet af bilen, hvor meget du kører, og hvem der kører den. I 2025
-          var 68,2 % af alle nye personbiler elbiler, og FDM har målt, at forsikringen til de samme
-          elbiler steg 13 % på to år, mod 19 % for benzinbilerne. Ladeboksen på huset er{" "}
-          <strong>ikke nødvendigvis dækket</strong> af bilforsikringen.
+          Konkurrence- og Forbrugerstyrelsen har fundet, at selskaberne{" "}
+          <strong>tjener mere på loyale kunder end på nye</strong>. For en kunde med ti år eller
+          mere i samme selskab er merbetalingen 425 kr. om året på bilforsikringen. En ny bil er
+          en naturlig anledning til at høre, hvad flere selskaber vil tilbyde.
         </>
       ),
-      image: IMG.ev,
+      image: IMG.binders,
+    },
+    {
+      title: "Se på dækningen, ikke kun på prisen",
+      text: (
+        <>
+          To tilbud til samme bil kan have forskellig selvrisiko og forskellige tilvalg, fx
+          vejhjælp eller glasskade. Når du har <strong>flere tilbud foran dig</strong>, kan du se,
+          hvad du får for pengene, og spørge ind til forskellene, før du vælger.
+        </>
+      ),
+      image: IMG.papers,
+      cta: { label: "Få op til 3 tilbud på bilforsikringen" },
+    },
+    {
+      title: "Et konkret tilbud er noget at forhandle med",
+      text: (
+        <>
+          I styrelsens undersøgelse fik de fleste, der forhandlede prisen,{" "}
+          <strong>en lavere pris</strong>. Et tilbud fra et andet selskab giver dig noget konkret
+          at holde op mod den pris, du har fået.
+        </>
+      ),
+      image: IMG.phone,
+      cta: { label: "Hent et tilbud at holde op mod din pris" },
     },
     {
       title: "Tag resten af forsikringerne med i samme omgang",
       text: (
         <>
           Ni ud af ti kunder med to eller flere af de store forsikringer har dem alle i samme
-          selskab. Når du alligevel skal have tilbud på bilen, kan du{" "}
-          <strong>tage hus, indbo og ulykke med</strong> i samme formular.
+          selskab, ofte med samlerabat. Når du alligevel skal have tilbud på bilen, kan du{" "}
+          <strong>tage hus, indbo og ulykke med</strong> i samme formular. Skriv nummerpladen, så
+          finder vi bilen for dig.
         </>
       ),
       image: IMG.house,
@@ -433,7 +445,7 @@ export const CAR_LISTICLE: ListicleContent = {
   offerButton: "Få tilbud på bilforsikringen",
   readMore: { href: "/forsikring-til-ny-bil", label: "alt om forsikring til ny bil" },
   usesKfst: true,
-  sources: [SOURCES.borgerCar, SOURCES.dstNewCars, SOURCES.fdmEvPrices],
+  sources: [SOURCES.borgerCar],
 };
 
 /** Paid funnel "bolig": people who are buying or just bought a home. */
