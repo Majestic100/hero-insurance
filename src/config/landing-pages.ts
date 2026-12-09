@@ -195,7 +195,7 @@ export const LANDING_PAGES = {
       "Få tilbud på ulykkes- og sundhedsforsikring til dig og din familie. Gratis og uforpligtende.",
     heading: "Få tilbud på ulykkesforsikring",
     intro:
-      "En ulykkesforsikring giver dig et beløb, hvis du kommer til skade og får varigt mén. Svar på få spørgsmål, og lad forsikringsselskaberne give dig et bud. Vi spørger aldrig om dit helbred.",
+      "En ulykkesforsikring giver dig et beløb, hvis du kommer til skade og får varige men. Svar på få spørgsmål, og lad forsikringsselskaberne give dig et bud. Vi spørger aldrig om dit helbred.",
     coverage: {
       title: "Hvad dækker en ulykkesforsikring?",
       items: [
@@ -237,7 +237,7 @@ export const LANDING_PAGES = {
       {
         question: "Hvad er forskellen på ulykkes- og sundhedsforsikring?",
         answer:
-          "En ulykkesforsikring giver penge ved varigt mén efter en ulykke. En sundhedsforsikring betaler for fx behandling hos privathospital eller fysioterapeut ved sygdom.",
+          "En ulykkesforsikring giver penge ved varige men efter en ulykke. En sundhedsforsikring betaler for fx behandling hos privathospital eller fysioterapeut ved sygdom.",
       },
     ],
   },

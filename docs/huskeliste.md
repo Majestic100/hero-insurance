@@ -453,9 +453,9 @@ lancering]** er løst.
    testlead.
 2. [x] **kontakt@blivgodtforsikret.dk virker,** og siden og
    samtykketeksterne bruger den (2026-11-18).
-3. [x] **Kobl blivgodtforsikret.dk og www.blivgodtforsikret.dk på Vercel
-   Production** (2026-12-09, www viderestiller til blivgodtforsikret.dk) og sæt DNS-posterne (se "Konti og adgang").
-4. [x] **Åbn https://blivgodtforsikret.dk/api/health** (ok 2026-12-09): både `supabase` og
+3. [ ] **Kobl blivgodtforsikret.dk og www.blivgodtforsikret.dk på Vercel
+   Production** og sæt DNS-posterne (se "Konti og adgang").
+4. [ ] **Åbn https://blivgodtforsikret.dk/api/health**: både `supabase` og
    `database` skal sige `ok`.
 5. [ ] **Søgemaskiner:** Google holdes ude, indtil produktionen kører på
    blivgodtforsikret.dk. Lav en **Redeploy** i Vercel efter punkt 3, og åbn
