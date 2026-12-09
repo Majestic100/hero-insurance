@@ -165,7 +165,7 @@ const SIGNS: {
       src: "/images/guides/tomt-vaerelse.webp",
       alt: "Et par står i døren til et tømt værelse med en flyttekasse",
     },
-    cta: { label: "Se dine muligheder" },
+    cta: { label: "Få tilbud på dine forsikringer" },
   },
 ];
 
