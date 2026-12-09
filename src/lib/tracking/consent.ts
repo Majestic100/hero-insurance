@@ -21,6 +21,14 @@ export const CLARITY_PROJECT_ID = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || 
 export const STATISTICS_ENABLED = Boolean(CLARITY_PROJECT_ID);
 
 /**
+ * The consent dialog in the middle of the screen (owner, 2026-12-09,
+ * modelled on totteland.dk) instead of the bar at the bottom. Off until the
+ * owner switches it on after legal review: "Accepter" is more prominent than
+ * "Kun nødvendige" there, which the lawyer has not approved.
+ */
+export const CONSENT_MODAL = process.env.NEXT_PUBLIC_CONSENT_MODAL === "1";
+
+/**
  * Bump when the banner text or categories change: everyone is asked again.
  * Version 2 adds statistics, so switching Clarity on asks everyone again.
  */

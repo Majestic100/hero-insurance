@@ -1,11 +1,24 @@
 "use client";
 
+import { ShieldCheckIcon } from "lucide-react";
 import Link from "next/link";
 import { useId, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { STATISTICS_ENABLED, type TrackingConsent } from "@/lib/tracking/consent";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { SITE } from "@/config/site";
+import {
+  CONSENT_MODAL,
+  STATISTICS_ENABLED,
+  type TrackingConsent,
+} from "@/lib/tracking/consent";
 import { useConsent } from "@/lib/tracking/consent-context";
 
 const BUTTON = "h-11";
@@ -39,6 +52,21 @@ export function ConsentBanner() {
     setChoosing(false);
     setConsent({ marketing: value, statistics: STATISTICS_ENABLED && value });
   };
+
+  if (CONSENT_MODAL) {
+    return (
+      <ConsentDialog
+        consent={consent}
+        choosing={choosing}
+        onChoose={() => setChoosing(true)}
+        onAll={all}
+        onSave={(choice) => {
+          setChoosing(false);
+          setConsent(choice);
+        }}
+      />
+    );
+  }
 
   return (
     <section
@@ -88,6 +116,91 @@ export function ConsentBanner() {
         </div>
       )}
     </section>
+  );
+}
+
+/**
+ * The consent dialog in the middle of the screen (CONSENT_MODAL). It cannot
+ * be closed without a choice; the page behind it is dimmed. The text still
+ * names the purposes, the companies and what each button does: without
+ * that the consent is not valid, and neither is what we send to Meta.
+ */
+function ConsentDialog({
+  consent,
+  choosing,
+  onChoose,
+  onAll,
+  onSave,
+}: {
+  consent: TrackingConsent | undefined;
+  choosing: boolean;
+  onChoose: () => void;
+  onAll: (value: boolean) => void;
+  onSave: (consent: TrackingConsent) => void;
+}) {
+  return (
+    <Dialog open modal>
+      <DialogContent
+        showCloseButton={false}
+        onEscapeKeyDown={(event) => event.preventDefault()}
+        onInteractOutside={(event) => event.preventDefault()}
+        // Focus the dialog itself, not its first button: a focus ring on
+        // "Tilpas cookies" made it look like the main choice.
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          (event.currentTarget as HTMLElement | null)?.focus();
+        }}
+        className="max-h-[90svh] gap-5 overflow-y-auto rounded-2xl p-5 sm:max-w-2xl sm:p-8"
+      >
+        <DialogHeader className="text-left sm:text-left">
+          <DialogTitle className="flex items-center gap-2.5 font-heading text-xl font-semibold">
+            <ShieldCheckIcon aria-hidden className="size-6 shrink-0" />
+            Vi passer på dit privatliv
+          </DialogTitle>
+        </DialogHeader>
+        {choosing ? (
+          <ChooseCategories initial={consent} onSave={onSave} />
+        ) : (
+          <>
+            <DialogDescription className="text-sm leading-relaxed text-foreground">
+              {SITE.name} bruger cookies og lignende teknologier, så siden virker
+              og er sikker. Med dit samtykke bruger vi dem også til
+              {STATISTICS_ENABLED
+                ? " at se, hvordan siden bliver brugt (Microsoft Clarity), og til"
+                : ""}{" "}
+              at måle og forbedre vores annoncer på Facebook og Instagram (Meta).
+              Så deler vi oplysninger om dit besøg og din enhed med
+              {STATISTICS_ENABLED ? " Microsoft og Meta" : " Meta"}. Vælger du
+              &quot;Kun nødvendige&quot;, bruger vi kun de cookies, siden skal
+              bruge for at virke.
+              {STATISTICS_ENABLED ? " Vælg \"Tilpas cookies\" for at vælge selv." : ""} Du kan
+              altid ændre dit valg under &quot;Cookieindstillinger&quot; nederst på
+              siden.{" "}
+              <Link href="/cookiepolitik" className="text-brand underline underline-offset-4 hover:text-cta-hover">
+                Læs vores cookiepolitik
+              </Link>
+            </DialogDescription>
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:items-center sm:justify-end">
+              {STATISTICS_ENABLED ? (
+                <Button
+                  variant="ghost"
+                  className="order-last col-span-2 h-11 font-semibold sm:order-none sm:mr-auto"
+                  onClick={onChoose}
+                >
+                  Tilpas cookies
+                </Button>
+              ) : null}
+              <Button variant="outline" className="h-11 font-semibold sm:px-6" onClick={() => onAll(false)}>
+                Kun nødvendige
+              </Button>
+              <Button variant="cta" className="h-11 sm:px-8" onClick={() => onAll(true)}>
+                Accepter
+              </Button>
+            </div>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }
 
