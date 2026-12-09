@@ -396,10 +396,10 @@ rigtige leads.
   (2026-11-10). RKI-svaret gemmes nu på leadet og sendes med til partnerne.
 - [x] **Ingen test-adresse længere** (2026-12-09, dit valg): ændringer
   vises kun på blivgodtforsikret.dk, når de er merget.
-- [ ] **Ryd op efter test-adresserne (valgfrit, 5 minutter):** i Vercel
-  (Settings > Domains) fjern `test.blivgodtforsikret.dk` og
-  `test.nemforsikringstilbud.dk`. Hos Simply fjern `test`-posten i DNS for
-  begge domæner. Rør ikke de andre poster.
+- [x] **Test-adresserne er ryddet op** (2026-12-09): `test.blivgodtforsikret.dk`
+  er fjernet fra Vercel, og `test`-posten er slettet hos Simply for begge
+  domæner. Adresserne rammer nu Simplys `*`-post (en fejlside), som alle
+  andre ukendte underdomæner. Hoveddomænet er tjekket bagefter.
 - [x] **Kobl blivgodtforsikret.dk på Production ved lanceringen** (koblet på 2026-12-09; ikke
   før samtykketekst, privatlivspolitik og første partner er på plads).
   Vercel > projektet >
@@ -461,17 +461,20 @@ rigtige leads.
   optagelser af besøg. Koden er klar: cookiebanneret får en ekstra kategori
   "Statistik" og en knap "Vælg selv", og Clarity indlæses kun efter et ja.
   Formularen og kvitteringen er skjult i optagelserne. Sådan slår du det til:
-  1. Opret et projekt på clarity.microsoft.com for blivgodtforsikret.dk.
-  2. Under Settings > Masking: vælg **Strict**. Så skjules al tekst, også
-     hvis vi glemmer at markere et felt.
-  3. Slå Clarity's forbindelse til Microsoft Advertising og Google Analytics
-     **fra** (Settings > Setup). Vi har kun samtykke til statistik.
+  1. ~~Opret et projekt på clarity.microsoft.com~~ Gjort 2026-12-09:
+     "Bliv Godt Forsikret", projekt-id `zqdt66flcj`, kategori "B2C
+     Services" (ikke "Financial Services & Insurance", som kræver, at man
+     accepterer Claritys ekstra vilkår om følsomme data; det har vi ikke
+     brug for).
+  2. ~~Masking: **Strict**~~ Gjort 2026-12-09.
+  3. ~~Ingen integrationer~~ Tjekket 2026-12-09: Microsoft Ads, Google Ads
+     og Google Analytics er "Not Connected". Lad dem være det.
   4. **Advokaten godkender** teksterne først: banneret, afsnittet
      "Statistik" i cookiepolitikken og afsnittet om Microsoft Clarity i
      privatlivspolitikken. De vises først på siden, når Clarity er slået
      til, så bed Claude samle dem i et dokument til advokaten.
-  5. Sæt `NEXT_PUBLIC_CLARITY_PROJECT_ID` (projekt-id'et fra Settings >
-     Overview) i Vercel for Production, og redeploy. Alle bliver spurgt om
+  5. Sæt `NEXT_PUBLIC_CLARITY_PROJECT_ID=zqdt66flcj` i Vercel for
+     Production, og redeploy. Alle bliver spurgt om
      cookies igen, fordi der er en ny kategori.
   6. Opdater datoen "Opdateret" på cookie- og privatlivspolitikken.
 - [ ] **Andre tracking-værktøjer (modul 7):** skal vi bruge GA4 eller andet
