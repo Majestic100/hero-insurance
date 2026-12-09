@@ -35,7 +35,7 @@ export function CrossSell({ current, selected, addedLater, onChange }: CrossSell
       <p className="mt-1 text-sm text-muted-foreground">
         Flere forsikringer hos samme selskab giver ofte samlerabat.
       </p>
-      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+      <ul className="mt-3 grid auto-rows-fr gap-2 sm:grid-cols-2">
         {suggestions.map((type) => {
           const added = selected.includes(type);
           const Icon = INSURANCE_ICONS[type];
@@ -46,7 +46,7 @@ export function CrossSell({ current, selected, addedLater, onChange }: CrossSell
                 aria-pressed={added}
                 onClick={() => onChange(type, !added)}
                 className={cn(
-                  "flex min-h-14 w-full items-center gap-3 rounded-lg border bg-card px-3 py-2 text-left transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+                  "flex h-full min-h-14 w-full items-center gap-3 rounded-lg border bg-card px-3 py-2 text-left transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
                   added && "border-primary bg-accent",
                 )}
               >
