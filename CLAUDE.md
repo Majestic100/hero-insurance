@@ -268,8 +268,9 @@ belongs there.
   sync state on `lead_deliveries`, `source`/`note` on `lead_outcomes`) is
   applied on dev (tested, rolled back) and production (owner's OK,
   2026-12-09). Env `LEAD_STATUS_SECRET`, `GHL_API_TOKEN`, `GHL_LOCATION_ID`
-  (`uMqqzJwUq21AUMFdWR6D`, sub-account "Bliv Godt Forsikret"), not set
-  yet. Pipeline "Leads Tryg" (stages Ny lead, Kontaktet, Tilbud givet,
+  (`uMqqzJwUq21AUMFdWR6D`, sub-account "Bliv Godt Forsikret") are set
+  on Production; verified end to end 2026-12-09 (lead e-mailed, status
+  click saved, Meta LeadQuoted sent, GHL opportunity moved). Pipeline "Leads Tryg" (stages Ny lead, Kontaktet, Tilbud givet,
   Solgt, Dårligt lead) created in GHL through the GHL connector.
 - **E-mail (SMTP)**: `SMTP_USER`, `SMTP_PASSWORD` (Simply.com), optional
   `SMTP_HOST`, `SMTP_PORT`, `MAIL_FROM`, `ALERT_EMAIL`; per e-mail partner
