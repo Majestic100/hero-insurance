@@ -192,6 +192,13 @@ export default function PrivacyPolicyPage() {
         </a>
         .
       </p>
+      <p>
+        Med samme samtykke får Meta også besked, når du ser en side eller et
+        trin i formularen: sidens adresse, din IP-adresse, din browsertype og
+        Metas cookie-id&apos;er. Beskeden sendes både fra din browser og fra
+        vores server, så den også kommer frem, hvis din browser blokerer
+        Metas kode.
+      </p>
       {STATISTICS_ENABLED ? (
         <>
           <h3>Microsoft Clarity</h3>

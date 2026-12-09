@@ -1,11 +1,16 @@
 import { initBotId } from "botid/client/core";
 
 import { rememberAttribution } from "./lib/tracking/attribution";
-import { rememberClickId } from "./lib/tracking/meta-ids";
+import { CONSENT_COOKIE, parseConsent, readCookie } from "./lib/tracking/consent";
+import { rememberClickId, storeFbcFromClickId } from "./lib/tracking/meta-ids";
 
 // Keep a Meta click id (?fbclid=) in memory; it is only stored as a cookie
-// once the user gives marketing consent (src/lib/tracking/meta-ids.ts).
+// once the user gives marketing consent (src/lib/tracking/meta-ids.ts), or
+// right away when they consented on an earlier visit (a new ad click).
 rememberClickId();
+if (parseConsent(readCookie(document.cookie, CONSENT_COOKIE))?.marketing) {
+  storeFbcFromClickId();
+}
 // The UTM parameters of the visit, in memory only (attribution.ts).
 rememberAttribution();
 
