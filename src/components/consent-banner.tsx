@@ -22,7 +22,8 @@ const BUTTON = "h-11";
  * also asks about statistics, and "Vælg selv" lets the user pick each
  * category.
  *
- * TODO(owner): legal review of the text (docs/huskeliste.md).
+ * The texts are approved by the lawyer (2026-12-09). Changing them needs
+ * a new review.
  */
 export function ConsentBanner() {
   const { ready, consent, setConsent, settingsOpen } = useConsent();

@@ -22,7 +22,9 @@ export default function PrivacyPolicyPage() {
   return (
     <ContentPage
       title="Privatlivspolitik"
-      updated="30. november 2026"
+      // The Clarity sections (legal review 2026-12-09) show only while
+      // Clarity is on, so the date follows them.
+      updated={STATISTICS_ENABLED ? "9. december 2026" : "30. november 2026"}
       intro={
         <p>
           Her kan du læse, hvilke oplysninger vi indsamler, hvorfor, hvem vi
