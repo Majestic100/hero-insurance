@@ -32,8 +32,8 @@ function typeLabel(type: string): string {
 export type StatusLink = { label: string; url: string };
 
 /**
- * `statusLinks`: the one-click status buttons (status-link.ts), shown at
- * the top and bottom, so the partner can report without logging in.
+ * `statusLinks`: the one-click status buttons (status-link.ts), shown once
+ * at the top, so the partner can report without logging in.
  */
 export function buildLeadEmail(
   payload: DeliveryPayload,
@@ -132,7 +132,6 @@ ${statusButtons}
 <h3 style="color:#0f2233">Samtykke</h3>
 <p style="color:#475a6b;margin:0 0 4px">Version ${escapeHtml(payload.consent.version)}, givet ${escapeHtml(consentGiven)}</p>
 <p style="margin:0">${escapeHtml(payload.consent.text)}</p>
-${statusButtons}
 <p style="color:#475a6b;font-size:12px;margin-top:24px">Lead-id ${escapeHtml(payload.lead_id)} · Leverings-id ${escapeHtml(payload.delivery_id)}<br>Oplysningerne må kun bruges til at give kunden et tilbud på de valgte forsikringer.</p>
 </body></html>`;
 
