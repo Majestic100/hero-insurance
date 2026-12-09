@@ -1,21 +1,21 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ContentPage } from "@/components/marketing/content-page";
 import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
 import { PARTNERS, type PartnerConfig } from "@/config/partners";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 const PARTNER_KIND_LABEL: Record<PartnerConfig["kind"], string> = {
   insurer: "Forsikringsselskab",
   intermediary: "Forsikringsformidler",
 };
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/partnere" },
+export const metadata = pageMetadata({
+  path: "/partnere",
   title: "Partnere",
   description:
     "De forsikringsselskaber og forsikringsformidlere, der kan modtage din forespørgsel, og hvilke forsikringer de tilbyder.",
-};
+});
 
 /**
  * The recipients of leads, rendered from src/config/partners.ts (the same

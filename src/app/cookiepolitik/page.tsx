@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ContentPage } from "@/components/marketing/content-page";
 import { STATISTICS_ENABLED } from "@/lib/tracking/consent";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/cookiepolitik" },
+export const metadata = pageMetadata({
+  path: "/cookiepolitik",
   title: "Cookiepolitik",
   description: "Hvilke cookies vi bruger, og hvordan du ændrer dit valg.",
-};
+});
 
 type CookieRow = {
   name: string;

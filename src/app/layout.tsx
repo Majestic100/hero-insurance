@@ -6,6 +6,7 @@ import { FloatingCta } from "@/components/floating-cta";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { IS_INDEXABLE, SITE, SITE_URL } from "@/config/site";
+import { DEFAULT_DESCRIPTION, DEFAULT_SHARE_IMAGE, DEFAULT_TITLE } from "@/lib/seo/page-metadata";
 import { ConsentProvider } from "@/lib/tracking/consent-context";
 import { MicrosoftClarity } from "@/lib/tracking/clarity";
 import { MetaPixel } from "@/lib/tracking/meta-pixel";
@@ -27,15 +28,17 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE.name}: få tilbud på dine forsikringer`,
+    default: DEFAULT_TITLE,
     template: `%s | ${SITE.name}`,
   },
-  description:
-    "Få tilbud på bil-, indbo-, hus- og andre forsikringer. Udfyld én formular, gratis og uforpligtende.",
+  description: DEFAULT_DESCRIPTION,
+  // Pages without their own metadata (404, thank-you page). Pages with
+  // metadata use pageMetadata(), which replaces this as a whole.
   openGraph: {
     type: "website",
     locale: "da_DK",
     siteName: SITE.name,
+    images: [{ url: DEFAULT_SHARE_IMAGE.src, width: 1200, height: 630, alt: DEFAULT_TITLE }],
   },
   ...(IS_INDEXABLE ? {} : { robots: { index: false, follow: false } }),
 };
