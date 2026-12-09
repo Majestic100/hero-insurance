@@ -10,17 +10,25 @@ import { RECEIPT_STORAGE_KEY, type StoredReceipt } from "@/lib/form/receipt-stor
 import { receiptReference } from "@/lib/leads/receipt";
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
 import { getAttribution } from "@/lib/tracking/attribution";
+import { countStepViewed, countSubmitted } from "@/lib/tracking/funnel";
 import { trackLead, trackStepViewed } from "@/lib/tracking/track";
 
 /**
  * The quote form: the generic wizard plus sending the lead to
- * POST /api/leads and tracking (only with consent, see src/lib/tracking).
+ * POST /api/leads and tracking (Meta only with consent; the anonymous step
+ * counter for everyone, see src/lib/tracking/funnel.ts).
  *
  * The submission id is created once per page visit and reused on retries,
  * so a double click or a retry never creates two leads. It is also the
  * event id of the Lead event, shared with the server-side Conversions API
  * event so Meta counts the lead once.
  */
+/** Meta (with consent) and the cookieless step counter (for everyone). */
+function onStepChange(stepId: string, stepNumber: number) {
+  trackStepViewed(stepId, stepNumber);
+  countStepViewed(stepId);
+}
+
 export function QuoteForm({ config }: { config: FormConfig }) {
   const router = useRouter();
   const [submissionId] = useState(() => crypto.randomUUID());
@@ -56,6 +64,7 @@ export function QuoteForm({ config }: { config: FormConfig }) {
         // Private mode or storage blocked: the page shows a general thank you.
       }
       trackLead(submissionId, getSelectedTypes(values));
+      countSubmitted(config.steps[config.steps.length - 1].id);
       clearDraft();
       router.push("/tilbud/tak");
       return undefined;
@@ -71,7 +80,7 @@ export function QuoteForm({ config }: { config: FormConfig }) {
     <FormWizard
       config={config}
       onComplete={submit}
-      onStepChange={trackStepViewed}
+      onStepChange={onStepChange}
     />
   );
 }

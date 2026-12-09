@@ -99,6 +99,15 @@ rigtige leads.
 
 ## Juridisk (advokat eller GDPR-rådgiver)
 
+- [ ] **Trin-tælleren uden samtykke (2026-12-09, ikke en blokering):**
+  formularen sender "trin X blev vist" til vores server for alle besøgende
+  uden at spørge, fordi der intet gemmes på eller læses fra brugerens
+  enhed (ingen cookie, ingen lokal lagring, intet id), og serveren kun
+  gemmer et antal pr. dag. Det svarer til de anonyme målinger, som fx det
+  franske datatilsyn tillader uden samtykke. Forbehold: EDPB's vejledning
+  2/2023 læser cookiereglen bredt (også et script, der sender data), så
+  spørg advokaten ved lejlighed, om det er i orden, eller om det skal
+  nævnes i cookiepolitikken. Kode: `src/lib/tracking/funnel.ts`.
 - [x] **Fakta på forsikringssiderne (2026-12-09):** to linjer bygger på
   regler, vi ikke har en kilde til på siden: at ansvarsforsikring er
   lovpligtig for "motorbåde, der kan sejle hurtigt" (`/baadforsikring`),
@@ -386,6 +395,14 @@ rigtige leads.
   når nogen faktisk er logget ind.
 
 ## Konti og adgang
+
+- [ ] **Slå tællingen af trin i tilbudsformularen til (2026-12-09):** tal
+  for, hvor mange der starter, ser hvert trin og sender, for alle
+  besøgende, også dem der afviser cookies. Databaseændringen er kørt i
+  produktion (dit OK, 2026-12-09), og tællingen kører. Mangler: en nøgle i
+  Vercel (Production): `STATS_KEY`, mindst 24 tegn (fx fra en adgangskodegenerator). Siden er
+  så `https://blivgodtforsikret.dk/intern/tragt?key=<nøglen>`. Gem linket
+  som bogmærke, og del det ikke: tallene er anonyme, men ikke offentlige.
 
 - [x] **Databaseændringerne for GHL og medlemskab er kørt i produktion**
   (2026-11-10, efter test på dev).
