@@ -396,10 +396,9 @@ rigtige leads.
   (2026-11-10). RKI-svaret gemmes nu på leadet og sendes med til partnerne.
 - [x] **Ingen test-adresse længere** (2026-12-09, dit valg): ændringer
   vises kun på blivgodtforsikret.dk, når de er merget.
-- [ ] **Ryd op efter test-adresserne (valgfrit, 5 minutter):** i Vercel
-  (Settings > Domains) fjern `test.blivgodtforsikret.dk` og
-  `test.nemforsikringstilbud.dk`. Hos Simply fjern `test`-posten i DNS for
-  begge domæner. Rør ikke de andre poster.
+- [x] **Ryd op efter test-adresserne** (2026-12-09): `test.blivgodtforsikret.dk`
+  er fjernet i Vercel, og `test`-posten er slettet hos Simply for begge
+  domæner.
 - [x] **Kobl blivgodtforsikret.dk på Production ved lanceringen** (koblet på 2026-12-09; ikke
   før samtykketekst, privatlivspolitik og første partner er på plads).
   Vercel > projektet >
@@ -461,11 +460,12 @@ rigtige leads.
   optagelser af besøg. Koden er klar: cookiebanneret får en ekstra kategori
   "Statistik" og en knap "Vælg selv", og Clarity indlæses kun efter et ja.
   Formularen og kvitteringen er skjult i optagelserne. Sådan slår du det til:
-  1. Opret et projekt på clarity.microsoft.com for blivgodtforsikret.dk.
-  2. Under Settings > Masking: vælg **Strict**. Så skjules al tekst, også
-     hvis vi glemmer at markere et felt.
-  3. Slå Clarity's forbindelse til Microsoft Advertising og Google Analytics
-     **fra** (Settings > Setup). Vi har kun samtykke til statistik.
+  1. [x] Projektet "Bliv Godt Forsikret" er oprettet (2026-12-09), id
+     `zqdt66flcj`, kategori "B2C Services" (ikke "Financial Services &
+     Insurance", som kræver Claritys ekstra vilkår om følsomme data).
+  2. [x] Masking står på **Strict** (2026-12-09).
+  3. [x] Microsoft Ads, Google Ads og Google Analytics er ikke forbundet
+     (2026-12-09). Lad det blive ved det: vi har kun samtykke til statistik.
   4. **Advokaten godkender** teksterne først: banneret, afsnittet
      "Statistik" i cookiepolitikken og afsnittet om Microsoft Clarity i
      privatlivspolitikken. De vises først på siden, når Clarity er slået
