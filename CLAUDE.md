@@ -266,8 +266,8 @@ belongs there.
 - **Partner status links and GHL pipeline** (2026-12-09): migration
   `20261209180000_partner_status_links.sql` (current partner status and GHL
   sync state on `lead_deliveries`, `source`/`note` on `lead_outcomes`) is
-  applied on dev (tested, rolled back); production waits for the owner's
-  OK. Env `LEAD_STATUS_SECRET`, `GHL_API_TOKEN`, `GHL_LOCATION_ID`
+  applied on dev (tested, rolled back) and production (owner's OK,
+  2026-12-09). Env `LEAD_STATUS_SECRET`, `GHL_API_TOKEN`, `GHL_LOCATION_ID`
   (`uMqqzJwUq21AUMFdWR6D`, sub-account "Bliv Godt Forsikret"), not set
   yet. Pipeline "Leads Tryg" (stages Ny lead, Kontaktet, Tilbud givet,
   Solgt, Dårligt lead) created in GHL through the GHL connector.

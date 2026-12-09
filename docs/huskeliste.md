@@ -410,7 +410,7 @@ rigtige leads.
   bekræfter (og kan skrive en grund ved Dårligt lead). Status gemmes,
   Tilbud givet/Kontaktet/Solgt sendes til Meta, og leadet flyttes selv i
   pipelinen "Leads Tryg" i GHL (oprettet 2026-12-09). Mangler:
-  1. Dit OK til databaseændringen i produktion (kørt og testet på dev).
+  1. ~~Databaseændringen i produktion~~: kørt 2026-12-09 (dit OK).
   2. Vercel (Production): `LEAD_STATUS_SECRET` (mindst 32 tilfældige
      tegn), `GHL_API_TOKEN` (GHL > Settings > Private Integrations, med
      adgang til Contacts (skriv) og Opportunities (læs og skriv)) og
