@@ -6,7 +6,6 @@ import {
   buildMetaOutcomeEvent,
   normalizeForMeta,
   sha256,
-  withMetaEventValue,
 } from "./meta-event";
 
 const input = {
@@ -151,26 +150,22 @@ describe("describeMetaResponse", () => {
   });
 });
 
-describe("withMetaEventValue", () => {
-  const values = { Lead: 150, LeadSold: 0, LeadQuoted: undefined };
-
-  it("adds the configured value in DKK and keeps custom_data", () => {
-    const event = { event_name: "Lead", custom_data: { content_category: "car" } };
-    expect(withMetaEventValue(event, values)).toEqual({
-      event_name: "Lead",
-      custom_data: { content_category: "car", value: 150, currency: "DKK" },
+describe("event value", () => {
+  it("adds the lead's value in DKK to the Lead and its later stages", () => {
+    const lead = buildMetaLeadEvent({ ...input, valueDkk: 600 });
+    expect(lead.custom_data).toEqual({ content_category: "car,house", value: 600, currency: "DKK" });
+    const quoted = buildMetaOutcomeEvent({
+      ...input,
+      submissionId: input.eventId,
+      eventName: "LeadQuoted",
+      status: "quoted",
+      occurredAt: new Date("2026-11-03T09:00:00Z"),
+      valueDkk: 600,
     });
+    expect(quoted.custom_data).toEqual({ lead_status: "quoted", value: 600, currency: "DKK" });
   });
 
-  it("leaves events without a positive value unchanged", () => {
-    for (const name of ["LeadSold", "LeadQuoted", "PageView"]) {
-      const event = { event_name: name, custom_data: { lead_status: "x" } };
-      expect(withMetaEventValue(event, values)).toBe(event);
-    }
-  });
-
-  it("sends no value while the amounts are not set", () => {
-    const event = { event_name: "Lead" };
-    expect(withMetaEventValue(event)).toBe(event);
+  it("sends no value without one", () => {
+    expect(buildMetaLeadEvent(input).custom_data).toEqual({ content_category: "car,house" });
   });
 });

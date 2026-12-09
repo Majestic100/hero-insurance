@@ -1,12 +1,7 @@
 import "server-only";
 
 import { getMetaEnv } from "@/lib/env/server";
-import {
-  buildMetaLeadEvent,
-  describeMetaResponse,
-  withMetaEventValue,
-  type MetaLeadInput,
-} from "./meta-event";
+import { buildMetaLeadEvent, describeMetaResponse, type MetaLeadInput } from "./meta-event";
 
 /** Graph API version. Meta retires versions after about two years. */
 const GRAPH_API_VERSION = "v26.0";
@@ -18,9 +13,7 @@ export type MetaPostResult = "ok" | "not_configured" | "rejected" | "failed";
  * personal data. "rejected" means Meta answered with an error (retrying
  * the same events will not help); "failed" means no answer (it may).
  */
-export async function postMetaEvents(
-  events: { event_name: string; custom_data?: object }[],
-): Promise<MetaPostResult> {
+export async function postMetaEvents(events: object[]): Promise<MetaPostResult> {
   const env = getMetaEnv();
   if (!env) {
     return "not_configured";
@@ -32,8 +25,7 @@ export async function postMetaEvents(
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          // Each stage's value in DKK, when configured (src/config/meta-values.ts).
-          data: events.map((event) => withMetaEventValue(event)),
+          data: events,
           access_token: env.META_CAPI_ACCESS_TOKEN,
           ...(env.META_TEST_EVENT_CODE && {
             test_event_code: env.META_TEST_EVENT_CODE,
