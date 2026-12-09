@@ -44,7 +44,10 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
   const formHref = quoteFormHref(content.types);
   return (
     <main className="flex-1">
-      <article className="mx-auto w-full max-w-2xl px-4 py-10 sm:py-16">
+      {/* Wider on laptops and desktops (owner, 2026-12-09): images and boxes
+          use the full 896px, running text stays at max-w-3xl and 18px, about
+          75 characters a line. */}
+      <article className="mx-auto w-full max-w-4xl px-4 py-10 sm:py-16">
         {/* Byline: the site's own editors, no invented author. */}
         <div className="flex items-center gap-3 text-sm">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-brand">
@@ -58,13 +61,13 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
           </div>
         </div>
 
-        <h1 className="mt-6 font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-4xl">
+        <h1 className="mt-6 max-w-3xl font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl">
           {content.heading}
         </h1>
 
         <aside
           aria-label="Kort fortalt"
-          className="mt-6 rounded-2xl border-l-4 border-brand bg-secondary p-5 sm:p-6"
+          className="mt-6 rounded-2xl border-l-4 border-brand bg-secondary p-5 sm:p-6 md:text-lg"
         >
           <p className="font-semibold">Kort fortalt</p>
           <ul className="mt-3 space-y-2">
@@ -77,7 +80,9 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
           </ul>
         </aside>
 
-        <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{content.intro}</p>
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+          {content.intro}
+        </p>
 
         <ol className="mt-10 space-y-14">
           {content.items.map(({ title, text, image, cta }, index) => (
@@ -88,20 +93,20 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
                   alt={image.alt}
                   width={1024}
                   height={576}
-                  sizes="(min-width: 672px) 640px, 100vw"
+                  sizes="(min-width: 896px) 864px, 100vw"
                   priority={index === 0}
                   className="mb-6 aspect-[16/9] w-full rounded-2xl object-cover"
                 />
               )}
-              <h2 className="font-heading text-2xl leading-[1.2] font-semibold tracking-tight">
+              <h2 className="max-w-3xl font-heading text-2xl leading-[1.2] font-semibold tracking-tight md:text-3xl">
                 {index + 1}. {title}
               </h2>
-              <p className="mt-3 leading-relaxed">{text}</p>
+              <p className="mt-3 max-w-3xl leading-relaxed md:text-lg">{text}</p>
               {cta && (
                 <p className="mt-3">
                   <Link
                     href={quoteFormHref(cta.types ?? content.types)}
-                    className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline underline-offset-4"
+                    className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline underline-offset-4 md:text-lg"
                   >
                     <span aria-hidden>👉</span>
                     {cta.label}
@@ -124,7 +129,7 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
           >
             {content.offerTitle}
           </h2>
-          <ul className="mt-5 space-y-4">
+          <ul className="mt-5 grid gap-4 md:grid-cols-2 md:gap-x-8">
             {VALUE_POINTS.map((point) => (
               <li key={point.title} className="flex gap-3">
                 <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-brand">
