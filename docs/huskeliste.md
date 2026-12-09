@@ -198,8 +198,13 @@ rigtige leads.
   år slettes også navn, e-mail, telefon og samtykker. Bekræft fristerne med
   advokaten. Ændres de, er det én linje: `src/config/retention.ts`
   (privatlivspolitikken følger med automatisk). Godkendt af advokaten (2026-11-18).
-- [ ] **Databehandleraftaler** med Supabase, Vercel og GoHighLevel, og
-  aftaler med partnerne om, hvem der er dataansvarlig for hvad.
+- [x] **Databehandleraftaler med Supabase, Vercel og GoHighLevel**
+  (tjekket 2026-12-09): de følger af vilkårene, intet at acceptere
+  separat. Supabase-projektet ligger i Frankfurt (`eu-central-1`, tjekket),
+  og Vercel Functions er låst til `fra1` i `vercel.json`. Supabase-logs og
+  support kan være uden for EU, og GoHighLevel gemmer i USA (DPF);
+  privatlivspolitikken siger det nu.
+- [ ] **Aftaler med partnerne** om, hvem der er dataansvarlig for hvad.
 - [x] **Hele leadet i GoHighLevel (2026-11-10, dit valg):** GHL får alle
   data på leadet (også adresse, fødselsår, RKI og svarene), så du kan
   hjælpe kunden, når du ringer. GHL er amerikansk. Er det i orden efter
