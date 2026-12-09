@@ -268,8 +268,8 @@ belongs there.
   Nemforsikringstilbud) on `blivgodtforsikret.dk` (bought), connected to
   Production as the main domain on 2026-12-09 (www redirects to it; robots
   allow, sitemap and canonicals on the domain, verified live). The
-  `hero-insurance-rho.vercel.app` address still serves the site without a
-  redirect. The test address is
+  `hero-insurance-rho.vercel.app` address, `www` and `http` redirect (308)
+  to it (verified 2026-12-09). The test address is
   `test.blivgodtforsikret.dk` (2026-12-01, a CNAME at Simply.com, Preview
   only, behind Vercel login); it replaced `test.nemforsikringstilbud.dk`.
   The domain has a wildcard `*` record at Simply, so an unconfigured
