@@ -98,18 +98,18 @@ rigtige leads.
 
 ## Juridisk (advokat eller GDPR-rådgiver)
 
-- [ ] **Fakta på forsikringssiderne (2026-12-09):** to linjer bygger på
+- [x] **Fakta på forsikringssiderne (2026-12-09):** to linjer bygger på
   regler, vi ikke har en kilde til på siden: at ansvarsforsikring er
   lovpligtig for "motorbåde, der kan sejle hurtigt" (`/baadforsikring`),
   og at hundeansvar "kan være med i din indboforsikring"
   (`/dyreforsikring`). Bed en partner eller advokaten bekræfte ordlyden.
-  Kode: `src/config/landing-pages.ts`.
-- [ ] **Fem Trustpilot-stjerner uden anmeldelser (2026-12-01):** forsiden
+  Kode: `src/config/landing-pages.ts`. Godkendt af advokaten (2026-12-09).
+- [x] **Fem Trustpilot-stjerner uden anmeldelser (2026-12-01):** forsiden
   viser fem grønne stjerner ved "Vi er nye", før der er en eneste
   anmeldelse. Det kan læses som en 5-stjernet vurdering (vildledende efter
   markedsføringslovens § 5), og Trustpilots brandregler tillader kun
   stjerner, der viser den faktiske score. Spørg advokaten, før lancering.
-  Kode: `TrustpilotStars` i `src/components/marketing/reviews-section.tsx`.
+  Kode: `TrustpilotStars` i `src/components/marketing/reviews-section.tsx`. Godkendt af advokaten (2026-12-09).
 - [x] **[Blokerer lancering] Gennemgå de juridiske sider (skrevet
   2026-11-10):** `/privatlivspolitik`, `/samtykke`, `/cookiepolitik`,
   `/betingelser`, `/om-os`, `/kontakt` og `/partnere` (kan ses på
@@ -125,7 +125,7 @@ rigtige leads.
     Vercel og Meta?
   - **Betingelserne** siger, at vi ikke sælger forsikringer og ikke
     rådgiver. Passer det med svaret om Finanstilsynet nedenfor? Godkendt af advokaten (2026-11-18).
-- [ ] **[Blokerer lancering] Advokaten skal se ændringen med
+- [x] **[Blokerer lancering] Advokaten skal se ændringen med
   forsikringsformidlere (2026-11-18):** I samarbejder også med
   forsikringsformidlere (mæglere og agenter), så samtykket, partnerlisten,
   privatlivspolitikken, betingelserne og samtykkesiden siger nu
@@ -134,23 +134,23 @@ rigtige leads.
   2026-11-18.2. Advokaten godkendte teksterne med kun forsikringsselskaber,
   så den nye modtagerkategori skal godkendes. Efter Claudes læsning dækker
   undtagelsen i lov om forsikringsformidling § 1, stk. 3, nr. 3 også
-  levering til formidlere; bed advokaten bekræfte det.
-- [ ] **Samtykket vises nu i kort form (2026-11-30, dit ønske):** i
+  levering til formidlere; bed advokaten bekræfte det. Godkendt af advokaten (2026-12-09).
+- [x] **Samtykket vises nu i kort form (2026-11-30, dit ønske):** i
   formularen står "Ja tak, kontakt mig med tilbud." og "Dit samtykke kan
   altid trækkes tilbage." Hele teksten åbner i et vindue ("Læs
   samtykket"), hvor man også kan give samtykket. Det er den fulde tekst,
   der gemmes med leadet (version 2026-11-30.1, samme ordlyd som før).
-  Vis advokaten den nye visning sammen med de andre ændringer.
-- [ ] **Formularen husker nu også kontaktoplysningerne (2026-11-30, dit
+  Vis advokaten den nye visning sammen med de andre ændringer. Godkendt af advokaten (2026-12-09).
+- [x] **Formularen husker nu også kontaktoplysningerne (2026-11-30, dit
   ønske, som Findforsikring):** navn, telefon, e-mail, adresse,
   fødselsår og RKI gemmes i browserens sessionStorage, så kunden ikke
   skal udfylde igen efter "tilbage", et besøg på en anden side eller en
   genindlæsning. Det bliver på kundens enhed og slettes, når formularen er
   sendt, eller fanen lukkes. Samtykker og fagforening gemmes aldrig.
-  Cookiepolitikken er opdateret; vis advokaten det.
-- [ ] **Privatlivspolitikken nævner nu Simply.com** (2026-11-23) som
+  Cookiepolitikken er opdateret; vis advokaten det. Godkendt af advokaten (2026-12-09).
+- [x] **Privatlivspolitikken nævner nu Simply.com** (2026-11-23) som
   leverandør af e-mail, fordi leads kan sendes til partnere på e-mail.
-  Vis advokaten ændringen sammen med ændringen om formidlere.
+  Vis advokaten ændringen sammen med ændringen om formidlere. Godkendt af advokaten (2026-12-09).
 - [ ] **Brug kun formidlere, der er registreret hos Finanstilsynet:** tjek
   hver formidler i Finanstilsynets virksomhedsregister, før de kommer på
   partnerlisten, og skriv det ind i partneraftalen. Partnerlisten viser,
@@ -469,14 +469,14 @@ rigtige leads.
   2. ~~Masking: **Strict**~~ Gjort 2026-12-09.
   3. ~~Ingen integrationer~~ Tjekket 2026-12-09: Microsoft Ads, Google Ads
      og Google Analytics er "Not Connected". Lad dem være det.
-  4. **Advokaten godkender** teksterne først: banneret, afsnittet
-     "Statistik" i cookiepolitikken og afsnittet om Microsoft Clarity i
-     privatlivspolitikken. De vises først på siden, når Clarity er slået
-     til, så bed Claude samle dem i et dokument til advokaten.
+  4. ~~Advokaten godkender teksterne~~ Godkendt af advokaten (2026-12-09):
+     banneret, afsnittet "Statistik" i cookiepolitikken og afsnittet om
+     Microsoft Clarity i privatlivspolitikken.
   5. Sæt `NEXT_PUBLIC_CLARITY_PROJECT_ID=zqdt66flcj` i Vercel for
      Production, og redeploy. Alle bliver spurgt om
      cookies igen, fordi der er en ny kategori.
-  6. Opdater datoen "Opdateret" på cookie- og privatlivspolitikken.
+  6. ~~Opdater datoen~~ Sker automatisk: begge politikker viser "9.
+     december 2026", når Clarity er slået til.
 - [ ] **Andre tracking-værktøjer (modul 7):** skal vi bruge GA4 eller andet
   end Meta?
 
