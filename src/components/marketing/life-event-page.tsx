@@ -13,13 +13,16 @@ import { Button } from "@/components/ui/button";
 import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
 import type { LifeEventContent } from "@/config/life-events";
 import { quoteFormHref } from "@/lib/form/url-params";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export function lifeEventMetadata(page: LifeEventContent): Metadata {
-  return {
+  return pageMetadata({
+    path: page.path,
     title: page.metaTitle,
     description: page.metaDescription,
-    alternates: { canonical: page.path },
-  };
+    // public/og has a 1200x630 crop of each page's photo.
+    image: { src: page.image.src.replace("/images/guides/", "/og/").replace(".webp", ".jpg") },
+  });
 }
 
 /** Links to the hub page, so the life-event pages link to each other through it. */

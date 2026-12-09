@@ -92,3 +92,33 @@ describe("paid listicles", () => {
     }
   });
 });
+
+describe("share metadata (Facebook)", () => {
+  it("sets og:url to the canonical path, with an image and alt text", async () => {
+    const { pageMetadata } = await import("@/lib/seo/page-metadata");
+    const meta = pageMetadata({ path: "/om-os", title: "Om os", description: "x" });
+    expect(meta.alternates?.canonical).toBe("/om-os");
+    expect(meta.openGraph).toMatchObject({
+      url: "/om-os",
+      title: "Om os | Bliv Godt Forsikret",
+      images: [
+        { url: "/og/default.png", width: 1200, height: 630, alt: "Om os | Bliv Godt Forsikret" },
+      ],
+    });
+  });
+
+  it("gives every funnel page its own share image, and the file exists", async () => {
+    const { lifeEventMetadata } = await import("@/components/marketing/life-event-page");
+    const { listicleMetadata, PAID_LISTICLES, SIGNS_LISTICLE } = await import("@/config/listicles");
+    const metas = [
+      ...LIFE_EVENT_PAGES.map(lifeEventMetadata),
+      ...[...PAID_LISTICLES, SIGNS_LISTICLE].map(listicleMetadata),
+    ];
+    for (const meta of metas) {
+      const images = meta.openGraph?.images as { url: string; alt: string }[];
+      expect(images[0].url).not.toBe("/og/default.png");
+      expect(existsSync(path.join(__dirname, "../../public", images[0].url))).toBe(true);
+      expect(images[0].alt).toBe(meta.openGraph?.title);
+    }
+  });
+});

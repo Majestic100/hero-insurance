@@ -1,5 +1,4 @@
 import { ArrowRightIcon, NewspaperIcon } from "lucide-react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -10,6 +9,7 @@ import { KfstSourceNote } from "@/components/marketing/source-note";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/config/site";
 import { BOUGHT_HOME, MOVING_IN_TOGETHER, NEW_CAR, SOURCES } from "@/config/life-events";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 /**
  * Hub page for the trigger map (2026-12-08): every moment that makes
@@ -22,12 +22,13 @@ import { BOUGHT_HOME, MOVING_IN_TOGETHER, NEW_CAR, SOURCES } from "@/config/life
  * the reader: it names moments and what changes, not what to choose
  * (CLAUDE.md rule 7). Image: AI-generated photo of a made-up person.
  */
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/guide/hvornaar-skifte-forsikring",
   title: "Hvornår skal du skifte forsikring? De typiske anledninger",
   description:
     "Prisstigning, boligkøb, ny bil, sammenflytning eller nyt i familien. Her er de øjeblikke, hvor mange ser deres forsikringer efter, og hvad der ændrer sig.",
-  alternates: { canonical: "/guide/hvornaar-skifte-forsikring" },
-};
+  image: { src: "/og/papirer-ved-bordet.jpg" },
+});
 
 /** Shown in the byline. Change it when the content changes. */
 const UPDATED = "8. december 2026";

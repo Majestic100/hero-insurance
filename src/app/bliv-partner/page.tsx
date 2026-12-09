@@ -6,7 +6,6 @@ import {
   ShieldCheckIcon,
   WebhookIcon,
 } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { INSURANCE_ICONS } from "@/components/insurance-icons";
@@ -18,12 +17,13 @@ import {
   INSURANCE_TYPES,
 } from "@/config/forms/insurance-types";
 import { SITE } from "@/config/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/bliv-partner" },
+export const metadata = pageMetadata({
+  path: "/bliv-partner",
   title: "Bliv partner",
   description: `Få forespørgsler fra private, der selv har bedt om tilbud på deres forsikringer hos ${SITE.name}.`,
-};
+});
 
 const MAILTO = `mailto:${SITE.email}?subject=${encodeURIComponent("Bliv partner")}`;
 
