@@ -140,3 +140,42 @@ export function buildMetaOutcomeEvent(input: MetaOutcomeInput) {
     custom_data: { lead_status: input.status },
   };
 }
+
+/**
+ * A one-line summary of a Conversions API answer for the logs: the event
+ * names sent, and Meta's events_received, messages, fbtrace_id and error
+ * type/code/subcode. Holds no personal data (no user_data, no event ids).
+ */
+export function describeMetaResponse(events: readonly object[], body: unknown): string {
+  const names = events.map((event) =>
+    "event_name" in event && typeof event.event_name === "string" ? event.event_name : "?",
+  );
+  const answer = (typeof body === "object" && body !== null ? body : {}) as {
+    events_received?: unknown;
+    messages?: unknown;
+    fbtrace_id?: unknown;
+    error?: {
+      type?: unknown;
+      code?: unknown;
+      error_subcode?: unknown;
+      fbtrace_id?: unknown;
+    };
+  };
+  const parts = [`events=${names.join(",")}`];
+  if (answer.events_received !== undefined) {
+    parts.push(`events_received=${String(answer.events_received)}`);
+  }
+  if (Array.isArray(answer.messages) && answer.messages.length > 0) {
+    parts.push(`messages=${JSON.stringify(answer.messages)}`);
+  }
+  if (answer.error) {
+    parts.push(
+      `error=${String(answer.error.type)}/${String(answer.error.code)}/${String(answer.error.error_subcode)}`,
+    );
+  }
+  const trace = answer.fbtrace_id ?? answer.error?.fbtrace_id;
+  if (trace !== undefined) {
+    parts.push(`fbtrace_id=${String(trace)}`);
+  }
+  return parts.join(" ");
+}
