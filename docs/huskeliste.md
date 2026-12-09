@@ -389,7 +389,7 @@ rigtige leads.
   test.blivgodtforsikret.dk har kørt uden problemer: i Vercel (Settings >
   Domains) fjern `test.nemforsikringstilbud.dk`, og hos Simply fjern
   `test`-posten i DNS for nemforsikringstilbud.dk.
-- [ ] **Kobl blivgodtforsikret.dk på Production ved lanceringen** (ikke
+- [x] **Kobl blivgodtforsikret.dk på Production ved lanceringen** (koblet på 2026-12-09; ikke
   før samtykketekst, privatlivspolitik og første partner er på plads).
   Vercel > projektet >
   Settings > Domains > Add, tilføj både `blivgodtforsikret.dk` og
@@ -471,6 +471,9 @@ lancering]** er løst.
    Sæt også `hero-insurance-rho.vercel.app` til at viderestille til
    blivgodtforsikret.dk i Vercel (Settings > Domains > Edit > Redirect),
    så Google ikke ser de samme sider på to adresser.
+   Tjekket udefra 2026-12-09: robots.txt siger `Allow: /`, sitemap og
+   canonical bruger blivgodtforsikret.dk, og vercel.app-adressen, www og
+   http viderestiller (308). Mangler kun Google Search Console.
 6. [ ] **Meta:** verificer domænet i Business Manager (Brand Safety >
    Domains), og tjek i Events Manager, at Pixel og Conversions API sender
    fra det nye domæne.
