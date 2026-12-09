@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  describeMetaResponse,
   buildMetaLeadEvent,
   buildMetaOutcomeEvent,
   normalizeForMeta,
@@ -100,5 +101,35 @@ describe("buildMetaOutcomeEvent", () => {
     expect(outcome.user_data.em).toEqual(lead.user_data.em);
     expect(outcome.user_data.fbc).toBe(input.fbc);
     expect(outcome.user_data).not.toHaveProperty("client_ip_address");
+  });
+});
+
+describe("describeMetaResponse", () => {
+  const events = [{ event_name: "Lead", user_data: { em: ["hash"] }, event_id: "abc" }];
+
+  it("summarizes an accepted answer without personal data", () => {
+    const line = describeMetaResponse(events, {
+      events_received: 1,
+      messages: [],
+      fbtrace_id: "AbC123",
+    });
+    expect(line).toBe("events=Lead events_received=1 fbtrace_id=AbC123");
+    expect(line).not.toMatch(/hash|abc/);
+  });
+
+  it("includes Meta's error type, code and subcode", () => {
+    const line = describeMetaResponse(events, {
+      error: {
+        type: "OAuthException",
+        code: 100,
+        error_subcode: 2804003,
+        fbtrace_id: "X1",
+      },
+    });
+    expect(line).toBe("events=Lead error=OAuthException/100/2804003 fbtrace_id=X1");
+  });
+
+  it("copes with a body that is not JSON", () => {
+    expect(describeMetaResponse(events, {})).toBe("events=Lead");
   });
 });
