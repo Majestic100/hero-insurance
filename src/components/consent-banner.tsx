@@ -22,8 +22,11 @@ const BUTTON = "h-11";
  * also asks about statistics, and "Vælg selv" lets the user pick each
  * category.
  *
- * The texts are approved by the lawyer (2026-12-09). Changing them needs
- * a new review.
+ * The texts are approved by the lawyer (2026-12-09). The first layer was
+ * shortened at the owner's request (2026-12-09): it still names the
+ * purposes and the companies, and that it needs consent; the details are
+ * on /cookiepolitik ("Læs mere") and in "Vælg selv". Changing the wording
+ * needs a new review.
  */
 export function ConsentBanner() {
   const { ready, consent, setConsent, settingsOpen } = useConsent();
@@ -55,17 +58,14 @@ export function ConsentBanner() {
           <p className="text-sm leading-relaxed">
             {STATISTICS_ENABLED ? (
               <>
-                Vi vil gerne bruge cookies til at se, hvordan siden bliver brugt
-                (statistik med Microsoft Clarity), og til at måle og forbedre
-                vores annoncer på Facebook og Instagram (Meta). Det kræver dit
-                samtykke. Cookies, som siden skal bruge for at virke, bruges
-                altid.{" "}
+                Med dit samtykke bruger vi cookies til statistik (Microsoft
+                Clarity) og til at måle vores annoncer på Facebook og Instagram
+                (Meta).{" "}
               </>
             ) : (
               <>
-                Vi vil gerne bruge cookies til at måle og forbedre vores annoncer på
-                Facebook og Instagram (Meta). Det kræver dit samtykke. Cookies, som
-                siden skal bruge for at virke, bruges altid.{" "}
+                Med dit samtykke bruger vi cookies til at måle vores annoncer på
+                Facebook og Instagram (Meta).{" "}
               </>
             )}
             <Link href="/cookiepolitik" className="underline underline-offset-4">

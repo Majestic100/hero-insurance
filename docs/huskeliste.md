@@ -225,6 +225,13 @@ rigtige leads.
   skal gennemgås, også fordi vi med samtykke sender hashede kontaktdata
   (e-mail, telefon, navn, postnummer og by) til Meta for at måle og optimere
   annoncer. Aldrig forsikringssvarene. Kode: `src/components/consent-banner.tsx`. Godkendt af advokaten (2026-11-18).
+- [ ] **Kortere bannertekst (2026-12-09, efter dit ønske):** "Med dit
+  samtykke bruger vi cookies til statistik (Microsoft Clarity) og til at
+  måle vores annoncer på Facebook og Instagram (Meta). Læs mere". Den
+  nævner stadig formål, firmaer og samtykke; detaljerne står i
+  cookiepolitikken og under "Vælg selv". Sætningen om nødvendige cookies
+  er flyttet til cookiepolitikken. Vis advokaten den nye ordlyd, når du
+  alligevel har kontakt.
 
 ## Dig (forretning og indhold)
 
@@ -472,9 +479,9 @@ rigtige leads.
   4. ~~Advokaten godkender teksterne~~ Godkendt af advokaten (2026-12-09):
      banneret, afsnittet "Statistik" i cookiepolitikken og afsnittet om
      Microsoft Clarity i privatlivspolitikken.
-  5. Sæt `NEXT_PUBLIC_CLARITY_PROJECT_ID=zqdt66flcj` i Vercel for
-     Production, og redeploy. Alle bliver spurgt om
-     cookies igen, fordi der er en ny kategori.
+  5. ~~Sæt `NEXT_PUBLIC_CLARITY_PROJECT_ID` i Vercel og redeploy~~ Gjort
+     og tjekket live 2026-12-09: intet sendes før et valg, kun Clarity
+     indlæses ved "Statistik", og formularen er skjult i optagelserne.
   6. ~~Opdater datoen~~ Sker automatisk: begge politikker viser "9.
      december 2026", når Clarity er slået til.
 - [ ] **Andre tracking-værktøjer (modul 7):** skal vi bruge GA4 eller andet
