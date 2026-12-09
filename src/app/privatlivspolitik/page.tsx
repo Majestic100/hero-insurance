@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CompanyDetails } from "@/components/marketing/company-details";
@@ -6,12 +5,13 @@ import { ContentPage } from "@/components/marketing/content-page";
 import { RETENTION } from "@/config/retention";
 import { COMPANY, SITE } from "@/config/site";
 import { STATISTICS_ENABLED } from "@/lib/tracking/consent";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/privatlivspolitik" },
+export const metadata = pageMetadata({
+  path: "/privatlivspolitik",
   title: "Privatlivspolitik",
   description: `Sådan behandler ${SITE.name} dine personoplysninger.`,
-};
+});
 
 /**
  * Privacy policy. Must describe what the code actually does: update it
@@ -91,6 +91,12 @@ export default function PrivacyPolicyPage() {
             skjult og sendes ikke til Microsoft.
           </li>
         ) : null}
+        <li>
+          Hvilken annonce eller side du kom fra (kampagneoplysninger i
+          linket, fx <code>utm_campaign</code>), som vi gemmer sammen med din
+          forespørgsel, så vi kan se, hvilke annoncer der giver forespørgsler.
+          Det gemmes ikke i din browser.
+        </li>
         <li>
           Dine svar og kontaktoplysninger gemmes midlertidigt i din egen
           browser, mens du udfylder formularen, så du ikke skal udfylde dem
@@ -242,8 +248,9 @@ export default function PrivacyPolicyPage() {
 
       <h2>Overførsel til lande uden for EU</h2>
       <p>
-        Vercel, Meta{STATISTICS_ENABLED ? ", GoHighLevel og Microsoft" : " og GoHighLevel"} er en del af koncerner med hovedsæde i USA, og
-        oplysninger kan derfor blive overført dertil. Overførslen sker på
+        Supabase, Vercel, Meta{STATISTICS_ENABLED ? ", GoHighLevel og Microsoft" : " og GoHighLevel"} er en del af koncerner med hovedsæde i USA, og
+        oplysninger kan derfor blive overført dertil, fx ved support og
+        drift. GoHighLevel gemmer oplysningerne i USA. Overførslen sker på
         grundlag af EU-Kommissionens afgørelse om EU-US Data Privacy Framework
         eller EU-Kommissionens standardkontraktbestemmelser.
       </p>

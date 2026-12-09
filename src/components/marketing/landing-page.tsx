@@ -11,6 +11,7 @@ import { UspHighlights } from "@/components/marketing/usp-highlights";
 import { Button } from "@/components/ui/button";
 import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
 import type { LandingPageContent } from "@/config/landing-pages";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 /** "Bilforsikring" -> "bilforsikring"; keeps "MC, ATV" as it is. */
 function lowerFirst(text: string): string {
@@ -18,11 +19,11 @@ function lowerFirst(text: string): string {
 }
 
 export function landingPageMetadata(page: LandingPageContent): Metadata {
-  return {
+  return pageMetadata({
+    path: page.path,
     title: page.metaTitle,
     description: page.metaDescription,
-    alternates: { canonical: page.path },
-  };
+  });
 }
 
 /** A landing page for one insurance type. Every button opens the form with it preselected. */

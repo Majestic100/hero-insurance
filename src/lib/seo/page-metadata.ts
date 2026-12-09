@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+
+import { SITE } from "@/config/site";
+
+/**
+ * Metadata for one page: title, description, canonical URL and Open Graph
+ * (Facebook, Messenger, LinkedIn). Every page should use this, because
+ * Next.js replaces the layout's `openGraph` as a whole instead of merging
+ * it, so a page that sets its own would otherwise lose og:url, the site
+ * name or the image.
+ *
+ * Share images are static files in public/og (1200x630): photos cropped
+ * from public/images/guides for the funnel pages, and default.png (the
+ * brand card) for the rest. There is deliberately no opengraph-image
+ * file: file-based images override this config, so every page would share
+ * one image and one alt text (Facebook debugger, 2026-12-09).
+ */
+export type ShareImage = { src: string; alt?: string };
+
+export const DEFAULT_DESCRIPTION =
+  "Få tilbud på bil-, indbo-, hus- og andre forsikringer. Udfyld én formular, gratis og uforpligtende.";
+
+export const DEFAULT_TITLE = `${SITE.name}: få tilbud på dine forsikringer`;
+
+export const DEFAULT_SHARE_IMAGE = { src: "/og/default.png" } as const;
+
+export function pageMetadata({
+  path,
+  title,
+  description,
+  image = DEFAULT_SHARE_IMAGE,
+  robots,
+}: {
+  path: string;
+  /** Page title; the layout adds " | Bliv Godt Forsikret". None: the default title. */
+  title?: string;
+  description?: string;
+  image?: ShareImage;
+  robots?: Metadata["robots"];
+}): Metadata {
+  // As in the browser tab: the layout's title template adds the brand.
+  const shareTitle = title ? `${title} | ${SITE.name}` : DEFAULT_TITLE;
+  const shareDescription = description ?? DEFAULT_DESCRIPTION;
+  return {
+    ...(title ? { title } : {}),
+    ...(description ? { description } : {}),
+    alternates: { canonical: path },
+    openGraph: {
+      type: path.startsWith("/artikel/") || path.startsWith("/guide/") ? "article" : "website",
+      locale: "da_DK",
+      siteName: SITE.name,
+      url: path,
+      title: shareTitle,
+      description: shareDescription,
+      images: [
+        {
+          url: image.src,
+          width: 1200,
+          height: 630,
+          alt: image.alt ?? shareTitle,
+        },
+      ],
+    },
+    ...(robots ? { robots } : {}),
+  };
+}

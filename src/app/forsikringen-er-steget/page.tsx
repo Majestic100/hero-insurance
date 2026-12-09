@@ -1,5 +1,4 @@
 import { CalendarClockIcon, LayersIcon, TrendingUpIcon } from "lucide-react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -11,6 +10,7 @@ import { SectionHeading } from "@/components/marketing/section-heading";
 import { KfstSourceNote } from "@/components/marketing/source-note";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
 import { HOME_FAQ } from "@/config/faq";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 /**
  * Problem-aware funnel for the primary ICP (ICP doc, 2026-12-08): a
@@ -18,12 +18,13 @@ import { HOME_FAQ } from "@/config/faq";
  * has just seen the price go up. Facts only from the KFST report
  * (config/guides.ts), never advice to switch (CLAUDE.md rule 7).
  */
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/forsikringen-er-steget",
   title: "Er din forsikring blevet dyrere?",
   description:
     "Forsikringer stiger automatisk hvert år, og loyale kunder betaler ofte mere end nye. Få op til 3 tilbud på dine forsikringer med én formular.",
-  alternates: { canonical: "/forsikringen-er-steget" },
-};
+  image: { src: "/og/brev-ved-koekkenbordet.jpg" },
+});
 
 const REASONS = [
   {

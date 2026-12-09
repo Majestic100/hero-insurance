@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ContentPage } from "@/components/marketing/content-page";
 import { consentFields } from "@/config/forms/consents";
 import { SITE } from "@/config/site";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/samtykke" },
+export const metadata = pageMetadata({
+  path: "/samtykke",
   title: "Samtykke",
   description: "De samtykker, du kan give, når du beder om tilbud.",
-};
+});
 
 /**
  * The consents, rendered from the same config the form uses, so the text

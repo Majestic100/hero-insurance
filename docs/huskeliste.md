@@ -198,8 +198,13 @@ rigtige leads.
   år slettes også navn, e-mail, telefon og samtykker. Bekræft fristerne med
   advokaten. Ændres de, er det én linje: `src/config/retention.ts`
   (privatlivspolitikken følger med automatisk). Godkendt af advokaten (2026-11-18).
-- [ ] **Databehandleraftaler** med Supabase, Vercel og GoHighLevel, og
-  aftaler med partnerne om, hvem der er dataansvarlig for hvad.
+- [x] **Databehandleraftaler med Supabase, Vercel og GoHighLevel**
+  (tjekket 2026-12-09): de følger af vilkårene, intet at acceptere
+  separat. Supabase-projektet ligger i Frankfurt (`eu-central-1`, tjekket),
+  og Vercel Functions er låst til `fra1` i `vercel.json`. Supabase-logs og
+  support kan være uden for EU, og GoHighLevel gemmer i USA (DPF);
+  privatlivspolitikken siger det nu.
+- [ ] **Aftaler med partnerne** om, hvem der er dataansvarlig for hvad.
 - [x] **Hele leadet i GoHighLevel (2026-11-10, dit valg):** GHL får alle
   data på leadet (også adresse, fødselsår, RKI og svarene), så du kan
   hjælpe kunden, når du ringer. GHL er amerikansk. Er det i orden efter
@@ -253,12 +258,12 @@ rigtige leads.
 - [ ] **Brug ikke "Nemforsikring..." som navn** (2026-11-18):
   nemforsikring.dk ejes af Gjensidige. nemforsikringstilbud.dk kan
   beholdes og sendes videre til blivgodtforsikret.dk, eller udløbe.
-- [ ] **[Blokerer lancering] Firmaoplysninger:** siderne skriver kun "Hero
-  Media" (dit valg indtil videre, 2026-11-10). E-handelsloven § 7 kræver
-  det fulde firmanavn (fx "Hero Media ApS"), CVR-nummer og adresse, og
-  privatlivspolitikken skal sige, hvem der er dataansvarlig. Adressen kan
-  være firmaets adresse fra CVR-registret. Tages til sidst, før
-  lancering. Kode: `COMPANY` i `src/config/site.ts`.
+- [x] **Firmaoplysninger (2026-12-09, dit valg: Hero Media indtil videre):**
+  siderne viser nu Hero Media, CVR 42472808, Grønnegade 111, 9. th., 8000
+  Aarhus C (fra CVR-registret). Hero Media er en enkeltmandsvirksomhed, så
+  du hæfter personligt, og adressen står offentligt på siden. Skal et ApS
+  stå for siden senere, er det én linje: `COMPANY` i `src/config/site.ts`.
+  Tjek, at adressen stadig er den rigtige i CVR-registret.
 - [x] **E-mailen kontakt@nemforsikringstilbud.dk er oprettet** (2026-11-10).
 - [x] **Dokumentation for "Spar op til 3.300 kr. om året"** (2026-11-18):
   I har den, og den ligger hos jer. Ordlyden på siden skal passe til
@@ -319,19 +324,15 @@ rigtige leads.
   Banana Pro) af opdigtede personer. Sæt aldrig citater, navne eller
   "kunde" ved dem, så de ikke kan læses som rigtige kunder. Skift dem
   gerne ud med egne fotos senere.
-- [ ] **Listicles til annoncer (2026-12-09):** tre artikler kun til
+- [x] **Listicles til annoncer (2026-12-09):** tre artikler kun til
   betalt trafik, med `noindex`, så de ikke konkurrerer med siderne ovenfor
   i Google: `/artikel/derfor-stiger-din-forsikring` (for dyre priser),
   `/artikel/forsikring-naar-du-koeber-bil` (bilskifte) og
-  `/artikel/forsikring-naar-du-koeber-bolig` (boligkøb). Flytning har
-  ingen egen artikel: lejere, der flytter, har typisk kun indbo, og
-  sammenflytning har sin egen side. Annoncetekster og UTM-links ligger i
-  dokumentet "Meta-annoncer til listicles". **Vis advokaten artiklerne og
-  annoncerne**, før de kører. Start dem først, når CVR og adresse står på
-  siden. UTM-parametrene og landingssiden gemmes nu på leadet
-  (`leads.attribution`, 2026-12-09), kun i hukommelsen i browseren, ingen
-  cookie. **Spørg advokaten**, om privatlivspolitikken skal nævne, at vi
-  gemmer, hvilken annonce eller side forespørgslen kom fra.
+  `/artikel/forsikring-naar-du-koeber-bolig` (boligkøb). Annoncetekster og
+  UTM-links ligger i "Meta-annoncer til listicles". Godkendt af advokaten
+  (2026-12-09). UTM'er og landingsside gemmes på leadet
+  (`leads.attribution`), og privatlivspolitikken nævner det. Annoncerne
+  starter, når CVR og adresse står på siden.
 - [ ] **Sider om livsbegivenheder (2026-12-08):** `/forsikring-ved-boligkoeb`,
   `/forsikring-til-ny-bil` (med et afsnit om elbiler),
   `/forsikring-ved-sammenflytning` og oversigten
