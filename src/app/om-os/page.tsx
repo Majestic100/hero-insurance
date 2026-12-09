@@ -26,12 +26,8 @@ export default function AboutPage() {
       <h2>Vores mission</h2>
       <p>
         Vi vil ændre den måde, danskerne får tilbud på forsikringer. Du har
-        ret til at kende dine muligheder, og du fortjener forsikringer, der
-        passer til dit liv, som det ser ud i dag.
-      </p>
-      <p>
-        Alligevel bliver mange hængende i den samme forsikring i årevis,
-        fordi det tager tid at ringe rundt og udfylde de samme oplysninger
+        ret til at kende dine muligheder, men mange bliver hængende i den
+        samme forsikring i årevis, fordi det tager tid at ringe rundt og udfylde de samme oplysninger
         igen og igen. Hos os udfylder du det hele én gang, og vi henter så
         meget som muligt i de offentlige registre for dig: boligens data i
         BBR og bilens data i Motorregistret. Så kommer selskaberne til dig.
