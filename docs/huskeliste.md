@@ -410,6 +410,16 @@ rigtige leads.
   (ellers kræver det tilladelse fra Finanstilsynet). "Online" må kun vises,
   når nogen faktisk er logget ind.
 
+- [ ] **Værdi pr. lead i Meta (2026-12-09):** hvert lead sendes til Meta
+  med en værdi ud fra det, kunden valgte i formularen: 500 kr. med mindst
+  én af bil, hus, indbo eller fritidshus (ellers 250 kr.), +100 kr. pr.
+  ekstra forsikring, +100 kr. hvis de har svaret på, hvorfor de søger, højst
+  800 kr. Bevidst lavt sat (Tryg betaler 800-1200 kr. for et godt lead).
+  Samme værdi følger leadet til kontaktet, tilbud og solgt. Justér tallene i
+  `src/config/meta-values.ts`, når aftalen med Tryg er på plads. Prisen pr.
+  lead må kun afhænge af det, kunden har oplyst, ikke af om der bliver
+  solgt (undtagelsen fra Finanstilsynet).
+
 ## Konti og adgang
 
 - [ ] **Slå tællingen af trin i tilbudsformularen til (2026-12-09):** tal

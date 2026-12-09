@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 
+import { metaValue } from "@/config/meta-values";
+
 /**
  * Builds a Meta Conversions API event. Pure (no network, no env), so it is
  * unit tested; sending happens in meta-capi.ts. Server only (node:crypto).
@@ -12,6 +14,8 @@ import { createHash } from "node:crypto";
  */
 
 export type MetaLeadInput = {
+  /** What the lead is worth in DKK (src/config/meta-values.ts). */
+  valueDkk?: number;
   /** The lead's submission_id, also used by the browser Pixel event. */
   eventId: string;
   eventTime: Date;
@@ -112,6 +116,7 @@ export function buildMetaLeadEvent(input: MetaLeadInput) {
     user_data: buildMetaUserData({ ...input, submissionId: input.eventId }),
     custom_data: {
       content_category: input.insuranceTypes.join(","),
+      ...metaValue(input.valueDkk),
     },
   };
 }
@@ -156,6 +161,8 @@ export type MetaOutcomeInput = MetaUserInput & {
   /** The page the lead was sent from; with userAgent it makes this a
    *  website event, which Meta can use for conversions and optimization. */
   sourceUrl?: string | null;
+  /** The lead's value in DKK, the same as on its Lead event. */
+  valueDkk?: number;
   /** The partner's status, e.g. quoted. */
   status: string;
   occurredAt: Date;
@@ -179,7 +186,7 @@ export function buildMetaOutcomeEvent(input: MetaOutcomeInput) {
     action_source: website ? "website" : "system_generated",
     ...(website && { event_source_url: input.sourceUrl }),
     user_data: buildMetaUserData(input),
-    custom_data: { lead_status: input.status },
+    custom_data: { lead_status: input.status, ...metaValue(input.valueDkk) },
   };
 }
 

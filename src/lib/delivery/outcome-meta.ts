@@ -1,5 +1,6 @@
 import "server-only";
 
+import { leadValueDkk } from "@/config/meta-values";
 import { getSupabaseServerClient } from "@/lib/db/server";
 import { postMetaEvents } from "@/lib/tracking/meta-capi";
 import { buildMetaOutcomeEvent } from "@/lib/tracking/meta-event";
@@ -23,6 +24,8 @@ type PendingOutcome = {
     meta_ip_address: string | null;
     meta_user_agent: string | null;
     meta_source_url: string | null;
+    search_reason: string | null;
+    lead_insurances: { insurance_type: string }[];
   };
 };
 
@@ -46,7 +49,7 @@ export async function sendPendingOutcomeEvents(limit = 100): Promise<OutcomeMeta
       .select(
         "id, status, occurred_at, leads (submission_id, email, phone, first_name, " +
           "last_name, postal_code, city, tracking_consent, fbc, fbp, meta_ip_address, " +
-          "meta_user_agent, meta_source_url)",
+          "meta_user_agent, meta_source_url, search_reason, lead_insurances (insurance_type))",
       )
       .eq("meta_status", "pending")
       .order("occurred_at")
@@ -100,6 +103,10 @@ export async function sendPendingOutcomeEvents(limit = 100): Promise<OutcomeMeta
           ipAddress: outcome.leads.meta_ip_address,
           userAgent: outcome.leads.meta_user_agent,
           sourceUrl: outcome.leads.meta_source_url,
+          valueDkk: leadValueDkk(
+            outcome.leads.lead_insurances.map((item) => item.insurance_type),
+            Boolean(outcome.leads.search_reason),
+          ),
         }),
       ),
     );

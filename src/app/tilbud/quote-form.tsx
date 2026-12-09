@@ -9,6 +9,7 @@ import { clearDraft } from "@/lib/form/draft";
 import { RECEIPT_STORAGE_KEY, type StoredReceipt } from "@/lib/form/receipt-storage";
 import { receiptReference } from "@/lib/leads/receipt";
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
+import { leadValueDkk } from "@/config/meta-values";
 import { getAttribution } from "@/lib/tracking/attribution";
 import { fbcFromClickId } from "@/lib/tracking/meta-ids";
 import { countStepViewed, countSubmitted } from "@/lib/tracking/funnel";
@@ -70,7 +71,8 @@ export function QuoteForm({ config }: { config: FormConfig }) {
       } catch {
         // Private mode or storage blocked: the page shows a general thank you.
       }
-      trackLead(submissionId, getSelectedTypes(values));
+      const types = getSelectedTypes(values);
+      trackLead(submissionId, types, leadValueDkk(types, Boolean(values.searchReason)));
       countSubmitted(config.steps[config.steps.length - 1].id);
       clearDraft();
       router.push("/tilbud/tak");

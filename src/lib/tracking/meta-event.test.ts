@@ -149,3 +149,23 @@ describe("describeMetaResponse", () => {
     expect(describeMetaResponse(events, {})).toBe("events=Lead");
   });
 });
+
+describe("event value", () => {
+  it("adds the lead's value in DKK to the Lead and its later stages", () => {
+    const lead = buildMetaLeadEvent({ ...input, valueDkk: 600 });
+    expect(lead.custom_data).toEqual({ content_category: "car,house", value: 600, currency: "DKK" });
+    const quoted = buildMetaOutcomeEvent({
+      ...input,
+      submissionId: input.eventId,
+      eventName: "LeadQuoted",
+      status: "quoted",
+      occurredAt: new Date("2026-11-03T09:00:00Z"),
+      valueDkk: 600,
+    });
+    expect(quoted.custom_data).toEqual({ lead_status: "quoted", value: 600, currency: "DKK" });
+  });
+
+  it("sends no value without one", () => {
+    expect(buildMetaLeadEvent(input).custom_data).toEqual({ content_category: "car,house" });
+  });
+});

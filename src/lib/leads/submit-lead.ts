@@ -1,6 +1,7 @@
 import "server-only";
 
 import { formConfig } from "@/config/forms";
+import { leadValueDkk } from "@/config/meta-values";
 import { PARTNERS } from "@/config/partners";
 import { getSupabaseServerClient } from "@/lib/db/server";
 import { routeLead } from "@/lib/delivery/routing";
@@ -23,6 +24,8 @@ export type SubmitLeadResult =
         postalCode: string;
         city: string;
         insuranceTypes: string[];
+        /** What the lead is worth in DKK, for Meta (src/config/meta-values.ts). */
+        valueDkk: number;
       };
     }
   | { ok: false; reason: "invalid"; fields: string[] }
@@ -76,6 +79,7 @@ export async function submitLead(
       postalCode: String(result.data.postalCode),
       city: String(result.data.city),
       insuranceTypes: getSelectedTypes(result.data),
+      valueDkk: leadValueDkk(getSelectedTypes(result.data), Boolean(result.data.searchReason)),
     },
   };
 }

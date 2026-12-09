@@ -7,6 +7,8 @@
  * (POST /api/meta-event), the Lead with the submission id (Conversions API).
  */
 
+import { metaValue } from "@/config/meta-values";
+
 import { CONSENT_COOKIE, parseConsent, readCookie } from "./consent";
 import type { PageEventName } from "./meta-page-event";
 
@@ -68,11 +70,11 @@ export function trackStepViewed(stepId: string, stepNumber: number) {
 }
 
 /** A lead was saved. */
-export function trackLead(eventId: string, insuranceTypes: readonly string[]) {
+export function trackLead(eventId: string, insuranceTypes: readonly string[], valueDkk: number) {
   window.fbq?.(
     "track",
     "Lead",
-    { content_category: insuranceTypes.join(",") },
+    { content_category: insuranceTypes.join(","), ...metaValue(valueDkk) },
     { eventID: eventId },
   );
 }

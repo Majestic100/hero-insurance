@@ -272,6 +272,15 @@ belongs there.
   on Production; verified end to end 2026-12-09 (lead e-mailed, status
   click saved, Meta LeadQuoted sent, GHL opportunity moved). Pipeline "Leads Tryg" (stages Ny lead, Kontaktet, Tilbud givet,
   Solgt, Dårligt lead) created in GHL through the GHL connector.
+- **Meta signals** (2026-12-09, owner: send Meta as much as the consent
+  allows): migration `20261209200000_meta_browser_context.sql`
+  (`leads.meta_ip_address`, `meta_user_agent`, `meta_source_url`, only with
+  marketing consent, cleared by `purge_old_leads`) applied on dev (tested,
+  rolled back) and production (owner's OK, 2026-12-09); partner outcomes are
+  now website events. PageView and QuoteStepViewed also go through
+  `/api/meta-event` with the pixel's event id; the Lead carries this visit's
+  fbclid when `_fbc` is missing; every Lead-stage event carries the lead's
+  value in DKK (`src/config/meta-values.ts`, kept low on purpose).
 - **E-mail (SMTP)**: `SMTP_USER`, `SMTP_PASSWORD` (Simply.com), optional
   `SMTP_HOST`, `SMTP_PORT`, `MAIL_FROM`, `ALERT_EMAIL`; per e-mail partner
   `PARTNER_<ID>_EMAIL`. Not set yet. Used for partners with
