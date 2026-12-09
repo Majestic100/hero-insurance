@@ -182,7 +182,9 @@ export default function PrivacyPolicyPage() {
         e-mail, dit telefonnummer, dit navn, postnummer og by i hashet form
         (omdannet til en kode, så de ikke kan læses direkte), din IP-adresse, din browsertype og
         Metas cookie-id&apos;er. Vi sender aldrig dine svar om forsikringerne.
-        Meta bruger oplysningerne til at måle og forbedre vores annoncer. Vi og
+        For at kunne sende de senere beskeder gemmer vi din IP-adresse, din
+        browsertype og adressen på den side, du sendte forespørgslen fra,
+        sammen med forespørgslen. Meta bruger oplysningerne til at måle og forbedre vores annoncer. Vi og
         Meta er fælles dataansvarlige for indsamlingen og overførslen. Læs
         mere i{" "}
         <a href="https://www.facebook.com/privacy/policy" rel="noopener noreferrer">
@@ -268,7 +270,7 @@ export default function PrivacyPolicyPage() {
         <li>
           Din forespørgsel sletter vi {RETENTION.answersMonths} måneder efter,
           at du sendte den: dine svar, din adresse, dit fødselsår, dit svar om
-          RKI og Metas cookie-id&apos;er.
+          RKI, Metas cookie-id&apos;er og din IP-adresse og browsertype.
         </li>
         <li>
           Dit navn, din e-mail og dit telefonnummer gemmer vi sammen med dine

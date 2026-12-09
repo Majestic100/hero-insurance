@@ -20,6 +20,9 @@ type PendingOutcome = {
     tracking_consent: boolean;
     fbc: string | null;
     fbp: string | null;
+    meta_ip_address: string | null;
+    meta_user_agent: string | null;
+    meta_source_url: string | null;
   };
 };
 
@@ -42,7 +45,8 @@ export async function sendPendingOutcomeEvents(limit = 100): Promise<OutcomeMeta
       .from("lead_outcomes")
       .select(
         "id, status, occurred_at, leads (submission_id, email, phone, first_name, " +
-          "last_name, postal_code, city, tracking_consent, fbc, fbp)",
+          "last_name, postal_code, city, tracking_consent, fbc, fbp, meta_ip_address, " +
+          "meta_user_agent, meta_source_url)",
       )
       .eq("meta_status", "pending")
       .order("occurred_at")
@@ -93,6 +97,9 @@ export async function sendPendingOutcomeEvents(limit = 100): Promise<OutcomeMeta
           city: outcome.leads.city ?? "",
           fbc: outcome.leads.fbc,
           fbp: outcome.leads.fbp,
+          ipAddress: outcome.leads.meta_ip_address,
+          userAgent: outcome.leads.meta_user_agent,
+          sourceUrl: outcome.leads.meta_source_url,
         }),
       ),
     );
