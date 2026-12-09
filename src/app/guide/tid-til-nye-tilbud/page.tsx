@@ -77,7 +77,7 @@ const SIGNS: {
         <strong>tjener mere på loyale kunder</strong> end på nye. For en
         kunde med ti års anciennitet eller mere er den årlige merbetaling 425
         kr. på bilforsikringen, 443 kr. på husforsikringen og 240 kr. på
-        indboforsikringen. De fleste forventer det modsatte.
+        indboforsikringen.
       </>
     ),
     image: {
