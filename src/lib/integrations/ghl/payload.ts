@@ -4,6 +4,7 @@ import {
 } from "@/config/forms/insurance-types";
 import { MEMBERSHIP_OPTIONS } from "@/config/forms/steps/membership";
 import { searchReasonLabel } from "@/config/forms/steps/search-reason";
+import { cleanAttribution } from "@/lib/tracking/attribution";
 import { buildAnswersSummary, type StoredInsurance } from "./summary";
 
 /**
@@ -31,6 +32,8 @@ export type GhlLeadInput = {
   rki_status: string | null;
   membership: string | null;
   search_reason: string | null;
+  /** UTM parameters and landing page (`leads.attribution`), or null. */
+  attribution?: unknown;
   insurances: readonly StoredInsurance[];
   marketing_consent: boolean;
 };
@@ -59,6 +62,14 @@ export type GhlContactPayload = {
   membership: string;
   /** Why the person looked for offers, e.g. "Vi flytter sammen", or "". */
   search_reason: string;
+  /** Campaign of the visit (UTM), e.g. "listicle_bil", or "". */
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  /** Meta: the ad name ({{ad.name}}). */
+  utm_content: string;
+  /** First page of the visit, e.g. "/artikel/forsikring-naar-du-koeber-bil". */
+  landing_page: string;
   /** Readable Danish summary of all answers, one block per insurance. */
   answers_summary: string;
   /** All answers as JSON text (codes), per insurance type. */
@@ -67,6 +78,17 @@ export type GhlContactPayload = {
   marketing_consent: boolean;
   source: "blivgodtforsikret";
 };
+
+function attributionFields(input: unknown) {
+  const clean = cleanAttribution(input) ?? {};
+  return {
+    utm_source: clean.utm_source ?? "",
+    utm_medium: clean.utm_medium ?? "",
+    utm_campaign: clean.utm_campaign ?? "",
+    utm_content: clean.utm_content ?? "",
+    landing_page: clean.landing_page ?? "",
+  };
+}
 
 export function buildGhlContactPayload(lead: GhlLeadInput): GhlContactPayload {
   const types = lead.insurances.map((row) => row.insurance_type).filter(isInsuranceType);
@@ -89,6 +111,7 @@ export function buildGhlContactPayload(lead: GhlLeadInput): GhlContactPayload {
       ? (MEMBERSHIP_OPTIONS.find((option) => option.value === lead.membership)?.label ?? lead.membership)
       : "",
     search_reason: searchReasonLabel(lead.search_reason) ?? "",
+    ...attributionFields(lead.attribution),
     answers_summary: buildAnswersSummary(lead.insurances),
     answers_json: JSON.stringify(
       Object.fromEntries(lead.insurances.map((row) => [row.insurance_type, row.answers])),
