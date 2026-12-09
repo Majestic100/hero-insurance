@@ -20,6 +20,7 @@ describe("buildGhlContactPayload", () => {
       rki_status: "no",
       membership: "fdm",
       search_reason: "moving_in_together",
+      attribution: { utm_source: "facebook", utm_campaign: "listicle_bil", landing_page: "/artikel/forsikring-naar-du-koeber-bil", evil: "x" },
       insurances: [
         {
           insurance_type: "car",
@@ -52,6 +53,11 @@ describe("buildGhlContactPayload", () => {
       rki: "Nej",
       membership: "FDM",
       search_reason: "Vi flytter sammen",
+      utm_source: "facebook",
+      utm_medium: "",
+      utm_campaign: "listicle_bil",
+      utm_content: "",
+      landing_page: "/artikel/forsikring-naar-du-koeber-bil",
       marketing_consent: false,
       source: "blivgodtforsikret",
     });

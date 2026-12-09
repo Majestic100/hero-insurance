@@ -34,7 +34,7 @@ export async function syncLeadsToGhl(
     .from("leads")
     .select(
       "id, created_at, first_name, last_name, email, phone, street_address, " +
-        "postal_code, city, birth_year, rki_status, membership, search_reason, " +
+        "postal_code, city, birth_year, rki_status, membership, search_reason, attribution, " +
         "lead_insurances (insurance_type, answers), consents (consent_type, granted)",
     )
     .is("ghl_synced_at", null)
@@ -65,6 +65,7 @@ export async function syncLeadsToGhl(
     rki_status: string | null;
     membership: string | null;
     search_reason: string | null;
+    attribution: unknown;
     lead_insurances: { insurance_type: string; answers: unknown }[];
     consents: { consent_type: string; granted: boolean }[];
   };
