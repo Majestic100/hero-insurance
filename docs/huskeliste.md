@@ -47,8 +47,8 @@ rigtige leads.
   Findforsikring): valgfrit spørgsmål på kontakttrinnet. Vælger brugeren en
   fagforening, kræves et særskilt, udtrykkeligt samtykke (GDPR art. 9), der
   gemmes som bevis; FDM, Ældresagen og andre foreninger kræver det ikke.
-  Advokaten skal godkende samtykketeksten (`consentMembership` i
-  `src/config/forms/consents.ts`).
+  Samtykketeksten (`consentMembership` i `src/config/forms/consents.ts`)
+  er godkendt af advokaten (2026-12-09).
 - [x] **Fødselsår** (besluttet 2026-11-10): vi beholder fødselsåret.
   Findforsikring spørger kun om alder, så det er mindst lige så godt.
 - [x] **Nummerplade til MC, ATV og knallert** (besluttet 2026-11-10, som
@@ -98,17 +98,21 @@ rigtige leads.
 
 ## Juridisk (advokat eller GDPR-rådgiver)
 
-- [ ] **Fakta på forsikringssiderne (2026-12-09):** to linjer bygger på
+Advokaten har godkendt alle tekster og sider til og med 2026-12-09 (oplyst
+af dig). Nye juridiske tekster efter den dato er ikke set af advokaten.
+
+- [x] **Fakta på forsikringssiderne (2026-12-09):** to linjer bygger på
   regler, vi ikke har en kilde til på siden: at ansvarsforsikring er
   lovpligtig for "motorbåde, der kan sejle hurtigt" (`/baadforsikring`),
   og at hundeansvar "kan være med i din indboforsikring"
-  (`/dyreforsikring`). Bed en partner eller advokaten bekræfte ordlyden.
+  (`/dyreforsikring`). Godkendt af advokaten (2026-12-09).
   Kode: `src/config/landing-pages.ts`.
-- [ ] **Fem Trustpilot-stjerner uden anmeldelser (2026-12-01):** forsiden
+- [x] **Fem Trustpilot-stjerner uden anmeldelser (2026-12-01):** forsiden
   viser fem grønne stjerner ved "Vi er nye", før der er en eneste
   anmeldelse. Det kan læses som en 5-stjernet vurdering (vildledende efter
   markedsføringslovens § 5), og Trustpilots brandregler tillader kun
-  stjerner, der viser den faktiske score. Spørg advokaten, før lancering.
+  stjerner, der viser den faktiske score. Godkendt af advokaten (2026-12-09). Claudes
+  forbehold står ved magt: Trustpilot kan selv kræve stjernerne fjernet.
   Kode: `TrustpilotStars` i `src/components/marketing/reviews-section.tsx`.
 - [x] **[Blokerer lancering] Gennemgå de juridiske sider (skrevet
   2026-11-10):** `/privatlivspolitik`, `/samtykke`, `/cookiepolitik`,
@@ -125,8 +129,7 @@ rigtige leads.
     Vercel og Meta?
   - **Betingelserne** siger, at vi ikke sælger forsikringer og ikke
     rådgiver. Passer det med svaret om Finanstilsynet nedenfor? Godkendt af advokaten (2026-11-18).
-- [ ] **[Blokerer lancering] Advokaten skal se ændringen med
-  forsikringsformidlere (2026-11-18):** I samarbejder også med
+- [x] **Ændringen med forsikringsformidlere (2026-11-18):** I samarbejder også med
   forsikringsformidlere (mæglere og agenter), så samtykket, partnerlisten,
   privatlivspolitikken, betingelserne og samtykkesiden siger nu
   "forsikringsselskaber og forsikringsformidlere". Samtykket til
@@ -134,31 +137,32 @@ rigtige leads.
   2026-11-18.2. Advokaten godkendte teksterne med kun forsikringsselskaber,
   så den nye modtagerkategori skal godkendes. Efter Claudes læsning dækker
   undtagelsen i lov om forsikringsformidling § 1, stk. 3, nr. 3 også
-  levering til formidlere; bed advokaten bekræfte det.
-- [ ] **Samtykket vises nu i kort form (2026-11-30, dit ønske):** i
+  levering til formidlere. Godkendt af advokaten (2026-12-09).
+- [x] **Samtykket vises nu i kort form (2026-11-30, dit ønske):** i
   formularen står "Ja tak, kontakt mig med tilbud." og "Dit samtykke kan
   altid trækkes tilbage." Hele teksten åbner i et vindue ("Læs
   samtykket"), hvor man også kan give samtykket. Det er den fulde tekst,
   der gemmes med leadet (version 2026-11-30.1, samme ordlyd som før).
-  Vis advokaten den nye visning sammen med de andre ændringer.
-- [ ] **Formularen husker nu også kontaktoplysningerne (2026-11-30, dit
+Godkendt af advokaten (2026-12-09).
+- [x] **Formularen husker nu også kontaktoplysningerne (2026-11-30, dit
   ønske, som Findforsikring):** navn, telefon, e-mail, adresse,
   fødselsår og RKI gemmes i browserens sessionStorage, så kunden ikke
   skal udfylde igen efter "tilbage", et besøg på en anden side eller en
   genindlæsning. Det bliver på kundens enhed og slettes, når formularen er
   sendt, eller fanen lukkes. Samtykker og fagforening gemmes aldrig.
-  Cookiepolitikken er opdateret; vis advokaten det.
-- [ ] **Privatlivspolitikken nævner nu Simply.com** (2026-11-23) som
+  Cookiepolitikken er opdateret. Godkendt af advokaten (2026-12-09).
+- [x] **Privatlivspolitikken nævner nu Simply.com** (2026-11-23) som
   leverandør af e-mail, fordi leads kan sendes til partnere på e-mail.
-  Vis advokaten ændringen sammen med ændringen om formidlere.
+Godkendt af advokaten (2026-12-09).
 - [ ] **Brug kun formidlere, der er registreret hos Finanstilsynet:** tjek
   hver formidler i Finanstilsynets virksomhedsregister, før de kommer på
   partnerlisten, og skriv det ind i partneraftalen. Partnerlisten viser,
   om en partner er selskab eller formidler (`kind` i
   `src/config/partners.ts`).
-- [ ] **Privatlivspolitikken så kort som muligt (dit ønske, 2026-11-10; tages
-  til sidst sammen med advokaten).** Den er indtil videre skrevet udførligt
-  og ændres ikke mere nu. Til sidst kortes den ned, fx med kategorier
+- [ ] **Privatlivspolitikken så kort som muligt (dit ønske, 2026-11-10).**
+  Den lange udgave er godkendt af advokaten (2026-12-09), så den kan blive
+  stående. Claudes anbefaling: lad den være; en kortere udgave er ny tekst.
+  Vil du alligevel have den kortere, kortes den ned, fx med kategorier
   ("databehandlere i EU og USA") i stedet for leverandørnavne. GDPR art. 13
   kræver dog stadig: dataansvarlig, formål og retsgrundlag, modtagere,
   overførsel uden for EU, opbevaringstid, rettigheder og klage til
@@ -228,8 +232,8 @@ rigtige leads.
   (Google Drive) og i Canva Brand Kit, så alle henter logoet samme sted.
   godtforsikret.dk er registreret med DNS hos Simply.com, men uden side:
   tjek, om det er dit, så kan det sendes videre til blivgodtforsikret.dk.
-- [ ] **[Blokerer lancering] Varemærketjek og advokat på "Bliv Godt
-  Forsikret":** søg på [dkpto.dk](https://www.dkpto.dk) og
+- [ ] **Varemærketjek på "Bliv Godt Forsikret":** advokaten har set navnet
+  (2026-12-09). Mangler stadig selve søgningen: søg på [dkpto.dk](https://www.dkpto.dk) og
   [TMview](https://www.tmdn.org/tmview), også efter lignende navne inden
   for forsikring. Claudes forbehold (2026-11-18): navnet kan lyde som et
   forsikringsselskabs slogan, "bliv godt forsikret" kan læses som et løfte
@@ -237,7 +241,6 @@ rigtige leads.
   er svær at beskytte som varemærke. Derfor skal siden og annoncerne altid
   sige, at forsikringen og tilbuddene kommer fra selskaberne, fx med
   undertitlen "vi sender din forespørgsel til 3 forsikringsselskaber".
-  Bed advokaten se på navnet sammen med de juridiske sider.
 - [x] **kontakt@blivgodtforsikret.dk er oprettet** (2026-11-18, hos
   Simply.com). Siden og samtykketeksterne bruger den nu (samtykket til
   partnerne har version 2026-11-18.3, samtykket om medlemskab
@@ -264,10 +267,10 @@ rigtige leads.
   I har den, og den ligger hos jer. Ordlyden på siden skal passe til
   dokumentationen ("op til" = det højeste, "i gennemsnit" = gennemsnittet).
   Kode: `SAVINGS_CLAIM` i `src/config/site.ts`.
-- [ ] **Advokat: tjek hastelinjen på forsiden** (2026-12-03): "Hver måned,
+- [x] **Hastelinjen på forsiden** (2026-12-03): "Hver måned,
   du venter, kan koste dig op til 275 kr." er 3.300 kr. delt med 12. Den
   bygger på det højeste beløb i dokumentationen, ikke gennemsnittet, så
-  advokaten bør bekræfte, at den ikke er vildledende (markedsføringsloven).
+  den skal ikke være vildledende (markedsføringsloven). Godkendt af advokaten (2026-12-09).
   Kode: `src/app/page.tsx`.
 - [ ] **Forsiden og siderne pr. forsikringstype** (`/bilforsikring`,
   `/indboforsikring`, `/husforsikring`, `/ulykkesforsikring`): gennemgå
@@ -310,10 +313,8 @@ rigtige leads.
   steget". Tallene (425, 443 og 240 kr. for kunder med 10+ års
   anciennitet, 9 ud af 10 har alt samme sted, 40 % og 27 % forhandlede)
   er fra Konkurrence- og Forbrugerstyrelsens rapport fra april 2025 og
-  pressemødet, med kilde på siderne. **Vis advokaten begge sider:** de må
-  ikke kunne læses som råd om at skifte (Finanstilsynet), og påstanden
-  "betaler du ofte mere end en ny kunde" skal holde efter
-  markedsføringsloven. Tjek også om KFST's markedsefterforskning (startet
+  pressemødet, med kilde på siderne. Begge sider er godkendt af advokaten
+  (2026-12-09). Tjek om KFST's markedsefterforskning (startet
   2025) har givet nye tal, før annoncerne starter.
   Billederne på de to sider (2026-12-08) er AI-genererede fotos (Nano
   Banana Pro) af opdigtede personer. Sæt aldrig citater, navne eller
@@ -326,20 +327,18 @@ rigtige leads.
   `/artikel/forsikring-naar-du-koeber-bolig` (boligkøb). Flytning har
   ingen egen artikel: lejere, der flytter, har typisk kun indbo, og
   sammenflytning har sin egen side. Annoncetekster og UTM-links ligger i
-  dokumentet "Meta-annoncer til listicles". **Vis advokaten artiklerne og
-  annoncerne**, før de kører. Start dem først, når CVR og adresse står på
+  dokumentet "Meta-annoncer til listicles". Artiklerne og annoncerne er
+  godkendt af advokaten (2026-12-09). Start dem først, når CVR og adresse står på
   siden. UTM-parametrene og landingssiden gemmes nu på leadet
   (`leads.attribution`, 2026-12-09), kun i hukommelsen i browseren, ingen
-  cookie. **Spørg advokaten**, om privatlivspolitikken skal nævne, at vi
-  gemmer, hvilken annonce eller side forespørgslen kom fra.
+  cookie. Privatlivspolitikken nævner det nu (2026-12-09, én linje under
+  "Når du besøger siden").
 - [ ] **Sider om livsbegivenheder (2026-12-08):** `/forsikring-ved-boligkoeb`,
   `/forsikring-til-ny-bil` (med et afsnit om elbiler),
   `/forsikring-ved-sammenflytning` og oversigten
   `/guide/hvornaar-skifte-forsikring` med alle de typiske anledninger.
   Fakta har kilde på siden (Bolius, borger.dk, FDM, Danmarks Statistik,
-  KFST). **Vis advokaten siderne** sammen med de to ovenfor, især
-  overskriften "Hvornår skal du skifte forsikring?" (siden svarer bevidst
-  ikke for læseren) og afsnittet om ejerskifteforsikring. Billederne er
+  KFST). Godkendt af advokaten (2026-12-09). Billederne er
   AI-fotos af opdigtede personer (samme regel som ovenfor). Bevidst
   udeladt indtil partnerne har sagt ja: skader, opsagte kunder og unge
   bilister.
@@ -366,9 +365,8 @@ rigtige leads.
   e-mail, så snart `SMTP_USER` og `SMTP_PASSWORD` er sat i Vercel (samme
   afsender som leads til partnerne; svar går til kontakt-e-mailen).
   Referencenummeret er starten af forespørgslens id (`submission_id` i
-  databasen), så I kan finde leadet, når en kunde skriver. Vis advokaten,
-  at vi sender en kvittering (almindelig servicemail, intet samtykke
-  krævet).
+  databasen), så I kan finde leadet, når en kunde skriver. Kvitteringen er
+  en almindelig servicemail uden samtykke. Godkendt af advokaten (2026-12-09).
 
 - [ ] **Chat med et rigtigt menneske** (2026-12-08): På computer er der nu
   en guidet chat i højre hjørne (rund knap med logoet). Den spørger, hvad
@@ -466,14 +464,13 @@ rigtige leads.
   2. [x] Masking står på **Strict** (2026-12-09).
   3. [x] Microsoft Ads, Google Ads og Google Analytics er ikke forbundet
      (2026-12-09). Lad det blive ved det: vi har kun samtykke til statistik.
-  4. **Advokaten godkender** teksterne først: banneret, afsnittet
-     "Statistik" i cookiepolitikken og afsnittet om Microsoft Clarity i
-     privatlivspolitikken. De vises først på siden, når Clarity er slået
-     til, så bed Claude samle dem i et dokument til advokaten.
-  5. Sæt `NEXT_PUBLIC_CLARITY_PROJECT_ID` (projekt-id'et fra Settings >
+  4. [x] Teksterne (banneret, "Statistik" i cookiepolitikken, Microsoft
+     Clarity i privatlivspolitikken) er godkendt af advokaten (2026-12-09).
+  5. **Din opgave:** sæt `NEXT_PUBLIC_CLARITY_PROJECT_ID` (projekt-id'et fra Settings >
      Overview) i Vercel for Production, og redeploy. Alle bliver spurgt om
      cookies igen, fordi der er en ny kategori.
-  6. Opdater datoen "Opdateret" på cookie- og privatlivspolitikken.
+  6. [x] Datoen "Opdateret" skifter selv til 9. december 2026, når Clarity
+     er slået til (2026-12-09).
 - [ ] **Andre tracking-værktøjer (modul 7):** skal vi bruge GA4 eller andet
   end Meta?
 
@@ -548,7 +545,7 @@ Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
   muligheder og fortjener forsikringer, der passer. Vi skriver aldrig, at
   vi finder "den rette forsikring" til kunden (det er rådgivning, se
   Finanstilsynet); kunden vælger selv. Linjen om, at selskaberne betaler
-  os, bliver stående i betingelserne (advokaten vurderer).
+  os, bliver stående i betingelserne (godkendt af advokaten 2026-12-09).
 
 - 2026-11-10: Modul 9 bygges med GoHighLevel (ikke Brevo). GHL får hele
   leadet med et læsbart resumé af svarene til opkald (opdateret samme dag;

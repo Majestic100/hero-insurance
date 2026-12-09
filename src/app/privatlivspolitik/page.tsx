@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
   return (
     <ContentPage
       title="Privatlivspolitik"
-      updated="30. november 2026"
+      updated="9. december 2026"
       intro={
         <p>
           Her kan du læse, hvilke oplysninger vi indsamler, hvorfor, hvem vi
@@ -89,6 +89,12 @@ export default function PrivacyPolicyPage() {
             skjult og sendes ikke til Microsoft.
           </li>
         ) : null}
+        <li>
+          Hvilken annonce eller side du kom fra (fx kampagnens navn i linket
+          fra en annonce), som vi gemmer sammen med din forespørgsel, så vi kan
+          se, hvilke annoncer og sider der giver forespørgsler. Det gemmes ikke
+          i en cookie.
+        </li>
         <li>
           Dine svar og kontaktoplysninger gemmes midlertidigt i din egen
           browser, mens du udfylder formularen, så du ikke skal udfylde dem

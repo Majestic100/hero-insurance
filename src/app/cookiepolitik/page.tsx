@@ -94,7 +94,7 @@ export default function CookiePolicyPage() {
   return (
     <ContentPage
       title="Cookiepolitik"
-      updated="30. november 2026"
+      updated={STATISTICS_ENABLED ? "9. december 2026" : "30. november 2026"}
       intro={
         <p>
           Cookies er små filer, som hjemmesider gemmer i din browser. Vi
