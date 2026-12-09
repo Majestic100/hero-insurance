@@ -52,6 +52,33 @@ export type Database = {
           },
         ]
       }
+      funnel_step_counts: {
+        Row: {
+          count: number
+          day: string
+          event: string
+          landing_page: string
+          step_id: string
+          utm_campaign: string
+        }
+        Insert: {
+          count?: number
+          day: string
+          event: string
+          landing_page?: string
+          step_id: string
+          utm_campaign?: string
+        }
+        Update: {
+          count?: number
+          day?: string
+          event?: string
+          landing_page?: string
+          step_id?: string
+          utm_campaign?: string
+        }
+        Relationships: []
+      }
       lead_deliveries: {
         Row: {
           attempts: number
@@ -318,6 +345,15 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      count_funnel_step: {
+        Args: {
+          p_event: string
+          p_landing_page?: string
+          p_step_id: string
+          p_utm_campaign?: string
+        }
+        Returns: undefined
       }
       create_lead: { Args: { payload: Json }; Returns: string }
       purge_old_leads: {

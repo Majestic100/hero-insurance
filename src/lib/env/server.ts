@@ -217,3 +217,13 @@ export function getAlertEmail(): string | undefined {
   const result = z.email().safeParse(process.env.ALERT_EMAIL || undefined);
   return result.success ? result.data : undefined;
 }
+
+/**
+ * Key for the internal step counter page (/intern/tragt?key=...). The
+ * page only shows anonymous counts, but it is not public. At least 24
+ * characters; without it the page shows nothing.
+ */
+export function getStatsKey(): string | undefined {
+  const key = process.env.STATS_KEY;
+  return key && key.length >= 24 ? key : undefined;
+}

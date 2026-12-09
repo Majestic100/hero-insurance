@@ -75,6 +75,7 @@ src/
                               life-event pages (config/life-events.ts); the hub
                               is guide/hvornaar-skifte-forsikring
     artikel/                  listicles for paid traffic, noindex (config/listicles.tsx)
+    intern/tragt/             step counter report, ?key=STATS_KEY, noindex
     api/                      server endpoints (route handlers)
       health/route.ts         Supabase health check
       leads/route.ts          POST: validates and saves a lead, then delivers it
@@ -82,6 +83,7 @@ src/
       cron/deliver-leads/     GET: Vercel Cron: retries deliveries and GHL sync,
                               outcomes to Meta, retention (CRON_SECRET)
       ghl/feedback/           POST: survey answers from GoHighLevel (?key=)
+      funnel/                 POST: cookieless step counter of the quote form
       postnummer/, adresser/, bbr/, nummerplade/
                               GET: register lookups for the form (BotID)
   components/
@@ -254,6 +256,10 @@ belongs there.
   never sends to a partner. `CRON_SECRET` (Production only, set
   2026-11-03) protects the cron endpoint. The
   cron runs every 5 minutes (Vercel Pro since 2026-11-18).
+- **Step counter** (2026-12-09): `funnel_step_counts` and
+  `count_funnel_step` (`20261209150000_funnel_step_counts.sql`), applied on
+  dev (tested, rolled back). Production needs the owner's OK. Report at
+  `/intern/tragt?key=` with `STATS_KEY` (Production, not set yet).
 - **E-mail (SMTP)**: `SMTP_USER`, `SMTP_PASSWORD` (Simply.com), optional
   `SMTP_HOST`, `SMTP_PORT`, `MAIL_FROM`, `ALERT_EMAIL`; per e-mail partner
   `PARTNER_<ID>_EMAIL`. Not set yet. Used for partners with
