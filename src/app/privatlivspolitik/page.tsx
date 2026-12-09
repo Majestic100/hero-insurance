@@ -90,6 +90,12 @@ export default function PrivacyPolicyPage() {
           </li>
         ) : null}
         <li>
+          Hvilken annonce eller side du kom fra (kampagneoplysninger i
+          linket, fx <code>utm_campaign</code>), som vi gemmer sammen med din
+          forespørgsel, så vi kan se, hvilke annoncer der giver forespørgsler.
+          Det gemmes ikke i din browser.
+        </li>
+        <li>
           Dine svar og kontaktoplysninger gemmes midlertidigt i din egen
           browser, mens du udfylder formularen, så du ikke skal udfylde dem
           igen, hvis du går tilbage eller genindlæser siden. Samtykker og
