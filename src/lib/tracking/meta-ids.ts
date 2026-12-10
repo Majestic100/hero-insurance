@@ -7,7 +7,8 @@
  */
 
 const FBC_COOKIE = "_fbc";
-/** Meta's own lifetime for _fbc. */
+const FBP_COOKIE = "_fbp";
+/** Meta's own lifetime for _fbc and _fbp. */
 const FBC_MAX_AGE_SECONDS = 60 * 60 * 24 * 90;
 /** Meta's _fbc format: fb.<subdomain index>.<click time in ms>.<fbclid>. */
 const FBC_FORMAT = /^fb\.\d\.\d{10,16}\.[A-Za-z0-9_\-.]{1,400}$/;
@@ -52,4 +53,19 @@ export function storeFbcFromClickId() {
   }
   const secure = window.location.protocol === "https:" ? "; secure" : "";
   document.cookie = `${FBC_COOKIE}=${value}; path=/; max-age=${FBC_MAX_AGE_SECONDS}; samesite=lax${secure}`;
+}
+
+/**
+ * With marketing consent: makes sure there is a Meta browser id (_fbp), in
+ * Meta's own format. Meta's code sets it when it loads; when an ad blocker
+ * stops that code, we set it, so our server events still carry one. Meta's
+ * code reuses an existing _fbp.
+ */
+export function ensureFbp() {
+  if (/(?:^|;\s*)_fbp=/.test(document.cookie)) {
+    return;
+  }
+  const random = Math.floor(Math.random() * 9_000_000_000) + 1_000_000_000;
+  const secure = window.location.protocol === "https:" ? "; secure" : "";
+  document.cookie = `${FBP_COOKIE}=fb.1.${Date.now()}.${random}; path=/; max-age=${FBC_MAX_AGE_SECONDS}; samesite=lax${secure}`;
 }
