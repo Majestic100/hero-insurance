@@ -461,8 +461,10 @@ rigtige leads.
   SMS lige efter formularen (vi har modtaget din forespørgsel, og hvem der
   ringer), og tagget `markedsfoering-ja` på kontakter med samtykke, som
   alle nurture-forløb skal starte fra. Kræver `GHL_INBOUND_WEBHOOK_URL` i
-  Vercel og et SMS-nummer eller afsendernavn i GHL. Grok-prompt:
-  `prompts/grok-service-sms-og-markedsfoering.md` i projektfilerne.
+  Vercel og et SMS-nummer eller afsendernavn i GHL. Prompts i
+  projektfilerne: `prompts/claude-ghl-service-sms-og-markedsfoering.md`
+  (GHL, til Claude) og `prompts/grok-vercel-ghl-webhook.md` (Vercel, til
+  Grok).
 - [ ] **Sæt opfølgningen op i GoHighLevel (modul 9, til sidst):** brugerdefinerede
   felter, et spørgeskema og to workflows (opfølgning efter 3 dage og
   svarene tilbage til os), plus to nøgler i Vercel:
