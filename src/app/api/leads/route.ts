@@ -10,6 +10,7 @@ import { submitLead } from "@/lib/leads/submit-lead";
 import { cleanAttribution } from "@/lib/tracking/attribution";
 import { CONSENT_COOKIE, parseConsent, readCookie } from "@/lib/tracking/consent";
 import { sendMetaLeadEvent } from "@/lib/tracking/meta-capi";
+import { parseFbc } from "@/lib/tracking/meta-ids";
 
 /** A lead is a few kilobytes; anything far bigger is not a real form. */
 const MAX_BODY_BYTES = 64 * 1024;
@@ -20,6 +21,8 @@ const requestSchema = z.object({
   values: z.record(z.string(), z.unknown()),
   /** UTM parameters and landing page; cleaned below, never trusted. */
   attribution: z.unknown().optional(),
+  /** This visit's ad click (meta-ids.ts), used when there is no _fbc cookie. */
+  fbc: z.unknown().optional(),
 });
 
 function json(body: unknown, status: number) {
@@ -68,12 +71,18 @@ export async function POST(request: Request) {
 
   // Tracking: marketing consent and Meta ids come from first-party cookies.
   const cookieHeader = request.headers.get("cookie");
+  const browser = {
+    ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim(),
+    userAgent: request.headers.get("user-agent") ?? undefined,
+    sourceUrl: request.headers.get("referer") ?? new URL("/tilbud", request.url).href,
+  };
   const tracking = {
     consent:
       parseConsent(readCookie(cookieHeader, CONSENT_COOKIE))?.marketing === true,
-    fbc: readCookie(cookieHeader, "_fbc"),
+    fbc: readCookie(cookieHeader, "_fbc") ?? parseFbc(parsed.data.fbc),
     fbp: readCookie(cookieHeader, "_fbp"),
     attribution: cleanAttribution(parsed.data.attribution),
+    browser,
   };
 
   try {
@@ -102,12 +111,10 @@ export async function POST(request: Request) {
           sendMetaLeadEvent({
             eventId: submissionId,
             eventTime: new Date(),
-            sourceUrl: request.headers.get("referer") ?? new URL("/tilbud", request.url).href,
             ...result.lead,
+            ...browser,
             fbc: tracking.fbc,
             fbp: tracking.fbp,
-            ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim(),
-            userAgent: request.headers.get("user-agent") ?? undefined,
           }),
         );
       }

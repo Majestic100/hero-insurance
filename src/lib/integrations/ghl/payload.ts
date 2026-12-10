@@ -35,7 +35,13 @@ export type GhlLeadInput = {
   /** UTM parameters and landing page (`leads.attribution`), or null. */
   attribution?: unknown;
   insurances: readonly StoredInsurance[];
+  /** Display names of the partners the lead was routed to, in order. */
+  partner_names?: readonly string[];
   marketing_consent: boolean;
+  /** Version of the marketing text agreed to, when granted. */
+  marketing_consent_version?: string | null;
+  /** When the marketing consent was recorded (ISO), when granted. */
+  marketing_consent_at?: string | null;
 };
 
 const RKI_LABELS: Record<string, string> = { no: "Nej", yes: "Ja", unknown: "Ved ikke" };
@@ -74,10 +80,29 @@ export type GhlContactPayload = {
   answers_summary: string;
   /** All answers as JSON text (codes), per insurance type. */
   answers_json: string;
-  /** Only "true" may receive newsletters (markedsføringsloven § 10). */
+  /**
+   * Who will contact the customer, for the service SMS right after the
+   * form, e.g. "BA Agentur (formidler for Tryg)" or "A, B og C", or "".
+   */
+  partner_names: string;
+  /** How many partners got the lead (0 to 3). */
+  partner_count: number;
+  /**
+   * Only "true" may receive marketing (e-mail, SMS, calls) from us
+   * (markedsføringsloven § 10). The service SMS needs no such consent.
+   */
   marketing_consent: boolean;
+  /** Proof of the consent, kept next to the contact in GHL, or "". */
+  marketing_consent_version: string;
+  marketing_consent_at: string;
   source: "blivgodtforsikret";
 };
+
+/** "A", "A og B", "A, B og C". */
+export function joinDanish(names: readonly string[]): string {
+  if (names.length <= 1) return names[0] ?? "";
+  return `${names.slice(0, -1).join(", ")} og ${names[names.length - 1]}`;
+}
 
 function attributionFields(input: unknown) {
   const clean = cleanAttribution(input) ?? {};
@@ -116,7 +141,11 @@ export function buildGhlContactPayload(lead: GhlLeadInput): GhlContactPayload {
     answers_json: JSON.stringify(
       Object.fromEntries(lead.insurances.map((row) => [row.insurance_type, row.answers])),
     ),
+    partner_names: joinDanish(lead.partner_names ?? []),
+    partner_count: lead.partner_names?.length ?? 0,
     marketing_consent: lead.marketing_consent,
+    marketing_consent_version: lead.marketing_consent ? (lead.marketing_consent_version ?? "") : "",
+    marketing_consent_at: lead.marketing_consent ? (lead.marketing_consent_at ?? "") : "",
     source: "blivgodtforsikret",
   };
 }

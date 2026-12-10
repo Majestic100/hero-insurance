@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  describeMetaResponse,
   buildMetaLeadEvent,
   buildMetaOutcomeEvent,
   normalizeForMeta,
@@ -100,5 +101,71 @@ describe("buildMetaOutcomeEvent", () => {
     expect(outcome.user_data.em).toEqual(lead.user_data.em);
     expect(outcome.user_data.fbc).toBe(input.fbc);
     expect(outcome.user_data).not.toHaveProperty("client_ip_address");
+    expect(outcome).not.toHaveProperty("event_source_url");
+  });
+
+  it("is a website event when the browser's user agent and page url were saved", () => {
+    const outcome = buildMetaOutcomeEvent({
+      ...input,
+      submissionId: input.eventId,
+      eventName: "LeadSold",
+      status: "sold",
+      occurredAt: new Date("2026-11-04T09:00:00Z"),
+    });
+    expect(outcome).toMatchObject({
+      action_source: "website",
+      event_source_url: input.sourceUrl,
+      user_data: { client_ip_address: input.ipAddress, client_user_agent: input.userAgent },
+    });
+  });
+});
+
+describe("describeMetaResponse", () => {
+  const events = [{ event_name: "Lead", user_data: { em: ["hash"] }, event_id: "abc" }];
+
+  it("summarizes an accepted answer without personal data", () => {
+    const line = describeMetaResponse(events, {
+      events_received: 1,
+      messages: [],
+      fbtrace_id: "AbC123",
+    });
+    expect(line).toBe("events=Lead events_received=1 fbtrace_id=AbC123");
+    expect(line).not.toMatch(/hash|abc/);
+  });
+
+  it("includes Meta's error type, code and subcode", () => {
+    const line = describeMetaResponse(events, {
+      error: {
+        type: "OAuthException",
+        code: 100,
+        error_subcode: 2804003,
+        fbtrace_id: "X1",
+      },
+    });
+    expect(line).toBe("events=Lead error=OAuthException/100/2804003 fbtrace_id=X1");
+  });
+
+  it("copes with a body that is not JSON", () => {
+    expect(describeMetaResponse(events, {})).toBe("events=Lead");
+  });
+});
+
+describe("event value", () => {
+  it("adds the lead's value in DKK to the Lead and its later stages", () => {
+    const lead = buildMetaLeadEvent({ ...input, valueDkk: 600 });
+    expect(lead.custom_data).toEqual({ content_category: "car,house", value: 600, currency: "DKK" });
+    const quoted = buildMetaOutcomeEvent({
+      ...input,
+      submissionId: input.eventId,
+      eventName: "LeadQuoted",
+      status: "quoted",
+      occurredAt: new Date("2026-11-03T09:00:00Z"),
+      valueDkk: 600,
+    });
+    expect(quoted.custom_data).toEqual({ lead_status: "quoted", value: 600, currency: "DKK" });
+  });
+
+  it("sends no value without one", () => {
+    expect(buildMetaLeadEvent(input).custom_data).toEqual({ content_category: "car,house" });
   });
 });

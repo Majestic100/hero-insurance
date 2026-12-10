@@ -21,14 +21,48 @@ Our side is two small pieces, both off until their env var is set:
   `answers_json` (all answers as codes), `membership`, `search_reason`
   (readable, e.g. "Vi flytter sammen"), `utm_source`, `utm_medium`,
   `utm_campaign`, `utm_content` (Meta ad name), `landing_page`,
-  `marketing_consent`, `source`.
-  `marketing_consent: true` is the only permission to send newsletters.
+  `partner_names` (who will contact the customer, e.g. "A, B og C"),
+  `partner_count`, `marketing_consent`, `marketing_consent_version`,
+  `marketing_consent_at`, `source`.
+  `marketing_consent: true` is the only permission to send marketing
+  (e-mail, SMS, calls) from Hero Media; the consent text names the sender
+  and the channels (`src/config/forms/consents.ts`).
 
 - **Answers back** (`/api/ghl/feedback`): the workflow posts the answers to
   `https://<domain>/api/ghl/feedback?key=<GHL_FEEDBACK_SECRET>` with a
   JSON body (top level or under `customData`):
   `lead_id` (from the contact), `contacted` and `quoted` ("Ja"/"Nej") and
   `satisfaction` (1-5). Saved in `lead_feedback` (latest answer wins).
+
+- **Partner pipeline** (`opportunity.ts`): every delivered lead gets an
+  opportunity in the partner's pipeline (`Leads <partner name>`, or
+  `ghlPipeline` in `src/config/partners.ts`), and it moves when the
+  partner reports a status (status buttons in the e-mail or the outcomes
+  API). Stages, by exact name (`opportunity-stage.ts`):
+
+  | Partner status                          | Stage        | Opportunity |
+  | --------------------------------------- | ------------ | ----------- |
+  | delivered, nothing reported yet         | Ny lead      | open        |
+  | contacted                               | Kontaktet    | open        |
+  | quoted                                  | Tilbud givet | open        |
+  | sold                                    | Solgt        | won         |
+  | invalid, not_interested, unreachable    | Dårligt lead | lost        |
+
+  Our server calls the GHL API directly: `POST /contacts/upsert` (by
+  e-mail and phone, so it is the contact the follow-up created), then
+  `POST /opportunities/` for a delivery's first sync and
+  `PUT /opportunities/{id}` after that, remembering the opportunity id
+  (`lead_deliveries.ghl_opportunity_id`). Each delivery gets its own card,
+  also when the same customer asks again; `/opportunities/upsert` would
+  reuse and overwrite the contact's existing card. This needs "Allow
+  duplicate opportunities" switched on in the sub-account's opportunity
+  settings (on since 2026-12-09). Right after a status click, and
+  from the cron for the rest (`ghl_status = 'pending'`, 10 attempts, then
+  `error`). Env: `GHL_API_TOKEN` (Private Integration token, scopes
+  `contacts.write`, `opportunities.readonly`, `opportunities.write`) and
+  `GHL_LOCATION_ID`. Without them nothing moves and the rows wait.
+  The pipeline "Leads Tryg" with these stages was created in the "Bliv
+  Godt Forsikret" sub-account on 2026-12-09.
 
 ## Setting it up in GHL (owner)
 
@@ -56,4 +90,21 @@ Our side is two small pieces, both off until their env var is set:
      https://dk.trustpilot.com/review/blivgodtforsikret.dk; review link:
      https://dk.trustpilot.com/evaluate/blivgodtforsikret.dk).
    - If contacted is "Nej": create a task "Ring til kunden".
-5. Only contacts with `marketing_consent` true may get newsletters.
+5. Only contacts with `marketing_consent` true may get marketing. The
+   inbound workflow tags them `markedsfoering-ja`, and every nurture
+   workflow starts from that tag.
+
+## Service SMS (owner, 2026-12-10)
+
+Right after the form, the "Opfølgning" workflow sends one SMS: we have
+your request, and who will contact you (`partner_names`). It is a service
+message, so it needs no marketing consent, but it must contain no offers
+or links to anything but the request itself. Sent from GHL (not from the
+site) because GHL already has the contact, the SMS sender and STOP
+handling. Grok prompt for the setup:
+`/mnt/project-files/prompts/grok-service-sms-og-markedsfoering.md` (project
+files, not in the repo).
+
+Known gap: an unsubscribe in GHL (STOP, the e-mail link) is not sent back
+to our `consents` table. GHL is the source of truth for who may get
+marketing; our table keeps the proof of the original consent.

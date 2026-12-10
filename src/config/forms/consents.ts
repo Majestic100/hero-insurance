@@ -1,3 +1,5 @@
+import { COMPANY, SITE } from "@/config/site";
+
 import { UNION_VALUES } from "./steps/membership";
 import type { FieldConfig } from "./types";
 
@@ -18,7 +20,10 @@ export const consentFields: readonly FieldConfig[] = [
     consentType: "partner_contact",
     // 2026-11-30.1: same text, now shown as a short version with the full
     // text in a dialog (layered, like Findforsikring).
-    version: "2026-11-30.1",
+    // 2026-12-09.2: same text; the partner list now names the first
+    // partner, BA Agentur (formidler for Tryg). 2026-12-09.1 named Tryg
+    // Forsikring A/S by mistake for a few minutes.
+    version: "2026-12-09.2",
     // Market practice (Findforsikring, Forsikringsportalen, 2026-11-10):
     // named recipients via the partner list, "op til 3", phone, e-mail and
     // SMS, our own follow-up, and how to withdraw. MAX_PARTNERS_PER_LEAD in
@@ -41,11 +46,21 @@ export const consentFields: readonly FieldConfig[] = [
     name: "consentMarketing",
     label: "Samtykke til nyheder og tilbud",
     consentType: "marketing",
-    version: "2026-11-01.1",
+    // 2026-12-10.1 (owner: nurture leads over time on e-mail and SMS):
+    // names the sender (markedsføringsloven § 10 requires the consent to
+    // name who may send) and the channels, and how to unsubscribe on each.
+    // Stays optional and unticked, separate from the partner consent, so
+    // it is freely given (GDPR art. 7(4)). Only our own marketing about
+    // insurance: marketing on behalf of the partners would need them named.
+    // Not yet seen by the lawyer (2026-11-01.1 was).
+    version: "2026-12-10.1",
     optional: true,
     text:
-      "Ja tak, I må sende mig nyheder og gode tilbud om forsikring på e-mail. " +
-      "Jeg kan altid afmelde mig igen.",
+      `Ja tak, ${COMPANY.name} (${SITE.name}, CVR ${COMPANY.cvr}) må sende mig ` +
+      "nyheder, gode råd og tilbud om forsikring på e-mail og SMS og ringe til " +
+      "mig om det, også efter min forespørgsel er afsluttet. Det er frivilligt. " +
+      "Jeg kan altid afmelde mig via linket i e-mailen, ved at svare STOP på en " +
+      `SMS eller ved at skrive til ${SITE.email}.`,
   },
   {
     // GDPR art. 9: trade union membership needs explicit consent for this

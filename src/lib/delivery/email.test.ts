@@ -39,7 +39,7 @@ describe("buildLeadEmail", () => {
 
   it("has the contact details, readable answers and the consent", () => {
     expect(email.text).toContain("Navn: Søren <Hansen>");
-    expect(email.text).toContain("Telefon: 12345678");
+    expect(email.text).toContain("Telefon: +45 12 34 56 78");
     expect(email.text).toContain("Adresse: Vej 1, 2100 København Ø");
     expect(email.text).toContain("Registreret i RKI: Nej");
     expect(email.text).toContain("Rejseforsikring");
@@ -53,5 +53,24 @@ describe("buildLeadEmail", () => {
   it("escapes user input in the HTML", () => {
     expect(email.html).toContain("Søren &lt;Hansen&gt;");
     expect(email.html).not.toContain("<Hansen>");
+  });
+});
+
+describe("status buttons", () => {
+  it("adds the status links to both versions only when given", () => {
+    const links = [
+      { label: "Kontaktet", url: "https://example.dk/partner/status?t=abc.def&valg=kontaktet" },
+      { label: "Dårligt lead", url: "https://example.dk/partner/status?t=abc.def&valg=daarligt" },
+    ];
+    const withLinks = buildLeadEmail(payload, { statusLinks: links });
+    expect(withLinks.text).toContain("Kontaktet: https://example.dk/partner/status?t=abc.def&valg=kontaktet");
+    expect(withLinks.html).toContain('href="https://example.dk/partner/status?t=abc.def&amp;valg=daarligt"');
+    expect(withLinks.subject).toBe(buildLeadEmail(payload).subject);
+    // The buttons are shown once, at the top.
+    expect(withLinks.html.split("Opdater status med et klik").length).toBe(2);
+
+    const without = buildLeadEmail(payload);
+    expect(without.html).not.toContain("/partner/status/");
+    expect(without.text).not.toContain("OPDATER STATUS");
   });
 });

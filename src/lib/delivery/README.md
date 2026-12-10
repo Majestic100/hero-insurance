@@ -27,6 +27,26 @@ Gets every lead to the partners reliably, and their outcomes back to Meta.
    Meta's 7 days. Every outcome ends with a `meta_status` saying what
    happened.
 
+5. **Status links (e-mail partners).** The lead e-mail has four buttons:
+   Kontaktet, Tilbud givet, Solgt and Dårligt lead (`status-link.ts`).
+   Each opens `/partner/status?t=<token>&valg=<choice>`, a confirmation
+   page with the choice selected (and an optional reason for Dårligt
+   lead); only the form's POST to `/api/partner/status` saves it, so mail
+   scanners that open links change nothing. The token is
+   `<delivery id>.<HMAC-SHA256 with LEAD_STATUS_SECRET>`: one link per
+   delivery, unguessable, no personal data, no login. Saving goes through
+   the same `recordOutcomes` as the API (`source: email_link`), so Tilbud
+   givet is sent to Meta as `LeadQuoted`, and so on. The partner can
+   change the status later; the latest choice is the current status
+   (`lead_deliveries.partner_status`, `partner_note`), the history stays in
+   `lead_outcomes`. Links stop working when the delivery is purged
+   (retention) or the secret changes.
+6. **GoHighLevel pipeline.** Every delivered lead gets an opportunity in
+   the partner's GHL pipeline (`Leads <partner name>`, or `ghlPipeline` in
+   `src/config/partners.ts`), moved to the stage of the current status:
+   Ny lead, Kontaktet, Tilbud givet, Solgt (won) or Dårligt lead (lost).
+   See `src/lib/integrations/ghl/README.md`.
+
 Logs contain ids, partner ids and error codes only, never personal data.
 
 ## Adding a partner
@@ -41,6 +61,10 @@ Logs contain ids, partner ids and error codes only, never personal data.
    - E-mail partners (`delivery: "email"`): `PARTNER_<ID>_EMAIL`, plus the
      shared SMTP settings below.
    - Both: `PARTNER_<ID>_API_KEY` (32+ characters) if they report outcomes.
+   - Shared, once: `LEAD_STATUS_SECRET` (32+ characters) for the status
+     buttons in the e-mail.
+4. In GoHighLevel: a pipeline named `Leads <name>` (or set `ghlPipeline`)
+   with the stages Ny lead, Kontaktet, Tilbud givet, Solgt and Dårligt lead.
    Give the partner the secret and the key over a safe channel.
 
 ## E-mail (SMTP)
@@ -139,6 +163,8 @@ Content-Type: application/json
 
 - `status`: `contacted`, `quoted`, `sold`, `not_interested`, `unreachable`
   or `invalid`. `occurred_at` is optional (default: when we receive it).
+- The latest report for a lead is its current status (it moves the lead
+  in our pipeline); earlier ones stay in the history.
 - 1 to 100 outcomes per call. Report as soon as a status changes: early
   statuses (contacted, quoted) within a few days are what make our ads
   find better leads.

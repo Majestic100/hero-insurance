@@ -99,6 +99,31 @@ rigtige leads.
 
 ## Juridisk (advokat eller GDPR-rådgiver)
 
+- [ ] **Sidevisninger og formulartrin til Meta fra vores server (2026-12-09,
+  ikke en blokering):** med marketingsamtykke sendes PageView og
+  QuoteStepViewed nu både af Metas kode i browseren og af vores server
+  (samme event-id, så Meta tæller én gang), så de også kommer frem, når en
+  adblocker stopper Metas kode. Serveren sender sidens adresse, IP-adresse,
+  browsertype og Metas cookie-id'er. Privatlivspolitikken har fået et
+  afsnit om det. Bed advokaten se det igennem. Kode:
+  `src/app/api/meta-event/route.ts`.
+- [ ] **Partner-status som hjemmeside-events i Meta (2026-12-09, ikke en
+  blokering):** med marketingsamtykke gemmer vi nu kundens IP-adresse,
+  browsertype og sideadresse sammen med forespørgslen (slettes efter 12
+  måneder med resten af forespørgslen), så "kontaktet", "tilbud givet" og
+  "solgt" kan sendes til Meta som hjemmeside-events og bruges til at
+  optimere annoncerne. Privatlivspolitikken er opdateret (afsnittet om
+  Meta og om sletning). Bed advokaten se teksten igennem, og om formålet
+  er dækket af samtykket. Kode: `src/lib/delivery/outcome-meta.ts`.
+- [ ] **Trin-tælleren uden samtykke (2026-12-09, ikke en blokering):**
+  formularen sender "trin X blev vist" til vores server for alle besøgende
+  uden at spørge, fordi der intet gemmes på eller læses fra brugerens
+  enhed (ingen cookie, ingen lokal lagring, intet id), og serveren kun
+  gemmer et antal pr. dag. Det svarer til de anonyme målinger, som fx det
+  franske datatilsyn tillader uden samtykke. Forbehold: EDPB's vejledning
+  2/2023 læser cookiereglen bredt (også et script, der sender data), så
+  spørg advokaten ved lejlighed, om det er i orden, eller om det skal
+  nævnes i cookiepolitikken. Kode: `src/lib/tracking/funnel.ts`.
 - [x] **Fakta på forsikringssiderne (2026-12-09):** to linjer bygger på
   regler, vi ikke har en kilde til på siden: at ansvarsforsikring er
   lovpligtig for "motorbåde, der kan sejle hurtigt" (`/baadforsikring`),
@@ -175,6 +200,14 @@ rigtige leads.
   `src/config/forms/consents.ts`. Godkendt af advokaten (2026-11-18).
 - [x] **[Blokerer lancering] Samtykke til markedsføring** (nyhedsbrev mv.)
   skal overholde markedsføringslovens § 10. Kode: samme fil. Godkendt af advokaten (2026-11-18).
+- [ ] **Ny tekst til samtykke til markedsføring (2026-12-10, ikke set af
+  advokaten):** udvidet fra "nyheder på e-mail" til e-mail, SMS og
+  opkald, med Hero Media (Bliv Godt Forsikret, CVR 42472808) som afsender
+  og afmelding på hver kanal. Stadig frivillig, ikke krydset af og adskilt
+  fra samtykket til tilbud. Kun vores egen markedsføring om forsikring:
+  vil partnerne markedsføre sig gennem os, skal de stå med navn i teksten.
+  Send gerne teksten til advokaten. Kode: `src/config/forms/consents.ts`
+  (version 2026-12-10.1). Privatlivspolitikken er opdateret med det samme.
 - [x] **[Blokerer lancering] Kræver det registrering hos Finanstilsynet?**
   Research (2026-11-10, ikke juridisk rådgivning):
   - **Hverken Findforsikring eller Forsikringsportalen er registreret** i
@@ -385,10 +418,51 @@ rigtige leads.
   (ellers kræver det tilladelse fra Finanstilsynet). "Online" må kun vises,
   når nogen faktisk er logget ind.
 
+- [ ] **Værdi pr. lead i Meta (2026-12-09):** hvert lead sendes til Meta
+  med en værdi ud fra det, kunden valgte i formularen: 500 kr. med mindst
+  én af bil, hus, indbo eller fritidshus (ellers 250 kr.), +100 kr. pr.
+  ekstra forsikring, +100 kr. hvis de har svaret på, hvorfor de søger, højst
+  800 kr. Bevidst lavt sat (Tryg betaler 800-1200 kr. for et godt lead).
+  Samme værdi følger leadet til kontaktet, tilbud og solgt. Justér tallene i
+  `src/config/meta-values.ts`, når aftalen med Tryg er på plads. Prisen pr.
+  lead må kun afhænge af det, kunden har oplyst, ikke af om der bliver
+  solgt (undtagelsen fra Finanstilsynet).
+
 ## Konti og adgang
 
+- [ ] **Slå tællingen af trin i tilbudsformularen til (2026-12-09):** tal
+  for, hvor mange der starter, ser hvert trin og sender, for alle
+  besøgende, også dem der afviser cookies. Databaseændringen er kørt i
+  produktion (dit OK, 2026-12-09), og tællingen kører. Mangler: en nøgle i
+  Vercel (Production): `STATS_KEY`, mindst 24 tegn (fx fra en adgangskodegenerator). Siden er
+  så `https://blivgodtforsikret.dk/intern/tragt?key=<nøglen>`. Gem linket
+  som bogmærke, og del det ikke: tallene er anonyme, men ikke offentlige.
+
+- [ ] **Statusknapper i partnerens e-mail og automatisk flytning i GHL
+  (2026-12-09):** partneren får fire knapper i hver lead-e-mail (Kontaktet,
+  Tilbud givet, Solgt, Dårligt lead). Et klik åbner en lille side, hvor de
+  bekræfter (og kan skrive en grund ved Dårligt lead). Status gemmes,
+  Tilbud givet/Kontaktet/Solgt sendes til Meta, og leadet flyttes selv i
+  pipelinen "Leads Tryg" i GHL (oprettet 2026-12-09). Mangler:
+  1. ~~Databaseændringen i produktion~~: kørt 2026-12-09 (dit OK).
+  2. Vercel (Production): `LEAD_STATUS_SECRET` (mindst 32 tilfældige
+     tegn), `GHL_API_TOKEN` (GHL > Settings > Private Integrations, med
+     adgang til Contacts (skriv) og Opportunities (læs og skriv)) og
+     `GHL_LOCATION_ID` = `uMqqzJwUq21AUMFdWR6D`.
+  3. ~~Partneren lagt ind~~ (2026-12-09): BA Agentur (CVR 44711230,
+     Aarhus N), selvstændig formidler for Tryg, står på partnerlisten som
+     forsikringsformidler, får alle typer på e-mail, pipeline "Leads Tryg".
+     Tryg er indforstået (dig). Mangler `PARTNER_TRYG_EMAIL` i Vercel
+     (Production) og SMTP. Test først med din egen adresse, skift så til
+     formidlerens.
 - [x] **Databaseændringerne for GHL og medlemskab er kørt i produktion**
   (2026-11-10, efter test på dev).
+- [ ] **Service-SMS og markedsføring i GoHighLevel (2026-12-10):** en
+  SMS lige efter formularen (vi har modtaget din forespørgsel, og hvem der
+  ringer), og tagget `markedsfoering-ja` på kontakter med samtykke, som
+  alle nurture-forløb skal starte fra. Kræver `GHL_INBOUND_WEBHOOK_URL` i
+  Vercel og et SMS-nummer eller afsendernavn i GHL. Grok-prompt:
+  `prompts/grok-service-sms-og-markedsfoering.md` i projektfilerne.
 - [ ] **Sæt opfølgningen op i GoHighLevel (modul 9, til sidst):** brugerdefinerede
   felter, et spørgeskema og to workflows (opfølgning efter 3 dage og
   svarene tilbage til os), plus to nøgler i Vercel:

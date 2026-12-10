@@ -1,4 +1,4 @@
-import type { InsuranceType } from "./forms/insurance-types";
+import { INSURANCE_TYPES, type InsuranceType } from "./forms/insurance-types";
 
 /**
  * The partners that receive leads, and which insurance types each one gets.
@@ -39,7 +39,17 @@ export type PartnerConfig = {
    */
   delivery?: "webhook" | "email";
   insuranceTypes: readonly InsuranceType[];
+  /**
+   * The GoHighLevel pipeline the partner's leads are tracked in (exact
+   * name). Defaults to "Leads <name>". Its stages are named in
+   * src/lib/integrations/ghl/opportunity-stage.ts.
+   */
+  ghlPipeline?: string;
 };
+
+export function partnerGhlPipeline(partner: PartnerConfig): string {
+  return partner.ghlPipeline ?? `Leads ${partner.name}`;
+}
 
 /**
  * At most this many partners get one lead ("op til 3", the market
@@ -49,4 +59,17 @@ export type PartnerConfig = {
 export const MAX_PARTNERS_PER_LEAD = 3;
 
 /** In priority order: earlier partners get a lead first. */
-export const PARTNERS: readonly PartnerConfig[] = [];
+export const PARTNERS: readonly PartnerConfig[] = [
+  {
+    // First partner (owner, 2026-12-09): gets every lead, whatever the
+    // types, by e-mail (PARTNER_TRYG_EMAIL). Recipient: BA Agentur, CVR
+    // 44711230, Aarhus N (CVR register), a self-employed intermediary who
+    // sells Tryg's insurance; Tryg agrees (owner). The id stays "tryg".
+    id: "tryg",
+    name: "BA Agentur (formidler for Tryg)",
+    kind: "intermediary",
+    delivery: "email",
+    insuranceTypes: INSURANCE_TYPES,
+    ghlPipeline: "Leads Tryg",
+  },
+];

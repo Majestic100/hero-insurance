@@ -24,7 +24,7 @@ describe("receipt", () => {
   it("lists the types, contact details and how to correct or withdraw", () => {
     const { text } = buildReceiptEmail(receipt);
     expect(text).toContain("Bilforsikring, Indboforsikring");
-    expect(text).toContain("12345678 og soren@example.dk");
+    expect(text).toContain("+45 12 34 56 78 og soren@example.dk");
     expect(text).toContain("30. november 2026");
     expect(text).toContain("trække dit samtykke tilbage");
   });

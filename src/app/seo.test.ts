@@ -41,7 +41,7 @@ describe("robots.txt", () => {
     expect(robots.rules).toEqual({
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/tilbud/tak"],
+      disallow: ["/api/", "/tilbud/tak", "/partner/"],
     });
     expect(robots.sitemap).toMatch(/^https:\/\/[^/]+\/sitemap\.xml$/);
   });

@@ -13,6 +13,13 @@ consent. Everything is off until Meta is configured (see `.env.example`).
 - `meta-pixel.tsx`: loads the Meta Pixel only with consent and a pixel id;
   PageView on every page.
 - `track.ts`: `QuoteStepViewed` per form step and `Lead` after a saved lead.
+- `funnel.ts`: the one thing here that runs **without consent**: a
+  cookieless step counter. The form sends `start`, `view` per step and
+  `submitted` to `POST /api/funnel`, which adds one to a daily count in
+  `funnel_step_counts` (per step, event, UTM campaign and landing page).
+  No cookie, no storage, no id, no IP or user agent stored; each step is
+  counted once per page visit (in memory). Read it at
+  `/intern/tragt?key=<STATS_KEY>`.
 - `meta-event.ts` + `meta-capi.ts` (server): the same `Lead` event sent by
   the server (Conversions API) after the response, with hashed e-mail,
   phone, first and last name, postal code, city, country and an

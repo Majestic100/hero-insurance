@@ -52,8 +52,8 @@ export default function ConsentPage() {
       <p>
         Skriv til <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Så holder
         vi op med at behandle dine oplysninger til det formål og giver
-        selskaberne og formidlerne besked. Nyhedsbreve kan du også afmelde via
-        linket i hver e-mail. Læs mere i vores{" "}
+        selskaberne og formidlerne besked. Markedsføring kan du også afmelde via
+        linket i hver e-mail eller ved at svare STOP på en SMS. Læs mere i vores{" "}
         <Link href="/privatlivspolitik">privatlivspolitik</Link>.
       </p>
     </ContentPage>

@@ -75,13 +75,18 @@ src/
                               life-event pages (config/life-events.ts); the hub
                               is guide/hvornaar-skifte-forsikring
     artikel/                  listicles for paid traffic, noindex (config/listicles.tsx)
+    intern/tragt/             step counter report, ?key=STATS_KEY, noindex
+    partner/status/           partner confirms a status from the e-mail buttons
+                              (?t=<signed token>), noindex
     api/                      server endpoints (route handlers)
       health/route.ts         Supabase health check
       leads/route.ts          POST: validates and saves a lead, then delivers it
       partners/outcomes/      POST: partners report outcomes (API key)
+      partner/status/         POST: status from the e-mail confirmation page (token)
       cron/deliver-leads/     GET: Vercel Cron: retries deliveries and GHL sync,
                               outcomes to Meta, retention (CRON_SECRET)
       ghl/feedback/           POST: survey answers from GoHighLevel (?key=)
+      funnel/                 POST: cookieless step counter of the quote form
       postnummer/, adresser/, bbr/, nummerplade/
                               GET: register lookups for the form (BotID)
   components/
@@ -254,6 +259,28 @@ belongs there.
   never sends to a partner. `CRON_SECRET` (Production only, set
   2026-11-03) protects the cron endpoint. The
   cron runs every 5 minutes (Vercel Pro since 2026-11-18).
+- **Step counter** (2026-12-09): `funnel_step_counts` and
+  `count_funnel_step` (`20261209150000_funnel_step_counts.sql`), applied on
+  dev (tested, rolled back) and production (owner's OK, 2026-12-09). Report at
+  `/intern/tragt?key=` with `STATS_KEY` (Production, not set yet).
+- **Partner status links and GHL pipeline** (2026-12-09): migration
+  `20261209180000_partner_status_links.sql` (current partner status and GHL
+  sync state on `lead_deliveries`, `source`/`note` on `lead_outcomes`) is
+  applied on dev (tested, rolled back) and production (owner's OK,
+  2026-12-09). Env `LEAD_STATUS_SECRET`, `GHL_API_TOKEN`, `GHL_LOCATION_ID`
+  (`uMqqzJwUq21AUMFdWR6D`, sub-account "Bliv Godt Forsikret") are set
+  on Production; verified end to end 2026-12-09 (lead e-mailed, status
+  click saved, Meta LeadQuoted sent, GHL opportunity moved). Pipeline "Leads Tryg" (stages Ny lead, Kontaktet, Tilbud givet,
+  Solgt, Dårligt lead) created in GHL through the GHL connector.
+- **Meta signals** (2026-12-09, owner: send Meta as much as the consent
+  allows): migration `20261209200000_meta_browser_context.sql`
+  (`leads.meta_ip_address`, `meta_user_agent`, `meta_source_url`, only with
+  marketing consent, cleared by `purge_old_leads`) applied on dev (tested,
+  rolled back) and production (owner's OK, 2026-12-09); partner outcomes are
+  now website events. PageView and QuoteStepViewed also go through
+  `/api/meta-event` with the pixel's event id; the Lead carries this visit's
+  fbclid when `_fbc` is missing; every Lead-stage event carries the lead's
+  value in DKK (`src/config/meta-values.ts`, kept low on purpose).
 - **E-mail (SMTP)**: `SMTP_USER`, `SMTP_PASSWORD` (Simply.com), optional
   `SMTP_HOST`, `SMTP_PORT`, `MAIL_FROM`, `ALERT_EMAIL`; per e-mail partner
   `PARTNER_<ID>_EMAIL`. Not set yet. Used for partners with
@@ -295,7 +322,7 @@ We build one module at a time. Do not start work belonging to a later module.
 | 5  | Submission                    | done   |
 | 6  | Registers and APIs            | done (postal code, address, BBR; plates via MotorAPI until our own DMR copy) |
 | 7  | Tracking                      | done (Meta Pixel + Conversions API live) |
-| 8  | Delivery                      | foundation done (outbox, webhook, retries, outcomes to Meta); no partners yet |
+| 8  | Delivery                      | foundation done (outbox, webhook, retries, outcomes to Meta, status buttons in the e-mail); first partner BA Agentur, CVR 44711230, intermediary for Tryg (e-mail, all types, 2026-12-09), waits for `PARTNER_TRYG_EMAIL` and SMTP |
 | 9  | Survey                        | foundation done (leads to GoHighLevel, answers back to `lead_feedback`); GHL workflows and keys to set up |
 | 10 | Testing and launch            | in progress (404 and error pages, robots, sitemap, share image, launch-day checklist in docs/huskeliste.md; axe WCAG 2.1 AA and 375px overflow audit clean on 2026-11-18; responsive pass 320 to 1920px on 2026-11-30) |
 
