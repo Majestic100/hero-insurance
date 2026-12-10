@@ -18,7 +18,7 @@ import {
   serializeConsent,
   type TrackingConsent,
 } from "./consent";
-import { storeFbcFromClickId } from "./meta-ids";
+import { ensureFbp, storeFbcFromClickId } from "./meta-ids";
 
 type ConsentState = {
   /** false until the cookie has been read in the browser. */
@@ -63,6 +63,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     writeCookie(CONSENT_COOKIE, serializeConsent(consent), CONSENT_MAX_AGE_SECONDS);
     if (consent.marketing) {
       storeFbcFromClickId();
+      ensureFbp();
     }
     setSettingsOpen(false);
     notify();

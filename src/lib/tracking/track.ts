@@ -10,7 +10,10 @@
 import { metaValue } from "@/config/meta-values";
 
 import { CONSENT_COOKIE, parseConsent, readCookie } from "./consent";
+import { normalizeForMeta } from "./meta-normalize";
 import type { PageEventName } from "./meta-page-event";
+
+export type LeadContact = Parameters<typeof normalizeForMeta>[0];
 
 /** An event id; randomUUID is missing in old browsers and on plain http. */
 function newEventId() {
@@ -70,7 +73,30 @@ export function trackStepViewed(stepId: string, stepNumber: number) {
 }
 
 /** A lead was saved. */
-export function trackLead(eventId: string, insuranceTypes: readonly string[], valueDkk: number) {
+export function trackLead(
+  eventId: string,
+  insuranceTypes: readonly string[],
+  valueDkk: number,
+  contact?: LeadContact,
+) {
+  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+  if (contact && pixelId) {
+    // Advanced matching: the same keys as the server's Lead, normalized the
+    // same way; Meta's code hashes them before they leave the browser.
+    const keys = normalizeForMeta(contact);
+    const userData = Object.fromEntries(
+      Object.entries({
+        em: keys.email,
+        ph: keys.phone,
+        fn: keys.firstName,
+        ln: keys.lastName,
+        zp: keys.postalCode,
+        ct: keys.city,
+        country: "dk",
+      }).filter(([, value]) => value),
+    );
+    window.fbq?.("init", pixelId, userData);
+  }
   window.fbq?.(
     "track",
     "Lead",

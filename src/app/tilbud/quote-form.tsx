@@ -72,7 +72,14 @@ export function QuoteForm({ config }: { config: FormConfig }) {
         // Private mode or storage blocked: the page shows a general thank you.
       }
       const types = getSelectedTypes(values);
-      trackLead(submissionId, types, leadValueDkk(types, Boolean(values.searchReason)));
+      trackLead(submissionId, types, leadValueDkk(types, Boolean(values.searchReason)), {
+        email: String(values.email ?? ""),
+        phone: String(values.phone ?? ""),
+        firstName: String(values.firstName ?? ""),
+        lastName: String(values.lastName ?? ""),
+        postalCode: String(values.postalCode ?? ""),
+        city: String(values.city ?? ""),
+      });
       countSubmitted(config.steps[config.steps.length - 1].id);
       clearDraft();
       router.push("/tilbud/tak");
