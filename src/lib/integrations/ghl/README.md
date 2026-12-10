@@ -101,9 +101,9 @@ your request, and who will contact you (`partner_names`). It is a service
 message, so it needs no marketing consent, but it must contain no offers
 or links to anything but the request itself. Sent from GHL (not from the
 site) because GHL already has the contact, the SMS sender and STOP
-handling. Grok prompt for the setup:
-`/mnt/project-files/prompts/grok-service-sms-og-markedsfoering.md` (project
-files, not in the repo).
+handling. Setup prompts in the project files (not in the repo):
+`prompts/claude-ghl-service-sms-og-markedsfoering.md` (GHL, for Claude)
+and `prompts/grok-vercel-ghl-webhook.md` (Vercel, for Grok).
 
 Known gap: an unsubscribe in GHL (STOP, the e-mail link) is not sent back
 to our `consents` table. GHL is the source of truth for who may get
