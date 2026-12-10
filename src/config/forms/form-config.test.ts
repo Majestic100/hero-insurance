@@ -146,6 +146,7 @@ describe("insurance steps accept a realistic answer", () => {
         coverageTypes: ["accident", "health"],
         insuredPersons: "me",
         occupation: "office",
+        jobTitle: "Revisor",
       },
     ],
     [

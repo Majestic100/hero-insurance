@@ -25,8 +25,9 @@ const QUERY = `query ($address: String, $now: DafDateTime!) {
 }`;
 
 /**
- * Build year, living area and roof of the home on a DAR address (husnummer
- * id), or null when BBR has no single home there (e.g. an apartment block).
+ * Build year, living area, roof and kind of the home on a DAR address
+ * (husnummer id); only the kind for an apartment block; null when BBR has
+ * no home there.
  * Throws DatafordelerError when Datafordeler cannot be reached.
  */
 export async function lookupBuilding(addressId: string): Promise<BuildingFacts | null> {

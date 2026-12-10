@@ -4,10 +4,10 @@ import { DAR_ID_PATTERN } from "@/lib/integrations/address/address-search-parse"
 import { lookupBuilding } from "@/lib/integrations/bbr/building";
 
 /**
- * GET /api/bbr/<DAR address id> → { buildYear?, livingArea?, roofType? }
+ * GET /api/bbr/<DAR address id> → { buildYear?, livingArea?, roofType?, residenceType? }
  *
  * Facts about the home on an address from BBR, so the form can fill them
- * in. 404 when BBR has no single home there (e.g. an apartment block), 503
+ * in. Apartment blocks give only residenceType. 404 when BBR has no home there, 503
  * when unavailable: the user then types the values. Protected by BotID
  * (see src/instrumentation-client.ts).
  */

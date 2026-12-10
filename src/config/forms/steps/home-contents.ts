@@ -18,6 +18,8 @@ export const homeContentsFields: readonly FieldConfig[] = [
       { value: "detached_house", label: "Villa eller parcelhus" },
       { value: "other", label: "Andet" },
     ],
+    // From the building's use in BBR; the user can change it.
+    autofill: { from: "address", lookup: "bbr-residence-type" },
   },
   {
     type: "single-choice",
@@ -37,7 +39,8 @@ export const homeContentsFields: readonly FieldConfig[] = [
     min: 10,
     max: 1000,
     unit: "m²",
-    // BBR only knows the area of houses; for apartments it is left empty.
+    // BBR only knows the area of houses; for apartments it is left empty
+    // (the block's area is not the apartment's, and the address has no door).
     autofill: { from: "address", lookup: "bbr-living-area" },
   },
   {

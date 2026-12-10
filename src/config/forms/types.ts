@@ -126,6 +126,7 @@ export type AutofillLookup =
   | "bbr-build-year"
   | "bbr-living-area"
   | "bbr-roof-type"
+  | "bbr-residence-type"
   | "address-street"
   | "address-postal-code";
 

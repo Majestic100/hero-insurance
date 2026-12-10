@@ -21,6 +21,8 @@ export type BuildingFacts = {
   livingArea?: number;
   /** A value of ROOF_TYPES in src/config/forms/steps/shared.ts. */
   roofType?: string;
+  /** A residenceType option of the home contents step. */
+  residenceType?: string;
 };
 
 /**
@@ -32,6 +34,27 @@ export type BuildingFacts = {
 const HOME_USE_CODES = new Set([
   "110", "120", "121", "122", "130", "131", "132", "190", "510", "540",
 ]);
+
+/** Apartment blocks (etageboliger). Only used for the kind of home. */
+const APARTMENT_BLOCK_CODE = "140";
+
+/**
+ * BBR use code to the home contents step's residenceType. Semi-detached
+ * houses (132) count as terraced: the form has no closer option.
+ */
+export const RESIDENCE_TYPE_BY_BBR_CODE: Record<string, string> = {
+  "110": "detached_house", // farmhouse
+  "120": "detached_house",
+  "121": "terraced_house", // attached single-family house
+  "122": "detached_house", // detached house in a low-rise estate
+  "130": "terraced_house",
+  "131": "terraced_house",
+  "132": "terraced_house", // semi-detached
+  "140": "apartment",
+  "190": "other",
+  "510": "other", // holiday home
+  "540": "other", // allotment house
+};
 
 /** BBR status codes for buildings that no longer exist or were cancelled. */
 const GONE_STATUS = new Set(["9", "10", "11"]);
@@ -53,12 +76,16 @@ export const ROOF_TYPE_BY_BBR_CODE: Record<string, string | undefined> = {
   "90": "other",
 };
 
+function isCurrent(building: BbrBuilding): boolean {
+  return !GONE_STATUS.has(building.status ?? "");
+}
+
 /** The main home on the address: the largest current home building. */
 export function pickHome(buildings: readonly BbrBuilding[]): BbrBuilding | undefined {
   return buildings
     .filter(
       (building) =>
-        !GONE_STATUS.has(building.status ?? "") &&
+        isCurrent(building) &&
         HOME_USE_CODES.has(building.byg021BygningensAnvendelse ?? ""),
     )
     .sort(
@@ -69,11 +96,22 @@ export function pickHome(buildings: readonly BbrBuilding[]): BbrBuilding | undef
 }
 
 export function buildingFacts(data: BbrBygningResponse): BuildingFacts | undefined {
-  const home = pickHome(data.BBR_Bygning?.nodes ?? []);
+  const buildings = data.BBR_Bygning?.nodes ?? [];
+  const home = pickHome(buildings);
   if (!home) {
-    return undefined;
+    // An apartment block: only the kind of home. Its area is the whole
+    // block's, its build year and roof are not what the form asks about.
+    const block = buildings.some(
+      (building) =>
+        isCurrent(building) && building.byg021BygningensAnvendelse === APARTMENT_BLOCK_CODE,
+    );
+    return block ? { residenceType: "apartment" } : undefined;
   }
   const facts: BuildingFacts = {};
+  const residence = RESIDENCE_TYPE_BY_BBR_CODE[home.byg021BygningensAnvendelse ?? ""];
+  if (residence) {
+    facts.residenceType = residence;
+  }
   if (home.byg026Opfoerelsesaar && home.byg026Opfoerelsesaar > 1000) {
     facts.buildYear = home.byg026Opfoerelsesaar;
   }
