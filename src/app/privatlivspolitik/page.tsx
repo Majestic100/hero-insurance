@@ -120,9 +120,11 @@ export default function PrivacyPolicyPage() {
           vores legitime interesse efter litra f).
         </li>
         <li>
-          <strong>For at sende dig nyheder og tilbud på e-mail</strong>, hvis
-          du har sagt ja til det (artikel 6, stk. 1, litra a, og
-          markedsføringslovens § 10).
+          <strong>For at sende dig nyheder, gode råd og tilbud om forsikring
+          på e-mail og SMS og ringe til dig om det</strong>, hvis du har sagt
+          ja til det (artikel 6, stk. 1, litra a, og markedsføringslovens §
+          10). Det samtykke er frivilligt og adskilt fra samtykket til at
+          blive kontaktet med tilbud.
         </li>
         <li>
           <strong>For at måle og forbedre vores annoncer på Facebook og
@@ -146,7 +148,9 @@ export default function PrivacyPolicyPage() {
         <li>
           <strong>For at sende dig en kvittering.</strong> Når du har sendt
           formularen, får du en kvittering på e-mail med dit referencenummer og
-          de oplysninger, selskaberne kontakter dig på. Det sker på grundlag
+          de oplysninger, selskaberne kontakter dig på, og en SMS om, at vi
+          har modtaget din forespørgsel, og hvem der kontakter dig. SMS&apos;en
+          er en servicebesked, ikke markedsføring. Det sker på grundlag
           af vores legitime interesse i, at du kan se og rette, hvad du har
           sendt (artikel 6, stk. 1, litra f).
         </li>
@@ -278,8 +282,8 @@ export default function PrivacyPolicyPage() {
           hvad. Det sletter vi efter {RETENTION.consentProofYears} år.
         </li>
         <li>
-          Har du sagt ja til nyheder på e-mail, bruger vi din e-mail til det,
-          indtil du afmelder dig, dog højst i {RETENTION.consentProofYears} år.
+          Har du sagt ja til markedsføring, bruger vi din e-mail og dit
+          telefonnummer til det, indtil du afmelder dig, dog højst i {RETENTION.consentProofYears} år.
         </li>
       </ul>
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildGhlContactPayload, parseGhlFeedback } from "./payload";
+import { buildGhlContactPayload, joinDanish, parseGhlFeedback } from "./payload";
 
 const LEAD_ID = "11111111-1111-4111-8111-111111111111";
 
@@ -67,6 +67,48 @@ describe("buildGhlContactPayload", () => {
     expect(payload.answers_summary).toContain("- Fra Motorregistret: Toyota Yaris 1.0 (årgang 2018)");
     expect(payload.answers_summary).not.toContain("spaceship");
     expect(JSON.parse(payload.answers_json).car.annualMileage).toBe("under_10000");
+    expect(payload).toMatchObject({
+      partner_names: "",
+      partner_count: 0,
+      marketing_consent_version: "",
+      marketing_consent_at: "",
+    });
+  });
+
+  it("names the partners and carries proof of the marketing consent", () => {
+    const payload = buildGhlContactPayload({
+      id: LEAD_ID,
+      created_at: "2026-12-10T12:00:00Z",
+      first_name: "Test",
+      last_name: "Testesen",
+      email: "test@example.dk",
+      phone: "12345678",
+      street_address: null,
+      postal_code: null,
+      city: null,
+      birth_year: null,
+      rki_status: null,
+      membership: null,
+      search_reason: null,
+      insurances: [],
+      partner_names: ["A", "B", "C"],
+      marketing_consent: true,
+      marketing_consent_version: "2026-12-10.1",
+      marketing_consent_at: "2026-12-10T12:00:01Z",
+    });
+    expect(payload).toMatchObject({
+      partner_names: "A, B og C",
+      partner_count: 3,
+      marketing_consent: true,
+      marketing_consent_version: "2026-12-10.1",
+      marketing_consent_at: "2026-12-10T12:00:01Z",
+    });
+  });
+
+  it("joins names the Danish way", () => {
+    expect(joinDanish([])).toBe("");
+    expect(joinDanish(["A"])).toBe("A");
+    expect(joinDanish(["A", "B"])).toBe("A og B");
   });
 });
 
