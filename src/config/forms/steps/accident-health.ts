@@ -56,6 +56,18 @@ export const accidentHealthFields: readonly FieldConfig[] = [
       { value: "other", label: "Andet" },
     ],
   },
+  {
+    // The insurers price accident cover by occupation class and classify
+    // the job title themselves, so the partner gets the actual job.
+    type: "text",
+    name: "jobTitle",
+    label: "Hvad arbejder du som?",
+    placeholder: "Fx sygeplejerske, tømrer eller revisor",
+    maxLength: 80,
+    autoComplete: "organization-title",
+    requiredMessage: "Skriv, hvad du arbejder som.",
+    showIf: { field: "occupation", equals: ["office", "physical", "other"] },
+  },
   currentInsurerField(),
   otherInfoField(),
 ];
