@@ -1,3 +1,5 @@
+import { COMPANY, SITE } from "@/config/site";
+
 import { UNION_VALUES } from "./steps/membership";
 import type { FieldConfig } from "./types";
 
@@ -44,11 +46,21 @@ export const consentFields: readonly FieldConfig[] = [
     name: "consentMarketing",
     label: "Samtykke til nyheder og tilbud",
     consentType: "marketing",
-    version: "2026-11-01.1",
+    // 2026-12-10.1 (owner: nurture leads over time on e-mail and SMS):
+    // names the sender (markedsføringsloven § 10 requires the consent to
+    // name who may send) and the channels, and how to unsubscribe on each.
+    // Stays optional and unticked, separate from the partner consent, so
+    // it is freely given (GDPR art. 7(4)). Only our own marketing about
+    // insurance: marketing on behalf of the partners would need them named.
+    // Not yet seen by the lawyer (2026-11-01.1 was).
+    version: "2026-12-10.1",
     optional: true,
     text:
-      "Ja tak, I må sende mig nyheder og gode tilbud om forsikring på e-mail. " +
-      "Jeg kan altid afmelde mig igen.",
+      `Ja tak, ${COMPANY.name} (${SITE.name}, CVR ${COMPANY.cvr}) må sende mig ` +
+      "nyheder, gode råd og tilbud om forsikring på e-mail og SMS og ringe til " +
+      "mig om det, også efter min forespørgsel er afsluttet. Det er frivilligt. " +
+      "Jeg kan altid afmelde mig via linket i e-mailen, ved at svare STOP på en " +
+      `SMS eller ved at skrive til ${SITE.email}.`,
   },
   {
     // GDPR art. 9: trade union membership needs explicit consent for this

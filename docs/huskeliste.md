@@ -200,6 +200,14 @@ rigtige leads.
   `src/config/forms/consents.ts`. Godkendt af advokaten (2026-11-18).
 - [x] **[Blokerer lancering] Samtykke til markedsføring** (nyhedsbrev mv.)
   skal overholde markedsføringslovens § 10. Kode: samme fil. Godkendt af advokaten (2026-11-18).
+- [ ] **Ny tekst til samtykke til markedsføring (2026-12-10, ikke set af
+  advokaten):** udvidet fra "nyheder på e-mail" til e-mail, SMS og
+  opkald, med Hero Media (Bliv Godt Forsikret, CVR 42472808) som afsender
+  og afmelding på hver kanal. Stadig frivillig, ikke krydset af og adskilt
+  fra samtykket til tilbud. Kun vores egen markedsføring om forsikring:
+  vil partnerne markedsføre sig gennem os, skal de stå med navn i teksten.
+  Send gerne teksten til advokaten. Kode: `src/config/forms/consents.ts`
+  (version 2026-12-10.1). Privatlivspolitikken er opdateret med det samme.
 - [x] **[Blokerer lancering] Kræver det registrering hos Finanstilsynet?**
   Research (2026-11-10, ikke juridisk rådgivning):
   - **Hverken Findforsikring eller Forsikringsportalen er registreret** i
@@ -449,6 +457,12 @@ rigtige leads.
      formidlerens.
 - [x] **Databaseændringerne for GHL og medlemskab er kørt i produktion**
   (2026-11-10, efter test på dev).
+- [ ] **Service-SMS og markedsføring i GoHighLevel (2026-12-10):** en
+  SMS lige efter formularen (vi har modtaget din forespørgsel, og hvem der
+  ringer), og tagget `markedsfoering-ja` på kontakter med samtykke, som
+  alle nurture-forløb skal starte fra. Kræver `GHL_INBOUND_WEBHOOK_URL` i
+  Vercel og et SMS-nummer eller afsendernavn i GHL. Grok-prompt:
+  `prompts/grok-service-sms-og-markedsfoering.md` i projektfilerne.
 - [ ] **Sæt opfølgningen op i GoHighLevel (modul 9, til sidst):** brugerdefinerede
   felter, et spørgeskema og to workflows (opfølgning efter 3 dage og
   svarene tilbage til os), plus to nøgler i Vercel:

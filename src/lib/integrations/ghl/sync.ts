@@ -2,7 +2,15 @@ import "server-only";
 
 import { getSupabaseServerClient } from "@/lib/db/server";
 import { getGhlWebhookUrl } from "@/lib/env/server";
+import { PARTNERS } from "@/config/partners";
+
 import { buildGhlContactPayload } from "./payload";
+
+/** Partner display names in priority order (the order in PARTNERS). */
+function partnerNames(deliveries: readonly { partner_id: string }[]): string[] {
+  const ids = new Set(deliveries.map((row) => row.partner_id));
+  return PARTNERS.filter((partner) => ids.has(partner.id)).map((partner) => partner.name);
+}
 
 const TIMEOUT_MS = 10_000;
 /** Leads older than this are not sent anymore: the follow-up would be late. */
@@ -35,7 +43,9 @@ export async function syncLeadsToGhl(
     .select(
       "id, created_at, first_name, last_name, email, phone, street_address, " +
         "postal_code, city, birth_year, rki_status, membership, search_reason, attribution, " +
-        "lead_insurances (insurance_type, answers), consents (consent_type, granted)",
+        "lead_insurances (insurance_type, answers), " +
+        "consents (consent_type, granted, consent_version, recorded_at), " +
+        "lead_deliveries (partner_id, created_at)",
     )
     .is("ghl_synced_at", null)
     .is("answers_purged_at", null)
@@ -67,17 +77,27 @@ export async function syncLeadsToGhl(
     search_reason: string | null;
     attribution: unknown;
     lead_insurances: { insurance_type: string; answers: unknown }[];
-    consents: { consent_type: string; granted: boolean }[];
+    consents: {
+      consent_type: string;
+      granted: boolean;
+      consent_version: string;
+      recorded_at: string;
+    }[];
+    lead_deliveries: { partner_id: string; created_at: string }[];
   };
   let sent = 0;
   let failed = 0;
   for (const lead of (data ?? []) as unknown as Row[]) {
+    const marketing = lead.consents.find(
+      (row) => row.consent_type === "marketing" && row.granted,
+    );
     const payload = buildGhlContactPayload({
       ...lead,
       insurances: lead.lead_insurances,
-      marketing_consent: lead.consents.some(
-        (row) => row.consent_type === "marketing" && row.granted,
-      ),
+      partner_names: partnerNames(lead.lead_deliveries),
+      marketing_consent: marketing !== undefined,
+      marketing_consent_version: marketing?.consent_version ?? null,
+      marketing_consent_at: marketing?.recorded_at ?? null,
     });
     try {
       const response = await fetch(url, {
