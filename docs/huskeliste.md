@@ -432,12 +432,15 @@ rigtige leads.
 
 - [x] **Slå tællingen af trin i tilbudsformularen til (2026-12-09, færdig
   2026-12-11):** tal for, hvor mange der starter, ser hvert trin og sender,
-  for alle besøgende, også dem der afviser cookies. `STATS_KEY` er sat i
-  Vercel (Production), og siden virker. Den ligger som bogmærke:
-  `https://blivgodtforsikret.dk/intern/tragt?key=<nøglen>`. Del ikke linket:
-  tallene er anonyme, men ikke offentlige. Skal nøglen skiftes, så lav den
-  med `openssl rand -hex 24 | tr -d '\n' | pbcopy`, sæt den i Vercel og i
-  bogmærket, og udgiv siden igen, når nøglen er gemt.
+  for alle besøgende, også dem der afviser cookies. Tallene ligger ikke
+  længere på hjemmesiden (siden `/intern/tragt` er fjernet 2026-12-11), men
+  i dit private dashboard i Claude, "Bliv Godt Forsikret – tal", sammen med
+  leads, kampagner, forsikringstyper og partnernes status. Det henter kun
+  tal, med din egen Supabase-forbindelse.
+
+- [ ] **Slet `STATS_KEY` i Vercel (2026-12-11):** variablen bruges ikke
+  længere, efter at tragt-siden er fjernet. Slet den under hero-insurance →
+  Settings → Environment Variables. Ingen ny udgivelse er nødvendig.
 
 - [ ] **Statusknapper i partnerens e-mail og automatisk flytning i GHL
   (2026-12-09):** partneren får fire knapper i hver lead-e-mail (Kontaktet,
