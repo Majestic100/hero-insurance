@@ -88,6 +88,11 @@ export async function POST(request: Request) {
   try {
     const { submissionId } = parsed.data;
     const result = await submitLead(parsed.data.values, submissionId, tracking);
+    if (result.ok && !result.created) {
+      // Already saved: the first request sent the receipt and the Meta
+      // event, and the deliveries and GHL sync run from the cron job.
+      return json({ ok: true, receiptEmail: canSendReceipt() }, 201);
+    }
     if (result.ok) {
       // Delivered to the partners after the response; the cron job retries.
       after(() => processDeliveries({ leadId: result.leadId }));

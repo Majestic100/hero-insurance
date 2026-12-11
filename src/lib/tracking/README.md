@@ -18,8 +18,8 @@ consent. Everything is off until Meta is configured (see `.env.example`).
   `submitted` to `POST /api/funnel`, which adds one to a daily count in
   `funnel_step_counts` (per step, event, UTM campaign and landing page).
   No cookie, no storage, no id, no IP or user agent stored; each step is
-  counted once per page visit (in memory). Read it at
-  `/intern/tragt?key=<STATS_KEY>`.
+  counted once per page visit (in memory). The owner reads it in a private
+  Claude dashboard (counts only, through their own Supabase connector).
 - `meta-event.ts` + `meta-capi.ts` (server): the same `Lead` event sent by
   the server (Conversions API) after the response, with hashed e-mail,
   phone, first and last name, postal code, city, country and an

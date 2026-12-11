@@ -75,7 +75,6 @@ src/
                               life-event pages (config/life-events.ts); the hub
                               is guide/hvornaar-skifte-forsikring
     artikel/                  listicles for paid traffic, noindex (config/listicles.tsx)
-    intern/tragt/             step counter report, ?key=STATS_KEY, noindex
     partner/status/           partner confirms a status from the e-mail buttons
                               (?t=<signed token>), noindex
     api/                      server endpoints (route handlers)
@@ -261,8 +260,11 @@ belongs there.
   cron runs every 5 minutes (Vercel Pro since 2026-11-18).
 - **Step counter** (2026-12-09): `funnel_step_counts` and
   `count_funnel_step` (`20261209150000_funnel_step_counts.sql`), applied on
-  dev (tested, rolled back) and production (owner's OK, 2026-12-09). Report at
-  `/intern/tragt?key=` with `STATS_KEY` (Production, not set yet).
+  dev (tested, rolled back) and production (owner's OK, 2026-12-09). The
+  report is not on the site (the `/intern/tragt` page and `STATS_KEY` were
+  removed 2026-12-11): the owner reads it in a private Claude dashboard,
+  "Bliv Godt Forsikret – tal", which runs read-only, counts-only SQL through
+  the owner's own Supabase connector.
 - **Partner status links and GHL pipeline** (2026-12-09): migration
   `20261209180000_partner_status_links.sql` (current partner status and GHL
   sync state on `lead_deliveries`, `source`/`note` on `lead_outcomes`) is
