@@ -15,6 +15,12 @@ export type SubmitLeadResult =
       ok: true;
       /** The saved lead (also when a retry found it already saved). */
       leadId: string;
+      /**
+       * False when this submission id was already saved (a retry, or the
+       * form sent again from the same page). Then nothing is saved and the
+       * caller must not send the receipt or the Meta event again.
+       */
+      created: boolean;
       /** What the server-side Meta event needs (normalized values). */
       lead: {
         email: string;
@@ -52,6 +58,30 @@ export async function submitLead(
     return { ok: false, reason: "invalid", fields };
   }
 
+  const lead = {
+    email: String(result.data.email),
+    phone: String(result.data.phone),
+    firstName: String(result.data.firstName),
+    lastName: String(result.data.lastName),
+    postalCode: String(result.data.postalCode),
+    city: String(result.data.city),
+    insuranceTypes: getSelectedTypes(result.data),
+    valueDkk: leadValueDkk(getSelectedTypes(result.data), Boolean(result.data.searchReason)),
+  };
+
+  // Sent before (a retry, or sent again from the same page): the saved
+  // lead stands, so no register lookup and no side effects.
+  const existing = await getSupabaseServerClient()
+    .from("leads")
+    .select("id")
+    .eq("submission_id", submissionId)
+    .maybeSingle();
+  if (existing.error) {
+    console.error("[leads] looking up the submission failed:", existing.error.code);
+  } else if (existing.data) {
+    return { ok: true, leadId: existing.data.id, created: false, lead };
+  }
+
   const enriched = await addRegistryData(formConfig, result.data);
   const payload = {
     ...toLeadPayload(formConfig, enriched, submissionId, tracking),
@@ -68,20 +98,7 @@ export async function submitLead(
   if (tracking.consent && tracking.browser) {
     await saveBrowserContext(leadId, tracking.browser);
   }
-  return {
-    ok: true,
-    leadId,
-    lead: {
-      email: String(result.data.email),
-      phone: String(result.data.phone),
-      firstName: String(result.data.firstName),
-      lastName: String(result.data.lastName),
-      postalCode: String(result.data.postalCode),
-      city: String(result.data.city),
-      insuranceTypes: getSelectedTypes(result.data),
-      valueDkk: leadValueDkk(getSelectedTypes(result.data), Boolean(result.data.searchReason)),
-    },
-  };
+  return { ok: true, leadId, created: true, lead };
 }
 
 /**
