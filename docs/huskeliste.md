@@ -430,13 +430,14 @@ rigtige leads.
 
 ## Konti og adgang
 
-- [ ] **Slå tællingen af trin i tilbudsformularen til (2026-12-09):** tal
-  for, hvor mange der starter, ser hvert trin og sender, for alle
-  besøgende, også dem der afviser cookies. Databaseændringen er kørt i
-  produktion (dit OK, 2026-12-09), og tællingen kører. Mangler: en nøgle i
-  Vercel (Production): `STATS_KEY`, mindst 24 tegn (fx fra en adgangskodegenerator). Siden er
-  så `https://blivgodtforsikret.dk/intern/tragt?key=<nøglen>`. Gem linket
-  som bogmærke, og del det ikke: tallene er anonyme, men ikke offentlige.
+- [x] **Slå tællingen af trin i tilbudsformularen til (2026-12-09, færdig
+  2026-12-11):** tal for, hvor mange der starter, ser hvert trin og sender,
+  for alle besøgende, også dem der afviser cookies. `STATS_KEY` er sat i
+  Vercel (Production), og siden virker. Den ligger som bogmærke:
+  `https://blivgodtforsikret.dk/intern/tragt?key=<nøglen>`. Del ikke linket:
+  tallene er anonyme, men ikke offentlige. Skal nøglen skiftes, så lav den
+  med `openssl rand -hex 24 | tr -d '\n' | pbcopy`, sæt den i Vercel og i
+  bogmærket, og udgiv siden igen, når nøglen er gemt.
 
 - [ ] **Statusknapper i partnerens e-mail og automatisk flytning i GHL
   (2026-12-09):** partneren får fire knapper i hver lead-e-mail (Kontaktet,
