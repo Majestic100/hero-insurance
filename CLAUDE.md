@@ -262,7 +262,8 @@ belongs there.
 - **Step counter** (2026-12-09): `funnel_step_counts` and
   `count_funnel_step` (`20261209150000_funnel_step_counts.sql`), applied on
   dev (tested, rolled back) and production (owner's OK, 2026-12-09). Report at
-  `/intern/tragt?key=` with `STATS_KEY` (Production, not set yet).
+  `/intern/tragt?key=` with `STATS_KEY` (Production, set 2026-12-11; generate it
+  without a trailing newline: `openssl rand -hex 24 | tr -d '\n' | pbcopy`).
 - **Partner status links and GHL pipeline** (2026-12-09): migration
   `20261209180000_partner_status_links.sql` (current partner status and GHL
   sync state on `lead_deliveries`, `source`/`note` on `lead_outcomes`) is
