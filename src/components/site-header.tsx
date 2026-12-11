@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { INSURANCE_ICONS } from "@/components/insurance-icons";
-import { LogoMark } from "@/components/logo-mark";
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -50,12 +50,11 @@ function Wordmark({ solid }: { solid: boolean }) {
     <Link
       href="/"
       className={cn(
-        "flex min-h-11 shrink-0 items-center gap-2.5 rounded-full font-heading text-lg font-semibold tracking-tight transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
-        solid ? "text-white focus-visible:ring-white focus-visible:ring-offset-primary" : "text-brand focus-visible:ring-ring",
+        "flex min-h-11 shrink-0 items-center rounded-md transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
+        solid ? "focus-visible:ring-white focus-visible:ring-offset-primary" : "focus-visible:ring-ring",
       )}
     >
-      <LogoMark inverse={solid} />
-      {SITE.name}
+      <Logo inverse={solid} className="h-9 sm:h-10" />
     </Link>
   );
 }

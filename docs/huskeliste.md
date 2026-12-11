@@ -267,11 +267,13 @@ rigtige leads.
   Vercel giver den gamle bjælke nederst tilbage. Kode:
   `src/components/consent-banner.tsx`.
 - [ ] **Brand:** navnet er Bliv Godt Forsikret (2026-11-18), og
-  blivgodtforsikret.dk er købt. Farver og logo er valgt (huset med
-  udhæng og flueben, 2026-11-23). Logoet er på testsiden og venter på dit
-  OK til produktion (PR #51). Logopakken (SVG, PNG, billeder til sociale
-  medier og en brandguide) ligger i `brand/`: læg den i en delt mappe
-  (Google Drive) og i Canva Brand Kit, så alle henter logoet samme sted.
+  blivgodtforsikret.dk er købt. Logoet er kun navnet på to linjer i Inter
+  ExtraBold (2026-12-11), med "bg" på blå som app-ikon og profilbillede.
+  Logopakken (SVG, PNG, billeder til sociale medier og en brandguide)
+  ligger i `brand/`: læg den i en delt mappe (Google Drive) og i Canva
+  Brand Kit, så alle henter logoet samme sted. **Skift selv
+  profilbillede og cover** på Facebook, Instagram og Trustpilot til de nye
+  filer i `brand/sociale-medier/`.
   godtforsikret.dk er registreret med DNS hos Simply.com, men uden side:
   tjek, om det er dit, så kan det sendes videre til blivgodtforsikret.dk.
 - [x] **Varemærketjek på "Bliv Godt Forsikret":** droppet (dit valg,
@@ -714,6 +716,16 @@ Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
   (båd), branche (liv). Ikke kopieret: upload af tilstandsrapport, flere
   dyr eller personer i samme forespørgsel.
 
+- 2026-12-11: **Nyt logo: kun navnet** (dit valg, efter over 100
+  skitser af symboler). "Bliv Godt" i blå (#005691) over "Forsikret" i
+  mørkeblå (#0F2233), sat i Inter ExtraBold og tegnet ind som former, så
+  siden ikke skal hente skriften. Hvidt på mørke flader. Til app-ikon,
+  browserfanen og profilbilleder bruges "bg" i hvidt på blå. Fravalgt
+  undervejs: smil i o'et (Gavmild bruger det), nøglehul (Keyhole og
+  Nøglehulsmærket), G med prik, figurer i læ, Figtree og Plus Jakarta.
+  Afløser huset med flueben fra 2026-11-23. Filerne:
+  `src/components/logo.tsx`, `src/app/icon.svg`, `src/app/apple-icon.tsx`,
+  `public/og/default.png` og logopakken i `brand/`.
 - 2026-11-23: **Logo: huset med udhæng og flueben** (dit valg, nr. 7 i
   finalerunden): et hus, hvor taget stikker ud over væggene, med en cirkel
   og et flueben i midten. Taget og cirklen i mørkeblå (#004A7C), væggene i
