@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { INSURANCE_ICONS } from "@/components/insurance-icons";
-import { LogoMark } from "@/components/logo-mark";
+import { LogoMonogram } from "@/components/logo";
 import { HOME_FAQ } from "@/config/faq";
 import {
   INSURANCE_TYPE_INFO,
@@ -112,7 +112,7 @@ export function GuidedChat({ visible }: { visible: boolean }) {
       >
         <div className="flex items-center gap-3 bg-primary px-5 py-4 text-primary-foreground">
           <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white">
-            <LogoMark className="size-7" />
+            <LogoMonogram className="h-5" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="font-heading font-semibold">{SITE.name}</p>

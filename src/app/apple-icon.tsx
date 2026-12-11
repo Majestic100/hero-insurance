@@ -1,53 +1,18 @@
 import { ImageResponse } from "next/og";
 
-/** Home screen icon on iPhone: the house on the deep blue, like icon.svg. */
+/** Home screen icon on iPhone: the white "bg" monogram on the brand blue, like icon.svg. */
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
 export default function AppleIcon() {
   return new ImageResponse(
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "#004a7c",
-      }}
-    >
-      <svg width="124" height="124" viewBox="0 0 100 100">
-        <defs>
-          <mask id="tick">
-            <rect width="100" height="100" fill="#fff" />
-            <path
-              d="M41 64 L47.5 70.5 L59.5 58.5"
-              fill="none"
-              stroke="#000"
-              strokeWidth="7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </mask>
-        </defs>
+    <div style={{ width: "100%", height: "100%", display: "flex", background: "#005691" }}>
+      <svg width="180" height="180" viewBox="0 0 180 180">
         <path
-          d="M7 49 L50 12 L93 49"
-          fill="none"
-          stroke="#ffffff"
-          strokeWidth="10"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          fill="#ffffff"
+          transform="translate(36.28 111.87) scale(0.04174)"
+          d="M786 16Q701 16 638 -12Q576 -41 535 -86Q494 -131 472 -181H460V0H115V-1490H464V-926H472Q493 -977 533 -1024Q574 -1071 636 -1101Q699 -1132 788 -1132Q906 -1132 1007 -1070Q1109 -1009 1171 -881Q1234 -754 1234 -558Q1234 -368 1174 -240Q1114 -113 1012 -48Q910 16 786 16ZM667 -256Q734 -256 780 -293Q827 -331 851 -399Q875 -468 875 -558Q875 -649 851 -716Q827 -784 781 -821Q735 -859 667 -859Q600 -859 553 -822Q506 -786 481 -718Q456 -651 456 -558Q456 -467 481 -399Q506 -331 553 -293Q601 -256 667 -256Z M1895 442Q1749 442 1640 405Q1531 368 1463 302Q1396 236 1376 149L1679 87Q1689 117 1716 142Q1743 168 1787 183Q1831 199 1893 199Q2000 199 2057 151Q2115 103 2115 3V-195H2088Q2068 -145 2028 -104Q1989 -63 1928 -39Q1868 -15 1785 -15Q1662 -15 1560 -72Q1459 -130 1398 -250Q1337 -371 1337 -559Q1337 -755 1400 -882Q1463 -1009 1564 -1070Q1666 -1132 1784 -1132Q1873 -1132 1936 -1102Q2000 -1072 2041 -1024Q2083 -977 2104 -926H2114V-1118H2459V-25Q2459 129 2387 233Q2316 337 2189 389Q2062 442 1895 442ZM1904 -271Q1971 -271 2018 -305Q2065 -339 2090 -404Q2115 -470 2115 -560Q2115 -652 2090 -719Q2065 -786 2018 -822Q1972 -859 1904 -859Q1837 -859 1790 -821Q1744 -784 1720 -717Q1696 -650 1696 -560Q1696 -470 1720 -405Q1744 -340 1790 -305Q1837 -271 1904 -271Z"
         />
-        <path
-          d="M21 46 V79 A7 7 0 0 0 28 86 H72 A7 7 0 0 0 79 79 V46"
-          fill="none"
-          stroke="#ffffff"
-          strokeOpacity="0.55"
-          strokeWidth="7.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="50" cy="64" r="16" fill="#ffffff" mask="url(#tick)" />
       </svg>
     </div>,
     size,

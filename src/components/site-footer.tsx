@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { LogoMark } from "@/components/logo-mark";
+import { Logo } from "@/components/logo";
 import { GUIDE_PAGES } from "@/config/guides";
 import { LANDING_PAGE_LIST } from "@/config/landing-pages";
 import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
@@ -92,10 +92,9 @@ export function SiteFooter() {
           <div className="footer-reveal space-y-6 lg:flex lg:items-center lg:gap-12 lg:space-y-0 lg:border-b lg:pb-12" style={{ "--reveal-step": 0 } as React.CSSProperties}>
             <Link
               href="/"
-              className="inline-flex min-h-11 items-center gap-3 font-heading text-xl font-semibold text-brand transition-opacity hover:opacity-80 lg:text-2xl"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-md transition-opacity hover:opacity-80"
             >
-              <LogoMark className="size-9 lg:size-11" />
-              {SITE.name}
+              <Logo className="h-12 lg:h-14" />
             </Link>
             <p className="max-w-xs text-[15px] text-muted-foreground lg:max-w-md lg:flex-1 lg:text-base lg:leading-relaxed">
               Én formular for alle dine forsikringer. Op til 3 forsikringsselskaber og formidlere giver dig et tilbud.
