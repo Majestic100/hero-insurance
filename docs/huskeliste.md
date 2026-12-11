@@ -438,9 +438,30 @@ rigtige leads.
   leads, kampagner, forsikringstyper og partnernes status. Det henter kun
   tal, med din egen Supabase-forbindelse.
 
-- [ ] **Slet `STATS_KEY` i Vercel (2026-12-11):** variablen bruges ikke
-  længere, efter at tragt-siden er fjernet. Slet den under hero-insurance →
-  Settings → Environment Variables. Ingen ny udgivelse er nødvendig.
+- [x] **Slet `STATS_KEY` i Vercel (2026-12-11, færdig 2026-12-11):**
+  variablen bruges ikke længere, efter at tragt-siden er fjernet.
+
+- [ ] **Udvid dashboardet "Bliv Godt Forsikret – tal" (2026-12-11, venter):**
+  dashboardet viser i dag besøg, formularens trin, leads, kampagner,
+  forsikringstyper og partnernes status. Testtallene er slettet, så det
+  starter på 0. Ideer, i den rækkefølge vi anbefaler (start med 1 og 3, når
+  annoncerne kører):
+  1. **Annoncekroner fra Meta:** forbrug pr. kampagne, så dashboardet viser
+     pris pr. lead, pr. tilbud og pr. salg.
+  2. **Værdi mod forbrug:** forventet værdi pr. kampagne (lead-værdierne i
+     `src/config/meta-values.ts`) mod det, den koster.
+  3. **Landingssider:** hvilke sider og artikler giver flest sendte
+     formularer (tællingen gemmer allerede landingssiden).
+  4. **Partnernes svartid:** hvor hurtigt leads bliver kontaktet, og hvor
+     mange aldrig bliver det. Kan bruges i prisforhandlingen med Tryg.
+  5. **Kundernes svar fra mailen efter 3 dage:** kontaktet, tilbud og
+     tilfredshed. Kræver at "Opfølgning svar" er slået til.
+  6. **Advarsel:** besked i Slack eller på mail, hvis annoncer kører, men der
+     ikke kommer leads i 24 timer.
+
+  Brug i hverdagen: den første uge med annoncer kigger du dagligt på "Hvor
+  folk falder fra"; derefter ugentligt på kampagnetabellen, og flytter penge
+  til de kampagner, der giver tilbud, ikke bare leads.
 
 - [ ] **Statusknapper i partnerens e-mail og automatisk flytning i GHL
   (2026-12-09):** partneren får fire knapper i hver lead-e-mail (Kontaktet,
