@@ -268,7 +268,9 @@ rigtige leads.
   `src/components/consent-banner.tsx`.
 - [ ] **Brand:** navnet er Bliv Godt Forsikret (2026-11-18), og
   blivgodtforsikret.dk er købt. Logoet er kun navnet på to linjer i Inter
-  ExtraBold (2026-12-11), med "bg" på blå som app-ikon og profilbillede.
+  ExtraBold (2026-12-11). Der er intet ikon endnu: et hvidt B på blå bruges
+  midlertidigt kun til fanen i browseren, iPhone-ikonet og chatten, og
+  profilbilledet er logoet i hvidt på blå (2026-12-12).
   Logopakken (SVG, PNG, billeder til sociale medier og en brandguide)
   ligger i `brand/`: læg den i en delt mappe (Google Drive) og i Canva
   Brand Kit, så alle henter logoet samme sted. **Skift selv
@@ -720,7 +722,8 @@ Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
   skitser af symboler). "Bliv Godt" i blå (#005691) over "Forsikret" i
   mørkeblå (#0F2233), sat i Inter ExtraBold og tegnet ind som former, så
   siden ikke skal hente skriften. Hvidt på mørke flader. Til app-ikon,
-  browserfanen og profilbilleder bruges "bg" i hvidt på blå. Fravalgt
+  browserfanen bruges midlertidigt et hvidt B på blå (2026-12-12, afløser
+  "bg"), indtil et rigtigt ikon er fundet; profilbilledet er logoet. Fravalgt
   undervejs: smil i o'et (Gavmild bruger det), nøglehul (Keyhole og
   Nøglehulsmærket), G med prik, figurer i læ, Figtree og Plus Jakarta.
   Afløser huset med flueben fra 2026-11-23. Filerne:
