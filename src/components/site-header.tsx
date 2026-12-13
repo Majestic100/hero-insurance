@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { ANNOUNCEMENT_COLLAPSED_EVENT } from "@/components/announcement-bar";
 import { INSURANCE_ICONS } from "@/components/insurance-icons";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
@@ -157,6 +158,11 @@ function useHeaderScroll(
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    // The announcement bar above collapsed and moved the page up: not the
+    // visitor scrolling up, so the header must not slide back in.
+    const onCollapsed = () => {
+      lastY = window.scrollY;
+    };
     setAtTop(window.scrollY <= 8);
     window.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -164,6 +170,7 @@ function useHeaderScroll(
     window.addEventListener("keydown", onKey);
     window.addEventListener("pointerdown", endInput, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener(ANNOUNCEMENT_COLLAPSED_EVENT, onCollapsed);
     return () => {
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
@@ -171,6 +178,7 @@ function useHeaderScroll(
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("pointerdown", endInput);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener(ANNOUNCEMENT_COLLAPSED_EVENT, onCollapsed);
       if (frame) cancelAnimationFrame(frame);
     };
   }, [routeKey]);
