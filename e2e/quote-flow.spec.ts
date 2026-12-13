@@ -139,7 +139,7 @@ test("a car lead from the homepage to the thank-you page", async ({ page }) => {
     },
   });
   // The draft is cleared after sending.
-  expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
+  expect(await page.evaluate(() => sessionStorage.getItem("hero-insurance:form-draft"))).toBeNull();
 });
 
 test("consent is required and server errors are shown", async ({ page }) => {

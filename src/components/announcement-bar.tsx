@@ -3,12 +3,15 @@
 import { XIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { ANNOUNCEMENT } from "@/config/site";
 
 const storageKey = (id: string) => `announcement-closed:${id}`;
+const scrolledKey = (id: string) => `announcement-scrolled:${id}`;
 const CLOSED_EVENT = "announcement-closed";
+/** Tells the header that the page content moved up by `detail` px on its own. */
+export const ANNOUNCEMENT_COLLAPSED_EVENT = "announcement-collapsed";
 
 function subscribe(onChange: () => void) {
   window.addEventListener("storage", onChange);
@@ -22,7 +25,10 @@ function subscribe(onChange: () => void) {
 function isStoredClosed(): boolean {
   if (!ANNOUNCEMENT) return true;
   try {
-    return localStorage.getItem(storageKey(ANNOUNCEMENT.id)) !== null;
+    return (
+      localStorage.getItem(storageKey(ANNOUNCEMENT.id)) !== null ||
+      sessionStorage.getItem(scrolledKey(ANNOUNCEMENT.id)) !== null
+    );
   } catch {
     return false; // storage blocked (private mode): show the bar
   }
@@ -30,9 +36,12 @@ function isStoredClosed(): boolean {
 
 /**
  * A white bar above the header with a short message and a close button
- * (owner, 2026-12-01, after saphe.com). It scrolls away with the page,
- * stays closed once closed (per message id, in localStorage), and is left
- * out of the form so nothing distracts there.
+ * (owner, 2026-12-01, after saphe.com). It stays closed once closed (per
+ * message id, in localStorage), and is left out of the form so nothing
+ * distracts there. Once it has scrolled out of view it is gone for the rest
+ * of the visit (sessionStorage) and does not come back when the visitor
+ * scrolls up (owner, 2026-12-13). The page is moved up by the bar's height
+ * in the same frame, so nothing on screen jumps.
  */
 export function AnnouncementBar() {
   const pathname = usePathname();
@@ -41,9 +50,41 @@ export function AnnouncementBar() {
   const storedClosed = useSyncExternalStore(subscribe, isStoredClosed, () => false);
   // Closed now, also when storage is blocked.
   const [closedNow, setClosedNow] = useState(false);
+  // Scrolled out of view: the height to take off the scroll position.
+  const [scrolledAway, setScrolledAway] = useState<{ height: number; y: number } | null>(null);
+  const bar = useRef<HTMLDivElement>(null);
 
   const announcement = ANNOUNCEMENT;
-  if (!announcement || storedClosed || closedNow || inForm) return null;
+  const visible = Boolean(announcement) && !storedClosed && !closedNow && !inForm && !scrolledAway;
+
+  useEffect(() => {
+    if (!visible || !announcement) return;
+    const onScroll = () => {
+      const height = bar.current?.offsetHeight ?? 0;
+      if (!height || window.scrollY < height) return;
+      try {
+        sessionStorage.setItem(scrolledKey(announcement.id), "1");
+      } catch {
+        // Storage blocked: gone for this page view only.
+      }
+      setScrolledAway({ height, y: window.scrollY });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [visible, announcement]);
+
+  // The bar is gone from the page: move up by its height before paint, so
+  // what the visitor is reading stays put (an absolute target, so browser
+  // scroll anchoring cannot double it), and tell the header it was not the
+  // visitor scrolling up.
+  useLayoutEffect(() => {
+    if (!scrolledAway) return;
+    window.scrollTo({ top: Math.max(0, scrolledAway.y - scrolledAway.height), behavior: "instant" });
+    window.dispatchEvent(new CustomEvent(ANNOUNCEMENT_COLLAPSED_EVENT));
+  }, [scrolledAway]);
+
+  if (!visible || !announcement) return null;
 
   const close = () => {
     setClosedNow(true);
@@ -56,7 +97,7 @@ export function AnnouncementBar() {
   };
 
   return (
-    <div role="region" aria-label="Besked" className="relative border-b bg-white text-foreground">
+    <div ref={bar} role="region" aria-label="Besked" className="relative border-b bg-white text-foreground">
       <p className="mx-auto max-w-5xl px-12 py-3 text-center text-sm leading-snug">
         {announcement.text}{" "}
         {announcement.link && (
