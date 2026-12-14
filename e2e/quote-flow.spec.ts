@@ -351,7 +351,7 @@ test("on desktop the column next to the form adds and removes insurances", async
   test.skip(testInfo.project.name !== "desktop", "The column is desktop only.");
   await page.goto("/tilbud?forsikring=bil&trin=videre");
   const column = page.getByRole("complementary", { name: "Din forespørgsel" });
-  const steps = column.getByRole("list").first().getByRole("listitem");
+  const steps = column.getByRole("list", { name: "Trin" }).getByRole("listitem");
   await expect(steps).toHaveCount(2);
   await expect(steps.first()).toContainText("Bil");
 

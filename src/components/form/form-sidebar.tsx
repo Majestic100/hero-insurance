@@ -44,24 +44,82 @@ export function FormSidebar({ steps, index, selected, onGoTo, onAdd, onRemove }:
   const rows = steps.slice(1);
   const notSelected = INSURANCE_TYPES.filter((type) => !selected.includes(type));
   const done = Math.max(0, index - 1);
+  const left = rows.length - done;
+  const share = rows.length > 0 ? Math.round((done / rows.length) * 100) : 0;
 
   return (
-    <aside aria-label="Din forespørgsel" className="rounded-2xl border bg-card p-5 shadow-sm">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 className="font-semibold">Din forespørgsel</h2>
-        {index > 0 && (
-          <p className="text-sm text-muted-foreground">
-            {done} af {rows.length} udfyldt
-          </p>
-        )}
-      </div>
+    <aside aria-label="Din forespørgsel" className="flex flex-1 flex-col">
+      <h2 className="font-semibold">Din forespørgsel</h2>
+      <BundleMeter count={selected.length} />
+
+      {index > 0 && rows.length > 0 && (
+        <div className="mt-3">
+          <div className="flex justify-between gap-3 text-xs text-muted-foreground">
+            <span>
+              {done} af {rows.length} trin udfyldt
+            </span>
+            <span>{timeLeft(left)}</span>
+          </div>
+          <div
+            aria-hidden
+            className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted"
+          >
+            <div className="h-full rounded-full bg-success transition-[width] duration-500" style={{ width: `${share}%` }} />
+          </div>
+        </div>
+      )}
+
+      {/* On the first step the picker does this job. */}
+      {index > 0 && notSelected.length > 0 && (
+        <div className="mt-4">
+          <button
+            type="button"
+            aria-expanded={adding}
+            aria-controls="tilfoej-forsikring"
+            onClick={() => setAdding((open) => !open)}
+            className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-dashed border-border-control px-3 text-sm font-medium text-brand transition-colors hover:border-brand hover:bg-selected focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          >
+            <PlusIcon aria-hidden className="size-4" />
+            <span className="flex-1 text-left">Tilføj forsikring</span>
+            <ChevronDownIcon
+              aria-hidden
+              className={cn("size-4 transition-transform", adding && "rotate-180")}
+            />
+          </button>
+          {adding && (
+            <div id="tilfoej-forsikring" className="mt-3">
+              <p className="text-xs text-muted-foreground">
+                Spørgsmålene kommer efter dem, du er i gang med.
+              </p>
+              <ul className="mt-2 grid auto-rows-fr grid-cols-2 gap-2">
+                {notSelected.map((type) => {
+                  const Icon = INSURANCE_ICONS[type];
+                  return (
+                    <li key={type} className="min-w-0">
+                      <button
+                        type="button"
+                        onClick={() => onAdd(type)}
+                        className="flex h-full min-h-16 w-full flex-col items-center justify-center gap-1 rounded-xl border border-border-control bg-card px-2 py-2 text-center text-xs leading-tight font-medium transition-colors hover:border-brand hover:bg-selected focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                      >
+                        <Icon aria-hidden className="size-5 text-brand" />
+                        {INSURANCE_TYPE_INFO[type].shortLabel}
+                        <span className="sr-only">(tilføj)</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
 
       {selected.length === 0 ? (
-        <p className="mt-3 text-sm text-muted-foreground">
+        <p className="mt-4 mb-6 border-t pt-4 text-sm text-muted-foreground">
           Vælg en eller flere forsikringer, så står de her.
         </p>
       ) : (
-        <ol className="mt-4">
+        <ol aria-label="Trin" className="mt-4 mb-6 border-t pt-4">
           {rows.map((step, i) => {
             const stepIndex = i + 1;
             const isDone = stepIndex < index;
@@ -143,55 +201,72 @@ export function FormSidebar({ steps, index, selected, onGoTo, onAdd, onRemove }:
         </ol>
       )}
 
-      {/* On the first step the picker does this job. */}
-      {index > 0 && notSelected.length > 0 && (
-        <div className="mt-4 border-t pt-4">
-          <button
-            type="button"
-            aria-expanded={adding}
-            aria-controls="tilfoej-forsikring"
-            onClick={() => setAdding((open) => !open)}
-            className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-dashed border-border-control px-3 text-sm font-medium text-brand transition-colors hover:border-brand hover:bg-selected focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          >
-            <PlusIcon aria-hidden className="size-4" />
-            <span className="flex-1 text-left">Tilføj forsikring</span>
-            <ChevronDownIcon
-              aria-hidden
-              className={cn("size-4 transition-transform", adding && "rotate-180")}
-            />
-          </button>
-          {adding && (
-            <div id="tilfoej-forsikring" className="mt-3">
-              <p className="text-xs text-muted-foreground">
-                Spørgsmålene kommer efter dem, du er i gang med.
-              </p>
-              <ul className="mt-2 grid auto-rows-fr grid-cols-2 gap-2">
-                {notSelected.map((type) => {
-                  const Icon = INSURANCE_ICONS[type];
-                  return (
-                    <li key={type} className="min-w-0">
-                      <button
-                        type="button"
-                        onClick={() => onAdd(type)}
-                        className="flex h-full min-h-16 w-full flex-col items-center justify-center gap-1 rounded-xl border border-border-control bg-card px-2 py-2 text-center text-xs leading-tight font-medium transition-colors hover:border-brand hover:bg-selected focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                      >
-                        <Icon aria-hidden className="size-5 text-brand" />
-                        {INSURANCE_TYPE_INFO[type].shortLabel}
-                        <span className="sr-only">(tilføj)</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
-        </div>
-      )}
-
-      <p className="mt-4 flex items-center gap-2 border-t pt-4 text-sm text-muted-foreground">
+      <p className="mt-auto flex items-center gap-2 border-t pt-4 text-sm text-muted-foreground">
         <ShieldCheckIcon aria-hidden className="size-4 shrink-0 text-foreground" />
         Gratis og uforpligtende
       </p>
     </aside>
+  );
+}
+
+/**
+ * A rough time left, from the steps not yet done (about 40 seconds each).
+ * An estimate to show the end is near, never a promise.
+ */
+function timeLeft(steps: number): string {
+  if (steps <= 1) return "Sidste trin";
+  const minutes = Math.ceil((steps * 40) / 60);
+  return `ca. ${minutes} min tilbage`;
+}
+
+/**
+ * Bundle levels (owner, 2026-12-14): 3, 4, and 5 or more insurances. Kept
+ * to what we can stand behind: many insurers give a bundle discount, but the
+ * insurer sets it, so the meter shows a level, never a promise of a
+ * discount or an amount (rule 7 and the Marketing Practices Act).
+ */
+const BUNDLE_LEVELS = [3, 4, 5] as const;
+
+function bundleText(count: number): string {
+  if (count >= 5) return "Højeste samleniveau";
+  if (count === 4) return "Samleniveau 2 af 3";
+  if (count === 3) return "Samleniveau 1 af 3";
+  const missing = 3 - count;
+  return `${missing} mere til første samleniveau`;
+}
+
+/**
+ * The number of insurances chosen, large, and a quiet three-step meter for
+ * bundling. A fixed height, so nothing below it moves as the count changes.
+ */
+function BundleMeter({ count }: { count: number }) {
+  const level = BUNDLE_LEVELS.filter((min) => count >= min).length;
+  return (
+    <div className="mt-4 rounded-xl bg-accent p-4" aria-live="polite">
+      <p className="flex items-baseline gap-2">
+        <span className="text-4xl leading-none font-semibold tabular-nums">{count}</span>
+        <span className="text-sm text-muted-foreground">
+          {count === 1 ? "forsikring valgt" : "forsikringer valgt"}
+        </span>
+      </p>
+      <div aria-hidden className="mt-3 grid grid-cols-3 gap-1">
+        {BUNDLE_LEVELS.map((min, i) => (
+          <span
+            key={min}
+            className={cn(
+              "h-1.5 rounded-full transition-colors duration-300",
+              i < level ? "bg-success" : "bg-card",
+            )}
+          />
+        ))}
+      </div>
+      <p className="mt-2 flex justify-between gap-2 text-xs text-muted-foreground">
+        <span className={cn(level > 0 && "font-medium text-foreground")}>{bundleText(count)}</span>
+        <span aria-hidden className="tabular-nums">3 · 4 · 5+</span>
+      </p>
+      <p className="mt-1 text-xs text-muted-foreground">
+        Mange selskaber giver samlerabat. Selskabet fastsætter den.
+      </p>
+    </div>
   );
 }

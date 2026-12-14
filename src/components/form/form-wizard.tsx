@@ -250,10 +250,12 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
   });
 
   return (
-    // Desktop: the steps and the other insurance types in a column to the
-    // left of the form. Phones: the form only.
-    <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start lg:gap-12">
-      <div className="hidden lg:sticky lg:top-28 lg:block">
+    // Desktop: a full-height column on the left with the steps and the other
+    // insurance types, set apart by its own background and a border, and the
+    // form centred to the right of it. Phones: the form only.
+    <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] xl:grid-cols-[22rem_minmax(0,1fr)]">
+      <div className="hidden rounded-r-2xl border-y border-r bg-card lg:block">
+        <div className="lg:sticky lg:top-(--header-h) lg:flex lg:h-[calc(100dvh-var(--header-h))] lg:flex-col lg:overflow-y-auto lg:px-6 lg:py-8">
         <FormSidebar
           steps={steps}
           index={index}
@@ -262,14 +264,23 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
           onAdd={(type) => setInsuranceAdded(type, true)}
           onRemove={(type) => setInsuranceAdded(type, false)}
         />
+        </div>
       </div>
       {/* data-clarity-mask: Microsoft Clarity never records what is typed or
           chosen here (see src/lib/tracking/clarity.tsx). */}
-      <form onSubmit={onSubmit} noValidate data-clarity-mask="true" className="flex flex-1 flex-col">
-        <StepProgress index={index} total={steps.length} value={progressValue} />
+      <form
+        onSubmit={onSubmit}
+        noValidate
+        data-clarity-mask="true"
+        className="flex flex-1 flex-col lg:mx-auto lg:w-full lg:max-w-2xl lg:px-10 lg:pt-10 lg:pb-16"
+      >
+        {/* On desktop the column shows how far the user has come. */}
+        <div className="lg:hidden">
+          <StepProgress index={index} total={steps.length} value={progressValue} />
+        </div>
 
         <div className="flex-1 sm:flex-none">
-          <div className="mt-6 space-y-2">
+          <div className="mt-6 space-y-2 lg:mt-0">
             <h1
               ref={headingRef}
               tabIndex={-1}
