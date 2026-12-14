@@ -119,7 +119,7 @@ export function FormSidebar({ steps, index, selected, onGoTo, onAdd, onRemove }:
           Vælg en eller flere forsikringer, så står de her.
         </p>
       ) : (
-        <ol className="mt-4 mb-6 border-t pt-4">
+        <ol aria-label="Trin" className="mt-4 mb-6 border-t pt-4">
           {rows.map((step, i) => {
             const stepIndex = i + 1;
             const isDone = stepIndex < index;
