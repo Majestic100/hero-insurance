@@ -170,3 +170,32 @@
     }
   }
 }
+
+/*
+ * The changing savings amount in the homepage headline
+ * (rotating-savings.tsx): the old amount drifts up and blurs away while the
+ * new one rises from below and sharpens, overlapping, so the swap reads as
+ * one soft movement. Nothing moves for anyone who prefers reduced motion.
+ */
+@keyframes savings-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    translate: 0 0.5em;
+  }
+}
+@keyframes savings-out {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    translate: 0 -0.5em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .savings-in {
+    animation: savings-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .savings-out {
+    animation: savings-out 500ms cubic-bezier(0.55, 0, 0.75, 0.3) both;
+  }
+}

@@ -1,72 +1,45 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { SAVINGS_EXAMPLES_KR, SAVINGS_MAX_KR } from "@/config/site";
 
-/** How long each amount stays, the change included. */
-const INTERVAL_MS = 3600;
-/** How long the change from one amount to the next takes. */
-const CHANGE_MS = 1400;
-/** Strongest blur, in px, halfway through a change. */
-const MAX_BLUR_PX = 3;
+/** How long each amount stays. */
+const INTERVAL_MS = 3200;
 
 const kr = (amount: number) => amount.toLocaleString("da-DK");
-/** Slow start, fast middle, slow end: the amount glides up or down. */
-const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
 /**
- * "Spar op til <amount> kr. om året", where the amount counts smoothly up or
- * down to the next documented saving every few seconds (config/site.ts),
- * blurring as it moves and sharpening as it lands, with a slight lift in the
- * direction it goes (owner, 2026-12-14). Bold, with a hand-drawn underline.
+ * "Spar op til <amount> kr. om året", where the amount changes every few
+ * seconds through the documented savings (config/site.ts). The old amount
+ * drifts up and blurs away while the new one rises from below and sharpens
+ * (savings-in and savings-out in globals.css): a variation of the first
+ * fade, chosen by the owner on 2026-12-14. Bold, with a hand-drawn
+ * underline.
  *
- * The animation writes straight to the DOM in requestAnimationFrame, so
- * React does not re-render 60 times a second. Screen readers get one fixed
- * sentence with the highest amount, not every change. Visitors who prefer
- * reduced motion see the first amount, still. It pauses while the tab is
- * hidden.
+ * Screen readers get one fixed sentence with the highest amount, not every
+ * change. Visitors who prefer reduced motion see the first amount, still.
+ * It pauses while the tab is hidden.
  */
 export function RotatingSavings() {
-  const amountRef = useRef<HTMLSpanElement>(null);
+  const [step, setStep] = useState(0);
+  // The amount on its way out, drawn on top of the new one until its
+  // animation ends.
+  const [leaving, setLeaving] = useState<number | null>(null);
+  const stepRef = useRef(0);
 
   useEffect(() => {
-    const el = amountRef.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let index = 0;
-    let current: number = SAVINGS_EXAMPLES_KR[0];
-    let frame = 0;
-
-    const changeTo = (target: number) => {
-      const from = current;
-      const direction = Math.sign(target - from);
-      const start = performance.now();
-      const step = (now: number) => {
-        const t = Math.min(1, (now - start) / CHANGE_MS);
-        // Blur and lift peak halfway, then clear as the amount lands.
-        const motion = Math.sin(Math.PI * t);
-        current = Math.round(from + (target - from) * easeInOutCubic(t));
-        el.textContent = kr(current);
-        el.style.filter = motion > 0.01 ? `blur(${(motion * MAX_BLUR_PX).toFixed(2)}px)` : "";
-        el.style.transform = motion > 0.01 ? `translateY(${(-direction * motion * 0.06).toFixed(3)}em)` : "";
-        el.style.opacity = String(1 - motion * 0.25);
-        if (t < 1) frame = requestAnimationFrame(step);
-      };
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(step);
-    };
-
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
-      index = (index + 1) % SAVINGS_EXAMPLES_KR.length;
-      changeTo(SAVINGS_EXAMPLES_KR[index]);
+      setLeaving(stepRef.current);
+      stepRef.current += 1;
+      setStep(stepRef.current);
     }, INTERVAL_MS);
-
-    return () => {
-      window.clearInterval(timer);
-      cancelAnimationFrame(frame);
-    };
+    return () => window.clearInterval(timer);
   }, []);
+
+  const amountAt = (s: number) => SAVINGS_EXAMPLES_KR[s % SAVINGS_EXAMPLES_KR.length];
 
   return (
     <>
@@ -74,10 +47,21 @@ export function RotatingSavings() {
       <span aria-hidden>
         Spar op til{" "}
         <span className="relative inline-block font-bold whitespace-nowrap">
-          {/* tabular-nums gives every digit the same width, so the headline
-              never shifts while the amount counts. */}
-          <span ref={amountRef} className="inline-block tabular-nums will-change-[filter,transform]">
-            {kr(SAVINGS_EXAMPLES_KR[0])}
+          {/* tabular-nums gives every amount the same width, so the
+              headline never shifts. */}
+          <span className="relative inline-block tabular-nums">
+            <span key={step} className={step > 0 ? "savings-in inline-block" : "inline-block"}>
+              {kr(amountAt(step))}
+            </span>
+            {leaving !== null && (
+              <span
+                key={`out-${leaving}`}
+                className="savings-out absolute inset-0"
+                onAnimationEnd={() => setLeaving(null)}
+              >
+                {kr(amountAt(leaving))}
+              </span>
+            )}
           </span>{" "}
           kr.
           {/* Decorative stroke under the amount, in the dark brand blue
