@@ -1,5 +1,5 @@
 /**
- * Hands a license plate from the car landing page (/bil) to the quote form.
+ * Hands a license plate from the car landing page (/bilforsikring) to the quote form.
  *
  * Kept in sessionStorage, not in the URL: a plate can identify its owner,
  * and the form's URL is seen by the Meta Pixel and the server logs. The

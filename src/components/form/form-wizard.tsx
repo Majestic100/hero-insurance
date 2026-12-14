@@ -64,7 +64,7 @@ function getInitialValues(
       [INSURANCE_SELECTION_FIELD]: [...getSelectedTypes(values), ...preselected],
     });
   }
-  // A plate checked on the car landing page (/bil): fill it in, so the
+  // A plate checked on the car landing page (/bilforsikring): fill it in, so the
   // car step opens with the vehicle already found.
   const plate = readPlateForForm();
   if (plate && getSelectedTypes(values).includes("car")) {
@@ -136,7 +136,7 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
 
   const form = useForm<FormValues>({ defaultValues, resolver });
 
-  // The plate from /bil is used once (see getInitialValues).
+  // The plate from /bilforsikring is used once (see getInitialValues).
   useEffect(() => {
     forgetPlateForForm();
   }, []);

@@ -648,13 +648,14 @@ lancering]** er løst.
 
 Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
 
-- 2026-12-14: Landingsside til bilforsikring fra Meta-annoncer:
-  `https://blivgodtforsikret.dk/bil`. Nummerplade-tjek øverst og nederst,
-  derefter formularen med nummerpladen udfyldt (via sessionStorage, aldrig i
-  URL'en, så Meta ikke ser den). Ikke i Google (noindex) og ikke i
-  sitemap; `/bilforsikring` er stadig siden til søgning. Viser kun bilen,
-  ingen priser eller vurderinger (regel 7). Brug UTM-parametre i
-  annoncerne, fx `?utm_source=meta&utm_campaign=bil`.
+- 2026-12-14: Bilforsikring til Meta-annoncer ligger på
+  `https://blivgodtforsikret.dk/bilforsikring` (samme side som til Google;
+  `/bil` sender videre dertil). Nummerplade-tjek øverst og nederst, derefter
+  formularen med nummerpladen udfyldt (via sessionStorage, aldrig i URL'en,
+  så Meta ikke ser den). Viser kun bilen, ingen priser eller vurderinger
+  (regel 7). Brug UTM-parametre i annoncerne, fx
+  `?utm_source=meta&utm_campaign=bil`, så Meta-trafikken kan skelnes fra
+  Google.
 - 2026-12-10: Ulykke og sundhed spørger nu "Hvad arbejder du som?" i et
   tekstfelt, når man arbejder (kontor, fysisk eller andet). Selskaberne
   sætter prisen efter deres egne erhvervsgrupper, så de skal have den
