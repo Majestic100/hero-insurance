@@ -53,7 +53,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ConsentProvider>
           <AnnouncementBar />
           <SiteHeader />
-          {children}
+          {/* At least one screen tall below the header, so the footer never
+              shows on first view of a short page (the quote form, the
+              thank-you page): it only appears once the visitor scrolls. */}
+          <div className="flex min-h-[calc(100dvh-var(--header-h))] flex-1 flex-col">
+            {children}
+          </div>
           <SiteFooter />
           <FloatingCta />
           <ConsentBanner />
