@@ -351,14 +351,18 @@ test("on desktop the column next to the form adds and removes insurances", async
   test.skip(testInfo.project.name !== "desktop", "The column is desktop only.");
   await page.goto("/tilbud?forsikring=bil&trin=videre");
   const column = page.getByRole("complementary", { name: "Din forespørgsel" });
-  await expect(column.getByRole("list").first().getByRole("listitem")).toHaveText(["Bil", "Om dig"]);
+  const steps = column.getByRole("list").first().getByRole("listitem");
+  await expect(steps).toHaveCount(2);
+  await expect(steps.first()).toContainText("Bil");
 
+  await column.getByRole("button", { name: "Tilføj forsikring" }).click();
   await column.getByRole("button", { name: "Rejse (tilføj)" }).click();
-  await expect(column.getByRole("list").first().getByRole("listitem")).toHaveText(["Bil", "Rejse", "Om dig"]);
+  await expect(steps).toHaveCount(3);
+  await expect(steps.nth(1)).toContainText("Rejse");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bilforsikring");
 
   await column.getByRole("button", { name: "Fjern Rejse" }).click();
-  await expect(column.getByRole("list").first().getByRole("listitem")).toHaveText(["Bil", "Om dig"]);
+  await expect(steps).toHaveCount(2);
   // The step being filled in cannot be removed from here.
   await expect(column.getByRole("button", { name: "Fjern Bil" })).toHaveCount(0);
 });

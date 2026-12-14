@@ -1,6 +1,14 @@
 "use client";
 
-import { CheckIcon, PlusIcon, UserIcon, XIcon } from "lucide-react";
+import { useState } from "react";
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  PlusIcon,
+  ShieldCheckIcon,
+  UserIcon,
+  XIcon,
+} from "lucide-react";
 
 import { INSURANCE_ICONS } from "@/components/insurance-icons";
 import {
@@ -23,142 +31,167 @@ type FormSidebarProps = {
 };
 
 /**
- * The column next to the form on desktop (owner, 2026-12-14, after
- * Findforsikring and Valino): the steps still to go, with the chosen
- * insurances that can be removed, and the other types that can be added
- * with one click. Earlier steps can be revisited. Not shown on phones,
- * where the form keeps the full width and the suggestions on each step.
+ * The card next to the form on desktop (owner, 2026-12-14, after
+ * Findforsikring and Valino): the chosen insurances and "Om dig" as a
+ * vertical list of steps (done ones can be revisited, any but the current
+ * one removed), and behind "Tilføj forsikring" the other types, one click
+ * each. Not shown on phones, where the form keeps the full width and the
+ * suggestions on each step.
  */
-export function FormSidebar({
-  steps,
-  index,
-  selected,
-  onGoTo,
-  onAdd,
-  onRemove,
-}: FormSidebarProps) {
+export function FormSidebar({ steps, index, selected, onGoTo, onAdd, onRemove }: FormSidebarProps) {
+  const [adding, setAdding] = useState(false);
   // The selection step itself is the picker, so it is not a row here.
   const rows = steps.slice(1);
-  const notSelected = INSURANCE_TYPES.filter(
-    (type) => !selected.includes(type),
-  );
+  const notSelected = INSURANCE_TYPES.filter((type) => !selected.includes(type));
+  const done = Math.max(0, index - 1);
 
   return (
-    <aside aria-label="Din forespørgsel" className="space-y-8">
-      <section>
-        <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-          Dine forsikringer
-        </h2>
-        {selected.length === 0 ? (
-          <p className="mt-3 text-sm text-muted-foreground">
-            Vælg en eller flere forsikringer, så står de her.
+    <aside aria-label="Din forespørgsel" className="rounded-2xl border bg-card p-5 shadow-sm">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="font-semibold">Din forespørgsel</h2>
+        {index > 0 && (
+          <p className="text-sm text-muted-foreground">
+            {done} af {rows.length} udfyldt
           </p>
-        ) : (
-          <ol className="mt-3 space-y-2">
-            {rows.map((step, i) => {
-              const stepIndex = i + 1;
-              const done = stepIndex < index;
-              const current = stepIndex === index;
-              const type = step.insuranceType;
-              const Icon = type ? INSURANCE_ICONS[type] : UserIcon;
-              const label = type
-                ? INSURANCE_TYPE_INFO[type].shortLabel
-                : "Om dig";
-              const canRemove =
-                type !== undefined && !current && selected.length > 1;
-              const body = (
-                <>
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "flex size-8 shrink-0 items-center justify-center rounded-full border",
-                      done && "border-success bg-success-soft text-success",
-                      current && "border-primary bg-primary text-primary-foreground",
-                      !done && !current && "border-border-control text-muted-foreground",
-                    )}
-                  >
-                    {done ? <CheckIcon className="size-4" /> : <Icon className="size-4" />}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate">{label}</span>
-                </>
-              );
-              return (
-                <li
-                  key={step.id}
-                  aria-current={current ? "step" : undefined}
+        )}
+      </div>
+
+      {selected.length === 0 ? (
+        <p className="mt-3 text-sm text-muted-foreground">
+          Vælg en eller flere forsikringer, så står de her.
+        </p>
+      ) : (
+        <ol className="mt-4">
+          {rows.map((step, i) => {
+            const stepIndex = i + 1;
+            const isDone = stepIndex < index;
+            const isCurrent = stepIndex === index;
+            const type = step.insuranceType;
+            const Icon = type ? INSURANCE_ICONS[type] : UserIcon;
+            const label = type ? INSURANCE_TYPE_INFO[type].shortLabel : "Om dig";
+            const status = isDone ? "Udfyldt" : isCurrent ? "I gang" : undefined;
+            const canRemove = type !== undefined && !isCurrent && selected.length > 1;
+            const last = i === rows.length - 1;
+
+            const content = (
+              <>
+                <span
+                  aria-hidden
                   className={cn(
-                    "flex min-h-12 items-center gap-1 rounded-lg border pr-1",
-                    current
-                      ? "border-primary bg-selected font-semibold"
-                      : "border-border bg-card",
+                    "relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full border-2 bg-card",
+                    isDone && "border-success bg-success-soft text-success",
+                    isCurrent && "border-primary bg-primary text-primary-foreground",
+                    !isDone && !isCurrent && "border-border-control text-muted-foreground",
                   )}
                 >
-                  {done ? (
+                  {isDone ? <CheckIcon className="size-4" /> : <Icon className="size-4" />}
+                </span>
+                <span className="grid min-w-0 flex-1 text-left">
+                  <span
+                    className={cn(
+                      "truncate",
+                      isCurrent && "font-semibold",
+                      isDone && "text-brand underline-offset-4 group-hover/done:underline",
+                    )}
+                  >
+                    {label}
+                  </span>
+                  {status && <span className="text-xs text-muted-foreground">{status}</span>}
+                </span>
+              </>
+            );
+
+            return (
+              <li key={step.id} aria-current={isCurrent ? "step" : undefined} className="relative">
+                {/* The line that joins this step to the next. */}
+                {!last && (
+                  <span aria-hidden className="absolute top-10 bottom-0 left-[23px] w-0.5 bg-border" />
+                )}
+                <div
+                  className={cn(
+                    "group flex min-h-12 items-center gap-1 rounded-xl py-1 pl-2",
+                    isCurrent && "bg-selected",
+                    !last && "mb-1",
+                  )}
+                >
+                  {isDone ? (
                     <button
                       type="button"
                       onClick={() => onGoTo(step.id)}
-                      className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-lg pl-3 text-left text-brand hover:underline focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none"
+                      className="group/done -my-1 flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-lg py-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
-                      {body}
-                      <span className="sr-only">(udfyldt, gå tilbage)</span>
+                      {content}
+                      <span className="sr-only">Gå tilbage til {label}</span>
                     </button>
                   ) : (
-                    <span className="flex min-w-0 flex-1 items-center gap-3 pl-3">
-                      {body}
-                    </span>
+                    <div className="flex min-w-0 flex-1 items-center gap-3">{content}</div>
                   )}
                   {canRemove && (
                     <button
                       type="button"
                       onClick={() => onRemove(type)}
                       aria-label={`Fjern ${label}`}
-                      className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-primary/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                      className="flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground opacity-60 transition-opacity group-hover:opacity-100 hover:bg-primary/5 hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
                       <XIcon aria-hidden className="size-4" />
                     </button>
                   )}
-                </li>
-              );
-            })}
-          </ol>
-        )}
-      </section>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
 
       {/* On the first step the picker does this job. */}
       {index > 0 && notSelected.length > 0 && (
-        <section>
-          <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-            Tilføj flere forsikringer
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Spørgsmålene kommer efter dem, du er i gang med.
-          </p>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {notSelected.map((type) => {
-              const Icon = INSURANCE_ICONS[type];
-              return (
-                <li key={type}>
-                  <button
-                    type="button"
-                    onClick={() => onAdd(type)}
-                    className="flex min-h-11 items-center gap-2 rounded-full border border-border-control bg-card px-3.5 text-left text-sm transition-colors hover:border-muted-foreground focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none"
-                  >
-                    <Icon aria-hidden className="size-4 shrink-0 text-brand" />
-                    <span className="min-w-0 flex-1 py-2 leading-tight">
-                      {INSURANCE_TYPE_INFO[type].shortLabel}
-                    </span>
-                    <PlusIcon
-                      aria-hidden
-                      className="size-4 shrink-0 text-muted-foreground"
-                    />
-                    <span className="sr-only">(tilføj)</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+        <div className="mt-4 border-t pt-4">
+          <button
+            type="button"
+            aria-expanded={adding}
+            aria-controls="tilfoej-forsikring"
+            onClick={() => setAdding((open) => !open)}
+            className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-dashed border-border-control px-3 text-sm font-medium text-brand transition-colors hover:border-brand hover:bg-selected focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          >
+            <PlusIcon aria-hidden className="size-4" />
+            <span className="flex-1 text-left">Tilføj forsikring</span>
+            <ChevronDownIcon
+              aria-hidden
+              className={cn("size-4 transition-transform", adding && "rotate-180")}
+            />
+          </button>
+          {adding && (
+            <div id="tilfoej-forsikring" className="mt-3">
+              <p className="text-xs text-muted-foreground">
+                Spørgsmålene kommer efter dem, du er i gang med.
+              </p>
+              <ul className="mt-2 grid auto-rows-fr grid-cols-2 gap-2">
+                {notSelected.map((type) => {
+                  const Icon = INSURANCE_ICONS[type];
+                  return (
+                    <li key={type} className="min-w-0">
+                      <button
+                        type="button"
+                        onClick={() => onAdd(type)}
+                        className="flex h-full min-h-16 w-full flex-col items-center justify-center gap-1 rounded-xl border border-border-control bg-card px-2 py-2 text-center text-xs leading-tight font-medium transition-colors hover:border-brand hover:bg-selected focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                      >
+                        <Icon aria-hidden className="size-5 text-brand" />
+                        {INSURANCE_TYPE_INFO[type].shortLabel}
+                        <span className="sr-only">(tilføj)</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
       )}
+
+      <p className="mt-4 flex items-center gap-2 border-t pt-4 text-sm text-muted-foreground">
+        <ShieldCheckIcon aria-hidden className="size-4 shrink-0 text-foreground" />
+        Gratis og uforpligtende
+      </p>
     </aside>
   );
 }
