@@ -6,11 +6,12 @@ import { FaqList } from "@/components/marketing/faq-list";
 import { InsurancePicker } from "@/components/marketing/insurance-picker";
 import { LifeEventsSection } from "@/components/marketing/life-events-section";
 import { ReviewsSection } from "@/components/marketing/reviews-section";
+import { RotatingSavings } from "@/components/marketing/rotating-savings";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
 import { HOME_FAQ } from "@/config/faq";
-import { SAVINGS_CLAIM, SAVINGS_UP_TO_KR } from "@/config/site";
+import { SAVINGS_UP_TO_KR } from "@/config/site";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 /** Title and description are the site defaults. */
@@ -36,7 +37,7 @@ export default function HomePage() {
                   urgency is only the documented maximum per month, never a
                   fake deadline, and keeps "op til". */}
               <h1 className="font-heading text-4xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-6xl">
-                {SAVINGS_CLAIM} på dine forsikringer
+                <RotatingSavings /> på dine forsikringer
               </h1>
               <p className="text-xl font-semibold text-foreground sm:text-2xl">
                 Hver måned, du venter, kan koste dig op til{" "}

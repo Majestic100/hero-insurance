@@ -65,6 +65,18 @@ export const SAVINGS_UP_TO_KR = 3300;
 export const SAVINGS_CLAIM = `Spar op til ${SAVINGS_UP_TO_KR.toLocaleString("da-DK")} kr. om året`;
 
 /**
+ * Savings amounts the homepage headline cycles through (owner, 2026-12-14:
+ * all documented; the highest, 7.600 kr., is one customer's saving). Mixed
+ * order, so two neighbours are never close. The first is the one rendered
+ * on the server and shown to visitors who prefer reduced motion.
+ */
+export const SAVINGS_EXAMPLES_KR = [
+  3300, 5800, 2800, 7100, 4500, 6200, 3700, 7600, 4900, 2500, 6700, 4100, 5300,
+] as const;
+/** The highest documented saving, read out to screen readers. */
+export const SAVINGS_MAX_KR = Math.max(...SAVINGS_EXAMPLES_KR);
+
+/**
  * How many people have used the service, shown in the USP section. Only a
  * real, documented number (e.g. leads in the database). null shows a
  * different, always true point instead.
