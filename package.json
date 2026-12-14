@@ -16,7 +16,6 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.0",
-    "@number-flow/react": "0.6.2",
     "@supabase/supabase-js": "^2.118.0",
     "botid": "^1.5.12",
     "class-variance-authority": "^0.7.1",
