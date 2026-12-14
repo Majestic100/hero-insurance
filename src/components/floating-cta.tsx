@@ -46,6 +46,9 @@ export function FloatingCta() {
 
   if (inForm) return null;
   const visible = scrolled && !footerInView;
+  // On the car landing page the button takes the visitor back to the
+  // plate check instead of the empty form.
+  const onCarPage = pathname === "/bil";
 
   return (
     <>
@@ -60,10 +63,10 @@ export function FloatingCta() {
         }`}
       >
         <Link
-          href="/tilbud"
+          href={onCarPage ? "#tjek-din-bil" : "/tilbud"}
           className="pointer-events-auto inline-flex h-12 items-center gap-2 rounded-full border-2 border-brand bg-white px-6 font-semibold text-brand shadow-xl shadow-primary/30 transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none"
         >
-          Få tilbud
+          {onCarPage ? "Tjek din bil" : "Få tilbud"}
           <ArrowRightIcon aria-hidden className="size-4" />
         </Link>
       </div>

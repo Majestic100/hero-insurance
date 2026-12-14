@@ -20,6 +20,7 @@ import {
 } from "@/config/forms/insurance-types";
 import type { FieldConfig, FormConfig, StepConfig } from "@/config/forms/types";
 import { draftableValues, loadDraft, saveDraft } from "@/lib/form/draft";
+import { forgetPlateForForm, readPlateForForm } from "@/lib/form/plate-prefill";
 import { getVisibleFields } from "@/lib/form/visibility";
 import {
   getActiveSteps,
@@ -62,6 +63,13 @@ function getInitialValues(
     values[INSURANCE_SELECTION_FIELD] = getSelectedTypes({
       [INSURANCE_SELECTION_FIELD]: [...getSelectedTypes(values), ...preselected],
     });
+  }
+  // A plate checked on the car landing page (/bil): fill it in, so the
+  // car step opens with the vehicle already found.
+  const plate = readPlateForForm();
+  if (plate && getSelectedTypes(values).includes("car")) {
+    const car = (values.car ?? {}) as Record<string, unknown>;
+    values.car = { ...car, hasLicensePlate: "yes", licensePlate: plate };
   }
   return values;
 }
@@ -127,6 +135,11 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
   );
 
   const form = useForm<FormValues>({ defaultValues, resolver });
+
+  // The plate from /bil is used once (see getInitialValues).
+  useEffect(() => {
+    forgetPlateForForm();
+  }, []);
   const values = useWatch({ control: form.control }) as FormValues;
 
   const selected = getSelectedTypes(values);
