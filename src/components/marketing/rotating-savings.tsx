@@ -1,45 +1,60 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-import { SAVINGS_EXAMPLES_KR, SAVINGS_MAX_KR } from "@/config/site";
+import { SAVINGS_COUNT_FROM_KR, SAVINGS_MAX_KR } from "@/config/site";
 
-/** How long each amount stays. */
-const INTERVAL_MS = 3200;
+/** Wait before counting, so the eye has landed on the headline. */
+const DELAY_MS = 300;
+/** How long the count takes. */
+const DURATION_MS = 1600;
 
 const kr = (amount: number) => amount.toLocaleString("da-DK");
 
+/** Fast at first, then slows down softly into the final amount. */
+const easeOutQuart = (t: number) => 1 - (1 - t) ** 4;
+
 /**
- * "Spar op til <amount> kr. om året", where the amount changes every few
- * seconds through the documented savings (config/site.ts). The old amount
- * drifts up and blurs away while the new one rises from below and sharpens
- * (savings-in and savings-out in globals.css): a variation of the first
- * fade, chosen by the owner on 2026-12-14. Bold, with a hand-drawn
- * underline.
+ * "Spar op til <amount> kr. om året". The amount counts up once from
+ * SAVINGS_COUNT_FROM_KR to the highest documented saving and then stays
+ * still (owner, 2026-12-14: no fade, best practice). A number that moves
+ * once draws the eye; a number that keeps changing in a headline cannot be
+ * read and is a WCAG 2.2.2 problem. Bold, with a hand-drawn underline.
  *
- * Screen readers get one fixed sentence with the highest amount, not every
- * change. Visitors who prefer reduced motion see the first amount, still.
- * It pauses while the tab is hidden.
+ * The count writes straight to the DOM, so React does not re-render every
+ * frame. Screen readers get one fixed sentence. Visitors who prefer reduced
+ * motion see the final amount at once.
  */
 export function RotatingSavings() {
-  const [step, setStep] = useState(0);
-  // The amount on its way out, drawn on top of the new one until its
-  // animation ends.
-  const [leaving, setLeaving] = useState<number | null>(null);
-  const stepRef = useRef(0);
+  const amountRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      if (document.visibilityState !== "visible") return;
-      setLeaving(stepRef.current);
-      stepRef.current += 1;
-      setStep(stepRef.current);
-    }, INTERVAL_MS);
-    return () => window.clearInterval(timer);
+    const node = amountRef.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      node.textContent = kr(SAVINGS_MAX_KR);
+      return;
+    }
+    let frame = 0;
+    let start = 0;
+    const tick = (now: number) => {
+      if (!start) start = now;
+      const t = Math.min(1, (now - start) / DURATION_MS);
+      const value =
+        SAVINGS_COUNT_FROM_KR + (SAVINGS_MAX_KR - SAVINGS_COUNT_FROM_KR) * easeOutQuart(t);
+      // Round to whole hundreds, like the final amount, so the digits roll
+      // instead of flickering.
+      node.textContent = kr(t < 1 ? Math.round(value / 100) * 100 : SAVINGS_MAX_KR);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    const timer = window.setTimeout(() => {
+      frame = requestAnimationFrame(tick);
+    }, DELAY_MS);
+    return () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
   }, []);
-
-  const amountAt = (s: number) => SAVINGS_EXAMPLES_KR[s % SAVINGS_EXAMPLES_KR.length];
 
   return (
     <>
@@ -47,21 +62,10 @@ export function RotatingSavings() {
       <span aria-hidden>
         Spar op til{" "}
         <span className="relative inline-block font-bold whitespace-nowrap">
-          {/* tabular-nums gives every amount the same width, so the
-              headline never shifts. */}
-          <span className="relative inline-block tabular-nums">
-            <span key={step} className={step > 0 ? "savings-in inline-block" : "inline-block"}>
-              {kr(amountAt(step))}
-            </span>
-            {leaving !== null && (
-              <span
-                key={`out-${leaving}`}
-                className="savings-out absolute inset-0"
-                onAnimationEnd={() => setLeaving(null)}
-              >
-                {kr(amountAt(leaving))}
-              </span>
-            )}
+          {/* tabular-nums gives every digit the same width, so the headline
+              never shifts while counting. */}
+          <span ref={amountRef} className="tabular-nums">
+            {kr(SAVINGS_COUNT_FROM_KR)}
           </span>{" "}
           kr.
           {/* Decorative stroke under the amount, in the dark brand blue
