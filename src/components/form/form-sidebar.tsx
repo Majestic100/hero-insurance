@@ -44,17 +44,36 @@ export function FormSidebar({ steps, index, selected, onGoTo, onAdd, onRemove }:
   const rows = steps.slice(1);
   const notSelected = INSURANCE_TYPES.filter((type) => !selected.includes(type));
   const done = Math.max(0, index - 1);
+  const left = rows.length - done;
+  const share = rows.length > 0 ? Math.round((done / rows.length) * 100) : 0;
 
   return (
-    <aside aria-label="Din forespørgsel" className="rounded-2xl border bg-card p-5 shadow-sm">
-      <div className="flex items-baseline justify-between gap-3">
+    <aside aria-label="Din forespørgsel">
+      <div className="flex items-center justify-between gap-3">
         <h2 className="font-semibold">Din forespørgsel</h2>
-        {index > 0 && (
-          <p className="text-sm text-muted-foreground">
-            {done} af {rows.length} udfyldt
-          </p>
+        {selected.length > 0 && (
+          <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground">
+            {selected.length} {selected.length === 1 ? "forsikring" : "forsikringer"}
+          </span>
         )}
       </div>
+
+      {index > 0 && rows.length > 0 && (
+        <div className="mt-3">
+          <div className="flex justify-between gap-3 text-xs text-muted-foreground">
+            <span>
+              {done} af {rows.length} trin udfyldt
+            </span>
+            <span>{timeLeft(left)}</span>
+          </div>
+          <div
+            aria-hidden
+            className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted"
+          >
+            <div className="h-full rounded-full bg-success transition-[width] duration-500" style={{ width: `${share}%` }} />
+          </div>
+        </div>
+      )}
 
       {selected.length === 0 ? (
         <p className="mt-3 text-sm text-muted-foreground">
@@ -188,10 +207,27 @@ export function FormSidebar({ steps, index, selected, onGoTo, onAdd, onRemove }:
         </div>
       )}
 
+      {selected.length > 1 && (
+        <p className="mt-4 rounded-xl bg-accent p-3 text-xs leading-relaxed text-accent-foreground">
+          Du får tilbud på alle {selected.length} på én gang. Flere forsikringer hos samme
+          selskab giver ofte samlerabat.
+        </p>
+      )}
+
       <p className="mt-4 flex items-center gap-2 border-t pt-4 text-sm text-muted-foreground">
         <ShieldCheckIcon aria-hidden className="size-4 shrink-0 text-foreground" />
         Gratis og uforpligtende
       </p>
     </aside>
   );
+}
+
+/**
+ * A rough time left, from the steps not yet done (about 40 seconds each).
+ * An estimate to show the end is near, never a promise.
+ */
+function timeLeft(steps: number): string {
+  if (steps <= 1) return "Sidste trin";
+  const minutes = Math.ceil((steps * 40) / 60);
+  return `ca. ${minutes} min tilbage`;
 }
