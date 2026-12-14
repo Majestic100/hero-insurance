@@ -2,28 +2,28 @@
 
 import { useEffect, useRef } from "react";
 
-import { SAVINGS_COUNT_FROM_KR, SAVINGS_MAX_KR } from "@/config/site";
+import { SAVINGS_EXAMPLES_KR, SAVINGS_MAX_KR } from "@/config/site";
 
-/** Wait before counting, so the eye has landed on the headline. */
-const DELAY_MS = 300;
-/** How long the count takes. */
-const DURATION_MS = 1600;
+/** How long the count from one amount to the next takes. */
+const COUNT_MS = 1200;
+/** How long each amount then stays still, so it can be read. */
+const HOLD_MS = 2200;
 
 const kr = (amount: number) => amount.toLocaleString("da-DK");
 
-/** Fast at first, then slows down softly into the final amount. */
-const easeOutQuart = (t: number) => 1 - (1 - t) ** 4;
+/** Slow start, quick middle, soft landing: smooth both up and down. */
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
 /**
- * "Spar op til <amount> kr. om året". The amount counts up once from
- * SAVINGS_COUNT_FROM_KR to the highest documented saving and then stays
- * still (owner, 2026-12-14: no fade, best practice). A number that moves
- * once draws the eye; a number that keeps changing in a headline cannot be
- * read and is a WCAG 2.2.2 problem. Bold, with a hand-drawn underline.
+ * "Spar op til <amount> kr. om året". The amount counts up or down to the
+ * next documented saving (config/site.ts), holds still for a moment, then
+ * counts on (owner, 2026-12-14: counting, no fade or blur). Bold, with a
+ * hand-drawn underline.
  *
  * The count writes straight to the DOM, so React does not re-render every
- * frame. Screen readers get one fixed sentence. Visitors who prefer reduced
- * motion see the final amount at once.
+ * frame. Screen readers get one fixed sentence with the highest amount.
+ * Visitors who prefer reduced motion see the first amount, still. It pauses
+ * while the tab is hidden.
  */
 export function RotatingSavings() {
   const amountRef = useRef<HTMLSpanElement>(null);
@@ -31,25 +31,37 @@ export function RotatingSavings() {
   useEffect(() => {
     const node = amountRef.current;
     if (!node) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      node.textContent = kr(SAVINGS_MAX_KR);
-      return;
-    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let index = 0;
     let frame = 0;
-    let start = 0;
-    const tick = (now: number) => {
-      if (!start) start = now;
-      const t = Math.min(1, (now - start) / DURATION_MS);
-      const value =
-        SAVINGS_COUNT_FROM_KR + (SAVINGS_MAX_KR - SAVINGS_COUNT_FROM_KR) * easeOutQuart(t);
-      // Round to whole hundreds, like the final amount, so the digits roll
-      // instead of flickering.
-      node.textContent = kr(t < 1 ? Math.round(value / 100) * 100 : SAVINGS_MAX_KR);
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    const timer = window.setTimeout(() => {
+    let timer = 0;
+
+    const countTo = (from: number, to: number) => {
+      let start = 0;
+      const tick = (now: number) => {
+        if (!start) start = now;
+        const t = Math.min(1, (now - start) / COUNT_MS);
+        // Whole hundreds, like the amounts themselves, so the digits roll
+        // instead of flickering.
+        node.textContent = kr(Math.round((from + (to - from) * easeInOutCubic(t)) / 100) * 100);
+        if (t < 1) frame = requestAnimationFrame(tick);
+        else timer = window.setTimeout(next, HOLD_MS);
+      };
       frame = requestAnimationFrame(tick);
-    }, DELAY_MS);
+    };
+
+    const next = () => {
+      if (document.visibilityState !== "visible") {
+        timer = window.setTimeout(next, HOLD_MS);
+        return;
+      }
+      const from = SAVINGS_EXAMPLES_KR[index];
+      index = (index + 1) % SAVINGS_EXAMPLES_KR.length;
+      countTo(from, SAVINGS_EXAMPLES_KR[index]);
+    };
+
+    timer = window.setTimeout(next, HOLD_MS);
     return () => {
       window.clearTimeout(timer);
       cancelAnimationFrame(frame);
@@ -65,7 +77,7 @@ export function RotatingSavings() {
           {/* tabular-nums gives every digit the same width, so the headline
               never shifts while counting. */}
           <span ref={amountRef} className="tabular-nums">
-            {kr(SAVINGS_COUNT_FROM_KR)}
+            {kr(SAVINGS_EXAMPLES_KR[0])}
           </span>{" "}
           kr.
           {/* Decorative stroke under the amount, in the dark brand blue
