@@ -1,33 +1,60 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { SAVINGS_EXAMPLES_KR, SAVINGS_MAX_KR } from "@/config/site";
 
-const INTERVAL_MS = 2600;
+/** How long each amount stays, counting included. */
+const INTERVAL_MS = 3200;
+/** How long the count from one amount to the next takes. */
+const COUNT_MS = 1100;
 
 const kr = (amount: number) => amount.toLocaleString("da-DK");
+const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
 
 /**
- * "Spar op til <amount> kr. om året", where the amount changes every few
- * seconds through the documented savings (config/site.ts), underlined with
- * a hand-drawn stroke so it stands out in the headline (owner, 2026-12-14).
+ * "Spar op til <amount> kr. om året", where the amount counts up or down,
+ * like a meter, to the next documented saving every few seconds
+ * (config/site.ts), underlined with a hand-drawn stroke so it stands out in
+ * the headline (owner, 2026-12-14).
  *
  * Screen readers get one fixed sentence with the highest amount, not every
  * change. Visitors who prefer reduced motion see the first amount, still.
  * It pauses while the tab is hidden.
  */
 export function RotatingSavings() {
-  const [index, setIndex] = useState(0);
+  const [shown, setShown] = useState<number>(SAVINGS_EXAMPLES_KR[0]);
+  const shownRef = useRef<number>(SAVINGS_EXAMPLES_KR[0]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let index = 0;
+    let frame = 0;
+
+    const countTo = (target: number) => {
+      const from = shownRef.current;
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / COUNT_MS);
+        const value = Math.round(from + (target - from) * easeOutCubic(t));
+        shownRef.current = value;
+        setShown(value);
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(step);
+    };
+
     const timer = window.setInterval(() => {
-      if (document.visibilityState === "visible") {
-        setIndex((i) => (i + 1) % SAVINGS_EXAMPLES_KR.length);
-      }
+      if (document.visibilityState !== "visible") return;
+      index = (index + 1) % SAVINGS_EXAMPLES_KR.length;
+      countTo(SAVINGS_EXAMPLES_KR[index]);
     }, INTERVAL_MS);
-    return () => window.clearInterval(timer);
+
+    return () => {
+      window.clearInterval(timer);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -36,15 +63,9 @@ export function RotatingSavings() {
       <span aria-hidden>
         Spar op til{" "}
         <span className="relative inline-block whitespace-nowrap">
-          {/* tabular-nums keeps every amount the same width, so the line
-              never jumps; the key restarts the entrance animation. */}
-          <span
-            key={index}
-            className="inline-block tabular-nums animate-in fade-in slide-in-from-bottom-2 duration-500 motion-reduce:animate-none"
-          >
-            {kr(SAVINGS_EXAMPLES_KR[index])}
-          </span>{" "}
-          kr.
+          {/* tabular-nums gives every digit the same width, so the line
+              never jumps while the amount counts. */}
+          <span className="tabular-nums">{kr(shown)}</span> kr.
           {/* Decorative stroke under the amount, in the dark brand blue
               used for surfaces (not the link blue, so it never reads as a
               link). */}
