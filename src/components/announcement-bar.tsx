@@ -45,7 +45,10 @@ function isStoredClosed(): boolean {
  */
 export function AnnouncementBar() {
   const pathname = usePathname();
-  const inForm = pathname === "/tilbud" || pathname.startsWith("/tilbud/");
+  // Not in the form, and not on the car ad page (/bil), where the plate
+  // check should be the first thing a visitor from Meta sees.
+  const inForm =
+    pathname === "/tilbud" || pathname.startsWith("/tilbud/") || pathname === "/bil";
   // Closed earlier (localStorage; the server always renders it open).
   const storedClosed = useSyncExternalStore(subscribe, isStoredClosed, () => false);
   // Closed now, also when storage is blocked.
