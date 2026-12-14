@@ -255,7 +255,7 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
     // form centred to the right of it. Phones: the form only.
     <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] xl:grid-cols-[22rem_minmax(0,1fr)]">
       <div className="hidden rounded-r-2xl border-y border-r bg-card lg:block">
-        <div className="lg:sticky lg:top-(--header-h) lg:max-h-[calc(100dvh-var(--header-h))] lg:overflow-y-auto lg:px-6 lg:py-8">
+        <div className="lg:sticky lg:top-(--header-h) lg:flex lg:h-[calc(100dvh-var(--header-h))] lg:flex-col lg:overflow-y-auto lg:px-6 lg:py-8">
         <FormSidebar
           steps={steps}
           index={index}
