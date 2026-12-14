@@ -307,14 +307,14 @@ rigtige leads.
   I har den, og den ligger hos jer. Ordlyden på siden skal passe til
   dokumentationen ("op til" = det højeste, "i gennemsnit" = gennemsnittet).
   Kode: `SAVINGS_CLAIM` i `src/config/site.ts`.
-- [ ] **Advokat: skiftende besparelse i forsidens overskrift** (2026-12-14):
-  Overskriften skifter mellem 13 beløb fra 2.500 til 7.600 kr. ("Spar op
-  til X kr. om året"). Ejeren har dokumentation for alle; 7.600 kr. er én
-  kundes besparelse. Forbrugerombudsmanden kræver, at "op til" ikke bygger
-  på enkelttilfælde, som kun få kan opnå, så advokaten bør bekræfte, at
-  det højeste tal kan bruges. Resten af siden siger stadig "op til 3.300
-  kr." (USP-båndet, landingssiderne, hastelinjen på 275 kr. om måneden).
-  Kode: `SAVINGS_EXAMPLES_KR` i `src/config/site.ts`.
+- [ ] **Advokat: besparelsen i forsidens overskrift** (2026-12-14):
+  Overskriften tæller én gang op fra 2.500 til 7.600 kr. og står så fast
+  på "Spar op til 7.600 kr. om året". Ejeren har dokumentation; 7.600 kr.
+  er én kundes besparelse. Forbrugerombudsmanden kræver, at "op til" ikke
+  bygger på enkelttilfælde, som kun få kan opnå, så advokaten bør bekræfte,
+  at tallet kan bruges. Resten af siden siger stadig "op til 3.300 kr."
+  (USP-båndet, landingssiderne, hastelinjen på 275 kr. om måneden).
+  Kode: `SAVINGS_MAX_KR` i `src/config/site.ts`.
 - [ ] **Advokat: tjek hastelinjen på forsiden** (2026-12-03): "Hver måned,
   du venter, kan koste dig op til 275 kr." er 3.300 kr. delt med 12. Den
   bygger på det højeste beløb i dokumentationen, ikke gennemsnittet, så

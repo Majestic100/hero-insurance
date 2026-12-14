@@ -65,16 +65,12 @@ export const SAVINGS_UP_TO_KR = 3300;
 export const SAVINGS_CLAIM = `Spar op til ${SAVINGS_UP_TO_KR.toLocaleString("da-DK")} kr. om året`;
 
 /**
- * Savings amounts the homepage headline cycles through (owner, 2026-12-14:
- * all documented; the highest, 7.600 kr., is one customer's saving). Mixed
- * order, so two neighbours are never close. The first is the one rendered
- * on the server and shown to visitors who prefer reduced motion.
+ * The homepage headline counts up once from SAVINGS_COUNT_FROM_KR to
+ * SAVINGS_MAX_KR and stays there (owner, 2026-12-14: all amounts are
+ * documented; 7.600 kr. is one customer's saving, see docs/huskeliste.md).
  */
-export const SAVINGS_EXAMPLES_KR = [
-  3300, 5800, 2800, 7100, 4500, 6200, 3700, 7600, 4900, 2500, 6700, 4100, 5300,
-] as const;
-/** The highest documented saving, read out to screen readers. */
-export const SAVINGS_MAX_KR = Math.max(...SAVINGS_EXAMPLES_KR);
+export const SAVINGS_COUNT_FROM_KR = 2500;
+export const SAVINGS_MAX_KR = 7600;
 
 /**
  * How many people have used the service, shown in the USP section. Only a
