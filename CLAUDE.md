@@ -69,14 +69,15 @@ src/
                               config/partners.ts), page for new partners
     bilforsikring/, indboforsikring/, ... (one per insurance type, 12)
                               landing pages per type (config/landing-pages.ts)
+                              bilforsikring also serves Meta ads: license plate check
+                              first, then the form with the plate filled in (/bil
+                              redirects here)
     forsikringen-er-steget/, guide/
                               funnel pages by awareness stage (config/guides.ts)
     forsikring-ved-boligkoeb/, forsikring-til-ny-bil/, forsikring-ved-sammenflytning/
                               life-event pages (config/life-events.ts); the hub
                               is guide/hvornaar-skifte-forsikring
     artikel/                  listicles for paid traffic, noindex (config/listicles.tsx)
-    bil/                      car landing page for Meta ads, noindex: license plate
-                              check, then the form with the plate filled in
     partner/status/           partner confirms a status from the e-mail buttons
                               (?t=<signed token>), noindex
     api/                      server endpoints (route handlers)

@@ -21,6 +21,14 @@ export type LandingPageContent = {
   coverage: { title: string; items: readonly { title: string; text: string }[] };
   priceFactors: { title: string; items: readonly string[] };
   faq: readonly { question: string; answer: string }[];
+  /**
+   * The license plate check (components/marketing/plate-check.tsx) as the
+   * hero's action and again at the bottom, instead of a "Få tilbud" button.
+   * The car page uses it for both search and Meta ads (owner, 2026-12-14).
+   */
+  plateCheck?: boolean;
+  /** "Det skal du bruge": what the visitor needs at hand for the form. */
+  checklist?: { title: string; intro: string; items: readonly { title: string; text: string }[] };
 };
 
 export const LANDING_PAGES = {
@@ -59,6 +67,29 @@ export const LANDING_PAGES = {
         "Antal år uden skader",
         "Hvor du bor",
         "Hvor stor en selvrisiko du vælger",
+      ],
+    },
+    plateCheck: true,
+    checklist: {
+      title: "Det skal du bruge",
+      intro: "Det meste ved du i forvejen. Bilens data henter vi selv.",
+      items: [
+        {
+          title: "Nummerpladen",
+          text: "Så henter vi mærke, model, årgang og motor i Motorregistret.",
+        },
+        {
+          title: "Hvor langt bilen kører",
+          text: "Et skøn er fint, fx 10.000 til 15.000 km om året.",
+        },
+        {
+          title: "Hvem der kører mest",
+          text: "Dig eller en anden, og fødselsåret på den, der kører mest.",
+        },
+        {
+          title: "Dit nuværende selskab",
+          text: "Hvis du har en bilforsikring i dag. Du behøver ikke opsige den først.",
+        },
       ],
     },
     faq: [

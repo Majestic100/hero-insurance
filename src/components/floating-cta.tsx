@@ -48,7 +48,7 @@ export function FloatingCta() {
   const visible = scrolled && !footerInView;
   // On the car landing page the button takes the visitor back to the
   // plate check instead of the empty form.
-  const onCarPage = pathname === "/bil";
+  const onCarPage = pathname === "/bilforsikring";
 
   return (
     <>

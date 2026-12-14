@@ -95,7 +95,7 @@ test("a car lead from the homepage to the thank-you page", async ({ page }) => {
   await expect(page).toHaveURL(/\/tilbud\?trin=bil$/);
 
   // Required fields are enforced, in Danish.
-  await expect(page.getByRole("heading", { name: "Bilforsikring" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bilforsikring", exact: true })).toBeVisible();
   await next(page);
   await expect(page.locator("form").getByRole("alert").first()).toHaveText("Vælg en mulighed.");
 
@@ -367,27 +367,28 @@ test("on desktop the column next to the form adds and removes insurances", async
   await expect(column.getByRole("button", { name: "Fjern Bil" })).toHaveCount(0);
 });
 
-test("the car ad page finds the car and opens the form with the plate filled in", async ({ page }) => {
-  await page.goto("/bil");
+test("the car page finds the car and opens the form with the plate filled in", async ({ page }) => {
+  await page.goto("/bilforsikring");
   const check = page.locator("#tjek-din-bil");
   await check.getByLabel("Skriv din nummerplade").fill("ab 12 345");
   await check.getByRole("button", { name: "Find min bil" }).click();
   await expect(check.getByText("Toyota Yaris 1.0 (2018)")).toBeVisible();
   await check.getByRole("button", { name: "Få tilbud på bilforsikring" }).click();
 
-  await expect(page.getByRole("heading", { name: "Bilforsikring" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bilforsikring", exact: true })).toBeVisible();
   await expect(page.getByLabel("Nummerplade", { exact: true })).toHaveValue("AB12345");
   // The plate went through sessionStorage, never the URL, and is used once.
   expect(page.url()).not.toContain("AB12345");
   expect(await page.evaluate(() => sessionStorage.getItem("hero-insurance:prefill-plate"))).toBeNull();
 });
 
-test("the car ad page lets an unknown plate continue without it", async ({ page }) => {
-  await page.goto("/bil");
+test("the old car ad address leads to the car page, and an unknown plate can continue", async ({ page }) => {
+  await page.goto("/bil?utm_source=meta");
+  await expect(page).toHaveURL(/\/bilforsikring\?utm_source=meta$/);
   const check = page.locator("#tjek-din-bil");
   await check.getByLabel("Skriv din nummerplade").fill("ZZ99999");
   await check.getByRole("button", { name: "Find min bil" }).click();
   await expect(check.getByText("Vi kan ikke finde ZZ99999")).toBeVisible();
   await check.getByRole("button", { name: "fortsæt uden nummerplade" }).click();
-  await expect(page.getByRole("heading", { name: "Bilforsikring" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bilforsikring", exact: true })).toBeVisible();
 });
