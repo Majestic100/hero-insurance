@@ -250,12 +250,12 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
   });
 
   return (
-    // Desktop: a full-height column on the left with the steps and the other
-    // insurance types, set apart by its own background and a border, and the
-    // form centred to the right of it. Phones: the form only.
-    <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] xl:grid-cols-[22rem_minmax(0,1fr)]">
-      <div className="hidden rounded-r-2xl border-y border-r bg-card lg:block">
-        <div className="lg:sticky lg:top-(--header-h) lg:flex lg:h-[calc(100dvh-var(--header-h))] lg:flex-col lg:overflow-y-auto lg:px-6 lg:py-8">
+    // Desktop: the column (a card as tall as the screen, so it never grows or
+    // shrinks as insurances are added) and the form side by side, inside the
+    // same width as the header so both line up with it. Phones: the form only.
+    <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start lg:gap-10 xl:grid-cols-[22rem_minmax(0,1fr)] xl:gap-14">
+      <div className="hidden lg:sticky lg:top-[calc(var(--header-h)+1rem)] lg:block">
+        <div className="flex h-[calc(100dvh-var(--header-h)-2rem)] max-h-[52rem] flex-col overflow-y-auto rounded-2xl border bg-card p-6 shadow-sm">
         <FormSidebar
           steps={steps}
           index={index}
@@ -272,7 +272,7 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
         onSubmit={onSubmit}
         noValidate
         data-clarity-mask="true"
-        className="flex flex-1 flex-col lg:mx-auto lg:w-full lg:max-w-2xl lg:px-10 lg:pt-10 lg:pb-16"
+        className="flex flex-1 flex-col lg:w-full lg:pt-4 lg:pb-16"
       >
         {/* On desktop the column shows how far the user has come. */}
         <div className="lg:hidden">
