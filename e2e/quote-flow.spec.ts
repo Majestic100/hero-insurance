@@ -346,3 +346,19 @@ test("the UTM parameters of an ad click go with the lead", async ({ page }) => {
     },
   });
 });
+
+test("on desktop the column next to the form adds and removes insurances", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "The column is desktop only.");
+  await page.goto("/tilbud?forsikring=bil&trin=videre");
+  const column = page.getByRole("complementary", { name: "Din forespørgsel" });
+  await expect(column.getByRole("list").first().getByRole("listitem")).toHaveText(["Bil", "Om dig"]);
+
+  await column.getByRole("button", { name: "Rejse (tilføj)" }).click();
+  await expect(column.getByRole("list").first().getByRole("listitem")).toHaveText(["Bil", "Rejse", "Om dig"]);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bilforsikring");
+
+  await column.getByRole("button", { name: "Fjern Rejse" }).click();
+  await expect(column.getByRole("list").first().getByRole("listitem")).toHaveText(["Bil", "Om dig"]);
+  // The step being filled in cannot be removed from here.
+  await expect(column.getByRole("button", { name: "Fjern Bil" })).toHaveCount(0);
+});

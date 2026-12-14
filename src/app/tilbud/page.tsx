@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
 
 export default function QuotePage() {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 pt-6 sm:pt-10 sm:pb-16">
+    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 pt-6 sm:pt-10 sm:pb-16 lg:max-w-5xl">
       {/* The wizard reads the URL (current step), so it renders on the client. */}
       <Suspense fallback={<FormWizardSkeleton />}>
         <QuoteForm config={formConfig} />

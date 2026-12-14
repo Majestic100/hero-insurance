@@ -39,6 +39,7 @@ import {
 } from "@/lib/form/url-params";
 import { CrossSell } from "./cross-sell";
 import { FieldRenderer, fieldPath } from "./field-renderer";
+import { FormSidebar } from "./form-sidebar";
 import { SavingsBanner } from "./savings-banner";
 import { StepNavigation } from "./step-navigation";
 import { StepProgress } from "./step-progress";
@@ -249,81 +250,98 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
   });
 
   return (
-    // data-clarity-mask: Microsoft Clarity never records what is typed or
-    // chosen here (see src/lib/tracking/clarity.tsx).
-    <form onSubmit={onSubmit} noValidate data-clarity-mask="true" className="flex flex-1 flex-col">
-      <StepProgress index={index} total={steps.length} value={progressValue} />
-
-      <div className="flex-1 sm:flex-none">
-        <div className="mt-6 space-y-2">
-          <h1
-            ref={headingRef}
-            tabIndex={-1}
-            className="text-2xl font-semibold tracking-tight outline-none sm:text-3xl"
-          >
-            {step.title}
-          </h1>
-          {step.description && (
-            <p className="text-muted-foreground">{step.description}</p>
-          )}
-          {step.insuranceType && <SavingsBanner />}
-        </div>
-
-        <div className="mt-6 space-y-6">
-          {isLast && <SelectedSummary types={selected} />}
-          <FieldGrid step={step} fields={mainFields} control={form.control} />
-          {advancedFields.length > 0 && (
-            <details className="group rounded-lg border border-border-control transition-colors hover:border-muted-foreground">
-              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 font-medium [&::-webkit-details-marker]:hidden">
-                Vis flere detaljer (valgfrit)
-                <ChevronDownIcon
-                  aria-hidden
-                  className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-                />
-              </summary>
-              <div className="border-t p-4">
-                <FieldGrid step={step} fields={advancedFields} control={form.control} />
-              </div>
-            </details>
-          )}
-          {consentFieldsShown.length > 0 && (
-            <div className="space-y-4 border-t pt-6">
-              <h2 className="font-semibold">Sidste skridt: godkend og modtag tilbud</h2>
-              <FieldGrid step={step} fields={consentFieldsShown} control={form.control} />
-              <p className="flex items-start gap-2 text-sm text-muted-foreground">
-                <ShieldCheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-foreground" />
-                Gratis og uforpligtende. Dine oplysninger deles kun med de
-                selskaber, der skal give dig tilbud.
-              </p>
-            </div>
-          )}
-          {step.insuranceType && (
-            <CrossSell
-              current={step.insuranceType}
-              selected={selected}
-              addedLater={addedLater}
-              onChange={setInsuranceAdded}
-            />
-          )}
-          {completeError && (
-            <p
-              role="alert"
-              className="flex items-start gap-2 rounded-lg border border-destructive bg-destructive-soft p-4 text-sm font-medium text-destructive"
-            >
-              <CircleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
-              <span>{completeError}</span>
-            </p>
-          )}
-        </div>
+    // Desktop: the steps and the other insurance types in a column to the
+    // left of the form. Phones: the form only.
+    <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start lg:gap-12">
+      <div className="hidden lg:sticky lg:top-28 lg:block">
+        <FormSidebar
+          steps={steps}
+          index={index}
+          selected={selected}
+          onGoTo={goTo}
+          onAdd={(type) => setInsuranceAdded(type, true)}
+          onRemove={(type) => setInsuranceAdded(type, false)}
+        />
       </div>
+      {/* data-clarity-mask: Microsoft Clarity never records what is typed or
+          chosen here (see src/lib/tracking/clarity.tsx). */}
+      <form onSubmit={onSubmit} noValidate data-clarity-mask="true" className="flex flex-1 flex-col">
+        <StepProgress index={index} total={steps.length} value={progressValue} />
 
-      <StepNavigation
-        canGoBack={index > 0}
-        onBack={() => goTo(steps[index - 1].id)}
-        isLast={isLast}
-        busy={form.formState.isSubmitting}
-      />
-    </form>
+        <div className="flex-1 sm:flex-none">
+          <div className="mt-6 space-y-2">
+            <h1
+              ref={headingRef}
+              tabIndex={-1}
+              className="text-2xl font-semibold tracking-tight outline-none sm:text-3xl"
+            >
+              {step.title}
+            </h1>
+            {step.description && (
+              <p className="text-muted-foreground">{step.description}</p>
+            )}
+            {step.insuranceType && <SavingsBanner />}
+          </div>
+
+          <div className="mt-6 space-y-6">
+            {isLast && <SelectedSummary types={selected} />}
+            <FieldGrid step={step} fields={mainFields} control={form.control} />
+            {advancedFields.length > 0 && (
+              <details className="group rounded-lg border border-border-control transition-colors hover:border-muted-foreground">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 font-medium [&::-webkit-details-marker]:hidden">
+                  Vis flere detaljer (valgfrit)
+                  <ChevronDownIcon
+                    aria-hidden
+                    className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                  />
+                </summary>
+                <div className="border-t p-4">
+                  <FieldGrid step={step} fields={advancedFields} control={form.control} />
+                </div>
+              </details>
+            )}
+            {consentFieldsShown.length > 0 && (
+              <div className="space-y-4 border-t pt-6">
+                <h2 className="font-semibold">Sidste skridt: godkend og modtag tilbud</h2>
+                <FieldGrid step={step} fields={consentFieldsShown} control={form.control} />
+                <p className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <ShieldCheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-foreground" />
+                  Gratis og uforpligtende. Dine oplysninger deles kun med de
+                  selskaber, der skal give dig tilbud.
+                </p>
+              </div>
+            )}
+            {/* On desktop the column next to the form offers every other type. */}
+            {step.insuranceType && (
+              <div className="lg:hidden">
+                <CrossSell
+                  current={step.insuranceType}
+                  selected={selected}
+                  addedLater={addedLater}
+                  onChange={setInsuranceAdded}
+                />
+              </div>
+            )}
+            {completeError && (
+              <p
+                role="alert"
+                className="flex items-start gap-2 rounded-lg border border-destructive bg-destructive-soft p-4 text-sm font-medium text-destructive"
+              >
+                <CircleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+                <span>{completeError}</span>
+              </p>
+            )}
+          </div>
+        </div>
+
+        <StepNavigation
+          canGoBack={index > 0}
+          onBack={() => goTo(steps[index - 1].id)}
+          isLast={isLast}
+          busy={form.formState.isSubmitting}
+        />
+      </form>
+    </div>
   );
 }
 
