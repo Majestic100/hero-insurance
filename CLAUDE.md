@@ -280,9 +280,8 @@ belongs there.
   rolled back) and production (owner's OK, 2026-12-15).
 - **Health as its own type** (2026-12-15): migration
   `20261215150000_health_insurance_type.sql` adds `health` to
-  `lead_insurances_insurance_type_check`. Applied on dev; **production needs
-  the owner's OK and must run before the code is merged**, or every lead
-  with health insurance fails to save.
+  `lead_insurances_insurance_type_check`. Applied on dev and production
+  (owner's OK, 2026-12-15) before the code was merged.
 - **Partner status links and GHL pipeline** (2026-12-09): migration
   `20261209180000_partner_status_links.sql` (current partner status and GHL
   sync state on `lead_deliveries`, `source`/`note` on `lead_outcomes`) is

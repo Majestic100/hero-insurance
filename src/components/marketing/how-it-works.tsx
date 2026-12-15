@@ -37,7 +37,8 @@ const STEPS: { title: string; text: ReactNode; picture: ReactNode }[] = [
     title: "Du svarer på få spørgsmål",
     text: (
       <>
-        <Key>Én formular</Key> til alle dine forsikringer. Det tager ca. 2 minutter.
+        Det tager et par minutter, og så slipper du for at ringe rundt til alle
+        selskaberne.
       </>
     ),
     picture: <QuestionPicture />,
