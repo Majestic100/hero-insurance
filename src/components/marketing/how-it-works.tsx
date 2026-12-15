@@ -1,58 +1,70 @@
-import { ClipboardListIcon, MousePointerClickIcon, PhoneCallIcon } from "lucide-react";
+import { ArrowRightIcon, CheckIcon, MailIcon, PhoneIcon } from "lucide-react";
+import type { ReactNode } from "react";
 
+import { INSURANCE_ICONS } from "@/components/insurance-icons";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { cn } from "@/lib/utils";
 
-const STEPS = [
+/**
+ * The three steps, each a numbered card with a small drawing of that step
+ * in the real form (owner, 2026-12-15: show exactly what happens). The
+ * drawings are built from the same tokens as the form, not screenshots, so
+ * they stay sharp and match the site. Step 3 shows no prices or ranking:
+ * we never present quotes (CLAUDE.md rule 7).
+ */
+const TITLE = "Sådan får du tilbud i 3 trin";
+
+const STEPS: { title: string; text: string; picture: ReactNode }[] = [
   {
-    icon: MousePointerClickIcon,
-    title: "Vælg forsikringer",
-    text: "Vælg de forsikringer, du vil have tilbud på. Du kan vælge flere på én gang.",
+    title: "Vælg dine forsikringer",
+    text: "Klik på dem, du vil have tilbud på. Vælg gerne flere på én gang.",
+    picture: <PickerPicture />,
   },
   {
-    icon: ClipboardListIcon,
     title: "Svar på få spørgsmål",
-    text: "Én formular for det hele. Det tager kun få minutter.",
+    text: "Én formular for alle dine forsikringer. Det tager ca. 2 minutter.",
+    picture: <QuestionPicture />,
   },
   {
-    icon: PhoneCallIcon,
-    title: "Modtag tilbud",
-    text: "Op til 3 forsikringsselskaber og formidlere kontakter dig med et tilbud. Du vælger selv, om du vil tage imod det.",
+    title: "Bliv kontaktet med et tilbud",
+    text: "Op til 3 forsikringsselskaber kontakter dig. Du siger selv ja eller nej.",
+    picture: <OffersPicture />,
   },
 ];
 
-/**
- * The three steps, on a blue card inset from the edges like the footer
- * (owner, 2026-12-01: break the page into clearer sections).
- */
 export function HowItWorks({ className }: { className?: string }) {
   return (
-    <section id="saadan-virker-det" aria-labelledby="saadan-virker-det-titel" className={cn("scroll-mt-24 px-2 sm:px-4", className)}>
-      <div className="rounded-[28px] bg-primary text-primary-foreground">
-        <div className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
-          <SectionHeading
-            id="saadan-virker-det-titel"
-            inverse
-            eyebrow="Sådan virker det"
-            title="Tre trin, så kommer selskaberne til dig"
-          />
-          {/* Connected steps, not three equal cards (taste-skill): a line
-              joins the icons, across on desktop and down on phones. */}
-          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-            {STEPS.map(({ icon: Icon, title, text }, index) => (
-              <li key={title} className="relative flex gap-5 md:flex-col md:gap-6">
-                {index < STEPS.length - 1 ? (
-                  <span
-                    aria-hidden
-                    className="absolute top-14 bottom-[-2.5rem] left-7 w-px bg-white/25 md:top-7 md:right-[-2rem] md:bottom-auto md:left-16 md:h-px md:w-auto"
-                  />
-                ) : null}
-                <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-white text-foreground shadow-lg">
-                  <Icon aria-hidden className="size-6" />
-                </span>
-                <div className="space-y-2 pt-3 md:pt-0">
-                  <h3 className="text-xl font-semibold">{title}</h3>
-                  <p className="max-w-xs text-white/85">{text}</p>
+    // The card has the header's width (max-w-6xl), so it lines up with the
+    // header, hero and USP band instead of running edge to edge (owner,
+    // 2026-12-15: a red thread from the hero).
+    <section
+      id="saadan-virker-det"
+      aria-labelledby="saadan-virker-det-titel"
+      className={cn("scroll-mt-24 px-4", className)}
+    >
+      <div className="mx-auto w-full max-w-6xl rounded-[28px] bg-primary text-primary-foreground">
+        <div className="px-5 py-14 sm:px-10 sm:py-16 lg:px-12">
+          <SectionHeading id="saadan-virker-det-titel" inverse eyebrow="Sådan virker det" title={TITLE} />
+          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {STEPS.map((step, index) => (
+              <li key={step.title} className="flex flex-col overflow-hidden rounded-2xl bg-card text-foreground shadow-lg">
+                <div
+                  aria-hidden
+                  className="pointer-events-none flex h-48 items-center justify-center bg-secondary px-5 py-4 select-none"
+                >
+                  {step.picture}
+                </div>
+                <div className="flex gap-4 p-5 sm:p-6">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-lg font-semibold text-primary-foreground">
+                    {index + 1}
+                  </span>
+                  <div className="space-y-1.5">
+                    <h3 className="text-lg leading-snug font-semibold">
+                      <span className="sr-only">Trin {index + 1}: </span>
+                      {step.title}
+                    </h3>
+                    <p className="text-muted-foreground">{step.text}</p>
+                  </div>
                 </div>
               </li>
             ))}
@@ -60,5 +72,111 @@ export function HowItWorks({ className }: { className?: string }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/** Step 1: three insurance tiles, two of them ticked, and the button. */
+function PickerPicture() {
+  const tiles = [
+    { type: "car", label: "Bil", checked: true },
+    { type: "home_contents", label: "Indbo", checked: true },
+    { type: "house", label: "Hus", checked: false },
+  ] as const;
+  return (
+    <div className="w-full max-w-60 space-y-3">
+      <div className="grid grid-cols-3 gap-2">
+        {tiles.map(({ type, label, checked }) => {
+          const Icon = INSURANCE_ICONS[type];
+          return (
+            <div
+              key={type}
+              className={cn(
+                "relative flex flex-col items-center gap-1.5 rounded-xl border bg-card py-3 text-[11px] font-medium",
+                checked ? "border-brand bg-selected" : "border-border-control",
+              )}
+            >
+              {checked ? (
+                <span className="absolute -top-1.5 -right-1.5 flex size-4 items-center justify-center rounded-full bg-brand text-white">
+                  <CheckIcon className="size-2.5" strokeWidth={3} />
+                </span>
+              ) : null}
+              <Icon className="size-5 text-brand" />
+              {label}
+            </div>
+          );
+        })}
+      </div>
+      <div className="inline-flex items-center gap-1.5 rounded-full bg-cta px-3.5 py-2 text-xs font-semibold text-cta-foreground">
+        Få mine tilbud
+        <ArrowRightIcon className="size-3.5" />
+      </div>
+    </div>
+  );
+}
+
+/** Step 2: one question from the form, with progress and a choice made. */
+function QuestionPicture() {
+  const options = ["Under 10.000 km", "10.000-20.000 km", "Over 20.000 km"];
+  return (
+    <div className="w-full max-w-60 rounded-xl border bg-card p-3 shadow-sm">
+      <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
+        <div className="h-full w-3/5 rounded-full bg-success" />
+      </div>
+      <p className="mt-2.5 text-xs font-semibold">Hvor langt kører du om året?</p>
+      <div className="mt-2 space-y-1.5">
+        {options.map((option, i) => (
+          <div
+            key={option}
+            className={cn(
+              "flex items-center gap-2 rounded-lg border px-2.5 py-1 text-[11px]",
+              i === 1 ? "border-brand bg-selected font-medium" : "border-border-control",
+            )}
+          >
+            <span
+              className={cn(
+                "flex size-3.5 items-center justify-center rounded-full border",
+                i === 1 ? "border-brand bg-brand text-white" : "border-border-control",
+              )}
+            >
+              {i === 1 ? <CheckIcon className="size-2.5" strokeWidth={3} /> : null}
+            </span>
+            {option}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Step 3: companies getting in touch, one by phone and one by e-mail, and a
+ * faded third for "op til 3". No prices, names or ranking.
+ */
+function OffersPicture() {
+  const rows = [
+    { icon: PhoneIcon, title: "Forsikringsselskab", note: "Ringer til dig", faded: false },
+    { icon: MailIcon, title: "Forsikringsselskab", note: "Har sendt et tilbud", faded: false },
+    { icon: PhoneIcon, title: "Forsikringsselskab", note: "Kontakter dig snart", faded: true },
+  ];
+  return (
+    <div className="w-full max-w-60 space-y-2">
+      {rows.map(({ icon: Icon, title, note, faded }, i) => (
+        <div
+          key={i}
+          className={cn(
+            "flex items-center gap-2.5 rounded-xl border bg-card px-3 py-2 shadow-sm",
+            faded && "border-dashed opacity-60 shadow-none",
+          )}
+        >
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-success-soft text-success">
+            <Icon className="size-3.5" />
+          </span>
+          <span className="min-w-0 leading-tight">
+            <span className="block text-[11px] font-semibold">{title}</span>
+            <span className="block text-[11px] text-muted-foreground">{note}</span>
+          </span>
+        </div>
+      ))}
+    </div>
   );
 }

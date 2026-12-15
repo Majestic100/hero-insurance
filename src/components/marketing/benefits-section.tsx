@@ -87,9 +87,10 @@ export function BenefitsSection() {
  */
 export function TipsSection() {
   return (
-    <section aria-labelledby="tips" className="px-2 sm:px-4">
-      <div className="rounded-[28px] bg-secondary">
-        <div className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+    // The header's width, like the "Sådan virker det" card (owner, 2026-12-15).
+    <section aria-labelledby="tips" className="px-4">
+      <div className="mx-auto w-full max-w-6xl rounded-[28px] bg-secondary">
+        <div className="px-5 py-14 sm:px-10 sm:py-16 lg:px-12">
           <SectionHeading id="tips" title="Sådan får du mest ud af det" />
           <ol className="mt-10 grid gap-4 sm:grid-cols-2">
             {TIPS.map((tip, index) => (

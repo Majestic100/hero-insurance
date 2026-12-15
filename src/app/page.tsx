@@ -59,7 +59,7 @@ export default function HomePage() {
           how it works first (owner, 2026-12-15), what you get, tips, why we
           exist, reviews, shortcuts from life events, questions. White
           sections alternate with blue cards. */}
-      <HowItWorks className="pt-6 sm:pt-10" />
+      <HowItWorks className="pt-10 sm:pt-16" />
 
       <BenefitsSection />
 
