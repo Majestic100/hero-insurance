@@ -9,9 +9,10 @@ type StepProgressProps = {
 };
 
 export function StepProgress({ index, total, value }: StepProgressProps) {
-  // On the first step the number of steps is not known yet: it grows with
-  // every type the user picks, so "1 af 3" would turn into "1 af 5".
-  const label = index === 0 ? "Trin 1" : `Trin ${index + 1} af ${total}`;
+  // Only the steps after the choice are counted (Bil, Om dig: "af 2"), as in
+  // the desktop column. On the choice itself the number is not known yet: it
+  // grows with every type the user picks.
+  const label = index === 0 ? "Vælg forsikringer" : `Trin ${index} af ${total - 1}`;
   return (
     <div className="space-y-2">
       <p className="text-sm text-muted-foreground">{label}</p>

@@ -15,9 +15,11 @@ import { getAttribution } from "./attribution";
 /**
  * start: the first step shown in a page visit (not always the first step:
  * the homepage picker skips the selection step). view: a step was shown.
- * submitted: the lead was saved, counted on the last step.
+ * completed: the step was passed with valid answers (2026-12-15; the last
+ * step counts as completed when the lead is saved). submitted: the lead
+ * was saved, counted on the last step.
  */
-export const FUNNEL_EVENTS = ["start", "view", "submitted"] as const;
+export const FUNNEL_EVENTS = ["start", "view", "completed", "submitted"] as const;
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];
 
 export type FunnelHit = {
@@ -91,6 +93,11 @@ function send(stepId: string, event: FunnelEvent) {
 export function countStepViewed(stepId: string) {
   if (counted.size === 0) send(stepId, "start");
   send(stepId, "view");
+}
+
+/** The step was passed with valid answers. */
+export function countStepCompleted(stepId: string) {
+  send(stepId, "completed");
 }
 
 /** The form was sent and the lead saved; `stepId` is the last step. */

@@ -2,7 +2,10 @@ import type { ChoiceOption } from "../types";
 
 /**
  * "Hvad fik dig til at søge tilbud i dag?" (trigger map, 2026-12-08):
- * optional, on the contact step, stored in `leads.search_reason`. It
+ * optional, asked on the thank-you page since 2026-12-15 (owner: a shorter
+ * contact step) and added to the same lead in `leads.search_reason`
+ * (POST /api/leads/search-reason). The partners and GoHighLevel get the
+ * lead before the answer, so it is mainly for our own numbers. It
  * measures which life events and funnel pages actually bring leads, and
  * tells the partner why the person is looking. The values are stored:
  * never rename one. Keep the list short and free of anything sensitive

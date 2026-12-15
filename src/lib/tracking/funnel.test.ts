@@ -29,3 +29,9 @@ describe("parseFunnelHit", () => {
     expect(hit?.utmCampaign).toHaveLength(100);
   });
 });
+
+describe("completed steps", () => {
+  it("accepts the completed event", () => {
+    expect(parseFunnelHit({ stepId: "bil", event: "completed" }, ["bil"])?.event).toBe("completed");
+  });
+});

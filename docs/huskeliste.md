@@ -307,14 +307,11 @@ rigtige leads.
   I har den, og den ligger hos jer. Ordlyden på siden skal passe til
   dokumentationen ("op til" = det højeste, "i gennemsnit" = gennemsnittet).
   Kode: `SAVINGS_CLAIM` i `src/config/site.ts`.
-- [ ] **Advokat: skiftende besparelse i forsidens overskrift** (2026-12-14):
-  Overskriften tæller op og ned mellem 13 beløb fra 2.500 til 7.600 kr.
-  ("Spar op til X kr. om året"). Ejeren har dokumentation for alle; 7.600
-  kr. er én kundes besparelse. Forbrugerombudsmanden kræver, at "op til"
-  ikke bygger på enkelttilfælde, som kun få kan opnå, så advokaten bør
-  bekræfte, at det højeste tal kan bruges. Resten af siden siger stadig "op
-  til 3.300 kr." (USP-båndet, landingssiderne, hastelinjen på 275 kr. om
-  måneden). Kode: `SAVINGS_EXAMPLES_KR` i `src/config/site.ts`.
+- [x] **Forsidens overskrift viser igen ét fast beløb** (2026-12-15):
+  "Spar op til 3.300 kr. om året", som resten af siden. De skiftende beløb
+  (2.500 til 7.600 kr.) er fjernet, så advokaten skal ikke længere tage
+  stilling til det højeste tal. Kode: `SAVINGS_UP_TO_KR` i
+  `src/config/site.ts`.
 - [x] **Hastelinjen på forsiden er fjernet** (2026-12-15): "Hver måned,
   du venter, kan koste dig op til 275 kr." står ikke længere på forsiden.
 - [ ] **Dokumentation for "2 ud af 3 sparer penge"** (2026-12-15): står
@@ -442,6 +439,26 @@ rigtige leads.
   solgt (undtagelsen fra Finanstilsynet).
 
 ## Konti og adgang
+
+- [ ] **Bilflowet, 2026-12-15: tre ting til dig.**
+  1. **Databaseændring i produktion** (`20261215120000_funnel_completed_event.sql`):
+     tæller "trin gennemført" ved siden af "trin vist", så frafaldet kan ses
+     inde i hvert trin. Testet på dev. Kræver dit OK, før den køres i
+     produktion. Indtil da tælles visninger som før, men ikke gennemførte trin.
+  2. **Trustpilot-linjen ved knapperne** vises først, når score og antal
+     anmeldelser står i `src/config/reviews.ts` (`trustScore`,
+     `totalReviews`, `updatedAt`). Brug de rigtige tal fra Trustpilot.
+  3. **Testlead til GoHighLevel**: skal sendes på blivgodtforsikret.dk, så det
+     lander i produktion og hos partneren. Giv besked til BA Agentur først,
+     eller sig til, så laver vi det sammen.
+- [ ] **Partnerne får færre oplysninger om bilen** (2026-12-15): hvem der
+  kører mest, km om året, drivmiddel og årgang er nu valgfri (bilen og
+  dækningen er de eneste krav). Spørg BA Agentur, om de kan give tilbud
+  uden dem, eller om nogle skal være krævet igen.
+- [ ] **"Hvad fik dig til at søge tilbud i dag?" står nu på takkesiden**
+  (2026-12-15). Svaret gemmes på samme lead, men partneren og
+  GoHighLevel har allerede fået leadet, så de ser det ikke. Det er nu kun
+  til vores egne tal.
 
 - [x] **Slå tællingen af trin i tilbudsformularen til (2026-12-09, færdig
   2026-12-11):** tal for, hvor mange der starter, ser hvert trin og sender,

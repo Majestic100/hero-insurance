@@ -57,3 +57,18 @@ export function MicrosoftClarity() {
 
   return null;
 }
+
+/**
+ * A custom event in Clarity (e.g. "step_bil_viewed"), so recordings and
+ * heatmaps can be filtered by how far the visitor came. Does nothing
+ * without statistics consent (Clarity is then not loaded).
+ */
+export function clarityEvent(name: string) {
+  try {
+    if (CLARITY_PROJECT_ID && typeof window !== "undefined" && window.clarity) {
+      window.clarity("event", name);
+    }
+  } catch {
+    // Tracking must never break the page.
+  }
+}

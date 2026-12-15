@@ -1,4 +1,5 @@
 import { CAR_MAKES } from "../car-brands";
+import { CAR_MODELS } from "../car-models";
 import { currentInsurerField } from "../insurers";
 import type { ChoiceOption, FieldConfig } from "../types";
 import {
@@ -54,8 +55,9 @@ export const carFields: readonly FieldConfig[] = [
     type: "text",
     name: "model",
     label: "Model",
-    placeholder: "Fx Yaris",
+    placeholder: "Søg model",
     maxLength: 60,
+    choices: { dependsOn: "make", options: CAR_MODELS, otherLabel: "Anden model" },
     width: "half",
     showIf: NO_PLATE,
   },
@@ -73,6 +75,7 @@ export const carFields: readonly FieldConfig[] = [
       { value: "unknown", label: "Ved ikke" },
     ],
     width: "half",
+    optional: true,
     showIf: NO_PLATE,
   },
   {
@@ -82,6 +85,7 @@ export const carFields: readonly FieldConfig[] = [
     placeholder: "Fx 2021",
     minYear: 1950,
     width: "half",
+    optional: true,
     showIf: NO_PLATE,
   },
   {
@@ -96,43 +100,6 @@ export const carFields: readonly FieldConfig[] = [
     patternMessage: "Skriv motorstørrelsen i liter, fx 1,6.",
     optional: true,
     showIf: NO_PLATE,
-  },
-  {
-    type: "single-choice",
-    name: "mainDriver",
-    label: "Hvem kører mest i bilen?",
-    layout: "grid",
-    options: [
-      { value: "me", label: "Mig" },
-      { value: "someone_else", label: "En anden" },
-    ],
-  },
-  {
-    type: "year",
-    name: "mainDriverBirthYear",
-    label: "Fødselsår for den, der kører mest",
-    placeholder: "Fx 1985",
-    minYear: 1920,
-    maxYearsAgo: 17,
-    showIf: { field: "mainDriver", equals: "someone_else" },
-  },
-  {
-    // Finer than any insurer's price groups, so each partner can merge them
-    // into its own (fine bands can always be merged, coarse ones never split).
-    type: "single-choice",
-    name: "annualMileage",
-    label: "Hvor meget kører bilen om året?",
-    layout: "grid",
-    options: [
-      { value: "under_10000", label: "Under 10.000 km" },
-      { value: "10000_15000", label: "10.000-15.000 km" },
-      { value: "15000_20000", label: "15.000-20.000 km" },
-      { value: "20000_25000", label: "20.000-25.000 km" },
-      { value: "25000_30000", label: "25.000-30.000 km" },
-      { value: "30000_40000", label: "30.000-40.000 km" },
-      { value: "over_40000", label: "Over 40.000 km" },
-      { value: "unknown", label: "Ved ikke" },
-    ],
   },
   {
     type: "single-choice",
@@ -156,8 +123,54 @@ export const carFields: readonly FieldConfig[] = [
       },
       { value: "unknown", label: "Ved ikke" },
     ],
+    // The cover most car owners choose (owner, 2026-12-15).
+    defaultValue: "comprehensive",
   },
   currentInsurerField(),
+  {
+    type: "single-choice",
+    name: "mainDriver",
+    label: "Hvem kører mest i bilen?",
+    layout: "grid",
+    options: [
+      { value: "me", label: "Mig" },
+      { value: "someone_else", label: "En anden" },
+    ],
+    optional: true,
+    advanced: true,
+  },
+  {
+    type: "year",
+    name: "mainDriverBirthYear",
+    label: "Fødselsår for den, der kører mest",
+    placeholder: "Fx 1985",
+    minYear: 1920,
+    maxYearsAgo: 17,
+    optional: true,
+    advanced: true,
+    showIf: { field: "mainDriver", equals: "someone_else" },
+  },
+  {
+    // Finer than any insurer's price groups, so each partner can merge them
+    // into its own (fine bands can always be merged, coarse ones never split).
+    type: "single-choice",
+    name: "annualMileage",
+    label: "Hvor meget kører bilen om året?",
+    layout: "grid",
+    options: [
+      { value: "under_10000", label: "Under 10.000 km" },
+      { value: "10000_15000", label: "10.000-15.000 km" },
+      { value: "15000_20000", label: "15.000-20.000 km" },
+      { value: "20000_25000", label: "20.000-25.000 km" },
+      { value: "25000_30000", label: "25.000-30.000 km" },
+      { value: "30000_40000", label: "30.000-40.000 km" },
+      { value: "over_40000", label: "Over 40.000 km" },
+      { value: "unknown", label: "Ved ikke" },
+    ],
+    // Optional and folded away to keep the car step short (owner, 2026-12-15).
+    optional: true,
+    advanced: true,
+  },
   {
     type: "single-choice",
     name: "ownCarYears",

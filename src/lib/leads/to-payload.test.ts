@@ -120,21 +120,12 @@ describe("toLeadPayload tracking", () => {
 });
 
 describe("toLeadPayload search reason", () => {
-  it("stores the optional answer to why the person is looking", () => {
+  // Asked on the thank-you page since 2026-12-15 (POST /api/leads/search-reason),
+  // so the form itself no longer carries it.
+  it("is not taken from the form anymore", () => {
     const withReason = { ...raw, searchReason: "bought_home" };
     const parsed = buildFormSchema(formConfig, withReason).parse(withReason);
     const result = toLeadPayload(formConfig, parsed, "11111111-1111-4111-8111-111111111111");
-    expect(result.search_reason).toBe("bought_home");
-  });
-
-  it("leaves it empty when skipped", () => {
-    const parsed = buildFormSchema(formConfig, raw).parse(raw);
-    const result = toLeadPayload(formConfig, parsed, "11111111-1111-4111-8111-111111111111");
     expect(result.search_reason ?? null).toBeNull();
-  });
-
-  it("rejects a value that is not in the list", () => {
-    const bad = { ...raw, searchReason: "free text from a bot" };
-    expect(buildFormSchema(formConfig, bad).safeParse(bad).success).toBe(false);
   });
 });

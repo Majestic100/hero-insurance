@@ -107,9 +107,9 @@ test("a car lead from the homepage to the thank-you page", async ({ page }) => {
   await expect(page.getByText("Vi kan ikke finde nummerpladen")).toBeVisible();
   await plate.fill("ab 12 345");
   await expect(page.getByText("Toyota Yaris 1.0 (2018)")).toBeVisible();
-  await page.getByRole("radio", { name: "Mig" }).click();
-  await page.getByRole("radio", { name: "Under 10.000 km" }).click();
-  await page.getByRole("radio", { name: /^Ansvar og kasko/ }).click();
+  // The cover is picked already; driver and mileage are optional, folded away.
+  await expect(page.getByRole("radio", { name: /^Ansvar og kasko/ })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Mig" })).toBeHidden();
   await next(page);
 
   await fillContact(page);
@@ -125,6 +125,22 @@ test("a car lead from the homepage to the thank-you page", async ({ page }) => {
   const receipt = page.getByRole("region", { name: "Kvittering" });
   await expect(receipt).toContainText("Referencenummer");
   await expect(receipt).toContainText("Bilforsikring");
+  // The optional "why" question is on the thank-you page now, and is added
+  // to the same lead.
+  const reasons: unknown[] = [];
+  await page.route("**/api/leads/search-reason", async (route) => {
+    reasons.push(route.request().postDataJSON());
+    await route.fulfill({ json: { ok: true } });
+  });
+  const reason = page.getByRole("region", { name: /Hvad fik dig til at søge tilbud i dag/ });
+  await reason.getByLabel("Vælg en grund").selectOption("new_car");
+  await reason.getByRole("button", { name: "Send svar" }).click();
+  await expect(page.getByText("Tak for dit svar.")).toBeVisible();
+  expect(reasons[0]).toEqual({
+    submissionId: (bodies[0] as { submissionId: string }).submissionId,
+    reason: "new_car",
+  });
+
   // Read once: a reload shows the general thank you.
   await page.reload();
   await expect(page.getByRole("heading", { name: "Tak for din forespørgsel" })).toBeVisible();
@@ -152,7 +168,8 @@ test("consent is required and server errors are shown", async ({ page }) => {
   );
 
   await page.goto("/tilbud?forsikring=rejse");
-  await next(page);
+  // A link with the type chosen starts on its step (owner, 2026-12-15).
+  await expect(page).toHaveURL(/\?trin=rejse$/);
   await fillTravel(page);
   await fillContact(page);
 
@@ -178,7 +195,8 @@ test("answers and contact details survive back, another page and a reload", asyn
   page,
 }) => {
   await page.goto("/tilbud?forsikring=rejse");
-  await next(page);
+  // A link with the type chosen starts on its step (owner, 2026-12-15).
+  await expect(page).toHaveURL(/\?trin=rejse$/);
   await fillTravel(page);
   await expect(page).toHaveURL(/trin=kontakt/);
   await page.getByLabel("Fornavn", { exact: true }).fill("Test");
@@ -213,7 +231,8 @@ test("the postal code fills in the city, but never overwrites the user's own", a
   page,
 }) => {
   await page.goto("/tilbud?forsikring=rejse");
-  await next(page);
+  // A link with the type chosen starts on its step (owner, 2026-12-15).
+  await expect(page).toHaveURL(/\?trin=rejse$/);
   await fillTravel(page);
 
   const postalCode = page.getByLabel("Postnummer", { exact: true });
@@ -242,7 +261,8 @@ test("a house address from the list fills in BBR facts and the contact address",
 }) => {
   const bodies = await mockLeadsApi(page);
   await page.goto("/tilbud?forsikring=hus");
-  await next(page);
+  // A link with the type chosen starts on its step (owner, 2026-12-15).
+  await expect(page).toHaveURL(/\?trin=hus$/);
 
   await expect(page.getByRole("heading", { name: "Husforsikring" })).toBeVisible();
   const address = page.getByRole("combobox", { name: "Husets adresse" });
@@ -278,7 +298,8 @@ test("a house address from the list fills in BBR facts and the contact address",
 
 test("an address that is not on the list can be typed by hand", async ({ page }) => {
   await page.goto("/tilbud?forsikring=hus");
-  await next(page);
+  // A link with the type chosen starts on its step (owner, 2026-12-15).
+  await expect(page).toHaveURL(/\?trin=hus$/);
 
   const address = page.getByRole("combobox", { name: "Husets adresse" });
   await next(page);
@@ -393,3 +414,47 @@ test("the old car ad address leads to the car page, and an unknown plate can con
   await check.getByRole("button", { name: "fortsæt uden nummerplade" }).click();
   await expect(page.getByRole("heading", { name: "Bilforsikring", exact: true })).toBeVisible();
 });
+
+test("a car link starts on the car step: locked button, model list and more offers", async ({ page }, testInfo) => {
+  await page.goto("/tilbud?forsikring=bil");
+  await expect(page).toHaveURL(/\?trin=bil$/);
+  if (testInfo.project.name === "mobile") {
+    // Only the car and the contact step are counted.
+    await expect(page.getByText("Trin 1 af 2")).toBeVisible();
+  }
+
+  // Locked look until the required fields are filled; a click shows why.
+  const nextButton = page.getByRole("button", { name: "Næste" });
+  await expect(nextButton).toHaveAttribute("data-incomplete", "true");
+  await nextButton.click();
+  await expect(page.locator("form").getByRole("alert").first()).toHaveText("Udfyld feltet.");
+
+  // Without a plate: make, then the model from a list that follows the make.
+  await page.getByRole("radio", { name: "Nej" }).click();
+  await page.getByLabel("Mærke", { exact: true }).selectOption("toyota");
+  const model = page.getByRole("combobox", { name: "Model" });
+  await model.fill("yar");
+  await page.getByRole("option", { name: "Yaris Cross" }).click();
+  await expect(model).toHaveValue("Yaris Cross");
+  await expect(nextButton).not.toHaveAttribute("data-incomplete", "true");
+
+  // A model that is not on the list can be typed.
+  await model.click();
+  await page.getByRole("option", { name: "Anden model" }).click();
+  const typed = page.getByLabel("Model", { exact: true });
+  await expect(typed).toHaveValue("");
+  await expect(nextButton).toHaveAttribute("data-incomplete", "true");
+  await typed.fill("Yaris GR");
+  await expect(nextButton).not.toHaveAttribute("data-incomplete", "true");
+
+  // "Vil du også have tilbud på?": Indbo and Ulykke as checkboxes.
+  const more = page.getByRole("region", { name: "Vil du også have tilbud på?" });
+  const contents = more.getByRole("checkbox", { name: /Indbo/ });
+  await expect(more.getByRole("checkbox", { name: /Ulykke/ })).toBeVisible();
+  await contents.click();
+  await expect(contents).toBeChecked();
+
+  await nextButton.click();
+  await expect(page.getByRole("heading", { name: "Indboforsikring" })).toBeVisible();
+});
+
