@@ -5,7 +5,6 @@ import { BenefitsSection, TipsSection } from "@/components/marketing/benefits-se
 import { FaqList } from "@/components/marketing/faq-list";
 import { InsurancePicker } from "@/components/marketing/insurance-picker";
 import { LifeEventsSection } from "@/components/marketing/life-events-section";
-import { ReviewsSection } from "@/components/marketing/reviews-section";
 import { SavingsHeadline } from "@/components/marketing/savings-headline";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { SectionHeading } from "@/components/marketing/section-heading";
@@ -96,7 +95,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ReviewsSection />
+      {/* The reviews section ("Det siger brugerne") is off until there are
+          reviews (owner, 2026-12-15): ReviewsSection, config/reviews.ts. */}
 
       {/* Shortcuts from life events (owner, 2026-12-08), moved down above
           the questions (owner, 2026-12-15). */}
