@@ -15,7 +15,8 @@ const kr = (value: number) => `${value.toLocaleString("da-DK")} kr.`;
 
 /**
  * "Hvad betaler du i dag?" (owner, 2026-12-15): the visitor picks a type and
- * types what they pay a year. The button opens the form on that type with
+ * types roughly what they pay a month (owner, 2026-12-15: few know the
+ * exact yearly price). The button opens the form on that type with
  * the price filled in. The "Andre ... betaler typisk" line shows only for
  * types whose range is filled in (config/price-estimates.ts). A plain GET
  * form, so the button works without JavaScript too (then without the price).
@@ -50,7 +51,7 @@ export function PriceCheck() {
         <SectionHeading
           id="hvad-betaler-du"
           title="Hvad betaler du i dag?"
-          intro="Skriv, hvad din forsikring koster om året. Så tager vi prisen med i formularen."
+          intro="Skriv ca., hvad din forsikring koster om måneden. Det behøver ikke være præcist."
         />
         <form
           action="/tilbud"
@@ -85,7 +86,7 @@ export function PriceCheck() {
             </div>
             <div className="space-y-2">
               <label htmlFor="price-check-price" className="block font-medium">
-                Din pris om året
+                Din pris om måneden (ca.)
               </label>
               <div className="relative">
                 {/* No name: the price goes to the form through sessionStorage,
@@ -94,7 +95,7 @@ export function PriceCheck() {
                   id="price-check-price"
                   inputMode="numeric"
                   autoComplete="off"
-                  placeholder="Fx 6.000"
+                  placeholder="Fx 500"
                   value={priceText}
                   onChange={(event) => onPriceChange(event.target.value)}
                   className="h-12 w-full rounded-lg border border-border-control bg-card pr-12 pl-3 text-base focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
@@ -112,7 +113,7 @@ export function PriceCheck() {
               <strong className="font-semibold">
                 {kr(estimate.min)} til {kr(estimate.max)}
               </strong>{" "}
-              om året.
+              om måneden.
             </p>
           ) : null}
 

@@ -1,16 +1,18 @@
 /**
- * Hands the current yearly price from the homepage price check to the quote
+ * Hands the rough monthly price from the homepage price check to the quote
  * form, like plate-prefill.ts: kept in sessionStorage, read once when the
- * form starts. The form fills the type's "Hvad betaler du om året i dag?"
+ * form starts. The form fills the type's "Hvad betaler du ca. om måneden?"
  * field with it, so it reaches the partner and GoHighLevel with the lead.
+ * Monthly and rough on purpose (owner, 2026-12-15): few know the yearly
+ * price, most know roughly what leaves the account each month.
  */
 import { isInsuranceType, type InsuranceType } from "@/config/forms/insurance-types";
 
 const KEY = "hero-insurance:prefill-price";
-export const MIN_PRICE = 100;
-export const MAX_PRICE = 1_000_000;
+export const MIN_PRICE = 10;
+export const MAX_PRICE = 100_000;
 
-/** "6.500" or "6500 kr." -> 6500, or undefined when it is not a yearly price. */
+/** "1.500" or "500 kr." -> the number, or undefined when it is not a monthly price. */
 export function parsePriceInput(value: string): number | undefined {
   const digits = value.replace(/[^\d]/g, "");
   if (digits === "") return undefined;

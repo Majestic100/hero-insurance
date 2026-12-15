@@ -87,7 +87,7 @@ function getInitialValues(
   const priced = readPriceForForm();
   if (priced && getSelectedTypes(values).includes(priced.type)) {
     const answers = (values[priced.type] ?? {}) as Record<string, unknown>;
-    values[priced.type] = { ...answers, currentPrice: priced.price };
+    values[priced.type] = { ...answers, currentMonthlyPrice: priced.price };
   }
   return values;
 }

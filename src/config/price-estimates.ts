@@ -1,13 +1,13 @@
 import { INSURANCE_TYPES, type InsuranceType } from "./forms/insurance-types";
 
 /**
- * What others typically pay a year per insurance type, for the price check
+ * What others typically pay a month per insurance type, for the price check
  * on the homepage ("Andre med bilforsikring betaler typisk X til Y kr. om
- * året"). The owner fills these in from documented figures (owner,
+ * måneden"). The owner fills these in from documented figures (owner,
  * 2026-12-15). Until both numbers of a type are filled in, its estimate line
  * is hidden: never put in a guess.
  *
- * TODO(owner): fill in `min` and `max` in kroner per year, see
+ * TODO(owner): fill in `min` and `max` in kroner per month, see
  * docs/huskeliste.md.
  */
 export type PriceEstimate = { min: number | null; max: number | null };

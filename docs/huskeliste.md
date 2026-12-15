@@ -8,9 +8,10 @@ rigtige leads.
 
 ## Med partnerne
 
-- [ ] **Ny valgfri felt: "Hvad betaler du om året i dag?"** (2026-12-15)
+- [ ] **Nyt valgfrit felt: "Hvad betaler du ca. om måneden i dag?"** (2026-12-15)
   på alle typer undtagen ejerskifte. Udfyldes fra prisberegneren på
-  forsiden og går med til partneren og GoHighLevel (i svarene). Fortæl
+  forsiden og går med til partneren og GoHighLevel (i svarene). Det er kundens
+  skøn, ikke en præcis pris. Fortæl
   partnerne, at feltet kan være tomt.
 - [ ] **Hvor hurtigt ringer partneren?** Forsiden siger "En rådgiver ringer
   dig op" uden tid, indtil du skriver en tidsramme, som partnerne holder,
@@ -131,7 +132,7 @@ rigtige leads.
 ## Juridisk (advokat eller GDPR-rådgiver)
 
 - [ ] **Prisberegneren på forsiden: "Andre med bilforsikring betaler typisk
-  X til Y kr. om året"** (2026-12-15). Linjen er skjult, til tallene er
+  X til Y kr. om måneden"** (2026-12-15). Linjen er skjult, til tallene er
   udfyldt. Få advokaten til at bekræfte, at et generelt prisinterval pr.
   type ikke tæller som at "vise priser" efter undtagelsen i lov om
   forsikringsformidling (regel 7 i CLAUDE.md), før du udfylder dem. Tallene

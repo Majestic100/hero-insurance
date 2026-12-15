@@ -344,20 +344,20 @@ test("the price check opens the form on the type with the price filled in", asyn
   await page.goto("/");
   const check = page.getByRole("form", { name: "Hvad betaler du i dag?" });
   await check.getByLabel("Forsikring", { exact: true }).selectOption({ label: "Rejseforsikring" });
-  await check.getByLabel("Din pris om året", { exact: true }).fill("1.200");
+  await check.getByLabel("Din pris om måneden (ca.)", { exact: true }).fill("450");
   // No estimate shown while the range is not filled in.
   await expect(check.getByText(/betaler typisk/)).toHaveCount(0);
   await check.getByRole("button", { name: /Se hvad du kan spare/ }).click();
 
   await expect(page).toHaveURL(/\?trin=rejse$/);
-  await expect(page.getByLabel(/^Hvad betaler du om året i dag/)).toHaveValue(/1\.?200/);
+  await expect(page.getByLabel(/^Hvad betaler du ca\. om måneden i dag/)).toHaveValue("450");
   await fillTravel(page);
   await fillContact(page);
   await page.getByRole("checkbox", { name: /blive kontaktet med tilbud/ }).click();
   await page.getByRole("button", { name: /Send forespørgsel/ }).click();
   await expect(page).toHaveURL(/\/tilbud\/tak/);
   const { values } = bodies[0] as { values: { travel: Record<string, unknown> } };
-  expect(values.travel.currentPrice).toBe(1200);
+  expect(values.travel.currentMonthlyPrice).toBe(450);
 });
 
 test("the homepage hides cases without data and marks up its questions", async ({ page }) => {
