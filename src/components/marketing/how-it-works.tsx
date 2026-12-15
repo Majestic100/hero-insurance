@@ -13,24 +13,41 @@ import { cn } from "@/lib/utils";
  * we never present quotes (CLAUDE.md rule 7).
  */
 // Written as the visitor's own question, answered in plain, everyday
-// words (owner, 2026-12-15: explain it softly, at their level).
+// words (owner, 2026-12-15). One short sentence pair per step, with the
+// one fact that matters in bold, so it can be read at a glance.
 const TITLE = "Hvordan får jeg egentlig et tilbud?";
-const INTRO = "Det er nemmere, end du tror. Du gør det hele ét sted, og sådan foregår det:";
 
-const STEPS: { title: string; text: string; picture: ReactNode }[] = [
+/** The fact in a step that the eye should land on. */
+function Key({ children }: { children: ReactNode }) {
+  return <strong className="font-semibold text-foreground">{children}</strong>;
+}
+
+const STEPS: { title: string; text: ReactNode; picture: ReactNode }[] = [
   {
     title: "Du vælger dine forsikringer",
-    text: "Klik på dem, du gerne vil have tilbud på. Har du flere, fx bil og indbo, vælger du bare dem alle sammen.",
+    text: (
+      <>
+        Klik på dem, du vil have tilbud på. <Key>Vælg gerne flere.</Key>
+      </>
+    ),
     picture: <PickerPicture />,
   },
   {
-    title: "Du svarer på nogle få spørgsmål",
-    text: "Du udfylder kun én formular, også selvom du har valgt flere forsikringer. Det tager ca. 2 minutter.",
+    title: "Du svarer på få spørgsmål",
+    text: (
+      <>
+        <Key>Én formular</Key> til alle dine forsikringer. Det tager ca. 2 minutter.
+      </>
+    ),
     picture: <QuestionPicture />,
   },
   {
     title: "Selskaberne kontakter dig",
-    text: "Op til 3 forsikringsselskaber ringer eller skriver til dig med et tilbud. Passer det dig, siger du ja. Ellers siger du bare nej tak.",
+    text: (
+      <>
+        Op til 3 selskaber giver dig et tilbud. <Key>Du siger selv ja eller nej.</Key>
+      </>
+    ),
     picture: <OffersPicture />,
   },
 ];
@@ -38,22 +55,22 @@ const STEPS: { title: string; text: string; picture: ReactNode }[] = [
 export function HowItWorks({ className }: { className?: string }) {
   return (
     // The card has the header's width (max-w-6xl), so it lines up with the
-    // header, hero and USP band instead of running edge to edge (owner,
-    // 2026-12-15: a red thread from the hero).
+    // header, hero and USP band, and the hero's light blue instead of the
+    // dark blue (owner, 2026-12-15: a red thread from the hero).
     <section
       id="saadan-virker-det"
       aria-labelledby="saadan-virker-det-titel"
       className={cn("scroll-mt-24 px-4", className)}
     >
-      <div className="mx-auto w-full max-w-6xl rounded-[28px] bg-primary text-primary-foreground">
+      <div className="mx-auto w-full max-w-6xl rounded-[28px] bg-secondary">
         <div className="px-5 py-14 sm:px-10 sm:py-16 lg:px-12">
-          <SectionHeading id="saadan-virker-det-titel" inverse eyebrow="Sådan virker det" title={TITLE} intro={INTRO} />
+          <SectionHeading id="saadan-virker-det-titel" eyebrow="Sådan virker det" title={TITLE} />
           <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {STEPS.map((step, index) => (
-              <li key={step.title} className="flex flex-col overflow-hidden rounded-2xl bg-card text-foreground shadow-lg">
+              <li key={step.title} className="flex flex-col overflow-hidden rounded-2xl bg-card shadow-sm">
                 <div
                   aria-hidden
-                  className="pointer-events-none flex h-48 items-center justify-center bg-secondary px-5 py-4 select-none"
+                  className="pointer-events-none flex h-48 items-center justify-center border-b bg-background px-5 py-4 select-none"
                 >
                   {step.picture}
                 </div>
