@@ -56,11 +56,10 @@ export default function HomePage() {
       <UspHighlights />
 
       {/* Sections in story order (owner, 2026-12-01: the page felt flat):
-          shortcuts from life events (owner, 2026-12-08), how it works, what
-          you get, tips, why we exist, reviews, questions. White sections alternate with blue cards. */}
-      <LifeEventsSection />
-
-      <HowItWorks />
+          how it works first (owner, 2026-12-15), what you get, tips, why we
+          exist, reviews, shortcuts from life events, questions. White
+          sections alternate with blue cards. */}
+      <HowItWorks className="pt-6 sm:pt-10" />
 
       <BenefitsSection />
 
@@ -98,6 +97,10 @@ export default function HomePage() {
       </section>
 
       <ReviewsSection />
+
+      {/* Shortcuts from life events (owner, 2026-12-08), moved down above
+          the questions (owner, 2026-12-15). */}
+      <LifeEventsSection />
 
       <FaqList items={HOME_FAQ} />
     </main>
