@@ -12,22 +12,25 @@ import { cn } from "@/lib/utils";
  * they stay sharp and match the site. Step 3 shows no prices or ranking:
  * we never present quotes (CLAUDE.md rule 7).
  */
-const TITLE = "Sådan får du tilbud i 3 trin";
+// Written as the visitor's own question, answered in plain, everyday
+// words (owner, 2026-12-15: explain it softly, at their level).
+const TITLE = "Hvordan får jeg egentlig et tilbud?";
+const INTRO = "Det er nemmere, end du tror. Du gør det hele ét sted, og sådan foregår det:";
 
 const STEPS: { title: string; text: string; picture: ReactNode }[] = [
   {
-    title: "Vælg dine forsikringer",
-    text: "Klik på dem, du vil have tilbud på. Vælg gerne flere på én gang.",
+    title: "Du vælger dine forsikringer",
+    text: "Klik på dem, du gerne vil have tilbud på. Har du flere, fx bil og indbo, vælger du bare dem alle sammen.",
     picture: <PickerPicture />,
   },
   {
-    title: "Svar på få spørgsmål",
-    text: "Én formular for alle dine forsikringer. Det tager ca. 2 minutter.",
+    title: "Du svarer på nogle få spørgsmål",
+    text: "Du udfylder kun én formular, også selvom du har valgt flere forsikringer. Det tager ca. 2 minutter.",
     picture: <QuestionPicture />,
   },
   {
-    title: "Bliv kontaktet med et tilbud",
-    text: "Op til 3 forsikringsselskaber kontakter dig. Du siger selv ja eller nej.",
+    title: "Selskaberne kontakter dig",
+    text: "Op til 3 forsikringsselskaber ringer eller skriver til dig med et tilbud. Passer det dig, siger du ja. Ellers siger du bare nej tak.",
     picture: <OffersPicture />,
   },
 ];
@@ -44,7 +47,7 @@ export function HowItWorks({ className }: { className?: string }) {
     >
       <div className="mx-auto w-full max-w-6xl rounded-[28px] bg-primary text-primary-foreground">
         <div className="px-5 py-14 sm:px-10 sm:py-16 lg:px-12">
-          <SectionHeading id="saadan-virker-det-titel" inverse eyebrow="Sådan virker det" title={TITLE} />
+          <SectionHeading id="saadan-virker-det-titel" inverse eyebrow="Sådan virker det" title={TITLE} intro={INTRO} />
           <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {STEPS.map((step, index) => (
               <li key={step.title} className="flex flex-col overflow-hidden rounded-2xl bg-card text-foreground shadow-lg">
