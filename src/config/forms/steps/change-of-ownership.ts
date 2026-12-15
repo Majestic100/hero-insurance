@@ -1,5 +1,5 @@
 import type { FieldConfig } from "../types";
-import { otherInfoField, propertyAddressField } from "./shared";
+import { BBR_GROUP, otherInfoField, propertyAddressField } from "./shared";
 
 /**
  * No "Nuværende selskab": an ownership change insurance is bought once,
@@ -33,6 +33,7 @@ export const changeOfOwnershipFields: readonly FieldConfig[] = [
     placeholder: "Fx 1975",
     minYear: 1600,
     autofill: { from: "address", lookup: "bbr-build-year" },
+    autofillGroup: BBR_GROUP,
   },
   {
     type: "number",
@@ -43,6 +44,7 @@ export const changeOfOwnershipFields: readonly FieldConfig[] = [
     max: 2000,
     unit: "m²",
     autofill: { from: "address", lookup: "bbr-living-area" },
+    autofillGroup: BBR_GROUP,
   },
   {
     type: "single-choice",
@@ -53,6 +55,8 @@ export const changeOfOwnershipFields: readonly FieldConfig[] = [
       { value: "no", label: "Nej, ikke endnu" },
       { value: "unknown", label: "Ved ikke" },
     ],
+    // Optional (owner, 2026-12-15): the partner asks when they call.
+    optional: true,
   },
   otherInfoField(),
 ];

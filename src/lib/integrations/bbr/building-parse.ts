@@ -23,6 +23,10 @@ export type BuildingFacts = {
   roofType?: string;
   /** A residenceType option of the home contents step. */
   residenceType?: string;
+  /** A houseType option of the house step (only for houses). */
+  houseType?: string;
+  /** A holidayHomeType option of the holiday home step. */
+  holidayHomeType?: string;
 };
 
 /**
@@ -54,6 +58,23 @@ export const RESIDENCE_TYPE_BY_BBR_CODE: Record<string, string> = {
   "190": "other",
   "510": "other", // holiday home
   "540": "other", // allotment house
+};
+
+/** BBR use code to the house step's houseType. Semi-detached counts as terraced. */
+export const HOUSE_TYPE_BY_BBR_CODE: Record<string, string> = {
+  "110": "farmhouse",
+  "120": "detached",
+  "121": "terraced",
+  "122": "detached",
+  "130": "terraced",
+  "131": "terraced",
+  "132": "terraced",
+};
+
+/** BBR use code to the holiday home step's holidayHomeType. */
+export const HOLIDAY_HOME_TYPE_BY_BBR_CODE: Record<string, string> = {
+  "510": "summer_house",
+  "540": "allotment_house",
 };
 
 /** BBR status codes for buildings that no longer exist or were cancelled. */
@@ -111,6 +132,13 @@ export function buildingFacts(data: BbrBygningResponse): BuildingFacts | undefin
   const residence = RESIDENCE_TYPE_BY_BBR_CODE[home.byg021BygningensAnvendelse ?? ""];
   if (residence) {
     facts.residenceType = residence;
+  }
+  const useCode = home.byg021BygningensAnvendelse ?? "";
+  if (HOUSE_TYPE_BY_BBR_CODE[useCode]) {
+    facts.houseType = HOUSE_TYPE_BY_BBR_CODE[useCode];
+  }
+  if (HOLIDAY_HOME_TYPE_BY_BBR_CODE[useCode]) {
+    facts.holidayHomeType = HOLIDAY_HOME_TYPE_BY_BBR_CODE[useCode];
   }
   if (home.byg026Opfoerelsesaar && home.byg026Opfoerelsesaar > 1000) {
     facts.buildYear = home.byg026Opfoerelsesaar;

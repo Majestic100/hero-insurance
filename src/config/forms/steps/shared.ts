@@ -1,4 +1,4 @@
-import type { AddressField, ChoiceOption, FieldConfig, TextField } from "../types";
+import type { AddressField, AutofillGroup, ChoiceOption, FieldConfig, TextField } from "../types";
 
 /**
  * Option lists used by several insurance types. Values are stored in the
@@ -63,6 +63,16 @@ export const ROOF_TYPES = [
  * The address of the property, first in the property steps. Picking it
  * from the list fills in the BBR facts below it (see `autofill`).
  */
+/**
+ * Facts about the home from BBR, shown as a summary with "Ret
+ * boligoplysninger" while they hold what BBR said (owner, 2026-12-15).
+ */
+export const BBR_GROUP: AutofillGroup = {
+  id: "bbr",
+  title: "Boligoplysninger fra BBR",
+  edit: "Ret boligoplysninger",
+};
+
 export function propertyAddressField(label: string): AddressField {
   return {
     type: "address",

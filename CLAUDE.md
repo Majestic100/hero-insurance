@@ -5,8 +5,9 @@
 ## Purpose
 
 A Danish insurance comparison website. Users choose which insurances they
-want quotes on (12 types, listed in `src/config/forms/insurance-types.ts`:
-car, home contents, house, accident and health, travel, holiday home,
+want quotes on (13 types, listed in `src/config/forms/insurance-types.ts`:
+car, home contents, house, accident, health (its own type since
+2026-12-15, id `health`; `accident_health` keeps its id), travel, holiday home,
 MC/ATV/moped, boat, caravan, pet, life, change of ownership), fill out a
 multi-step form, and the lead is saved and passed on to insurance partners
 (insurers and insurance intermediaries, i.e. brokers and agents registered
@@ -67,7 +68,7 @@ src/
     om-os/, kontakt/, partnere/, bliv-partner/
                               about, contact, partner list (from
                               config/partners.ts), page for new partners
-    bilforsikring/, indboforsikring/, ... (one per insurance type, 12)
+    bilforsikring/, indboforsikring/, ... (one per insurance type, 13)
                               landing pages per type (config/landing-pages.ts)
                               bilforsikring also serves Meta ads: license plate check
                               first, then the form with the plate filled in (/bil
@@ -277,6 +278,11 @@ belongs there.
   with valid answers, 2026-12-15) needs
   `20261215120000_funnel_completed_event.sql`: applied on dev (tested,
   rolled back) and production (owner's OK, 2026-12-15).
+- **Health as its own type** (2026-12-15): migration
+  `20261215150000_health_insurance_type.sql` adds `health` to
+  `lead_insurances_insurance_type_check`. Applied on dev; **production needs
+  the owner's OK and must run before the code is merged**, or every lead
+  with health insurance fails to save.
 - **Partner status links and GHL pipeline** (2026-12-09): migration
   `20261209180000_partner_status_links.sql` (current partner status and GHL
   sync state on `lead_deliveries`, `source`/`note` on `lead_outcomes`) is

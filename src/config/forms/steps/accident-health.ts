@@ -1,5 +1,5 @@
 import { currentInsurerField } from "../insurers";
-import type { FieldConfig } from "../types";
+import type { ChoiceOption, FieldConfig } from "../types";
 import {
   childrenCountField,
   INSURED_PERSONS,
@@ -10,32 +10,41 @@ import {
  * No health questions on purpose: health data is a special category under
  * GDPR (art. 9). The partner asks for it directly, with the right consent.
  */
-export const accidentHealthFields: readonly FieldConfig[] = [
-  {
+const ACCIDENT: ChoiceOption = {
+  value: "accident",
+  label: "Ulykke",
+  description: "Erstatning ved varigt mén efter en ulykke",
+};
+const HEALTH: ChoiceOption = {
+  value: "health",
+  label: "Sundhed og behandling",
+  description: "Fx fysioterapi, psykolog og operation",
+};
+const CRITICAL_ILLNESS: ChoiceOption = {
+  value: "critical_illness",
+  label: "Kritisk sygdom",
+  description: "Et engangsbeløb ved fx kræft eller blodprop",
+};
+
+function coverageField(
+  options: readonly [ChoiceOption, ...ChoiceOption[]],
+  preselected: readonly string[],
+  description: string,
+): FieldConfig {
+  return {
     type: "multi-choice",
     name: "coverageTypes",
     label: "Hvad vil du have dækket?",
-    description: "Du kan vælge flere.",
-    options: [
-      {
-        value: "accident",
-        label: "Ulykke",
-        description: "Erstatning ved varigt mén efter en ulykke",
-      },
-      {
-        value: "health",
-        label: "Sundhed og behandling",
-        description: "Fx fysioterapi, psykolog og operation",
-      },
-      {
-        value: "critical_illness",
-        label: "Kritisk sygdom",
-        description: "Et engangsbeløb ved fx kræft eller blodprop",
-      },
-    ],
+    description,
+    options,
+    defaultValue: preselected,
     minSelected: 1,
     minSelectedMessage: "Vælg mindst én dækning.",
-  },
+  };
+}
+
+/** Everything after the coverage question, shared with health insurance. */
+const personFields: readonly FieldConfig[] = [
   {
     type: "single-choice",
     name: "insuredPersons",
@@ -70,4 +79,23 @@ export const accidentHealthFields: readonly FieldConfig[] = [
   },
   currentInsurerField(),
   otherInfoField(),
+];
+
+export const accidentHealthFields: readonly FieldConfig[] = [
+  coverageField([ACCIDENT, HEALTH, CRITICAL_ILLNESS], [], "Du kan vælge flere."),
+  ...personFields,
+];
+
+/**
+ * Health insurance as its own type (owner, 2026-12-15): the accident flow
+ * with health preselected, and accident and critical illness as add-ons.
+ * Still no health questions (GDPR art. 9).
+ */
+export const healthFields: readonly FieldConfig[] = [
+  coverageField(
+    [HEALTH, ACCIDENT, CRITICAL_ILLNESS],
+    ["health"],
+    "Sundhed er valgt. Du kan også få ulykke og kritisk sygdom med.",
+  ),
+  ...personFields,
 ];

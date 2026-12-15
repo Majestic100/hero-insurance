@@ -1,11 +1,16 @@
 import { currentInsurerField } from "../insurers";
+import { MOTORCYCLE_MAKES, MOTORCYCLE_MODELS } from "../motorcycle-models";
 import type { FieldConfig } from "../types";
 import {
   CLAIM_FREE_YEARS,
   LICENSE_PLATE_MESSAGE,
   LICENSE_PLATE_PATTERN,
   otherInfoField,
+  YES_NO,
 } from "./shared";
+
+/** Without a plate, make, model and year are asked instead (owner, 2026-12-15). */
+const NO_PLATE = { field: "hasLicensePlate", equals: "no" } as const;
 
 export const motorcycleAtvMopedFields: readonly FieldConfig[] = [
   {
@@ -21,17 +26,54 @@ export const motorcycleAtvMopedFields: readonly FieldConfig[] = [
     ],
   },
   {
+    // Like the car step: the plate finds make, model and year in the motor
+    // register (owner, 2026-12-15).
+    type: "single-choice",
+    name: "hasLicensePlate",
+    label: "Kender du nummerpladen?",
+    layout: "grid",
+    options: YES_NO,
+    defaultValue: "yes",
+  },
+  {
     type: "text",
     name: "licensePlate",
     label: "Nummerplade",
-    description: "Lad feltet stå tomt, hvis køretøjet ikke har nummerplade endnu.",
-    optional: true,
+    description: "Så henter vi mærke, model og årgang i Motorregistret.",
     placeholder: "Fx AB 123",
     maxLength: 10,
     normalize: "uppercase-no-spaces",
     pattern: LICENSE_PLATE_PATTERN,
     patternMessage: LICENSE_PLATE_MESSAGE,
     lookup: "dk-license-plate",
+    showIf: { field: "hasLicensePlate", equals: "yes" },
+  },
+  {
+    type: "select",
+    name: "make",
+    label: "Mærke",
+    placeholder: "Vælg mærke",
+    options: MOTORCYCLE_MAKES,
+    width: "half",
+    showIf: NO_PLATE,
+  },
+  {
+    type: "text",
+    name: "model",
+    label: "Model",
+    placeholder: "Søg model",
+    maxLength: 60,
+    choices: { dependsOn: "make", options: MOTORCYCLE_MODELS, otherLabel: "Anden model" },
+    width: "half",
+    showIf: NO_PLATE,
+  },
+  {
+    type: "year",
+    name: "modelYear",
+    label: "Årgang",
+    placeholder: "Fx 2019",
+    minYear: 1950,
+    showIf: NO_PLATE,
   },
   {
     type: "single-choice",

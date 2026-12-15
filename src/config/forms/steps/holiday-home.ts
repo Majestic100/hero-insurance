@@ -1,6 +1,7 @@
 import { currentInsurerField } from "../insurers";
 import type { FieldConfig } from "../types";
 import {
+  BBR_GROUP,
   otherInfoField,
   propertyAddressField,
   ROOF_TYPES,
@@ -19,6 +20,8 @@ export const holidayHomeFields: readonly FieldConfig[] = [
       { value: "allotment_house", label: "Kolonihavehus" },
       { value: "other", label: "Andet" },
     ],
+    autofill: { from: "address", lookup: "bbr-holiday-home-type" },
+    autofillGroup: BBR_GROUP,
   },
   {
     type: "number",
@@ -30,6 +33,7 @@ export const holidayHomeFields: readonly FieldConfig[] = [
     max: 1000,
     unit: "m²",
     autofill: { from: "address", lookup: "bbr-living-area" },
+    autofillGroup: BBR_GROUP,
   },
   {
     type: "year",
@@ -38,6 +42,7 @@ export const holidayHomeFields: readonly FieldConfig[] = [
     placeholder: "Fx 1980",
     minYear: 1600,
     autofill: { from: "address", lookup: "bbr-build-year" },
+    autofillGroup: BBR_GROUP,
   },
   {
     type: "single-choice",
@@ -45,6 +50,7 @@ export const holidayHomeFields: readonly FieldConfig[] = [
     label: "Hvad er taget lavet af?",
     options: ROOF_TYPES,
     autofill: { from: "address", lookup: "bbr-roof-type" },
+    autofillGroup: BBR_GROUP,
   },
   {
     type: "single-choice",

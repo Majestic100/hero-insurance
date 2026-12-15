@@ -177,7 +177,19 @@ describe("insurance steps accept a realistic answer", () => {
     ],
     [
       "mc-atv-knallert",
-      { vehicleType: "moped_30", coverage: "liability", claimFreeYears: "0" },
+      {
+        vehicleType: "moped_30",
+        hasLicensePlate: "no",
+        make: "yamaha",
+        model: "Aerox",
+        modelYear: 2019,
+        coverage: "liability",
+        claimFreeYears: "0",
+      },
+    ],
+    [
+      "mc-atv-knallert",
+      { vehicleType: "motorcycle", hasLicensePlate: "yes", licensePlate: "AB12345", coverage: "comprehensive", claimFreeYears: "6_plus" },
     ],
     [
       "baad",
@@ -214,8 +226,9 @@ describe("insurance steps accept a realistic answer", () => {
         coverageTypes: ["illness"],
       },
     ],
-    ["liv", { payout: 1500000, purpose: "mortgage", industry: "education" }],
-    ["liv", { purpose: "family" }],
+    ["liv", { payout: "1m_2m", purpose: "mortgage", industry: "education" }],
+    ["liv", { payout: "unknown", purpose: "family" }],
+    ["sundhed", { coverageTypes: ["health"], insuredPersons: "me", occupation: "student" }],
     [
       "ejerskifte",
       {
@@ -269,8 +282,7 @@ describe("contact and consent steps", () => {
   it("accept realistic answers", () => {
     const contact = stepById("kontakt");
     const values = {
-      firstName: "Sinan",
-      lastName: "Akdag",
+      fullName: "Sinan Akdag",
       email: "Sinan@Example.dk",
       phone: "+45 12 34 56 78",
       streetAddress: "Testvej 1, 2. tv.",
@@ -293,8 +305,7 @@ describe("contact and consent steps", () => {
     // Consent sits on the contact step.
     const consent = stepById("kontakt");
     const contact = {
-      firstName: "Test",
-      lastName: "Testesen",
+      fullName: "Test Testesen",
       email: "test@example.dk",
       phone: "12345678",
       streetAddress: "Testvej 1",

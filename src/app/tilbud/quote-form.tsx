@@ -7,6 +7,7 @@ import { FormWizard } from "@/components/form/form-wizard";
 import type { FormConfig } from "@/config/forms/types";
 import { clearDraft } from "@/lib/form/draft";
 import { RECEIPT_STORAGE_KEY, type StoredReceipt } from "@/lib/form/receipt-storage";
+import { splitFullName } from "@/lib/leads/full-name";
 import { receiptReference } from "@/lib/leads/receipt";
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
 import { leadValueDkk } from "@/config/meta-values";
@@ -65,13 +66,14 @@ export function QuoteForm({ config }: { config: FormConfig }) {
     }
 
     if (response.ok) {
+      const name = splitFullName(values.fullName);
       const body = (await response.json().catch(() => ({}))) as { receiptEmail?: boolean };
       // For the receipt on the thank-you page only: sessionStorage, read and
       // removed there, never in the URL.
       const receipt: StoredReceipt = {
         reference: receiptReference(submissionId),
         submittedAt: new Date().toISOString(),
-        firstName: String(values.firstName ?? ""),
+        firstName: name.firstName,
         phone: String(values.phone ?? ""),
         email: String(values.email ?? ""),
         insuranceTypes: getSelectedTypes(values),
@@ -87,8 +89,8 @@ export function QuoteForm({ config }: { config: FormConfig }) {
       trackLead(submissionId, types, leadValueDkk(types, Boolean(values.searchReason)), {
         email: String(values.email ?? ""),
         phone: String(values.phone ?? ""),
-        firstName: String(values.firstName ?? ""),
-        lastName: String(values.lastName ?? ""),
+        firstName: name.firstName,
+        lastName: name.lastName,
         postalCode: String(values.postalCode ?? ""),
         city: String(values.city ?? ""),
       });

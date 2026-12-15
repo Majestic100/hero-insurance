@@ -28,10 +28,12 @@ type FieldRendererProps = {
   step: StepConfig;
   field: FieldConfig;
   control: Control<FormValues>;
+  /** A field's register lookup answered (see `hideIfLookupFound`). */
+  onLookupResult?: (field: FieldConfig, value: string, found: boolean) => void;
 };
 
 /** Renders one configured field. Add a case here for each new field type. */
-export function FieldRenderer({ step, field, control }: FieldRendererProps) {
+export function FieldRenderer({ step, field, control, onLookupResult }: FieldRendererProps) {
   const name = fieldPath(step, field);
   const ids = fieldIds(useId());
   const { errors } = useFormState({ control, name });
@@ -90,6 +92,7 @@ export function FieldRenderer({ step, field, control }: FieldRendererProps) {
               return (
                 <ChoiceTextInput
                   {...shared}
+                  onLookupResult={(value, found) => onLookupResult?.(field, value, found)}
                   field={{ ...field, choices: field.choices }}
                   dependsOnValue={typeof dependsOnValue === "string" ? dependsOnValue : undefined}
                   value={input.value as string | undefined}
@@ -100,6 +103,7 @@ export function FieldRenderer({ step, field, control }: FieldRendererProps) {
             return (
               <TextInput
                 {...shared}
+                onLookupResult={(value, found) => onLookupResult?.(field, value, found)}
                 field={field}
                 value={input.value as string | undefined}
                 onChange={input.onChange}

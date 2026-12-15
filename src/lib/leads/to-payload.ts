@@ -3,6 +3,7 @@ import type { ConsentField, FormConfig } from "@/config/forms/types";
 import type { Json } from "@/lib/db/types";
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
 import type { Attribution } from "@/lib/tracking/attribution";
+import { splitFullName } from "./full-name";
 
 /**
  * Turns form values that have passed the generated schema into the payload
@@ -11,8 +12,6 @@ import type { Attribution } from "@/lib/tracking/attribution";
 
 /** Contact fields (form name) and their column in `leads`. */
 const CONTACT_COLUMNS = {
-  firstName: "first_name",
-  lastName: "last_name",
   email: "email",
   phone: "phone",
   streetAddress: "street_address",
@@ -62,7 +61,7 @@ export type LeadPayload = {
     consent_version: string;
   }[];
 } & Partial<
-  Record<(typeof CONTACT_COLUMNS)[keyof typeof CONTACT_COLUMNS], Json>
+  Record<(typeof CONTACT_COLUMNS)[keyof typeof CONTACT_COLUMNS] | "first_name" | "last_name", Json>
 >;
 
 /** All consent fields in the config. */
@@ -96,6 +95,10 @@ export function toLeadPayload(
   for (const [field, column] of Object.entries(CONTACT_COLUMNS)) {
     payload[column] = parsed[field] as Json;
   }
+  // "Fulde navn" is asked as one field and stored as two.
+  const name = splitFullName(parsed.fullName);
+  payload.first_name = name.firstName;
+  payload.last_name = name.lastName;
 
   payload.insurances = getSelectedTypes(parsed).map((type) => ({
     insurance_type: type,

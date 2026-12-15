@@ -24,6 +24,7 @@ describe("buildingFacts", () => {
       livingArea: 124,
       roofType: "hard",
       residenceType: "detached_house",
+      houseType: "detached",
     });
   });
 
@@ -57,6 +58,7 @@ describe("buildingFacts", () => {
     expect(buildingFacts({ BBR_Bygning: { nodes: [sparse] } })).toEqual({
       livingArea: 124,
       residenceType: "detached_house",
+      houseType: "detached",
     });
   });
 

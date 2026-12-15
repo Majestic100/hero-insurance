@@ -1,4 +1,4 @@
-import type { FieldConfig } from "../types";
+import type { AutofillGroup, FieldConfig } from "../types";
 import { MEMBERSHIP_OPTIONS } from "./membership";
 
 /**
@@ -6,22 +6,31 @@ import { MEMBERSHIP_OPTIONS } from "./membership";
  * table (not in the per-insurance answers). All personal data, so none of
  * it is kept in the draft. Max lengths match the database constraints.
  */
+/**
+ * The home address from the house or home contents step: shown as one line
+ * with "Ret adresse", so the address is only asked once (owner, 2026-12-15).
+ * Only those two: a holiday home or a home being sold is not where the
+ * customer lives.
+ */
+const ADDRESS_GROUP: AutofillGroup = {
+  id: "address",
+  title: "Din adresse",
+  edit: "Ret adresse",
+  whole: true,
+};
+
 export const contactFields: readonly FieldConfig[] = [
   {
+    // One field (owner, 2026-12-15); split into first and last name before
+    // it is saved and sent on (src/lib/leads/full-name.ts).
     type: "text",
-    name: "firstName",
-    label: "Fornavn",
-    maxLength: 100,
-    autoComplete: "given-name",
-    width: "half",
-  },
-  {
-    type: "text",
-    name: "lastName",
-    label: "Efternavn",
-    maxLength: 100,
-    autoComplete: "family-name",
-    width: "half",
+    name: "fullName",
+    label: "Fulde navn",
+    placeholder: "Fx Anne Hansen",
+    maxLength: 200,
+    autoComplete: "name",
+    pattern: "^\\S+(\\s+\\S+)+$",
+    patternMessage: "Skriv både fornavn og efternavn.",
   },
   {
     type: "text",
@@ -49,6 +58,7 @@ export const contactFields: readonly FieldConfig[] = [
     autoComplete: "address-line1",
     // The home address from an earlier step, so it is not typed twice.
     autofill: { from: ["house.address", "home_contents.address"], lookup: "address-street" },
+    autofillGroup: ADDRESS_GROUP,
   },
   {
     type: "text",
@@ -59,15 +69,19 @@ export const contactFields: readonly FieldConfig[] = [
     autoComplete: "postal-code",
     width: "half",
     autofill: { from: ["house.address", "home_contents.address"], lookup: "address-postal-code" },
+    autofillGroup: ADDRESS_GROUP,
   },
   {
     type: "text",
     name: "city",
     label: "By",
     maxLength: 100,
-    autoComplete: "address-level2",
+    // Not a field to fill in (owner, 2026-12-15): it follows the postal code.
+    readOnly: true,
+    optional: true,
     width: "half",
     autofill: { from: "postalCode", lookup: "dk-postal-code-city" },
+    autofillGroup: ADDRESS_GROUP,
   },
   {
     type: "year",

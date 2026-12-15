@@ -4,7 +4,7 @@ import {
   type InsuranceType,
 } from "./insurance-types";
 import { consentFields } from "./consents";
-import { accidentHealthFields } from "./steps/accident-health";
+import { accidentHealthFields, healthFields } from "./steps/accident-health";
 import { contactFields } from "./steps/contact";
 import { boatFields } from "./steps/boat";
 import { carFields } from "./steps/car";
@@ -44,6 +44,7 @@ const INSURANCE_FIELDS: Record<InsuranceType, readonly FieldConfig[]> = {
   home_contents: homeContentsFields,
   house: houseFields,
   accident_health: accidentHealthFields,
+  health: healthFields,
   travel: travelFields,
   holiday_home: holidayHomeFields,
   motorcycle_atv_moped: motorcycleAtvMopedFields,

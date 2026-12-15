@@ -18,8 +18,7 @@ const raw = {
   },
   // Not selected: must not end up in the payload.
   boat: { boatType: "sailboat" },
-  firstName: " Test ",
-  lastName: "Testesen",
+  fullName: " Test Testesen ",
   email: "Test@Example.DK",
   phone: "+45 12 34 56 78",
   streetAddress: "Testvej 1",

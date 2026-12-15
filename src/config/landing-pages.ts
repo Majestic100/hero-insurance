@@ -223,7 +223,7 @@ export const LANDING_PAGES = {
     path: "/ulykkesforsikring",
     metaTitle: "Ulykkesforsikring: få tilbud på ulykkesforsikring",
     metaDescription:
-      "Få tilbud på ulykkes- og sundhedsforsikring til dig og din familie. Gratis og uforpligtende.",
+      "Få tilbud på ulykkesforsikring til dig og din familie. Gratis og uforpligtende.",
     heading: "Få tilbud på ulykkesforsikring",
     intro:
       "En ulykkesforsikring giver dig et beløb, hvis du kommer til skade og får varigt mén. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud. Vi spørger aldrig om dit helbred.",
@@ -269,6 +269,59 @@ export const LANDING_PAGES = {
         question: "Hvad er forskellen på ulykkes- og sundhedsforsikring?",
         answer:
           "En ulykkesforsikring giver penge ved varigt mén efter en ulykke. En sundhedsforsikring betaler for fx behandling hos privathospital eller fysioterapeut ved sygdom.",
+      },
+    ],
+  },
+  health: {
+    insuranceType: "health",
+    path: "/sundhedsforsikring",
+    metaTitle: "Sundhedsforsikring: få tilbud på sundhedsforsikring",
+    metaDescription:
+      "Få tilbud på sundhedsforsikring til dig og din familie fra op til 3 forsikringsselskaber. Gratis og uforpligtende.",
+    heading: "Få tilbud på sundhedsforsikring",
+    intro:
+      "En sundhedsforsikring betaler for behandling, fx hos fysioterapeut, psykolog eller på privathospital, så du ikke skal vente så længe. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud. Vi spørger aldrig om dit helbred.",
+    coverage: {
+      title: "Hvad dækker en sundhedsforsikring?",
+      items: [
+        {
+          title: "Behandling",
+          text: "Typisk fysioterapeut, kiropraktor, psykolog og andre behandlere, ofte uden henvisning fra lægen.",
+        },
+        {
+          title: "Operation og undersøgelse",
+          text: "Mange forsikringer dækker undersøgelse og operation på privathospital, så du kommer hurtigere til.",
+        },
+        {
+          title: "Tilvalg",
+          text: "Du kan ofte få ulykke og kritisk sygdom med på samme forsikring.",
+        },
+      ],
+    },
+    priceFactors: {
+      title: "Det påvirker prisen",
+      items: [
+        "Hvad forsikringen skal dække",
+        "Din alder",
+        "Om flere i familien skal med",
+        "Om du har sundhedsforsikring gennem dit arbejde",
+      ],
+    },
+    faq: [
+      {
+        question: "Spørger I om mit helbred?",
+        answer:
+          "Nej. Det er følsomme oplysninger, så vi spørger ikke om helbred eller sygdom. Har selskabet brug for det, spørger de dig selv.",
+      },
+      {
+        question: "Jeg har sundhedsforsikring gennem mit arbejde. Kan jeg stadig få en?",
+        answer:
+          "Ja. Mange vælger en privat sundhedsforsikring til resten af familien, eller fordi den på arbejdet stopper, hvis de skifter job.",
+      },
+      {
+        question: "Koster det noget at få tilbud?",
+        answer:
+          "Nej. Det er gratis, og du bestemmer selv, om du vil tage imod et af tilbuddene.",
       },
     ],
   },

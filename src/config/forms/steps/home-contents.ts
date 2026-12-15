@@ -1,6 +1,7 @@
 import { currentInsurerField } from "../insurers";
 import type { FieldConfig } from "../types";
 import {
+  BBR_GROUP,
   otherInfoField,
   propertyAddressField,
 } from "./shared";
@@ -20,6 +21,7 @@ export const homeContentsFields: readonly FieldConfig[] = [
     ],
     // From the building's use in BBR; the user can change it.
     autofill: { from: "address", lookup: "bbr-residence-type" },
+    autofillGroup: BBR_GROUP,
   },
   {
     type: "single-choice",
@@ -42,6 +44,7 @@ export const homeContentsFields: readonly FieldConfig[] = [
     // BBR only knows the area of houses; for apartments it is left empty
     // (the block's area is not the apartment's, and the address has no door).
     autofill: { from: "address", lookup: "bbr-living-area" },
+    autofillGroup: BBR_GROUP,
   },
   {
     type: "single-choice",
