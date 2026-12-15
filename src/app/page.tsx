@@ -6,7 +6,7 @@ import { FaqList } from "@/components/marketing/faq-list";
 import { InsurancePicker } from "@/components/marketing/insurance-picker";
 import { LifeEventsSection } from "@/components/marketing/life-events-section";
 import { ReviewsSection } from "@/components/marketing/reviews-section";
-import { RotatingSavings } from "@/components/marketing/rotating-savings";
+import { SavingsHeadline } from "@/components/marketing/savings-headline";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
@@ -36,7 +36,7 @@ export default function HomePage() {
                   urgency is only the documented maximum per month, never a
                   fake deadline, and keeps "op til". */}
               <h1 className="font-heading text-4xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-6xl">
-                <RotatingSavings /> på dine forsikringer
+                <SavingsHeadline /> på dine forsikringer
               </h1>
               {/* Owner's copy, 2026-12-15: what to do. "2 ud af 3 sparer
                   penge" stands in the USP band right below, not here too. */}

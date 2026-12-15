@@ -7,7 +7,7 @@ import type { InsuranceType } from "./insurance-types";
  * for the user, a bigger package discount.
  */
 export const CROSS_SELL: Record<InsuranceType, readonly InsuranceType[]> = {
-  car: ["accident_health", "home_contents", "house"],
+  car: ["home_contents", "accident_health", "house"],
   home_contents: ["accident_health", "travel", "car"],
   house: ["home_contents", "accident_health", "car"],
   accident_health: ["home_contents", "life", "travel"],

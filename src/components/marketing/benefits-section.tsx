@@ -16,6 +16,8 @@ import { Button } from "@/components/ui/button";
 const STAYING: ReactNode[] = [
   <>Din pris <strong className="font-semibold text-foreground">stiger ofte hvert år</strong>, også uden skader</>,
   <>Som fast kunde <strong className="font-semibold text-foreground">betaler du ofte mere</strong> end en ny kunde</>,
+  <>Din dækning <strong className="font-semibold text-foreground">passer måske ikke længere</strong> til dit liv</>,
+  <>Du går måske glip af <strong className="font-semibold text-foreground">samlerabat</strong></>,
   <>Du skal selv ringe rundt for at finde noget bedre</>,
 ];
 

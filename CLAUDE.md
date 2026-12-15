@@ -83,6 +83,8 @@ src/
     api/                      server endpoints (route handlers)
       health/route.ts         Supabase health check
       leads/route.ts          POST: validates and saves a lead, then delivers it
+      leads/search-reason/    POST: the optional "why" from the thank-you page,
+                              added to the same lead (by submission id)
       partners/outcomes/      POST: partners report outcomes (API key)
       partner/status/         POST: status from the e-mail confirmation page (token)
       cron/deliver-leads/     GET: Vercel Cron: retries deliveries and GHL sync,
@@ -271,7 +273,11 @@ belongs there.
   report is not on the site (the `/intern/tragt` page and `STATS_KEY` were
   removed 2026-12-11): the owner reads it in a private Claude dashboard,
   "Bliv Godt Forsikret – tal", which runs read-only, counts-only SQL through
-  the owner's own Supabase connector.
+  the owner's own Supabase connector. The event `completed` (a step passed
+  with valid answers, 2026-12-15) needs
+  `20261215120000_funnel_completed_event.sql`: applied on dev (tested,
+  rolled back), production waits for the owner's OK; until then those hits
+  are dropped with `funnel_count_failed`.
 - **Partner status links and GHL pipeline** (2026-12-09): migration
   `20261209180000_partner_status_links.sql` (current partner status and GHL
   sync state on `lead_deliveries`, `source`/`note` on `lead_outcomes`) is

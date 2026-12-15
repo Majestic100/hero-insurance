@@ -20,9 +20,9 @@ export const PRESELECT_PARAM = "forsikring";
 export const SKIP_SELECTION_STEP = "videre";
 
 /**
- * Link to the form with the given types ticked on the selection step, so
- * the visitor sees the choice and can add or remove types. No types: the
- * form opens with nothing selected.
+ * Link to the form with the given types chosen. The form then starts on the
+ * first insurance step (the choice is made); the visitor can still add or
+ * remove types there. No types: the form opens on the selection step.
  */
 export function quoteFormHref(types: readonly InsuranceType[] = []): string {
   if (types.length === 0) return "/tilbud";

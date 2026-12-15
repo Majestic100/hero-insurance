@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { Controller, get, useFormState, type Control } from "react-hook-form";
+import { Controller, get, useFormState, useWatch, type Control } from "react-hook-form";
 
 import type {
   AddressValue,
@@ -11,6 +11,7 @@ import type {
 import type { FormValues } from "@/lib/form/step-sequence";
 import { AddressInput } from "./fields/address-input";
 import { ChoiceCards } from "./fields/choice-cards";
+import { ChoiceTextInput } from "./fields/choice-text-input";
 import { ConsentCheckbox } from "./fields/consent-checkbox";
 import { fieldIds } from "./fields/field-parts";
 import { NumberInput } from "./fields/number-input";
@@ -34,6 +35,14 @@ export function FieldRenderer({ step, field, control }: FieldRendererProps) {
   const name = fieldPath(step, field);
   const ids = fieldIds(useId());
   const { errors } = useFormState({ control, name });
+  // The value a dependent list follows (car model by make); unused otherwise.
+  const dependsOn =
+    field.type === "text" && field.choices
+      ? step.insuranceType
+        ? `${step.insuranceType}.${field.choices.dependsOn}`
+        : field.choices.dependsOn
+      : name;
+  const dependsOnValue = useWatch({ control, name: dependsOn }) as unknown;
   const error = (get(errors, name) as { message?: string } | undefined)
     ?.message;
 
@@ -77,6 +86,17 @@ export function FieldRenderer({ step, field, control }: FieldRendererProps) {
               />
             );
           case "text":
+            if (field.choices) {
+              return (
+                <ChoiceTextInput
+                  {...shared}
+                  field={{ ...field, choices: field.choices }}
+                  dependsOnValue={typeof dependsOnValue === "string" ? dependsOnValue : undefined}
+                  value={input.value as string | undefined}
+                  onChange={input.onChange}
+                />
+              );
+            }
             return (
               <TextInput
                 {...shared}

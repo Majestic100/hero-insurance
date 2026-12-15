@@ -108,6 +108,8 @@ type FormWizardProps = {
    * 1-based number. Pass a stable function (e.g. a module-level one).
    */
   onStepChange?: (stepId: string, stepNumber: number) => void;
+  /** A step (not the last) was passed with valid answers. */
+  onStepComplete?: (stepId: string) => void;
 };
 
 export function FormWizard(props: FormWizardProps) {
@@ -115,7 +117,7 @@ export function FormWizard(props: FormWizardProps) {
   return isClient ? <WizardForm {...props} /> : <FormWizardSkeleton />;
 }
 
-function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
+function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWizardProps) {
   const searchParams = useSearchParams();
   const [defaultValues] = useState(() =>
     getInitialValues(config, searchParams.getAll(PRESELECT_PARAM)),
@@ -152,8 +154,13 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
   const requestedId = searchParams.get(STEP_PARAM);
   // SKIP_SELECTION_STEP (homepage picker) means the step after the
   // selection; with nothing selected the check below falls back to it.
+  // A link with ?forsikring=... and no step (landing pages, ads) has made
+  // the choice too, so it also starts on the first insurance step.
+  const skipSelection =
+    requestedId === SKIP_SELECTION_STEP ||
+    (!requestedId && searchParams.has(PRESELECT_PARAM));
   const requestedIndex =
-    requestedId === SKIP_SELECTION_STEP
+    skipSelection
       ? Math.min(1, steps.length - 1)
       : Math.max(0, steps.findIndex((step) => step.id === requestedId));
   const firstInvalid = findFirstInvalidStep(
@@ -163,6 +170,8 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
   const index = firstInvalid === -1 ? requestedIndex : firstInvalid;
   const step = steps[index];
   const isLast = index === steps.length - 1;
+  // Locks the main button until the step's required fields are filled in.
+  const stepComplete = buildStepSchema(step, values).safeParse(values).success;
 
   useEffect(() => {
     stepRef.current = step;
@@ -250,6 +259,7 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
   const [completeError, setCompleteError] = useState<string>();
   const onSubmit = form.handleSubmit(async () => {
     if (!isLast) {
+      onStepComplete?.(step.id);
       goTo(steps[index + 1].id);
       return;
     }
@@ -335,16 +345,15 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
                 </p>
               </div>
             )}
-            {/* On desktop the column next to the form offers every other type. */}
+            {/* "Vil du også have tilbud på?" at the end of every insurance step,
+                on desktop too (owner, 2026-12-15). */}
             {step.insuranceType && (
-              <div className="lg:hidden">
-                <CrossSell
-                  current={step.insuranceType}
-                  selected={selected}
-                  addedLater={addedLater}
-                  onChange={setInsuranceAdded}
-                />
-              </div>
+              <CrossSell
+                current={step.insuranceType}
+                selected={selected}
+                addedLater={addedLater}
+                onChange={setInsuranceAdded}
+              />
             )}
             {completeError && (
               <p
@@ -363,6 +372,7 @@ function WizardForm({ config, onComplete, onStepChange }: FormWizardProps) {
           onBack={() => goTo(steps[index - 1].id)}
           isLast={isLast}
           busy={form.formState.isSubmitting}
+          incomplete={!stepComplete}
         />
       </form>
     </div>

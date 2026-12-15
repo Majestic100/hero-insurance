@@ -156,6 +156,19 @@ export type TextField = BaseField & {
    * Never blocks the form: an unknown value only shows a hint.
    */
   lookup?: FieldLookup;
+  /**
+   * A searchable dropdown whose options depend on another field of the same
+   * step (car model by make). "Anden model" switches to free text, and
+   * without a list for the other field's value it is a plain text field.
+   * The value is the option text, so the schema stays a text schema.
+   */
+  choices?: {
+    /** Name of the field whose value picks the list. */
+    dependsOn: string;
+    options: Readonly<Record<string, readonly string[]>>;
+    /** Label of the option that switches to free text. */
+    otherLabel: string;
+  };
 };
 
 export type FieldLookup = "dk-license-plate";

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { INSURANCE_ICONS } from "@/components/insurance-icons";
 import { SectionHeading } from "@/components/marketing/section-heading";
+import { carFields } from "@/config/forms/steps/car";
 import { cn } from "@/lib/utils";
 
 /**
@@ -134,15 +135,25 @@ function PickerPicture() {
   );
 }
 
+/**
+ * The real mileage question and its first bands, so the drawing always
+ * matches the form (owner, 2026-12-15).
+ */
+const MILEAGE = (() => {
+  const field = carFields.find((f) => f.name === "annualMileage");
+  if (field?.type !== "single-choice") throw new Error("annualMileage is missing from the car step");
+  return field;
+})();
+
 /** Step 2: one question from the form, with progress and a choice made. */
 function QuestionPicture() {
-  const options = ["Under 10.000 km", "10.000-20.000 km", "Over 20.000 km"];
+  const options = MILEAGE.options.slice(0, 3).map((option) => option.label);
   return (
     <div className="w-full max-w-60 rounded-xl border bg-card p-3 shadow-sm">
       <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
         <div className="h-full w-3/5 rounded-full bg-success" />
       </div>
-      <p className="mt-2.5 text-xs font-semibold">Hvor langt kører du om året?</p>
+      <p className="mt-2.5 text-xs font-semibold">{MILEAGE.label}</p>
       <div className="mt-2 space-y-1.5">
         {options.map((option, i) => (
           <div

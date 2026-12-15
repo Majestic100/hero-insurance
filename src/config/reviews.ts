@@ -41,6 +41,22 @@ const TRUSTPILOT_URL =
   SITE.profiles.find((profile) => profile.label === "Trustpilot")?.href ??
   "https://dk.trustpilot.com/review/blivgodtforsikret.dk";
 
+/**
+ * The line above the form's main button ("4,8 på Trustpilot (120
+ * anmeldelser) · 100 % gratis og uforpligtende"), or undefined while the
+ * score and count are not filled in above: the line is then hidden.
+ */
+export function formSocialProof(config: ReviewsConfig = REVIEWS): string | undefined {
+  if (!config.enabled || config.trustScore <= 0 || config.totalReviews <= 0) return undefined;
+  const score = config.trustScore.toLocaleString("da-DK", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  const count = config.totalReviews.toLocaleString("da-DK");
+  const noun = config.totalReviews === 1 ? "anmeldelse" : "anmeldelser";
+  return `${score} på Trustpilot (${count} ${noun})`;
+}
+
 export const REVIEWS: ReviewsConfig = {
   enabled: true,
   trustScore: 0,

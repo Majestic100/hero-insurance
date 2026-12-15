@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { buildStepSchema } from "@/lib/schemas/build-schema";
+import { CAR_MAKES } from "./car-brands";
+import { CAR_MODELS } from "./car-models";
 import { formConfig } from "./index";
 import type { FieldConfig, StepConfig } from "./types";
 
@@ -101,18 +103,21 @@ describe("insurance steps accept a realistic answer", () => {
     });
     expect(withoutPlate.success).toBe(true);
 
-    // Without a plate the fuel type is required (the register gives it
-    // with a plate).
-    const noFuel = {
-      hasLicensePlate: "no",
-      make: "toyota",
-      model: "Yaris",
-      modelYear: 2021,
-      mainDriver: "me",
-      annualMileage: "under_10000",
-      coverage: "unknown",
-    };
-    expect(parse("bil", noFuel).success).toBe(false);
+    // Only the car and the cover are required (owner, 2026-12-15): the
+    // plate, or else make and model.
+    expect(parse("bil", { hasLicensePlate: "yes", licensePlate: "AB12345", coverage: "comprehensive" }).success).toBe(true);
+    expect(parse("bil", { hasLicensePlate: "no", make: "toyota", model: "Yaris", coverage: "liability" }).success).toBe(true);
+    expect(parse("bil", { hasLicensePlate: "no", make: "toyota", coverage: "liability" }).success).toBe(false);
+    expect(parse("bil", { hasLicensePlate: "yes", coverage: "liability" }).success).toBe(false);
+    expect(parse("bil", { hasLicensePlate: "yes", licensePlate: "AB12345" }).success).toBe(false);
+  });
+
+  it("has a model list only for makes that exist", () => {
+    const makes = new Set(CAR_MAKES.map((make) => make.value));
+    for (const [make, models] of Object.entries(CAR_MODELS)) {
+      expect(makes.has(make), make).toBe(true);
+      expect(new Set(models).size, make).toBe(models.length);
+    }
   });
 
   it("home contents", () => {

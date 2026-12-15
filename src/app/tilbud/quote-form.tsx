@@ -12,7 +12,8 @@ import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
 import { leadValueDkk } from "@/config/meta-values";
 import { getAttribution } from "@/lib/tracking/attribution";
 import { fbcFromClickId } from "@/lib/tracking/meta-ids";
-import { countStepViewed, countSubmitted } from "@/lib/tracking/funnel";
+import { clarityEvent } from "@/lib/tracking/clarity";
+import { countStepCompleted, countStepViewed, countSubmitted } from "@/lib/tracking/funnel";
 import { trackLead, trackStepViewed } from "@/lib/tracking/track";
 
 /**
@@ -25,10 +26,20 @@ import { trackLead, trackStepViewed } from "@/lib/tracking/track";
  * event id of the Lead event, shared with the server-side Conversions API
  * event so Meta counts the lead once.
  */
-/** Meta (with consent) and the cookieless step counter (for everyone). */
+/**
+ * Each step shown and each step completed (owner, 2026-12-15: drop-off per
+ * step): the cookieless step counter for everyone, Clarity with statistics
+ * consent, and Meta (views only) with marketing consent.
+ */
 function onStepChange(stepId: string, stepNumber: number) {
   trackStepViewed(stepId, stepNumber);
   countStepViewed(stepId);
+  clarityEvent(`step_${stepId}_viewed`);
+}
+
+function onStepComplete(stepId: string) {
+  countStepCompleted(stepId);
+  clarityEvent(`step_${stepId}_completed`);
 }
 
 export function QuoteForm({ config }: { config: FormConfig }) {
@@ -65,6 +76,7 @@ export function QuoteForm({ config }: { config: FormConfig }) {
         email: String(values.email ?? ""),
         insuranceTypes: getSelectedTypes(values),
         receiptEmail: body.receiptEmail === true,
+        submissionId,
       };
       try {
         sessionStorage.setItem(RECEIPT_STORAGE_KEY, JSON.stringify(receipt));
@@ -80,7 +92,9 @@ export function QuoteForm({ config }: { config: FormConfig }) {
         postalCode: String(values.postalCode ?? ""),
         city: String(values.city ?? ""),
       });
-      countSubmitted(config.steps[config.steps.length - 1].id);
+      const lastStepId = config.steps[config.steps.length - 1].id;
+      onStepComplete(lastStepId);
+      countSubmitted(lastStepId);
       clearDraft();
       router.push("/tilbud/tak");
       return undefined;
@@ -97,6 +111,7 @@ export function QuoteForm({ config }: { config: FormConfig }) {
       config={config}
       onComplete={submit}
       onStepChange={onStepChange}
+      onStepComplete={onStepComplete}
     />
   );
 }

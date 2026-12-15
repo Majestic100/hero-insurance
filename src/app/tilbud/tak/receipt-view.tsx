@@ -6,6 +6,7 @@ import { useSyncExternalStore } from "react";
 import { SITE } from "@/config/site";
 import { takeStoredReceipt, type StoredReceipt } from "@/lib/form/receipt-storage";
 import { formatDanishTime, insuranceLabels } from "@/lib/leads/receipt";
+import { SearchReasonQuestion } from "./search-reason-question";
 
 // The receipt is taken out of sessionStorage once and kept here, so a
 // re-render shows the same receipt and a reload shows the general thank you.
@@ -79,6 +80,7 @@ export function ReceiptView() {
           ) : null}
         </section>
       ) : null}
+      {receipt?.submissionId ? <SearchReasonQuestion submissionId={receipt.submissionId} /> : null}
     </>
   );
 }
