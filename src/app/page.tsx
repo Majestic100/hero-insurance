@@ -47,8 +47,9 @@ export default function HomePage() {
                   2026-12-08): automatic yearly increases and the loyalty
                   margin, both documented by KFST (config/guides.ts). */}
               <p className="text-lg text-muted-foreground">
-                Forsikringer stiger automatisk hvert år, og har du været
-                kunde længe, betaler du ofte mere end en ny kunde.
+                Din forsikring kan blive dyrere hvert år. Også selvom du ikke
+                har haft en skade. Har du haft samme selskab i mange år? Så
+                betaler du ofte mere end en ny kunde.
                 Vælg dine forsikringer, og udfyld én formular på få minutter.
                 Op til 3 forsikringsselskaber og formidlere giver dig et tilbud.
               </p>
