@@ -93,6 +93,8 @@ export type SingleChoiceField = BaseField & {
    * labels. "inline": small buttons in a row, for numbers like 0-10+.
    */
   layout?: "list" | "grid" | "inline";
+  /** Option value picked before the user answers; they can still change it. */
+  defaultValue?: string;
 };
 
 /** A dropdown, for long lists of options. */

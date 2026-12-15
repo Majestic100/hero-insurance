@@ -1,38 +1,34 @@
-import { ArrowRightIcon, BuildingIcon, CheckIcon, LockIcon, ReceiptTextIcon, XIcon } from "lucide-react";
+import { ArrowRightIcon, CheckIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { KfstSourceNote } from "@/components/marketing/source-note";
 import { Button } from "@/components/ui/button";
-import { COMPANY } from "@/config/site";
 
 /**
  * Why use us (owner, 2026-12-15): what staying put costs you, set against
- * what you get with us, plus why you can trust us. The "cost" points are
- * the KFST facts already used on the guide pages (cited below the cards);
- * no invented numbers, no fake deadline. General facts only, never advice
- * to switch (CLAUDE.md rule 7).
+ * what you get with us. The "cost" points are the KFST facts used on the
+ * guide pages (cited below the cards). The figures are the owner's and are
+ * documented (CLAUDE.md, "Claims and numbers are documented"). General facts
+ * only, never advice to switch (CLAUDE.md rule 7).
  */
 const STAYING: ReactNode[] = [
   <>Din pris <strong className="font-semibold text-foreground">stiger ofte hvert år</strong>, også uden skader</>,
   <>Som fast kunde <strong className="font-semibold text-foreground">betaler du ofte mere</strong> end en ny kunde</>,
-  <>Du ved ikke, om du kunne få det billigere</>,
-  <>Vil du tjekke det, skal du selv ringe rundt og fortælle det samme igen og igen</>,
+  <>Du skal selv ringe rundt for at finde noget bedre</>,
+];
+
+const STATS = [
+  { value: "2 ud af 3", label: "sparer penge" },
+  { value: "90 %", label: "af dem, der skifter, sparer penge" },
+  { value: "65 %", label: "får en bedre dækning" },
 ];
 
 const WITH: ReactNode[] = [
-  <><strong className="font-semibold">Én formular</strong> til alle dine forsikringer</>,
-  <><strong className="font-semibold">Op til 3 selskaber</strong> giver dig et tilbud</>,
-  <><strong className="font-semibold">Du bestemmer selv</strong>, om du vil skifte</>,
-  <><strong className="font-semibold">Gratis</strong> og klaret på ca. 2 minutter</>,
-];
-
-/** Plain, checkable facts about us. */
-const TRUST = [
-  { icon: BuildingIcon, text: COMPANY.cvr ? `Dansk virksomhed, CVR ${COMPANY.cvr}` : "Dansk virksomhed" },
-  { icon: LockIcon, text: "Dine oplysninger bliver i EU" },
-  { icon: ReceiptTextIcon, text: "Ingen gebyrer og ingen binding" },
+  <><strong className="font-semibold">Op til 3 tilbud</strong> at vælge imellem</>,
+  <><strong className="font-semibold">Du vælger selv</strong>, hvordan du vil være forsikret</>,
+  <><strong className="font-semibold">Hurtigt, nemt, gratis</strong> og sikkert</>,
 ];
 
 const TIPS = [
@@ -54,7 +50,7 @@ const TIPS = [
   },
 ];
 
-/** What staying put costs versus what you get with us, and why to trust us. */
+/** What staying put costs versus what you get with us. */
 export function BenefitsSection() {
   return (
     <section aria-labelledby="det-faar-du" className="mx-auto w-full max-w-6xl px-4 py-16 sm:py-24">
@@ -65,7 +61,7 @@ export function BenefitsSection() {
           intro="Bliver du bare, hvor du er, betaler du måske for meget. Uden at vide det."
         />
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-6">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 md:items-start md:gap-6">
           <div className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
             <h3 className="text-lg font-semibold">Hvis du bliver, hvor du er</h3>
             <ul className="mt-5 space-y-4">
@@ -81,6 +77,14 @@ export function BenefitsSection() {
           </div>
           <div className="rounded-2xl border-2 border-primary bg-card p-6 shadow-sm sm:p-8">
             <h3 className="text-lg font-semibold">Med Bliv Godt Forsikret</h3>
+            <dl className="mt-5 space-y-3 border-b pb-5">
+              {STATS.map(({ value, label }) => (
+                <div key={value} className="flex items-baseline gap-4">
+                  <dt className="w-24 shrink-0 font-heading text-2xl font-bold sm:w-28">{value}</dt>
+                  <dd className="text-muted-foreground">{label}</dd>
+                </div>
+              ))}
+            </dl>
             <ul className="mt-5 space-y-4">
               {WITH.map((text, i) => (
                 <li key={i} className="flex gap-3">
@@ -102,14 +106,6 @@ export function BenefitsSection() {
 
         <KfstSourceNote className="mt-4 text-xs text-muted-foreground" />
 
-        <ul className="mt-8 flex flex-col gap-3 border-t pt-6 sm:flex-row sm:flex-wrap sm:gap-x-8">
-          {TRUST.map(({ icon: Icon, text }) => (
-            <li key={text} className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-              <Icon aria-hidden className="size-4 shrink-0" />
-              {text}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

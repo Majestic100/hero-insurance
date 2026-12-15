@@ -96,10 +96,11 @@ test("a car lead from the homepage to the thank-you page", async ({ page }) => {
 
   // Required fields are enforced, in Danish.
   await expect(page.getByRole("heading", { name: "Bilforsikring", exact: true })).toBeVisible();
+  // "Ja, I know the plate" is picked already (owner, 2026-12-15).
+  await expect(page.getByRole("radio", { name: "Ja" })).toBeChecked();
   await next(page);
-  await expect(page.locator("form").getByRole("alert").first()).toHaveText("Vælg en mulighed.");
+  await expect(page.locator("form").getByRole("alert").first()).toHaveText("Udfyld feltet.");
 
-  await page.getByRole("radio", { name: "Ja" }).click();
   // A typo gives a hint, the right plate shows the car.
   const plate = page.getByLabel("Nummerplade", { exact: true });
   await plate.fill("ab 12 346");
