@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { SectionHeading } from "@/components/marketing/section-heading";
-import { KfstSourceNote } from "@/components/marketing/source-note";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -106,8 +105,8 @@ export function BenefitsSection() {
           </div>
         </div>
 
-        <KfstSourceNote className="mt-4 text-xs text-muted-foreground" />
-
+        {/* No source line on the homepage (owner, 2026-12-15); the
+            guide pages still name KFST. */}
       </div>
     </section>
   );
