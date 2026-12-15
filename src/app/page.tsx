@@ -27,7 +27,7 @@ export default function HomePage() {
       {/* Hero: tick one or more types, then the form opens at the first. */}
       {/* The hero runs up under the floating header, as on saphe.com. */}
       <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
-        <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16">
+        <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16 lg:pt-8 lg:pb-10">
           <div>
             <div className="max-w-2xl space-y-4 lg:max-w-none">
               {/* Headline after the four U's (owner, 2026-12-03): ultra
@@ -46,7 +46,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="mt-8">
+            <div className="mt-8 lg:mt-6">
               <InsurancePicker />
             </div>
           </div>
