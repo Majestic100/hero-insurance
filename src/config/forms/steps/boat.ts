@@ -1,4 +1,4 @@
-import { currentInsurerField } from "../insurers";
+import { currentInsurerField, currentPriceField } from "../insurers";
 import type { FieldConfig } from "../types";
 import { otherInfoField } from "./shared";
 
@@ -150,5 +150,6 @@ export const boatFields: readonly FieldConfig[] = [
     advanced: true,
   },
   currentInsurerField(),
+  currentPriceField(),
   otherInfoField(),
 ];

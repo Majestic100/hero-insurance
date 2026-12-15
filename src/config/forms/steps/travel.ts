@@ -1,4 +1,4 @@
-import { currentInsurerField } from "../insurers";
+import { currentInsurerField, currentPriceField } from "../insurers";
 import type { FieldConfig } from "../types";
 import {
   childrenCountField,
@@ -51,5 +51,6 @@ export const travelFields: readonly FieldConfig[] = [
     optional: true,
   },
   currentInsurerField(),
+  currentPriceField(),
   otherInfoField(),
 ];

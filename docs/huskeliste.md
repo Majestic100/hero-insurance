@@ -8,6 +8,15 @@ rigtige leads.
 
 ## Med partnerne
 
+- [ ] **Ny valgfri felt: "Hvad betaler du om året i dag?"** (2026-12-15)
+  på alle typer undtagen ejerskifte. Udfyldes fra prisberegneren på
+  forsiden og går med til partneren og GoHighLevel (i svarene). Fortæl
+  partnerne, at feltet kan være tomt.
+- [ ] **Hvor hurtigt ringer partneren?** Forsiden siger "En rådgiver ringer
+  dig op" uden tid, indtil du skriver en tidsramme, som partnerne holder,
+  fx "inden for 1 hverdag". Kode: `PARTNER_CALL_TIMEFRAME` i
+  `src/config/site.ts`.
+
 - [ ] **Kortere spørgeflow, fortæl partnerne det** (2026-12-15). Det får
   partnerne nu, som de ikke fik før, eller som er ændret:
   - Navn kommer som fornavn og efternavn som før, men kunden skriver det i
@@ -120,6 +129,16 @@ rigtige leads.
   signaturen og en API-nøgle til resultater (vi laver dem).
 
 ## Juridisk (advokat eller GDPR-rådgiver)
+
+- [ ] **Prisberegneren på forsiden: "Andre med bilforsikring betaler typisk
+  X til Y kr. om året"** (2026-12-15). Linjen er skjult, til tallene er
+  udfyldt. Få advokaten til at bekræfte, at et generelt prisinterval pr.
+  type ikke tæller som at "vise priser" efter undtagelsen i lov om
+  forsikringsformidling (regel 7 i CLAUDE.md), før du udfylder dem. Tallene
+  skal være dokumenterede. Kode: `src/config/price-estimates.ts`.
+- [ ] **Rigtige cases på forsiden** (2026-12-15). Sektionen er skjult, til der
+  er mindst 2 cases med kundens tilladelse og dokumenterede priser (fornavn,
+  by, typer, pris før og efter, citat). Kode: `src/config/customer-cases.ts`.
 
 - [ ] **Sidevisninger og formulartrin til Meta fra vores server (2026-12-09,
   ikke en blokering):** med marketingsamtykke sendes PageView og

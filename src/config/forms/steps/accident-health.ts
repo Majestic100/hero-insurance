@@ -1,4 +1,4 @@
-import { currentInsurerField } from "../insurers";
+import { currentInsurerField, currentPriceField } from "../insurers";
 import type { ChoiceOption, FieldConfig } from "../types";
 import {
   childrenCountField,
@@ -78,6 +78,7 @@ const personFields: readonly FieldConfig[] = [
     showIf: { field: "occupation", equals: ["office", "physical", "other"] },
   },
   currentInsurerField(),
+  currentPriceField(),
   otherInfoField(),
 ];
 

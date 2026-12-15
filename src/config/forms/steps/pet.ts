@@ -1,4 +1,4 @@
-import { currentInsurerField } from "../insurers";
+import { currentInsurerField, currentPriceField } from "../insurers";
 import type { FieldConfig } from "../types";
 import {
   otherInfoField,
@@ -56,5 +56,6 @@ export const petFields: readonly FieldConfig[] = [
     showIf: { field: "animal", equals: ["dog", "horse"] },
   },
   currentInsurerField(),
+  currentPriceField(),
   otherInfoField(),
 ];

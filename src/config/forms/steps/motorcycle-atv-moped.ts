@@ -1,4 +1,4 @@
-import { currentInsurerField } from "../insurers";
+import { currentInsurerField, currentPriceField } from "../insurers";
 import { MOTORCYCLE_MAKES, MOTORCYCLE_MODELS } from "../motorcycle-models";
 import type { FieldConfig } from "../types";
 import {
@@ -101,5 +101,6 @@ export const motorcycleAtvMopedFields: readonly FieldConfig[] = [
     options: CLAIM_FREE_YEARS,
   },
   currentInsurerField(),
+  currentPriceField(),
   otherInfoField(),
 ];

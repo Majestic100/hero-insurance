@@ -86,7 +86,7 @@ test("a car lead from the homepage to the thank-you page", async ({ page }) => {
   const bodies = await mockLeadsApi(page);
 
   await page.goto("/");
-  const picker = page.getByRole("form", { name: "Vælg forsikringer" });
+  const picker = page.getByRole("form", { name: "Vælg forsikringer", exact: true });
   await picker.getByText("Bil", { exact: true }).click();
   await expect(picker.getByRole("checkbox", { name: "Bil" })).toBeChecked();
   await picker.getByRole("button", { name: "Få mine tilbud" }).click();
@@ -323,7 +323,7 @@ test("an address that is not on the list can be typed by hand", async ({ page })
 
 test("the homepage picker takes several types, or none", async ({ page }) => {
   await page.goto("/");
-  const picker = page.getByRole("form", { name: "Vælg forsikringer" });
+  const picker = page.getByRole("form", { name: "Vælg forsikringer", exact: true });
 
   // Nothing ticked: the form opens on the selection step.
   await picker.getByRole("button", { name: "Få mine tilbud" }).click();
@@ -337,6 +337,46 @@ test("the homepage picker takes several types, or none", async ({ page }) => {
   // Both are selected, and the form opens at the first of them.
   await expect(page).toHaveURL(/\/tilbud\?trin=indbo$/);
   await expect(page.getByRole("heading", { name: "Indboforsikring" })).toBeVisible();
+});
+
+test("the price check opens the form on the type with the price filled in", async ({ page }) => {
+  const bodies = await mockLeadsApi(page);
+  await page.goto("/");
+  const check = page.getByRole("form", { name: "Hvad betaler du i dag?" });
+  await check.getByLabel("Forsikring", { exact: true }).selectOption({ label: "Rejseforsikring" });
+  await check.getByLabel("Din pris om året", { exact: true }).fill("1.200");
+  // No estimate shown while the range is not filled in.
+  await expect(check.getByText(/betaler typisk/)).toHaveCount(0);
+  await check.getByRole("button", { name: /Se hvad du kan spare/ }).click();
+
+  await expect(page).toHaveURL(/\?trin=rejse$/);
+  await expect(page.getByLabel(/^Hvad betaler du om året i dag/)).toHaveValue(/1\.?200/);
+  await fillTravel(page);
+  await fillContact(page);
+  await page.getByRole("checkbox", { name: /blive kontaktet med tilbud/ }).click();
+  await page.getByRole("button", { name: /Send forespørgsel/ }).click();
+  await expect(page).toHaveURL(/\/tilbud\/tak/);
+  const { values } = bodies[0] as { values: { travel: Record<string, unknown> } };
+  expect(values.travel.currentPrice).toBe(1200);
+});
+
+test("the homepage hides cases without data and marks up its questions", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Rigtige kunder, rigtige priser" })).toHaveCount(0);
+  const schema = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((nodes) => nodes.map((node) => JSON.parse(node.textContent ?? "{}")));
+  const faq = schema.find((item) => item["@type"] === "FAQPage");
+  expect(faq.mainEntity).toHaveLength(4);
+
+  // Every button to the form, and the second picker, lead to /tilbud.
+  for (const link of await page.getByRole("link", { name: /Få mine tilbud/ }).all()) {
+    expect(await link.getAttribute("href")).toBe("/tilbud");
+  }
+  const again = page.getByRole("form", { name: "Vælg forsikringer igen" });
+  await again.getByText("Hus", { exact: true }).click();
+  await again.getByRole("button", { name: "Få mine tilbud" }).click();
+  await expect(page).toHaveURL(/\/tilbud\?trin=hus$/);
 });
 
 test("the UTM parameters of an ad click go with the lead", async ({ page }) => {

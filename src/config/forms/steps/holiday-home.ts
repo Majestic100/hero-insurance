@@ -1,4 +1,4 @@
-import { currentInsurerField } from "../insurers";
+import { currentInsurerField, currentPriceField } from "../insurers";
 import type { FieldConfig } from "../types";
 import {
   BBR_GROUP,
@@ -60,5 +60,6 @@ export const holidayHomeFields: readonly FieldConfig[] = [
     options: YES_NO,
   },
   currentInsurerField(),
+  currentPriceField(),
   otherInfoField(),
 ];
