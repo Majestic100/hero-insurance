@@ -55,22 +55,22 @@ const STEPS: { title: string; text: ReactNode; picture: ReactNode }[] = [
 export function HowItWorks({ className }: { className?: string }) {
   return (
     // The card has the header's width (max-w-6xl), so it lines up with the
-    // header, hero and USP band instead of running edge to edge (owner,
-    // 2026-12-15: a red thread from the hero).
+    // header, hero and USP band, and the hero's light blue instead of the
+    // dark blue (owner, 2026-12-15: a red thread from the hero).
     <section
       id="saadan-virker-det"
       aria-labelledby="saadan-virker-det-titel"
       className={cn("scroll-mt-24 px-4", className)}
     >
-      <div className="mx-auto w-full max-w-6xl rounded-[28px] bg-primary text-primary-foreground">
+      <div className="mx-auto w-full max-w-6xl rounded-[28px] bg-secondary">
         <div className="px-5 py-14 sm:px-10 sm:py-16 lg:px-12">
-          <SectionHeading id="saadan-virker-det-titel" inverse eyebrow="Sådan virker det" title={TITLE} />
+          <SectionHeading id="saadan-virker-det-titel" eyebrow="Sådan virker det" title={TITLE} />
           <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {STEPS.map((step, index) => (
-              <li key={step.title} className="flex flex-col overflow-hidden rounded-2xl bg-card text-foreground shadow-lg">
+              <li key={step.title} className="flex flex-col overflow-hidden rounded-2xl bg-card shadow-sm">
                 <div
                   aria-hidden
-                  className="pointer-events-none flex h-48 items-center justify-center bg-secondary px-5 py-4 select-none"
+                  className="pointer-events-none flex h-48 items-center justify-center border-b bg-background px-5 py-4 select-none"
                 >
                   {step.picture}
                 </div>
