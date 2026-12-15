@@ -1,25 +1,38 @@
-import { CheckIcon, XIcon } from "lucide-react";
+import { ArrowRightIcon, BuildingIcon, CheckIcon, LockIcon, ReceiptTextIcon, XIcon } from "lucide-react";
+import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { SectionHeading } from "@/components/marketing/section-heading";
-import { SAVINGS_CLAIM } from "@/config/site";
+import { KfstSourceNote } from "@/components/marketing/source-note";
+import { Button } from "@/components/ui/button";
+import { COMPANY } from "@/config/site";
 
 /**
- * What users get out of using us: the same task with and without us, and
- * how to get the most out of the form. Kept soft (owner, 2026-11-30): no
- * mention of looking up their data, which can scare people. Only claims
- * true of the process itself.
+ * Why use us (owner, 2026-12-15): what staying put costs you, set against
+ * what you get with us, plus why you can trust us. The "cost" points are
+ * the KFST facts already used on the guide pages (cited below the cards);
+ * no invented numbers, no fake deadline. General facts only, never advice
+ * to switch (CLAUDE.md rule 7).
  */
-const WITHOUT = [
-  "Find selv selskaberne, og kontakt dem én for én",
-  "Fortæl det samme igen og igen",
-  "Brug tid, du hellere ville bruge på noget andet",
+const STAYING: ReactNode[] = [
+  <>Din pris <strong className="font-semibold text-foreground">stiger ofte hvert år</strong>, også uden skader</>,
+  <>Som fast kunde <strong className="font-semibold text-foreground">betaler du ofte mere</strong> end en ny kunde</>,
+  <>Du ved ikke, om du kunne få det billigere</>,
+  <>Vil du tjekke det, skal du selv ringe rundt og fortælle det samme igen og igen</>,
 ];
 
-const WITH = [
-  "Én formular for alle dine forsikringer",
-  "Op til 3 forsikringsselskaber og formidlere giver dig et tilbud",
-  "Du vælger selv, om du vil tage imod det",
-  "Gratis, uforpligtende og klaret på få minutter",
+const WITH: ReactNode[] = [
+  <><strong className="font-semibold">Én formular</strong> til alle dine forsikringer</>,
+  <><strong className="font-semibold">Op til 3 selskaber</strong> giver dig et tilbud</>,
+  <><strong className="font-semibold">Du bestemmer selv</strong>, om du vil skifte</>,
+  <><strong className="font-semibold">Gratis</strong> og klaret på ca. 2 minutter</>,
+];
+
+/** Plain, checkable facts about us. */
+const TRUST = [
+  { icon: BuildingIcon, text: COMPANY.cvr ? `Dansk virksomhed, CVR ${COMPANY.cvr}` : "Dansk virksomhed" },
+  { icon: LockIcon, text: "Dine oplysninger bliver i EU" },
+  { icon: ReceiptTextIcon, text: "Ingen gebyrer og ingen binding" },
 ];
 
 const TIPS = [
@@ -41,41 +54,62 @@ const TIPS = [
   },
 ];
 
-/** Without us versus with us. */
+/** What staying put costs versus what you get with us, and why to trust us. */
 export function BenefitsSection() {
   return (
-    <section aria-labelledby="det-faar-du" className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
-      <SectionHeading
-        id="det-faar-du"
-        title="Det får du ud af at bruge Bliv Godt Forsikret"
-        intro={<span className="font-medium text-foreground">{SAVINGS_CLAIM}, og du sparer tiden.</span>}
-      />
+    <section aria-labelledby="det-faar-du" className="mx-auto w-full max-w-6xl px-4 py-16 sm:py-24">
+      <div className="px-1 sm:px-6 lg:px-8">
+        <SectionHeading
+          id="det-faar-du"
+          title="Hvorfor vælge Bliv Godt Forsikret?"
+          intro="Bliver du bare, hvor du er, betaler du måske for meget. Uden at vide det."
+        />
 
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border bg-muted/60 p-6 sm:p-8">
-          <h3 className="font-semibold text-muted-foreground">Uden os</h3>
-          <ul className="mt-4 space-y-3">
-            {WITHOUT.map((text) => (
-              <li key={text} className="flex gap-3 text-muted-foreground">
-                <XIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-destructive" strokeWidth={2.5} />
-                {text}
-              </li>
-            ))}
-          </ul>
+        <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-6">
+          <div className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
+            <h3 className="text-lg font-semibold">Hvis du bliver, hvor du er</h3>
+            <ul className="mt-5 space-y-4">
+              {STAYING.map((text, i) => (
+                <li key={i} className="flex gap-3 text-muted-foreground">
+                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-destructive-soft text-destructive">
+                    <XIcon aria-hidden className="size-3.5" strokeWidth={3} />
+                  </span>
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-2xl border-2 border-primary bg-card p-6 shadow-sm sm:p-8">
+            <h3 className="text-lg font-semibold">Med Bliv Godt Forsikret</h3>
+            <ul className="mt-5 space-y-4">
+              {WITH.map((text, i) => (
+                <li key={i} className="flex gap-3">
+                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-success-soft text-success">
+                    <CheckIcon aria-hidden className="size-3.5" strokeWidth={3} />
+                  </span>
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ul>
+            <Button asChild size="lg" variant="cta" className="mt-7 h-12 w-full text-base sm:w-auto sm:px-8">
+              <Link href="/tilbud">
+                Se, hvad du kan få
+                <ArrowRightIcon aria-hidden />
+              </Link>
+            </Button>
+          </div>
         </div>
-        <div className="rounded-2xl border-2 border-foreground bg-card p-6 shadow-lg shadow-primary/10 sm:p-8">
-          <h3 className="font-semibold text-foreground">Med Bliv Godt Forsikret</h3>
-          <ul className="mt-4 space-y-3">
-            {WITH.map((text) => (
-              <li key={text} className="flex gap-3 font-medium">
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-success text-white">
-                  <CheckIcon aria-hidden className="size-3.5" strokeWidth={3} />
-                </span>
-                {text}
-              </li>
-            ))}
-          </ul>
-        </div>
+
+        <KfstSourceNote className="mt-4 text-xs text-muted-foreground" />
+
+        <ul className="mt-8 flex flex-col gap-3 border-t pt-6 sm:flex-row sm:flex-wrap sm:gap-x-8">
+          {TRUST.map(({ icon: Icon, text }) => (
+            <li key={text} className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+              <Icon aria-hidden className="size-4 shrink-0" />
+              {text}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
