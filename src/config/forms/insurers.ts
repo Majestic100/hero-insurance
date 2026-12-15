@@ -60,19 +60,20 @@ export const INSURER_OPTIONS = [
 
 /** The optional "Nuværende selskab" field, shared by every insurance type. */
 /**
- * What the customer pays a year today (owner, 2026-12-15). Optional; filled
+ * Roughly what the customer pays a month today (owner, 2026-12-15: monthly
+ * and "ca.", since few know the exact yearly price). Optional; filled
  * in from the price check on the homepage. Goes to the partner and to
  * GoHighLevel with the other answers.
  */
 export function currentPriceField(): NumberField {
   return {
     type: "number",
-    name: "currentPrice",
-    label: "Hvad betaler du om året i dag?",
+    name: "currentMonthlyPrice",
+    label: "Hvad betaler du ca. om måneden i dag?",
     optional: true,
-    placeholder: "Fx 6.000",
-    min: 100,
-    max: 1000000,
+    placeholder: "Fx 500",
+    min: 10,
+    max: 100000,
     unit: "kr.",
   };
 }
