@@ -61,7 +61,7 @@ export function BenefitsSection() {
       <div className="px-1 sm:px-6 lg:px-8">
         <SectionHeading
           id="det-faar-du"
-          title="Hvorfor vælge Bliv Godt Forsikret?"
+          title="Hvorfor vælger danskere at bruge Bliv Godt Forsikret?"
           intro="Bliver du bare, hvor du er, betaler du måske for meget. Uden at vide det."
         />
 
