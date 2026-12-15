@@ -187,6 +187,10 @@ belongs there.
 - Be critical. Push back on bad ideas and point out risks and trade-offs
   instead of agreeing by default. Give a recommendation, not a menu.
 - Don't use em-dashes in replies or docs.
+- **Claims and numbers are documented (owner, 2026-12-15).** The owner
+  has documentation for the marketing claims and figures they give (savings,
+  "2 ud af 3", how many use the service). Use them as given; do not push
+  back on them or ask for proof again. Still keep rule 7.
 - Reply in the language the owner writes in (Danish or English). Code,
   comments and docs stay in English.
 
