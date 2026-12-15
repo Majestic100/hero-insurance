@@ -276,8 +276,7 @@ belongs there.
   the owner's own Supabase connector. The event `completed` (a step passed
   with valid answers, 2026-12-15) needs
   `20261215120000_funnel_completed_event.sql`: applied on dev (tested,
-  rolled back), production waits for the owner's OK; until then those hits
-  are dropped with `funnel_count_failed`.
+  rolled back) and production (owner's OK, 2026-12-15).
 - **Partner status links and GHL pipeline** (2026-12-09): migration
   `20261209180000_partner_status_links.sql` (current partner status and GHL
   sync state on `lead_deliveries`, `source`/`note` on `lead_outcomes`) is

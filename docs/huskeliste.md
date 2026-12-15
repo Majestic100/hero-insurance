@@ -441,10 +441,9 @@ rigtige leads.
 ## Konti og adgang
 
 - [ ] **Bilflowet, 2026-12-15: tre ting til dig.**
-  1. **Databaseændring i produktion** (`20261215120000_funnel_completed_event.sql`):
-     tæller "trin gennemført" ved siden af "trin vist", så frafaldet kan ses
-     inde i hvert trin. Testet på dev. Kræver dit OK, før den køres i
-     produktion. Indtil da tælles visninger som før, men ikke gennemførte trin.
+  1. ~~Databaseændring i produktion~~ (`20261215120000_funnel_completed_event.sql`):
+     kørt 2026-12-15 med dit OK. "Trin gennemført" tælles nu ved siden af
+     "trin vist".
   2. **Trustpilot-linjen ved knapperne** vises først, når score og antal
      anmeldelser står i `src/config/reviews.ts` (`trustScore`,
      `totalReviews`, `updatedAt`). Brug de rigtige tal fra Trustpilot.
