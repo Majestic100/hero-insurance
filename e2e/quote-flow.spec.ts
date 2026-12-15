@@ -89,7 +89,7 @@ test("a car lead from the homepage to the thank-you page", async ({ page }) => {
   const picker = page.getByRole("form", { name: "Vælg forsikringer" });
   await picker.getByText("Bil", { exact: true }).click();
   await expect(picker.getByRole("checkbox", { name: "Bil" })).toBeChecked();
-  await picker.getByRole("button", { name: "Få tilbud" }).click();
+  await picker.getByRole("button", { name: "Få mine tilbud" }).click();
 
   // The homepage choice skips the selection step.
   await expect(page).toHaveURL(/\/tilbud\?trin=bil$/);
@@ -302,13 +302,13 @@ test("the homepage picker takes several types, or none", async ({ page }) => {
   const picker = page.getByRole("form", { name: "Vælg forsikringer" });
 
   // Nothing ticked: the form opens on the selection step.
-  await picker.getByRole("button", { name: "Få tilbud" }).click();
+  await picker.getByRole("button", { name: "Få mine tilbud" }).click();
   await expect(page).toHaveURL(/\/tilbud\?trin=forsikringer$/);
 
   await page.goto("/");
   await picker.getByText("Rejse", { exact: true }).click();
   await picker.getByText("Indbo", { exact: true }).click();
-  await picker.getByRole("button", { name: "Få tilbud" }).click();
+  await picker.getByRole("button", { name: "Få mine tilbud" }).click();
 
   // Both are selected, and the form opens at the first of them.
   await expect(page).toHaveURL(/\/tilbud\?trin=indbo$/);

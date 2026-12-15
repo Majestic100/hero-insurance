@@ -51,7 +51,7 @@ export function InsurancePicker() {
       </fieldset>
       <input type="hidden" name={STEP_PARAM} value={SKIP_SELECTION_STEP} />
       <Button type="submit" size="lg" variant="cta" className="mt-6 h-12 w-full text-base sm:w-auto sm:px-8">
-        Få tilbud
+        Få mine tilbud
         <ArrowRightIcon aria-hidden />
       </Button>
     </form>
