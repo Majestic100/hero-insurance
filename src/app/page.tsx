@@ -11,7 +11,6 @@ import { HowItWorks } from "@/components/marketing/how-it-works";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
 import { HOME_FAQ } from "@/config/faq";
-import { SAVINGS_UP_TO_KR } from "@/config/site";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 /** Title and description are the site defaults. */
@@ -39,23 +38,12 @@ export default function HomePage() {
               <h1 className="font-heading text-4xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-6xl">
                 <RotatingSavings /> på dine forsikringer
               </h1>
-              <p className="text-xl font-semibold text-foreground sm:text-2xl">
-                Hver måned, du venter, kan koste dig op til{" "}
-                {Math.round(SAVINGS_UP_TO_KR / 12).toLocaleString("da-DK")} kr.
-              </p>
-              {/* Opens with the "why" for problem-aware visitors (ICP doc,
-                  2026-12-08): automatic yearly increases and the loyalty
-                  margin, both documented by KFST (config/guides.ts). */}
-              <p className="text-lg text-muted-foreground">
-                Din forsikring kan blive dyrere hvert år. Også selvom du ikke
-                har haft en skade{" "}
-                {/* The system emoji: Apple's on iPhone and Mac. Apple's
-                    images may not be shipped as files. Hidden from screen
-                    readers, which would read out its name. */}
-                <span aria-hidden>🤷</span> Har du haft samme selskab i mange
-                år? Så betaler du ofte mere end en ny kunde.
-                Vælg dine forsikringer, og udfyld én formular på få minutter.
-                Op til 3 forsikringsselskaber og formidlere giver dig et tilbud.
+              {/* Owner's copy, 2026-12-15: one short promise and one
+                  documented result. "2 ud af 3 sparer penge" is the owner's
+                  documented figure (docs/huskeliste.md). */}
+              <p className="text-lg text-muted-foreground sm:text-xl">
+                Udfyld én formular på 2 minutter, og få tilbud fra op til 3
+                forsikringsselskaber. 2 ud af 3 sparer penge.
               </p>
             </div>
 
