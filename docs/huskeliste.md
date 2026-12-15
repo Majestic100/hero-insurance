@@ -318,9 +318,9 @@ rigtige leads.
 - [x] **Hastelinjen på forsiden er fjernet** (2026-12-15): "Hver måned,
   du venter, kan koste dig op til 275 kr." står ikke længere på forsiden.
 - [ ] **Dokumentation for "2 ud af 3 sparer penge"** (2026-12-15): står
-  under overskriften på forsiden. Ejeren har tallet; gem dokumentationen
+  i USP-båndet under forsidens top. Ejeren har tallet; gem dokumentationen
   (hvor mange, hvilken periode, hvordan "sparer" er målt), så det kan vises,
-  hvis nogen klager (markedsføringsloven). Kode: `src/app/page.tsx`.
+  hvis nogen klager (markedsføringsloven). Kode: `src/components/marketing/usp-highlights.tsx`.
 - [ ] **Forsiden og siderne pr. forsikringstype** (`/bilforsikring`,
   `/indboforsikring`, `/husforsikring`, `/ulykkesforsikring`): gennemgå
   overskrifter, tekster og spørgsmål og svar. Kode: `src/app/page.tsx` og

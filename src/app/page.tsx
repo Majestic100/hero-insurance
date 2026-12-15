@@ -38,12 +38,11 @@ export default function HomePage() {
               <h1 className="font-heading text-4xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-6xl">
                 <RotatingSavings /> på dine forsikringer
               </h1>
-              {/* Owner's copy, 2026-12-15: one short promise and one
-                  documented result. "2 ud af 3 sparer penge" is the owner's
-                  documented figure (docs/huskeliste.md). */}
+              {/* Owner's copy, 2026-12-15: what to do. "2 ud af 3 sparer
+                  penge" stands in the USP band right below, not here too. */}
               <p className="text-lg text-muted-foreground sm:text-xl">
                 Udfyld én formular på 2 minutter, og få tilbud fra op til 3
-                forsikringsselskaber. 2 ud af 3 sparer penge.
+                forsikringsselskaber.
               </p>
             </div>
 
