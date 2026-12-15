@@ -25,6 +25,8 @@ export const carFields: readonly FieldConfig[] = [
     label: "Kender du nummerpladen?",
     layout: "grid",
     options: YES_NO,
+    // Most people know it, and the plate fills in the car (owner, 2026-12-15).
+    defaultValue: "yes",
   },
   {
     type: "text",

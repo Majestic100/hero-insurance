@@ -250,6 +250,7 @@ function defaultFieldValue(field: FieldConfig): unknown {
     case "consent":
       return false;
     case "single-choice":
+      return field.defaultValue;
     case "select":
     case "address":
     case "number":

@@ -220,6 +220,11 @@ describe("buildDefaultValues", () => {
     }
   });
 
+  it("preselects \"Ja\" for a known license plate", () => {
+    const values = buildDefaultValues(formConfig);
+    expect((values.car as Record<string, unknown>).hasLicensePlate).toBe("yes");
+  });
+
   it("makes the selection the first invalid step", () => {
     const values = buildDefaultValues(formConfig);
     expect(findFirstInvalidStep(formConfig.steps, values)).toBe(0);
