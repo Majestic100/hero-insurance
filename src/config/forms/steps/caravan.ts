@@ -1,4 +1,4 @@
-import { currentInsurerField } from "../insurers";
+import { currentInsurerField, currentPriceField } from "../insurers";
 import type { FieldConfig } from "../types";
 import {
   LICENSE_PLATE_MESSAGE,
@@ -80,5 +80,6 @@ export const caravanFields: readonly FieldConfig[] = [
     defaultValue: "comprehensive",
   },
   currentInsurerField(),
+  currentPriceField(),
   otherInfoField(),
 ];

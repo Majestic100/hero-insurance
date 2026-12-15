@@ -14,9 +14,16 @@ import { PRESELECT_PARAM, SKIP_SELECTION_STEP, STEP_PARAM } from "@/lib/form/url
  * (and without) JavaScript: /tilbud?forsikring=bil&forsikring=hus&trin=videre.
  * With nothing ticked the form opens on the selection step.
  */
-export function InsurancePicker() {
+export function InsurancePicker({
+  label = "Vælg forsikringer",
+  compact = false,
+}: {
+  label?: string;
+  /** Lower tiles on phones, so the last section fits on one screen. */
+  compact?: boolean;
+}) {
   return (
-    <form action="/tilbud" method="get" aria-label="Vælg forsikringer">
+    <form action="/tilbud" method="get" aria-label={label}>
       <fieldset>
         <legend className="text-sm font-medium">
           Hvad vil du have tilbud på? Vælg gerne flere.
@@ -28,7 +35,7 @@ export function InsurancePicker() {
             return (
               <label
                 key={type}
-                className="group relative flex min-h-22 cursor-pointer lg:min-h-20 flex-col items-center justify-center gap-2 rounded-2xl border border-border-control bg-card px-2 py-3 text-center text-xs leading-tight font-medium shadow-control transition-colors select-none hover:border-brand hover:bg-accent has-checked:border-brand has-checked:bg-selected has-checked:ring-2 has-checked:ring-brand has-focus-visible:ring-2 has-focus-visible:ring-offset-2 has-focus-visible:ring-ring sm:text-sm"
+                className={`group relative flex ${compact ? "min-h-16 gap-1 py-2 sm:min-h-22 sm:gap-2 sm:py-3" : "min-h-22 gap-2 py-3"} cursor-pointer lg:min-h-20 flex-col items-center justify-center rounded-2xl border border-border-control bg-card px-2 text-center text-xs leading-tight font-medium shadow-control transition-colors select-none hover:border-brand hover:bg-accent has-checked:border-brand has-checked:bg-selected has-checked:ring-2 has-checked:ring-brand has-focus-visible:ring-2 has-focus-visible:ring-offset-2 has-focus-visible:ring-ring sm:text-sm`}
               >
                 <input
                   type="checkbox"

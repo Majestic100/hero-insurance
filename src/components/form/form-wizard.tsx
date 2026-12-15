@@ -21,6 +21,7 @@ import {
 import type { AutofillGroup, FieldConfig, FormConfig, StepConfig } from "@/config/forms/types";
 import { draftableValues, loadDraft, saveDraft } from "@/lib/form/draft";
 import { forgetPlateForForm, readPlateForForm } from "@/lib/form/plate-prefill";
+import { forgetPriceForForm, readPriceForForm } from "@/lib/form/price-prefill";
 import {
   getVisibleFields,
   lookupFoundKey,
@@ -81,6 +82,12 @@ function getInitialValues(
   if (plate && getSelectedTypes(values).includes("car")) {
     const car = (values.car ?? {}) as Record<string, unknown>;
     values.car = { ...car, hasLicensePlate: "yes", licensePlate: plate };
+  }
+  // The current price from the price check on the homepage.
+  const priced = readPriceForForm();
+  if (priced && getSelectedTypes(values).includes(priced.type)) {
+    const answers = (values[priced.type] ?? {}) as Record<string, unknown>;
+    values[priced.type] = { ...answers, currentPrice: priced.price };
   }
   return values;
 }
@@ -152,6 +159,7 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
   // The plate from /bilforsikring is used once (see getInitialValues).
   useEffect(() => {
     forgetPlateForForm();
+    forgetPriceForForm();
   }, []);
   const values = useWatch({ control: form.control }) as FormValues;
 

@@ -32,25 +32,6 @@ const WITH: ReactNode[] = [
   <><strong className="font-semibold">Hurtigt, nemt, gratis</strong> og sikkert</>,
 ];
 
-const TIPS = [
-  {
-    title: "Hav nummerplade og adresse klar",
-    text: "Så går det endnu hurtigere.",
-  },
-  {
-    title: "Find din nuværende pris frem",
-    text: "Så kan du holde tilbuddene op mod det, du betaler i dag.",
-  },
-  {
-    title: "Tag telefonen",
-    text: "Selskaberne ringer ofte fra numre, du ikke kender. Hold også øje med din e-mail.",
-  },
-  {
-    title: "Se på mere end prisen",
-    text: "Spørg til dækning og selvrisiko, så du ved, hvad du får for pengene.",
-  },
-];
-
 /** What staying put costs versus what you get with us. */
 export function BenefitsSection() {
   return (
@@ -107,36 +88,6 @@ export function BenefitsSection() {
 
         {/* No source line on the homepage (owner, 2026-12-15); the
             guide pages still name KFST. */}
-      </div>
-    </section>
-  );
-}
-
-/**
- * How to get the most out of the form, on a light blue card. General tips
- * about the process only, never which insurance to choose (CLAUDE.md rule 7).
- */
-export function TipsSection() {
-  return (
-    // The header's width, like the "Sådan virker det" card (owner, 2026-12-15).
-    <section aria-labelledby="tips" className="px-4">
-      <div className="mx-auto w-full max-w-6xl rounded-[28px] bg-secondary">
-        <div className="px-5 py-14 sm:px-10 sm:py-16 lg:px-12">
-          <SectionHeading id="tips" title="Sådan får du mest ud af det" />
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2">
-            {TIPS.map((tip, index) => (
-              <li key={tip.title} className="flex gap-4 rounded-2xl bg-card p-5 shadow-sm sm:p-6">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-foreground font-semibold text-white">
-                  {index + 1}
-                </span>
-                <div>
-                  <h3 className="font-semibold">{tip.title}</h3>
-                  <p className="mt-1 text-muted-foreground">{tip.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
       </div>
     </section>
   );

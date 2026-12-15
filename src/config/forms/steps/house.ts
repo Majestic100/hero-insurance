@@ -1,4 +1,4 @@
-import { currentInsurerField } from "../insurers";
+import { currentInsurerField, currentPriceField } from "../insurers";
 import type { FieldConfig } from "../types";
 import {
   BBR_GROUP,
@@ -54,5 +54,6 @@ export const houseFields: readonly FieldConfig[] = [
     autofillGroup: BBR_GROUP,
   },
   currentInsurerField(),
+  currentPriceField(),
   otherInfoField(),
 ];

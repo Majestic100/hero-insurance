@@ -1,4 +1,4 @@
-import type { ChoiceOption, SelectField } from "./types";
+import type { ChoiceOption, NumberField, SelectField } from "./types";
 
 /**
  * Danish insurers offered in "Nuværende selskab". Values are stored in the
@@ -59,6 +59,24 @@ export const INSURER_OPTIONS = [
 ] as const satisfies readonly [ChoiceOption, ...ChoiceOption[]];
 
 /** The optional "Nuværende selskab" field, shared by every insurance type. */
+/**
+ * What the customer pays a year today (owner, 2026-12-15). Optional; filled
+ * in from the price check on the homepage. Goes to the partner and to
+ * GoHighLevel with the other answers.
+ */
+export function currentPriceField(): NumberField {
+  return {
+    type: "number",
+    name: "currentPrice",
+    label: "Hvad betaler du om året i dag?",
+    optional: true,
+    placeholder: "Fx 6.000",
+    min: 100,
+    max: 1000000,
+    unit: "kr.",
+  };
+}
+
 export function currentInsurerField(): SelectField {
   return {
     type: "select",

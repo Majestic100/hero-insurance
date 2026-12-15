@@ -72,6 +72,14 @@ export const SAVINGS_CLAIM = `Spar op til ${SAVINGS_UP_TO_KR.toLocaleString("da-
 export const USERS_COUNT: number | null = null;
 
 /**
+ * How soon a partner calls after the form is sent, for "Sådan ser dit
+ * tilbud ud" on the homepage, e.g. "inden for 1 hverdag". Only what the
+ * partners actually keep to (owner, 2026-12-15). null leaves the time out.
+ * TODO(owner): fill in, see docs/huskeliste.md.
+ */
+export const PARTNER_CALL_TIMEFRAME: string | null = null;
+
+/**
  * The white announcement bar above the header (owner, 2026-12-01, after
  * saphe.com's green bar). Set to null to hide it. A visitor who closes it
  * doesn't see it again until `id` changes, so give a new message a new id.

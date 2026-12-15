@@ -1,6 +1,6 @@
 import { CAR_MAKES } from "../car-brands";
 import { CAR_MODELS } from "../car-models";
-import { currentInsurerField } from "../insurers";
+import { currentInsurerField, currentPriceField } from "../insurers";
 import type { ChoiceOption, FieldConfig } from "../types";
 import {
   LICENSE_PLATE_MESSAGE,
@@ -127,6 +127,7 @@ export const carFields: readonly FieldConfig[] = [
     defaultValue: "comprehensive",
   },
   currentInsurerField(),
+  currentPriceField(),
   {
     type: "single-choice",
     name: "mainDriver",
