@@ -25,6 +25,27 @@ function conditionMet(condition: FieldCondition, values: FormValues): boolean {
 }
 
 /**
+ * Key under which the form remembers what a field's register lookup found,
+ * e.g. "licensePlateFound": the normalized plate, set by the form when the
+ * motor register knows it (form-wizard.tsx). Not part of the schema, so it
+ * is never stored with the lead.
+ */
+export function lookupFoundKey(fieldName: string): string {
+  return `${fieldName}Found`;
+}
+
+/** How a lookup value is compared: upper case, no spaces or dashes. */
+export function normalizeLookupValue(value: unknown): string {
+  return typeof value === "string" ? value.toUpperCase().replace(/[\s-]/g, "") : "";
+}
+
+function hiddenByLookup(field: FieldConfig, values: FormValues): boolean {
+  if (!field.hideIfLookupFound) return false;
+  const current = normalizeLookupValue(values[field.hideIfLookupFound]);
+  return current !== "" && values[lookupFoundKey(field.hideIfLookupFound)] === current;
+}
+
+/**
  * The fields of a step that are currently shown. A field with `showIf` is
  * shown only if its condition is met and the field it depends on is itself
  * shown, so chains of conditions behave as expected.
@@ -37,6 +58,9 @@ export function getVisibleFields(
   const byName = new Map(step.fields.map((field) => [field.name, field]));
 
   function isVisible(field: FieldConfig, seen: Set<string>): boolean {
+    if (hiddenByLookup(field, own)) {
+      return false;
+    }
     if (!field.showIf) {
       return true;
     }

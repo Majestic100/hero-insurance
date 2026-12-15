@@ -47,13 +47,13 @@ test.beforeEach(async ({ context, baseURL }) => {
 
 async function fillContact(page: Page) {
   await expect(page.getByRole("heading", { name: "Dine oplysninger" })).toBeVisible();
-  await page.getByLabel("Fornavn", { exact: true }).fill("Test");
-  await page.getByLabel("Efternavn", { exact: true }).fill("Testesen");
+  await page.getByLabel("Fulde navn", { exact: true }).fill("Test Testesen");
   await page.getByLabel("E-mail", { exact: true }).fill("Test@Example.dk");
   await page.getByLabel("Telefonnummer", { exact: true }).fill("+45 12 34 56 78");
   await page.getByLabel("Adresse", { exact: true }).fill("Testvej 1");
   await page.getByLabel("Postnummer", { exact: true }).fill("2100");
-  await page.getByLabel("By", { exact: true }).fill("København Ø");
+  // The city follows the postal code; it is not a field of its own.
+  await expect(page.getByText("København Ø", { exact: true })).toBeVisible();
   await page.getByLabel("Dit fødselsår", { exact: true }).fill("1985");
   await page.getByRole("radio", { name: "Nej" }).click();
   // The consent is on the same step: the caller ticks it and sends.
@@ -199,24 +199,24 @@ test("answers and contact details survive back, another page and a reload", asyn
   await expect(page).toHaveURL(/\?trin=rejse$/);
   await fillTravel(page);
   await expect(page).toHaveURL(/trin=kontakt/);
-  await page.getByLabel("Fornavn", { exact: true }).fill("Test");
+  await page.getByLabel("Fulde navn", { exact: true }).fill("Test Testesen");
   await page.getByLabel("E-mail", { exact: true }).fill("test@example.dk");
 
   await page.goBack();
   await expect(page.getByRole("heading", { name: "Rejseforsikring" })).toBeVisible();
   await expect(page.getByRole("radio", { name: "Europa" })).toBeChecked();
   await page.goForward();
-  await expect(page.getByLabel("Fornavn", { exact: true })).toHaveValue("Test");
+  await expect(page.getByLabel("Fulde navn", { exact: true })).toHaveValue("Test Testesen");
 
   // Off to another page and back: everything is filled in again.
   await page.goto("/om-os");
   await page.goBack();
   await expect(page.getByRole("heading", { name: "Dine oplysninger" })).toBeVisible();
-  await expect(page.getByLabel("Fornavn", { exact: true })).toHaveValue("Test");
+  await expect(page.getByLabel("Fulde navn", { exact: true })).toHaveValue("Test Testesen");
   await expect(page.getByLabel("E-mail", { exact: true })).toHaveValue("test@example.dk");
 
   await page.reload();
-  await expect(page.getByLabel("Fornavn", { exact: true })).toHaveValue("Test");
+  await expect(page.getByLabel("Fulde navn", { exact: true })).toHaveValue("Test Testesen");
 
   // Consents are never remembered.
   const draft = await page.evaluate(() =>
@@ -227,33 +227,29 @@ test("answers and contact details survive back, another page and a reload", asyn
   expect(draft).not.toContain("consent");
 });
 
-test("the postal code fills in the city, but never overwrites the user's own", async ({
-  page,
-}) => {
+test("the postal code fills in the city, and a new code replaces it", async ({ page }) => {
   await page.goto("/tilbud?forsikring=rejse");
-  // A link with the type chosen starts on its step (owner, 2026-12-15).
   await expect(page).toHaveURL(/\?trin=rejse$/);
   await fillTravel(page);
 
+  // The city is not a field of its own (owner, 2026-12-15): it follows the code.
+  await expect(page.getByLabel("By", { exact: true })).toHaveCount(0);
   const postalCode = page.getByLabel("Postnummer", { exact: true });
-  const city = page.getByLabel("By", { exact: true });
   await postalCode.fill("2100");
-  await expect(city).toHaveValue("København Ø");
-
-  // A new code replaces the filled-in city.
+  await expect(page.getByText("København Ø", { exact: true })).toBeVisible();
   await postalCode.fill("8000");
-  await expect(city).toHaveValue("Aarhus C");
+  await expect(page.getByText("Aarhus C", { exact: true })).toBeVisible();
+  await expect(page.getByText("København Ø", { exact: true })).toHaveCount(0);
+});
 
-  // An unknown code leaves it alone.
-  await postalCode.fill("0001");
-  await expect(city).toHaveValue("Aarhus C");
-
-  // Once the user types their own city, it stays.
-  await city.fill("Viby J");
-  await postalCode.fill("2100");
-  await expect(postalCode).toHaveValue("2100");
-  await page.waitForTimeout(300);
-  await expect(city).toHaveValue("Viby J");
+test("a type link replaces the types of an earlier visit", async ({ page }) => {
+  await page.goto("/tilbud?forsikring=rejse");
+  await fillTravel(page);
+  await page.goto("/tilbud?forsikring=dyr");
+  await expect(page).toHaveURL(/\?trin=dyr$/);
+  const draft = await page.evaluate(() => sessionStorage.getItem("hero-insurance:form-draft"));
+  const { values } = JSON.parse(draft ?? "{}") as { values: Record<string, unknown> };
+  expect(values.insuranceTypes).toEqual(["pet"]);
 });
 
 test("a house address from the list fills in BBR facts and the contact address", async ({
@@ -272,18 +268,24 @@ test("a house address from the list fills in BBR facts and the contact address",
   await page.getByRole("option", { name: EGEVEJ.text }).click();
   await expect(address).toHaveValue(EGEVEJ.text);
 
-  await expect(page.getByLabel("Boligareal", { exact: true })).toHaveValue("124");
+  // What BBR knows is shown as lines, not fields; the user's own year stays a field.
+  const bbr = page.getByRole("region", { name: "Boligoplysninger fra BBR" });
+  await expect(bbr).toContainText("124 m²");
+  await expect(bbr).toContainText("Hårdt tag");
   await expect(page.getByLabel("Byggeår", { exact: true })).toHaveValue("1970");
+  await bbr.getByRole("button", { name: "Ret boligoplysninger" }).click();
+  await expect(page.getByLabel("Boligareal", { exact: true })).toHaveValue("124");
   await expect(page.getByRole("radio", { name: /^Hårdt tag/ })).toBeChecked();
   await page.getByRole("radio", { name: "Villa eller parcelhus" }).click();
   await next(page);
 
+  // The address is asked once: the contact step shows it, ready to change.
   await expect(page.getByRole("heading", { name: "Dine oplysninger" })).toBeVisible();
-  await expect(page.getByLabel("Adresse", { exact: true })).toHaveValue("Egevej 5");
-  await expect(page.getByLabel("Postnummer", { exact: true })).toHaveValue("4030");
-  await expect(page.getByLabel("By", { exact: true })).toHaveValue("Tune");
-  await page.getByLabel("Fornavn", { exact: true }).fill("Test");
-  await page.getByLabel("Efternavn", { exact: true }).fill("Testesen");
+  const home = page.getByRole("region", { name: "Din adresse" });
+  await expect(home).toContainText("Egevej 5");
+  await expect(home).toContainText("4030");
+  await expect(home).toContainText("Tune");
+  await page.getByLabel("Fulde navn", { exact: true }).fill("Test Testesen");
   await page.getByLabel("E-mail", { exact: true }).fill("test@example.dk");
   await page.getByLabel("Telefonnummer", { exact: true }).fill("12345678");
   await page.getByLabel("Dit fødselsår", { exact: true }).fill("1985");

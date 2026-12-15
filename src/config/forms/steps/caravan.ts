@@ -36,6 +36,8 @@ export const caravanFields: readonly FieldConfig[] = [
     label: "Mærke og model",
     placeholder: "Fx Hobby De Luxe",
     maxLength: 80,
+    // The motor register gives them when the plate is found (owner, 2026-12-15).
+    hideIfLookupFound: "licensePlate",
   },
   {
     type: "year",
@@ -43,6 +45,7 @@ export const caravanFields: readonly FieldConfig[] = [
     label: "Årgang",
     placeholder: "Fx 2015",
     minYear: 1950,
+    hideIfLookupFound: "licensePlate",
   },
   {
     // An amount, not a range: fits every insurer's price groups.
@@ -72,6 +75,9 @@ export const caravanFields: readonly FieldConfig[] = [
       },
       { value: "unknown", label: "Ved ikke" },
     ],
+    // No leads to count yet; kasko is what most owners of a vogn of value
+    // choose (owner, 2026-12-15: preselect the most common).
+    defaultValue: "comprehensive",
   },
   currentInsurerField(),
   otherInfoField(),

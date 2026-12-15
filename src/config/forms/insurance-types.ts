@@ -9,6 +9,7 @@ export const INSURANCE_TYPES = [
   "home_contents",
   "house",
   "accident_health",
+  "health",
   "travel",
   "holiday_home",
   "motorcycle_atv_moped",
@@ -41,10 +42,17 @@ export const INSURANCE_TYPE_INFO: Record<InsuranceType, InsuranceTypeInfo> = {
     slug: "indbo",
   },
   house: { label: "Husforsikring", shortLabel: "Hus", slug: "hus" },
+  // The id and slug keep "health" for old links and leads; the label says
+  // "Ulykke" now that health insurance is its own type (owner, 2026-12-15).
   accident_health: {
-    label: "Ulykkes- og sundhedsforsikring",
-    shortLabel: "Ulykke og sundhed",
+    label: "Ulykkesforsikring",
+    shortLabel: "Ulykke",
     slug: "ulykke-sundhed",
+  },
+  health: {
+    label: "Sundhedsforsikring",
+    shortLabel: "Sundhed",
+    slug: "sundhed",
   },
   travel: { label: "Rejseforsikring", shortLabel: "Rejse", slug: "rejse" },
   holiday_home: {

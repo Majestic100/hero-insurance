@@ -60,6 +60,35 @@ type BaseField = {
    * accepts. If the lookup fails, the user simply fills in the field.
    */
   autofill?: { from: string | readonly string[]; lookup: AutofillLookup };
+  /**
+   * While the field holds the value autofill put there, it is shown as a
+   * line in a summary box (e.g. "Boligoplysninger fra BBR") with a button
+   * that opens the fields for editing, instead of as its own field. A field
+   * autofill could not fill is shown as usual.
+   */
+  autofillGroup?: AutofillGroup;
+  /**
+   * Hidden while the named field's register lookup has found something,
+   * e.g. make and model once the plate is found in the motor register: the
+   * server saves the register data instead. Shown again when the lookup
+   * finds nothing (see src/lib/form/visibility.ts).
+   */
+  hideIfLookupFound?: string;
+};
+
+export type AutofillGroup = {
+  /** Groups fields into one summary box per step. */
+  id: string;
+  /** Heading of the summary box. */
+  title: string;
+  /** Label of the button that opens the fields. */
+  edit: string;
+  /**
+   * Collapse only when every shown field of the group was autofilled
+   * (street, postal code and city belong together); otherwise each
+   * autofilled field collapses on its own (BBR facts).
+   */
+  whole?: boolean;
 };
 
 export type ChoiceOption = {
@@ -82,6 +111,8 @@ export type MultiChoiceField = BaseField & {
   minSelected?: number;
   /** Danish error shown when fewer than `minSelected` are picked. */
   minSelectedMessage?: string;
+  /** Option values ticked before the user answers; they can untick them. */
+  defaultValue?: readonly string[];
 };
 
 /** One option as large tappable cards; the value is the option value. */
@@ -129,6 +160,8 @@ export type AutofillLookup =
   | "bbr-living-area"
   | "bbr-roof-type"
   | "bbr-residence-type"
+  | "bbr-house-type"
+  | "bbr-holiday-home-type"
   | "address-street"
   | "address-postal-code";
 
@@ -141,6 +174,11 @@ export type TextField = BaseField & {
   multiline?: boolean;
   /** "decimal": numeric keyboard with a decimal separator (e.g. engine size). */
   inputMode?: "decimal";
+  /**
+   * Shown as text, not as an input: only filled in by autofill (the city
+   * from the postal code). Must be optional.
+   */
+  readOnly?: boolean;
   format?: TextFormat;
   /** Uppercases and removes spaces before validating (license plates). */
   normalize?: "uppercase-no-spaces";

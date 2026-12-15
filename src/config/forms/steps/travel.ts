@@ -48,6 +48,7 @@ export const travelFields: readonly FieldConfig[] = [
     description: "Dækker, hvis du må aflyse rejsen, fx på grund af sygdom.",
     layout: "grid",
     options: YES_NO,
+    optional: true,
   },
   currentInsurerField(),
   otherInfoField(),

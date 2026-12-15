@@ -8,6 +8,28 @@ rigtige leads.
 
 ## Med partnerne
 
+- [ ] **Kortere spørgeflow, fortæl partnerne det** (2026-12-15). Det får
+  partnerne nu, som de ikke fik før, eller som er ændret:
+  - Navn kommer som fornavn og efternavn som før, men kunden skriver det i
+    ét felt. Vi deler ved sidste mellemrum ("Anne Marie Hansen" bliver
+    fornavn "Anne Marie", efternavn "Hansen").
+  - By kommer fra postnummeret og kan være tom, hvis postnummeret er ukendt.
+  - Boligtype, areal, byggeår og tagtype kommer fra BBR, når adressen er
+    valgt på listen. Kunden kan rette dem.
+  - Båd: kun type, mærke og model og værdi er krævet. Resten er valgfrit.
+  - MC: mærke, model og årgang kommer fra nummerpladen. Uden nummerplade
+    vælger kunden dem selv.
+  - Camping: mærke, model og årgang spørges ikke, når nummerpladen findes.
+  - Rejse: afbestilling er valgfri.
+  - Ejerskifte: tilstandsrapport er valgfri.
+  - Liv: forsikringssum er nu et interval med "Ved ikke", ikke et beløb.
+  - Ny type: Sundhedsforsikring. BA Agentur får alle typer, så de får også
+    den. Spørg, om de vil have den.
+  Kode: `src/config/forms/steps/`.
+- [ ] **Campingdækning forvalgt til "Ansvar og kasko"** (2026-12-15). Der er
+  ingen leads endnu at tælle på. Ret den, hvis tallene senere viser noget
+  andet. Kode: `src/config/forms/steps/caravan.ts`.
+
 - [x] **Spørgsmålene pr. forsikringstype** (2026-11-10): vi spørger om det
   samme som Findforsikring eller mere, så partnerne har det, de plejer at
   få. De kan stadig bede om ændringer.

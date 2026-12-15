@@ -8,17 +8,22 @@ import { otherInfoField } from "./shared";
  */
 export const lifeFields: readonly FieldConfig[] = [
   {
-    // An amount, not a range: fits every insurer. Empty means "Ved ikke".
-    type: "number",
+    // Bands with "Ved ikke" instead of a free amount: required, but easy to
+    // answer (owner, 2026-12-15). Age comes from the birth year on the
+    // contact step, so it is not asked here.
+    type: "single-choice",
     name: "payout",
     label: "Hvor stort et beløb skal udbetales?",
-    description:
-      "Udbetales til dine efterladte, hvis du dør. Lad feltet stå tomt, hvis du ikke ved det, så hjælper selskabet dig.",
-    optional: true,
-    placeholder: "Fx 1.000.000",
-    min: 50000,
-    max: 50000000,
-    unit: "kr.",
+    description: "Udbetales til dine efterladte, hvis du dør.",
+    layout: "grid",
+    options: [
+      { value: "under_500k", label: "Under 500.000 kr." },
+      { value: "500k_1m", label: "500.000 til 1 mio. kr." },
+      { value: "1m_2m", label: "1 til 2 mio. kr." },
+      { value: "2m_3m", label: "2 til 3 mio. kr." },
+      { value: "over_3m", label: "Over 3 mio. kr." },
+      { value: "unknown", label: "Ved ikke" },
+    ],
   },
   {
     type: "single-choice",

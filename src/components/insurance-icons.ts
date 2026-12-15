@@ -10,6 +10,7 @@ import {
   PlaneIcon,
   SailboatIcon,
   SofaIcon,
+  StethoscopeIcon,
   TreePineIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -22,6 +23,7 @@ export const INSURANCE_ICONS: Record<InsuranceType, LucideIcon> = {
   home_contents: SofaIcon,
   house: HouseIcon,
   accident_health: HeartPulseIcon,
+  health: StethoscopeIcon,
   travel: PlaneIcon,
   holiday_home: TreePineIcon,
   motorcycle_atv_moped: MotorbikeIcon,

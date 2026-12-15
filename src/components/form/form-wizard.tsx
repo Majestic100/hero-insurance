@@ -18,10 +18,15 @@ import {
   insuranceTypeFromSlug,
   type InsuranceType,
 } from "@/config/forms/insurance-types";
-import type { FieldConfig, FormConfig, StepConfig } from "@/config/forms/types";
+import type { AutofillGroup, FieldConfig, FormConfig, StepConfig } from "@/config/forms/types";
 import { draftableValues, loadDraft, saveDraft } from "@/lib/form/draft";
 import { forgetPlateForForm, readPlateForForm } from "@/lib/form/plate-prefill";
-import { getVisibleFields } from "@/lib/form/visibility";
+import {
+  getVisibleFields,
+  lookupFoundKey,
+  normalizeLookupValue,
+  stepValues,
+} from "@/lib/form/visibility";
 import {
   getActiveSteps,
   getSelectedTypes,
@@ -38,6 +43,7 @@ import {
   SKIP_SELECTION_STEP,
   STEP_PARAM,
 } from "@/lib/form/url-params";
+import { AutofillSummary } from "./autofill-summary";
 import { CrossSell } from "./cross-sell";
 import { FieldRenderer, fieldPath } from "./field-renderer";
 import { FormSidebar } from "./form-sidebar";
@@ -60,9 +66,14 @@ function getInitialValues(
       .flatMap((value) => value.split(","))
       .map(insuranceTypeFromSlug)
       .filter((type): type is InsuranceType => type !== undefined);
-    values[INSURANCE_SELECTION_FIELD] = getSelectedTypes({
-      [INSURANCE_SELECTION_FIELD]: [...getSelectedTypes(values), ...preselected],
-    });
+    // The link's types replace the ones from an earlier visit (owner,
+    // 2026-12-15): ?forsikring=bil never brings back a forgotten "Hus". The
+    // draft's answers stay, so a type chosen again is still filled in.
+    if (preselected.length > 0) {
+      values[INSURANCE_SELECTION_FIELD] = getSelectedTypes({
+        [INSURANCE_SELECTION_FIELD]: preselected,
+      });
+    }
   }
   // A plate checked on the car landing page (/bilforsikring): fill it in, so the
   // car step opens with the vehicle already found.
@@ -178,7 +189,31 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
   }, [step]);
 
   const visibleFields = getVisibleFields(step, values);
-  useAutofill(step, visibleFields, values, form);
+  const autofilled = useAutofill(step, visibleFields, values, form);
+  // Autofilled fields (BBR, the address from an earlier step) show as a
+  // summary box until the user opens them ("Ret boligoplysninger").
+  const [openGroups, setOpenGroups] = useState<string[]>([]);
+  const ownValues = stepValues(step, values);
+  const isAutofilled = (field: FieldConfig) => {
+    const path = fieldPath(step, field);
+    return path in autofilled && Object.is(ownValues[field.name], autofilled[path]);
+  };
+  const isCollapsed = (field: FieldConfig) => {
+    const group = field.autofillGroup;
+    if (!group || openGroups.includes(`${step.id}:${group.id}`)) return false;
+    if (group.whole) {
+      return visibleFields
+        .filter((other) => other.autofillGroup?.id === group.id)
+        .every(isAutofilled);
+    }
+    return isAutofilled(field);
+  };
+  // A register lookup (license plate) tells the form what it found, so
+  // fields the register answers (make, model) can be hidden.
+  const onLookupResult = (field: FieldConfig, value: string, found: boolean) => {
+    const prefix = step.insuranceType ? `${step.insuranceType}.` : "";
+    form.setValue(`${prefix}${lookupFoundKey(field.name)}`, found ? normalizeLookupValue(value) : "");
+  };
   // Consents get their own group at the end of the step.
   const mainFields = visibleFields.filter(
     (field) => !field.advanced && field.type !== "consent",
@@ -319,7 +354,27 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
 
           <div className="mt-6 space-y-6">
             {isLast && <SelectedSummary types={selected} />}
-            <FieldGrid step={step} fields={mainFields} control={form.control} />
+            {sections(mainFields, isCollapsed).map((section) =>
+              section.kind === "grid" ? (
+                <FieldGrid
+                  key={section.key}
+                  step={step}
+                  fields={section.fields}
+                  control={form.control}
+                  onLookupResult={onLookupResult}
+                />
+              ) : (
+                <AutofillSummary
+                  key={section.key}
+                  group={section.group}
+                  fields={section.fields}
+                  values={ownValues}
+                  onEdit={() =>
+                    setOpenGroups((open) => [...open, `${step.id}:${section.group.id}`])
+                  }
+                />
+              ),
+            )}
             {advancedFields.length > 0 && (
               <details className="group rounded-lg border border-border-control transition-colors hover:border-muted-foreground">
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 font-medium [&::-webkit-details-marker]:hidden">
@@ -330,7 +385,7 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
                   />
                 </summary>
                 <div className="border-t p-4">
-                  <FieldGrid step={step} fields={advancedFields} control={form.control} />
+                  <FieldGrid step={step} fields={advancedFields} control={form.control} onLookupResult={onLookupResult} />
                 </div>
               </details>
             )}
@@ -383,14 +438,44 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
  * The fields of a step in two columns: "half" fields share a row, all
  * others take the full row.
  */
+type Section =
+  | { kind: "grid"; key: string; fields: FieldConfig[] }
+  | { kind: "summary"; key: string; group: AutofillGroup; fields: FieldConfig[] };
+
+/**
+ * Splits the fields into runs of ordinary fields and one summary box per
+ * autofill group, placed where the group's first collapsed field is.
+ */
+function sections(fields: readonly FieldConfig[], isCollapsed: (field: FieldConfig) => boolean): Section[] {
+  const result: Section[] = [];
+  for (const field of fields) {
+    const group = isCollapsed(field) ? field.autofillGroup : undefined;
+    if (group) {
+      const box = result.find(
+        (section): section is Extract<Section, { kind: "summary" }> =>
+          section.kind === "summary" && section.group.id === group.id,
+      );
+      if (box) box.fields.push(field);
+      else result.push({ kind: "summary", key: `summary-${group.id}`, group, fields: [field] });
+      continue;
+    }
+    const last = result.at(-1);
+    if (last?.kind === "grid") last.fields.push(field);
+    else result.push({ kind: "grid", key: `grid-${field.name}`, fields: [field] });
+  }
+  return result;
+}
+
 function FieldGrid({
   step,
   fields,
   control,
+  onLookupResult,
 }: {
   step: StepConfig;
   fields: readonly FieldConfig[];
   control: Control<FormValues>;
+  onLookupResult?: (field: FieldConfig, value: string, found: boolean) => void;
 }) {
   return (
     <div className="grid grid-cols-2 gap-x-3 gap-y-6">
@@ -399,7 +484,7 @@ function FieldGrid({
           key={fieldPath(step, field)}
           className={field.width === "half" ? "col-span-1 min-w-0" : "col-span-2 min-w-0"}
         >
-          <FieldRenderer step={step} field={field} control={control} />
+          <FieldRenderer step={step} field={field} control={control} onLookupResult={onLookupResult} />
         </div>
       ))}
     </div>

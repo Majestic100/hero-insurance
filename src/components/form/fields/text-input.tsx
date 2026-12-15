@@ -22,6 +22,8 @@ type TextInputProps = {
   onBlur: () => void;
   inputRef?: Ref<HTMLInputElement>;
   error?: string;
+  /** Result of the field's register lookup (`lookup`), if it has one. */
+  onLookupResult?: (value: string, found: boolean) => void;
 };
 
 /** The right keyboard on mobile for each text format. */
@@ -47,7 +49,21 @@ export function TextInput({
   onBlur,
   inputRef,
   error,
+  onLookupResult,
 }: TextInputProps) {
+  if (field.readOnly) {
+    // Not an input: filled in by autofill only (the city from the postal code).
+    return (
+      <div className="space-y-2">
+        <p id={ids.input} className="text-base leading-snug font-medium">
+          {field.label}
+        </p>
+        <p aria-live="polite" className="flex h-11 items-center text-base">
+          {value ? value : <span className="text-muted-foreground">Udfyldes fra postnummeret</span>}
+        </p>
+      </div>
+    );
+  }
   const isPlate = field.normalize === "uppercase-no-spaces";
   const input = INPUT_BY_FORMAT[field.format ?? "none"];
   // Shared by <input> and <textarea>; ref and type are set per element.
@@ -98,7 +114,7 @@ export function TextInput({
         />
       )}
       {field.lookup && !error && (
-        <FieldLookupResult lookup={field.lookup} value={value ?? ""} />
+        <FieldLookupResult lookup={field.lookup} value={value ?? ""} onResult={onLookupResult} />
       )}
       <FieldError ids={ids} error={error} />
     </div>

@@ -244,7 +244,7 @@ export function findFirstInvalidStep(
 function defaultFieldValue(field: FieldConfig): unknown {
   switch (field.type) {
     case "multi-choice":
-      return [];
+      return [...(field.defaultValue ?? [])];
     case "text":
       return "";
     case "consent":

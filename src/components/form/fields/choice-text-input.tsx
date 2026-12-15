@@ -25,6 +25,7 @@ type ChoiceTextInputProps = {
   onBlur: () => void;
   inputRef?: Ref<HTMLInputElement>;
   error?: string;
+  onLookupResult?: (value: string, found: boolean) => void;
 };
 
 const sameText = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();

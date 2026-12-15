@@ -5,6 +5,7 @@ import { leadValueDkk } from "@/config/meta-values";
 import { PARTNERS } from "@/config/partners";
 import { getSupabaseServerClient } from "@/lib/db/server";
 import { routeLead } from "@/lib/delivery/routing";
+import { splitFullName } from "./full-name";
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
 import { buildFormSchema } from "@/lib/schemas/build-schema";
 import { addRegistryData } from "./registry-data";
@@ -61,10 +62,10 @@ export async function submitLead(
   const lead = {
     email: String(result.data.email),
     phone: String(result.data.phone),
-    firstName: String(result.data.firstName),
-    lastName: String(result.data.lastName),
+    ...splitFullName(result.data.fullName),
     postalCode: String(result.data.postalCode),
-    city: String(result.data.city),
+    // Optional: it follows the postal code and can be missing.
+    city: typeof result.data.city === "string" ? result.data.city : "",
     insuranceTypes: getSelectedTypes(result.data),
     valueDkk: leadValueDkk(getSelectedTypes(result.data), Boolean(result.data.searchReason)),
   };

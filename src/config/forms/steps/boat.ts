@@ -2,6 +2,11 @@ import { currentInsurerField } from "../insurers";
 import type { FieldConfig } from "../types";
 import { otherInfoField } from "./shared";
 
+/**
+ * Only type, make and model, and value are required; the rest sits under
+ * "Vis flere detaljer" so the step stays short (owner, 2026-12-15). The
+ * partner asks for what is missing when they call.
+ */
 export const boatFields: readonly FieldConfig[] = [
   {
     type: "single-choice",
@@ -31,6 +36,8 @@ export const boatFields: readonly FieldConfig[] = [
     min: 5,
     max: 150,
     unit: "fod",
+    optional: true,
+    advanced: true,
   },
   {
     // An amount, not a range: fits every insurer's price groups.
@@ -48,22 +55,24 @@ export const boatFields: readonly FieldConfig[] = [
     name: "enginePower",
     label: "Motorens hestekræfter",
     description: "Lad feltet stå tomt, hvis båden ikke har motor.",
-    optional: true,
     placeholder: "Fx 20",
     min: 1,
     max: 2000,
     unit: "hk",
+    optional: true,
+    advanced: true,
   },
   {
     type: "number",
     name: "topSpeed",
     label: "Ca. topfart",
     description: "Hurtige både kræver lovpligtig ansvarsforsikring.",
-    optional: true,
     placeholder: "Fx 20",
     min: 1,
     max: 120,
     unit: "knob",
+    optional: true,
+    advanced: true,
   },
   {
     type: "select",
@@ -78,6 +87,8 @@ export const boatFields: readonly FieldConfig[] = [
       { value: "unknown", label: "Ved ikke" },
     ],
     width: "half",
+    optional: true,
+    advanced: true,
   },
   {
     type: "year",
@@ -86,6 +97,8 @@ export const boatFields: readonly FieldConfig[] = [
     placeholder: "Fx 2005",
     minYear: 1900,
     width: "half",
+    optional: true,
+    advanced: true,
   },
   {
     type: "single-choice",
@@ -98,6 +111,8 @@ export const boatFields: readonly FieldConfig[] = [
       { value: "land", label: "På land" },
       { value: "other", label: "Andet" },
     ],
+    optional: true,
+    advanced: true,
   },
   {
     type: "single-choice",
@@ -111,6 +126,8 @@ export const boatFields: readonly FieldConfig[] = [
       { value: "international", label: "Hele verden" },
       { value: "unknown", label: "Ved ikke" },
     ],
+    optional: true,
+    advanced: true,
   },
   {
     type: "single-choice",
@@ -129,6 +146,8 @@ export const boatFields: readonly FieldConfig[] = [
       },
       { value: "unknown", label: "Ved ikke" },
     ],
+    optional: true,
+    advanced: true,
   },
   currentInsurerField(),
   otherInfoField(),

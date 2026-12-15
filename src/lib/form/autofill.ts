@@ -49,7 +49,9 @@ export function splitAddress(
   return { street: parts[0], postalCode: match[1], city: match[2] };
 }
 
-function bbr(key: "buildYear" | "livingArea" | "roofType" | "residenceType"): Lookup {
+function bbr(
+  key: "buildYear" | "livingArea" | "roofType" | "residenceType" | "houseType" | "holidayHomeType",
+): Lookup {
   return {
     url: (source) => {
       const id = addressId(source);
@@ -74,6 +76,8 @@ const LOOKUPS: Record<AutofillLookup, Lookup> = {
   "bbr-living-area": bbr("livingArea"),
   "bbr-roof-type": bbr("roofType"),
   "bbr-residence-type": bbr("residenceType"),
+  "bbr-house-type": bbr("houseType"),
+  "bbr-holiday-home-type": bbr("holidayHomeType"),
   "address-street": { derive: (source) => splitAddress(source)?.street },
   "address-postal-code": { derive: (source) => splitAddress(source)?.postalCode },
 };
