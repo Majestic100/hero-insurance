@@ -50,6 +50,7 @@ import { FieldRenderer, fieldPath } from "./field-renderer";
 import { FormSidebar } from "./form-sidebar";
 import { SavingsBanner } from "./savings-banner";
 import { StepNavigation } from "./step-navigation";
+import { MobileFormBar } from "./mobile-form-bar";
 import { StepProgress } from "./step-progress";
 import { useAutofill } from "./use-autofill";
 
@@ -342,16 +343,26 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
         data-clarity-mask="true"
         className="flex flex-1 flex-col lg:w-full lg:max-w-form lg:pt-4 lg:pb-16"
       >
-        {/* On desktop the column shows how far the user has come. */}
-        <div className="lg:hidden">
-          <StepProgress
+        {/* On desktop the column shows how far the user has come. On phones
+            and tablets the bar at the top does, with the chosen insurances
+            behind one button (MobileFormBar). */}
+        {index === 0 ? (
+          <div className="lg:hidden">
+            <StepProgress index={index} total={steps.length} value={progressValue} />
+          </div>
+        ) : (
+          <MobileFormBar
+            steps={steps}
             index={index}
-            total={steps.length}
+            selected={selected}
             value={progressValue}
-            onBack={index > 0 ? () => goTo(steps[index - 1].id) : undefined}
+            onGoTo={goTo}
+            onAdd={(type) => setInsuranceAdded(type, true)}
+            onRemove={(type) => setInsuranceAdded(type, false)}
+            onBack={() => goTo(steps[index - 1].id)}
             busy={form.formState.isSubmitting}
           />
-        </div>
+        )}
 
         <div className="flex-1 sm:flex-none">
           <div className="mt-6 space-y-2 lg:mt-0">

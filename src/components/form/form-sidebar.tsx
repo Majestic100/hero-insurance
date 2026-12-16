@@ -28,6 +28,10 @@ type FormSidebarProps = {
   onGoTo: (stepId: string) => void;
   onAdd: (type: InsuranceType) => void;
   onRemove: (type: InsuranceType) => void;
+  /** In the phone sheet the sheet has the title. */
+  hideTitle?: boolean;
+  /** In the phone sheet the types to add are shown at once. */
+  addOpen?: boolean;
 };
 
 /**
@@ -35,11 +39,20 @@ type FormSidebarProps = {
  * Findforsikring and Valino): the chosen insurances and "Om dig" as a
  * vertical list of steps (done ones can be revisited, any but the current
  * one removed), and behind "Tilføj forsikring" the other types, one click
- * each. Not shown on phones, where the form keeps the full width and the
- * suggestions on each step.
+ * each. On phones and tablets the same content opens in a sheet from
+ * MobileFormBar.
  */
-export function FormSidebar({ steps, index, selected, onGoTo, onAdd, onRemove }: FormSidebarProps) {
-  const [adding, setAdding] = useState(false);
+export function FormSidebar({
+  steps,
+  index,
+  selected,
+  onGoTo,
+  onAdd,
+  onRemove,
+  hideTitle = false,
+  addOpen = false,
+}: FormSidebarProps) {
+  const [adding, setAdding] = useState(addOpen);
   // The selection step itself is the picker, so it is not a row here.
   const rows = steps.slice(1);
   const notSelected = INSURANCE_TYPES.filter((type) => !selected.includes(type));
@@ -47,9 +60,55 @@ export function FormSidebar({ steps, index, selected, onGoTo, onAdd, onRemove }:
   const left = rows.length - done;
   const share = rows.length > 0 ? Math.round((done / rows.length) * 100) : 0;
 
+  // On the first step the picker does this job. In the phone sheet it
+  // comes after the steps, so what is chosen is seen first.
+  const addSection = index > 0 && notSelected.length > 0 && (
+    <div className={addOpen ? "mb-6" : "mt-4"}>
+      <button
+        type="button"
+        aria-expanded={adding}
+        aria-controls="tilfoej-forsikring"
+        onClick={() => setAdding((open) => !open)}
+        className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-dashed border-border-control px-3 text-sm font-medium text-brand transition-colors hover:border-brand hover:bg-selected focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      >
+        <PlusIcon aria-hidden className="size-4" />
+        <span className="flex-1 text-left">Tilføj forsikring</span>
+        <ChevronDownIcon
+          aria-hidden
+          className={cn("size-4 transition-transform", adding && "rotate-180")}
+        />
+      </button>
+      {adding && (
+        <div id="tilfoej-forsikring" className="mt-3">
+          <p className="text-xs text-muted-foreground">
+            Spørgsmålene kommer efter dem, du er i gang med.
+          </p>
+          <ul className="mt-2 grid auto-rows-fr grid-cols-2 gap-2">
+            {notSelected.map((type) => {
+              const Icon = INSURANCE_ICONS[type];
+              return (
+                <li key={type} className="min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => onAdd(type)}
+                    className="flex h-full min-h-16 w-full flex-col items-center justify-center gap-1 rounded-xl border border-border-control bg-card px-2 py-2 text-center text-xs leading-tight font-medium transition-colors hover:border-brand hover:bg-selected focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  >
+                    <Icon aria-hidden className="size-5 text-brand" />
+                    {INSURANCE_TYPE_INFO[type].shortLabel}
+                    <span className="sr-only">(tilføj)</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+    </div>
+      );
+
   return (
     <aside aria-label="Din forespørgsel" className="flex flex-1 flex-col">
-      <h2 className="font-semibold">Din forespørgsel</h2>
+      {!hideTitle && <h2 className="font-semibold">Din forespørgsel</h2>}
       <BundleMeter count={selected.length} />
 
       {index > 0 && rows.length > 0 && (
@@ -69,50 +128,7 @@ export function FormSidebar({ steps, index, selected, onGoTo, onAdd, onRemove }:
         </div>
       )}
 
-      {/* On the first step the picker does this job. */}
-      {index > 0 && notSelected.length > 0 && (
-        <div className="mt-4">
-          <button
-            type="button"
-            aria-expanded={adding}
-            aria-controls="tilfoej-forsikring"
-            onClick={() => setAdding((open) => !open)}
-            className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-dashed border-border-control px-3 text-sm font-medium text-brand transition-colors hover:border-brand hover:bg-selected focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          >
-            <PlusIcon aria-hidden className="size-4" />
-            <span className="flex-1 text-left">Tilføj forsikring</span>
-            <ChevronDownIcon
-              aria-hidden
-              className={cn("size-4 transition-transform", adding && "rotate-180")}
-            />
-          </button>
-          {adding && (
-            <div id="tilfoej-forsikring" className="mt-3">
-              <p className="text-xs text-muted-foreground">
-                Spørgsmålene kommer efter dem, du er i gang med.
-              </p>
-              <ul className="mt-2 grid auto-rows-fr grid-cols-2 gap-2">
-                {notSelected.map((type) => {
-                  const Icon = INSURANCE_ICONS[type];
-                  return (
-                    <li key={type} className="min-w-0">
-                      <button
-                        type="button"
-                        onClick={() => onAdd(type)}
-                        className="flex h-full min-h-16 w-full flex-col items-center justify-center gap-1 rounded-xl border border-border-control bg-card px-2 py-2 text-center text-xs leading-tight font-medium transition-colors hover:border-brand hover:bg-selected focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                      >
-                        <Icon aria-hidden className="size-5 text-brand" />
-                        {INSURANCE_TYPE_INFO[type].shortLabel}
-                        <span className="sr-only">(tilføj)</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
-        </div>
-      )}
+      {!addOpen && addSection}
 
       {selected.length === 0 ? (
         <p className="mt-4 mb-6 border-t pt-4 text-sm text-muted-foreground">
@@ -200,6 +216,8 @@ export function FormSidebar({ steps, index, selected, onGoTo, onAdd, onRemove }:
           })}
         </ol>
       )}
+
+      {addOpen && addSection}
 
       <p className="mt-auto flex items-center gap-2 border-t pt-4 text-sm text-muted-foreground">
         <ShieldCheckIcon aria-hidden className="size-4 shrink-0 text-foreground" />

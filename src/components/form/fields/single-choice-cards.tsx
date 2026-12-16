@@ -50,7 +50,7 @@ export function SingleChoiceCards({
         onValueChange={onChange}
         className={cn(
           "gap-3",
-          isGrid && "grid-cols-2",
+          isGrid && "min-[360px]:grid-cols-2",
           // As many 44px columns as fit: 0-10+ gives two rows of six on a phone.
           isInline && "grid-cols-[repeat(auto-fit,minmax(2.75rem,1fr))] gap-2",
         )}
