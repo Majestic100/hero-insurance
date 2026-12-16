@@ -9,7 +9,7 @@ export function SavingsHeadline() {
   return (
     <>
       Spar op til{" "}
-      <span className="relative inline-block font-bold whitespace-nowrap">
+      <span className="relative inline-block font-semibold whitespace-nowrap">
         {SAVINGS_UP_TO_KR.toLocaleString("da-DK")} kr.
         {/* Decorative stroke under the amount, in the dark brand blue used
             for surfaces (not the link blue, so it never reads as a link). */}

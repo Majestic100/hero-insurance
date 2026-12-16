@@ -5,6 +5,34 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /*
+   * Type scale (owner's typography rules, Isaac, 2026-12-16): 16 px body,
+   * every step up multiplied by 1.25 (16, 20, 25, 31, 39, 49, 61). Tailwind's
+   * names are kept, so text-lg and text-xl are both the 20 px step. Line
+   * height 1.5 for text, 1.1 to 1.2 for headings. Below the body size: 14 px
+   * for captions and meta (a deliberate step off the scale: 12.8 px is too
+   * small for our users) and 12.8 px for tiny badges only.
+   */
+  --text-xs: 0.8rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.5625rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 1.953125rem;
+  --text-3xl--line-height: 1.15;
+  --text-4xl: 2.44140625rem;
+  --text-4xl--line-height: 1.1;
+  --text-5xl: 3.0517578125rem;
+  --text-5xl--line-height: 1.1;
+  --text-6xl: 3.814697265625rem;
+  --text-6xl--line-height: 1.1;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-plex-sans);
@@ -216,6 +244,41 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Typography rules (owner, 2026-12-16). Kerning on, quote marks and
+     bullets hang outside the text edge where the browser supports it. */
+  html {
+    font-kerning: normal;
+    hanging-punctuation: first allow-end last;
+  }
+  /* No single word alone on the last line: headings are balanced, text
+     avoids widows. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd,
+  blockquote {
+    text-wrap: pretty;
+  }
+  /* 45 to 75 characters a line: a paragraph never runs wider than 65. */
+  p {
+    max-width: 65ch;
+  }
+  /* Three weights only: 400 text, 500 labels, 600 headings and emphasis. */
+  strong,
+  b {
+    font-weight: 600;
+  }
+  /* Digits of equal width wherever numbers are typed or line up. */
+  input,
+  table,
+  output {
+    font-variant-numeric: tabular-nums;
   }
 }
 /*

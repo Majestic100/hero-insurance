@@ -55,7 +55,7 @@ export function TextInput({
     // Not an input: filled in by autofill only (the city from the postal code).
     return (
       <div className="space-y-2">
-        <p id={ids.input} className="text-base leading-snug font-medium">
+        <p id={ids.input} className="text-base font-medium">
           {field.label}
         </p>
         <p aria-live="polite" className="flex h-12 items-center text-base">
@@ -95,7 +95,7 @@ export function TextInput({
             {...inputProps}
             ref={inputRef}
             type={input.type}
-            className="h-14 w-full min-w-0 bg-transparent px-4 text-2xl font-bold tracking-[0.12em] uppercase outline-none placeholder:font-semibold placeholder:text-black/30 sm:text-3xl"
+            className="h-14 w-full min-w-0 bg-transparent px-4 text-2xl font-semibold tracking-[0.12em] uppercase outline-none placeholder:font-semibold placeholder:text-black/30 sm:text-3xl"
           />
         </div>
       ) : field.multiline ? (

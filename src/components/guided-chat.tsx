@@ -136,7 +136,7 @@ export function GuidedChat({ visible }: { visible: boolean }) {
             <p
               key={index}
               className={cn(
-                "max-w-[85%] rounded-2xl px-4 py-3 text-sm",
+                "max-w-[85%] rounded-2xl px-4 py-3 text-base",
                 message.from === "us"
                   ? "rounded-bl-md bg-card text-foreground shadow-xs"
                   : "ml-auto rounded-br-md bg-primary text-primary-foreground",

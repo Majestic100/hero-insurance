@@ -86,7 +86,7 @@ export function PlateCheck({ className }: { className?: string }) {
               <p className="font-heading text-xl font-semibold text-balance sm:text-2xl">
                 {state.vehicle}
               </p>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-1 text-base text-muted-foreground">
                 Nummerplade {state.plate} · Data fra Motorregistret
               </p>
             </div>
@@ -140,12 +140,12 @@ export function PlateCheck({ className }: { className?: string }) {
               maxLength={10}
               aria-invalid={state.status === "invalid" || undefined}
               aria-describedby={state.status === "invalid" ? errorId : undefined}
-              className="w-full min-w-0 bg-transparent px-3 text-center text-3xl font-bold tracking-[0.12em] uppercase outline-none placeholder:font-semibold placeholder:text-black/30 sm:text-4xl"
+              className="w-full min-w-0 bg-transparent px-3 text-center text-3xl font-semibold tracking-[0.12em] uppercase outline-none placeholder:font-semibold placeholder:text-black/30 sm:text-4xl"
             />
           </div>
 
           {state.status === "invalid" && (
-            <p id={errorId} className="flex items-center gap-2 text-sm font-medium text-destructive">
+            <p id={errorId} className="flex items-center gap-2 text-base font-medium text-destructive">
               <InfoIcon aria-hidden className="size-4 shrink-0" />
               Tjek nummerpladen. Den består af 2 til 7 bogstaver og tal.
             </p>

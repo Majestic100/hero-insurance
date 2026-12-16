@@ -182,7 +182,8 @@ function QuestionPicture() {
 
 /**
  * Step 3: companies getting in touch, one by phone and one by e-mail, and a
- * faded third for "op til 3". No prices, names or ranking.
+ * dashed third for "op til 3" (text at full contrast, only the icon
+ * fades). No prices, names or ranking.
  */
 function OffersPicture() {
   const rows = [
@@ -197,10 +198,10 @@ function OffersPicture() {
           key={i}
           className={cn(
             "flex items-center gap-3 rounded-xl border bg-card px-3 py-2",
-            faded && "border-dashed opacity-60 shadow-none",
+            faded && "border-dashed",
           )}
         >
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-success-soft text-success">
+          <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-full bg-success-soft text-success", faded && "opacity-60")}>
             <Icon className="size-3.5" />
           </span>
           <span className="min-w-0 leading-tight">

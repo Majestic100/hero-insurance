@@ -57,7 +57,7 @@ export function ReceiptView() {
           <h2 id="kvittering" className="font-semibold">
             Kvittering
           </h2>
-          <dl className="mt-3 divide-y text-sm">
+          <dl className="mt-3 divide-y text-base">
             {rows.map(([label, value]) => (
               <div key={label} className="flex flex-col gap-1 py-3 sm:flex-row sm:gap-4">
                 <dt className="text-muted-foreground sm:w-36 sm:shrink-0">{label}</dt>

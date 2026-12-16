@@ -92,7 +92,7 @@ export function ConsentBanner() {
         />
       ) : (
         <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-          <p className="text-sm leading-relaxed">
+          <p className="text-base">
             {STATISTICS_ENABLED ? (
               <>
                 Med dit samtykke bruger vi cookies til statistik (Microsoft
@@ -172,7 +172,7 @@ function ConsentDialog({
           <ChooseCategories initial={consent} onSave={onSave} />
         ) : (
           <>
-            <DialogDescription className="text-sm leading-relaxed text-foreground">
+            <DialogDescription className="text-base text-foreground">
               {SITE.name} bruger cookies og andre teknologier til at holde siden
               pålidelig og sikker
               {STATISTICS_ENABLED ? ", til at se, hvordan den bliver brugt," : ""} og
@@ -245,7 +245,7 @@ function ChooseCategories({
           onChange={setMarketing}
         />
       </ul>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-base text-muted-foreground">
         Cookies, som siden skal bruge for at virke, bruges altid.{" "}
         <Link href="/cookiepolitik" className="underline underline-offset-4">
           Læs mere
@@ -279,7 +279,7 @@ function CategoryRow({
           onCheckedChange={(value) => onChange(value === true)}
           className="mt-0.5 size-5"
         />
-        <span className="text-sm leading-snug">
+        <span className="text-base">
           <span className="block font-medium">{title}</span>
           <span className="block text-muted-foreground">{text}</span>
         </span>
