@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { Logo } from "@/components/logo";
 import { GUIDE_PAGES } from "@/config/guides";
@@ -79,6 +80,11 @@ function FooterGroup({
  * the footer is wide, not tall.
  */
 export function SiteFooter() {
+  const pathname = usePathname();
+  // In the form only the legal line, no menus that lead away from it, as
+  // Valino and Findforsikring do (owner, 2026-12-16). The thank-you page
+  // keeps the full footer.
+  if (pathname === "/tilbud") return <FormFooter />;
   return (
     <footer className="page-container pt-section">
       <div className="relative rounded-t-[2rem] border-x border-t bg-[radial-gradient(40%_140px_at_50%_0%,color-mix(in_oklab,var(--brand)_10%,transparent),transparent)] px-6 pt-12 pb-8 sm:px-8 md:rounded-t-[3rem] lg:px-12 lg:pt-16 lg:pb-12">
@@ -175,6 +181,39 @@ export function SiteFooter() {
             {SITE.email}
           </a>
         </p>
+      </div>
+    </footer>
+  );
+}
+
+/**
+ * The footer in the form: who we are and the legal links in one quiet line.
+ * Company details stay one tap away (the e-commerce rules), without the
+ * menus that would pull people out of the form.
+ */
+function FormFooter() {
+  return (
+    <footer className="page-container pt-12 pb-6">
+      <div className="flex flex-col gap-x-6 gap-y-2 border-t pt-6 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center">
+        <p>
+          © {SITE.name}
+          {COMPANY.cvr && <> · CVR {COMPANY.cvr}</>}
+        </p>
+        <ul className="flex flex-wrap gap-x-4">
+          {LEGAL_LINKS.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className="inline-flex min-h-11 items-center underline-offset-4 hover:text-brand hover:underline"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+          <li className="[&_button]:min-h-11">
+            <ConsentSettingsButton />
+          </li>
+        </ul>
       </div>
     </footer>
   );
