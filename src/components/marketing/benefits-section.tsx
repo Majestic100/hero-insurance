@@ -35,18 +35,18 @@ const WITH: ReactNode[] = [
 /** What staying put costs versus what you get with us. */
 export function BenefitsSection() {
   return (
-    <section aria-labelledby="det-faar-du" className="mx-auto w-full max-w-6xl px-4 py-16 sm:py-24">
-      <div className="px-1 sm:px-6 lg:px-8">
+    <section aria-labelledby="det-faar-du" className="page-container py-section">
+      <div>
         <SectionHeading
           id="det-faar-du"
           title="Hvorfor vælger danskere at bruge Bliv Godt Forsikret?"
           intro="Bliver du bare, hvor du er, betaler du måske for meget. Uden at vide det."
         />
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2 md:items-start md:gap-6">
-          <div className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
+        <div className="mt-12 grid gap-gutter md:grid-cols-2 md:items-start">
+          <div className="rounded-2xl border bg-card p-6 sm:p-8">
             <h3 className="text-lg font-semibold">Hvis du bliver, hvor du er</h3>
-            <ul className="mt-5 space-y-4">
+            <ul className="mt-6 space-y-4">
               {STAYING.map((text, i) => (
                 <li key={i} className="flex gap-3 text-muted-foreground">
                   <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-destructive-soft text-destructive">
@@ -57,9 +57,9 @@ export function BenefitsSection() {
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border-2 border-primary bg-card p-6 shadow-sm sm:p-8">
+          <div className="rounded-2xl border-2 border-primary bg-card p-6 sm:p-8">
             <h3 className="text-lg font-semibold">Med Bliv Godt Forsikret</h3>
-            <dl className="mt-5 space-y-3 border-b pb-5">
+            <dl className="mt-6 space-y-3 border-b pb-6">
               {STATS.map(({ value, label }) => (
                 <div key={value} className="flex items-baseline gap-4">
                   <dt className="w-24 shrink-0 font-heading text-2xl font-bold sm:w-28">{value}</dt>
@@ -67,7 +67,7 @@ export function BenefitsSection() {
                 </div>
               ))}
             </dl>
-            <ul className="mt-5 space-y-4">
+            <ul className="mt-6 space-y-4">
               {WITH.map((text, i) => (
                 <li key={i} className="flex gap-3">
                   <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-success-soft text-success">
@@ -77,7 +77,7 @@ export function BenefitsSection() {
                 </li>
               ))}
             </ul>
-            <Button asChild size="lg" variant="cta" className="mt-7 h-12 w-full text-base sm:w-auto sm:px-8">
+            <Button asChild size="lg" variant="cta" className="mt-8 w-full sm:w-auto">
               <Link href="/tilbud">
                 Se, hvad du kan få
                 <ArrowRightIcon aria-hidden />

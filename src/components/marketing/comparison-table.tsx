@@ -21,9 +21,9 @@ const ROWS = [
 
 export function ComparisonTable() {
   return (
-    <section aria-labelledby="ringe-rundt" className="mx-auto w-full max-w-5xl px-4 py-14 sm:py-20">
+    <section aria-labelledby="ringe-rundt" className="page-container py-section">
       <SectionHeading id="ringe-rundt" title="Ringe rundt selv eller én formular?" />
-      <div className="mt-8 overflow-hidden rounded-2xl border bg-card shadow-sm">
+      <div className="mt-8 overflow-hidden rounded-2xl border bg-card">
         <table className="w-full text-left text-sm sm:text-base">
           <thead>
             <tr className="border-b">
@@ -51,7 +51,7 @@ export function ComparisonTable() {
           </tbody>
         </table>
       </div>
-      <Button asChild size="lg" variant="cta" className="mt-6 h-12 w-full text-base sm:w-auto sm:px-8">
+      <Button asChild size="lg" variant="cta" className="mt-6 w-full sm:w-auto">
         <Link href="/tilbud">
           Få mine tilbud
           <ArrowRightIcon aria-hidden />

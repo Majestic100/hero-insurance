@@ -56,20 +56,20 @@ export function ObjectionsFaq() {
     })),
   };
   return (
-    <section aria-labelledby="spoergsmaal" className="mx-auto w-full max-w-5xl px-4 py-14 sm:py-20">
+    <section aria-labelledby="spoergsmaal" className="page-container py-section">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <div className="grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
         <SectionHeading id="spoergsmaal" title="Det spørger folk om" />
         <div className="space-y-3">
           {OBJECTIONS.map(({ question, answer }) => (
-            <details key={question} className="group rounded-2xl border border-border-control bg-card shadow-sm transition-colors hover:border-muted-foreground">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 font-medium [&::-webkit-details-marker]:hidden">
+            <details key={question} className="group rounded-2xl border border-border-control bg-card transition-colors hover:border-muted-foreground">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-6 py-3 font-medium [&::-webkit-details-marker]:hidden">
                 {question}
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-brand">
                   <ChevronDownIcon aria-hidden className="size-4 transition-transform group-open:rotate-180" />
                 </span>
               </summary>
-              <p className="px-5 pb-5 text-muted-foreground">{answer}</p>
+              <p className="px-6 pb-6 text-muted-foreground">{answer}</p>
             </details>
           ))}
         </div>

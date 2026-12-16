@@ -46,7 +46,7 @@ export function SelectInput({
           value={value ?? ""}
           onChange={(event) => onChange(event.target.value || undefined)}
           onBlur={onBlur}
-          className="h-11 w-full appearance-none rounded-md border border-input hover:border-muted-foreground bg-transparent px-3 pr-10 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive"
+          className="h-12 w-full appearance-none rounded-md border border-input hover:border-muted-foreground bg-transparent px-3 pr-10 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive"
           {...describedBy(field, ids, error)}
         >
           <option value="">{field.placeholder ?? "Vælg"}</option>

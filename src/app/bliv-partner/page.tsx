@@ -77,7 +77,7 @@ export default function BecomePartnerPage() {
   return (
     <main className="flex flex-1 flex-col">
       <section className="bg-secondary">
-        <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16">
+        <div className="page-container py-12 sm:py-16">
           <div className="max-w-2xl space-y-4 lg:max-w-none">
             <p className="text-sm font-medium">For forsikringsselskaber og forsikringsformidlere</p>
             <h1 className="font-heading text-4xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-5xl">
@@ -89,7 +89,7 @@ export default function BecomePartnerPage() {
               forespørgslerne med det samme, med samtykke og komplette data.
             </p>
           </div>
-          <Button asChild size="lg" variant="cta" className="mt-8 h-12 text-base sm:px-8">
+          <Button asChild size="lg" variant="cta" className="mt-8">
             <a href={MAILTO}>
               Kontakt os
               <ArrowRightIcon aria-hidden />
@@ -98,13 +98,13 @@ export default function BecomePartnerPage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
+      <section className="page-container py-12 sm:py-16">
         <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
           Det får I
         </h2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {BENEFITS.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="flex gap-4 rounded-2xl border p-5">
+            <li key={title} className="flex gap-4 rounded-2xl border p-6">
               <Icon aria-hidden className="size-6 shrink-0 text-foreground" />
               <div>
                 <h3 className="font-semibold">{title}</h3>
@@ -116,7 +116,7 @@ export default function BecomePartnerPage() {
       </section>
 
       <section className="border-y bg-cream">
-        <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:py-16">
+        <div className="page-container py-12 sm:py-16">
           <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
             Forsikringer, I kan få forespørgsler på
           </h2>
@@ -126,7 +126,7 @@ export default function BecomePartnerPage() {
               return (
                 <li
                   key={type}
-                  className="flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 text-sm"
+                  className="flex items-center gap-2 rounded-full border bg-card px-3 py-2 text-sm"
                 >
                   <Icon aria-hidden className="size-4 text-foreground" />
                   {INSURANCE_TYPE_INFO[type].shortLabel}

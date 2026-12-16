@@ -68,7 +68,7 @@ export function NumberInput({
           }}
           onBlur={onBlur}
           placeholder={field.placeholder}
-          className={cn("h-11 text-base md:text-base", unit && "pr-14")}
+          className={cn("h-12 text-base md:text-base", unit && "pr-14")}
           {...describedBy(field, ids, error)}
         />
         {unit && (

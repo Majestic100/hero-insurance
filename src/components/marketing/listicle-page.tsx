@@ -47,7 +47,7 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
       {/* Wider on laptops and desktops (owner, 2026-12-09): images and boxes
           use the full 896px, running text stays at max-w-3xl and 18px, about
           75 characters a line. */}
-      <article className="mx-auto w-full max-w-4xl px-4 py-10 sm:py-16">
+      <article className="mx-auto w-full max-w-4xl px-4 py-12 sm:py-16">
         {/* Byline: the site's own editors, no invented author. */}
         <div className="flex items-center gap-3 text-sm">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground">
@@ -67,7 +67,7 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
 
         <aside
           aria-label="Kort fortalt"
-          className="mt-6 rounded-2xl border-l-4 border-foreground bg-secondary p-5 sm:p-6 md:text-lg"
+          className="mt-6 rounded-2xl border-l-4 border-foreground bg-secondary p-6 sm:p-6 md:text-lg"
         >
           <p className="font-semibold">Kort fortalt</p>
           <ul className="mt-3 space-y-2">
@@ -84,7 +84,7 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
           {content.intro}
         </p>
 
-        <ol className="mt-10 space-y-14">
+        <ol className="mt-12 space-y-16">
           {content.items.map(({ title, text, image, cta }, index) => (
             <li key={title}>
               {image && (
@@ -121,7 +121,7 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
             proof: everything on it is always true. */}
         <section
           aria-labelledby="faa-tilbud"
-          className="mt-16 rounded-[28px] border-2 border-foreground bg-card p-6 shadow-sm sm:p-8"
+          className="mt-16 rounded-[28px] border-2 border-foreground bg-card p-6 sm:p-8"
         >
           <h2
             id="faa-tilbud"
@@ -129,7 +129,7 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
           >
             {content.offerTitle}
           </h2>
-          <ul className="mt-5 grid gap-4 md:grid-cols-2 md:gap-x-8">
+          <ul className="mt-6 grid gap-4 md:grid-cols-2 md:gap-x-8">
             {VALUE_POINTS.map((point) => (
               <li key={point.title} className="flex gap-3">
                 <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground">
@@ -146,14 +146,14 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
             asChild
             size="lg"
             variant="cta"
-            className="mt-7 h-12 w-full text-base sm:w-auto sm:px-8"
+            className="mt-8 w-full sm:w-auto"
           >
             <Link href={formHref}>
               {content.offerButton}
               <ArrowRightIcon aria-hidden />
             </Link>
           </Button>
-          <p className="mt-5 text-sm text-muted-foreground">
+          <p className="mt-6 text-sm text-muted-foreground">
             Vi giver ikke råd om, hvilken forsikring du skal vælge. Tilbuddene
             kommer fra selskaberne, og du bestemmer selv.
             {content.readMore && (

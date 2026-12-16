@@ -180,7 +180,7 @@ const FAQ: FaqItem[] = [
 export default function WhenToSwitchPage() {
   return (
     <main className="flex flex-1 flex-col">
-      <article className="mx-auto w-full max-w-3xl px-4 py-10 sm:py-14">
+      <article className="mx-auto w-full max-w-3xl px-4 py-12 sm:py-16">
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
           <NewspaperIcon aria-hidden className="size-4" />
           Redaktionen hos {SITE.name} · Sidst opdateret {UPDATED}
@@ -204,7 +204,7 @@ export default function WhenToSwitchPage() {
           className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover"
         />
 
-        <nav aria-label="Indhold" className="mt-8 rounded-2xl border-l-4 border-foreground bg-secondary p-5 sm:p-6">
+        <nav aria-label="Indhold" className="mt-8 rounded-2xl border-l-4 border-foreground bg-secondary p-6 sm:p-6">
           <p className="font-semibold">Indhold</p>
           <ul className="mt-3 space-y-2">
             {[...GROUPS, { id: "saadan-skifter-du", title: "Sådan foregår et skifte" }].map((group) => (
@@ -218,7 +218,7 @@ export default function WhenToSwitchPage() {
         </nav>
 
         {GROUPS.map((group) => (
-          <section key={group.id} aria-labelledby={group.id} className="mt-14 scroll-mt-24">
+          <section key={group.id} aria-labelledby={group.id} className="mt-16 scroll-mt-24">
             <h2 id={group.id} className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
               {group.title}
             </h2>
@@ -244,19 +244,19 @@ export default function WhenToSwitchPage() {
           </section>
         ))}
 
-        <section aria-labelledby="saadan-skifter-du" className="mt-14 scroll-mt-24">
+        <section aria-labelledby="saadan-skifter-du" className="mt-16 scroll-mt-24">
           <SectionHeading id="saadan-skifter-du" title="Sådan foregår et skifte" />
-          <ol className="mt-6 list-decimal space-y-3 pl-5 marker:font-semibold marker:text-foreground">
+          <ol className="mt-6 list-decimal space-y-3 pl-6 marker:font-semibold marker:text-foreground">
             {HOW_TO_SWITCH.map((text) => (
               <li key={text}>{text}</li>
             ))}
           </ol>
-          <div className="mt-8 rounded-2xl border-2 border-foreground p-5 sm:p-6">
+          <div className="mt-8 rounded-2xl border-2 border-foreground p-6 sm:p-6">
             <p className="font-heading text-xl font-semibold">Få op til 3 tilbud med én formular</p>
             <p className="mt-2 text-muted-foreground">
               Vælg de forsikringer, du vil have tilbud på. Gratis og uforpligtende, og du vælger selv.
             </p>
-            <Button asChild size="lg" variant="cta" className="mt-5 h-12 w-full text-base sm:w-auto sm:px-8">
+            <Button asChild size="lg" variant="cta" className="mt-6 w-full sm:w-auto">
               <Link href="/tilbud">
                 Få tilbud
                 <ArrowRightIcon aria-hidden />
@@ -265,7 +265,7 @@ export default function WhenToSwitchPage() {
           </div>
         </section>
 
-        <p className="mt-10 text-sm text-muted-foreground">
+        <p className="mt-12 text-sm text-muted-foreground">
           Kilder:{" "}
           {[SOURCES.kfstInvestigation, SOURCES.fdmCancel, SOURCES.dstNewCars, SOURCES.boliusFire, SOURCES.lexDog].map(
             (source, index) => (

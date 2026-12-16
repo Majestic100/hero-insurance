@@ -26,8 +26,8 @@ const FIELDS = ["Dækning", "Selvrisiko", "Årspris"];
 
 export function OfferPreview() {
   return (
-    <section aria-labelledby="dit-tilbud" className="px-4">
-      <div className="mx-auto w-full max-w-6xl rounded-[28px] bg-secondary px-5 py-10 sm:px-10 sm:py-16 lg:px-12 grid gap-8 md:grid-cols-2 md:items-center md:gap-12">
+    <section aria-labelledby="dit-tilbud" className="page-container">
+      <div className="section-panel grid gap-8 bg-secondary md:grid-cols-2 md:items-center md:gap-12">
         <div>
           <SectionHeading id="dit-tilbud" title="Sådan ser dit tilbud ud" />
           <ol className="mt-6 space-y-3 sm:space-y-4">
@@ -44,7 +44,7 @@ export function OfferPreview() {
             ))}
           </ol>
           <p className="mt-6 font-medium">Ingen sælgere ringer dig ned. Siger du nej tak, stopper det der.</p>
-          <Button asChild size="lg" variant="cta" className="mt-6 h-12 w-full text-base sm:w-auto sm:px-8">
+          <Button asChild size="lg" variant="cta" className="mt-6 w-full sm:w-auto">
             <Link href="/tilbud">
               Få mine tilbud
               <ArrowRightIcon aria-hidden />
@@ -53,14 +53,14 @@ export function OfferPreview() {
         </div>
 
         {/* The mock offer. Decorative values; the label says it is an example. */}
-        <figure className="rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
+        <figure className="rounded-2xl border bg-card p-4 sm:p-6">
           <figcaption className="flex items-center justify-between gap-3">
             <span className="font-semibold">Dit tilbud</span>
             <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">Eksempel</span>
           </figcaption>
-          <dl className="mt-3 divide-y sm:mt-5">
+          <dl className="mt-3 divide-y sm:mt-6">
             {FIELDS.map((field, i) => (
-              <div key={field} className="flex items-center justify-between gap-4 py-2.5 sm:py-3">
+              <div key={field} className="flex items-center justify-between gap-4 py-3 sm:py-3">
                 <dt className="text-muted-foreground">{field}</dt>
                 <dd aria-label="Udfyldes i dit tilbud" className={`h-3.5 rounded-full bg-muted ${i === 0 ? "w-32" : i === 1 ? "w-20" : "w-24"}`} />
               </div>

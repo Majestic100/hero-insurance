@@ -183,7 +183,7 @@ function ChoiceList({
           onClick={() => setOpen(true)}
           onBlur={onInputBlur}
           onKeyDown={onKeyDown}
-          className="h-11 pr-10 text-base md:text-base"
+          className="h-12 pr-10 text-base md:text-base"
           {...describedBy(field, ids, error)}
         />
         <ChevronDownIcon

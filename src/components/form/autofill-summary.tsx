@@ -40,7 +40,7 @@ export function AutofillSummary({
       <h2 className="font-medium">{group.title}</h2>
       <dl className="mt-2 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">
         {fields.map((field) => (
-          <div key={field.name} className="flex flex-wrap gap-x-1.5">
+          <div key={field.name} className="flex flex-wrap gap-x-2">
             <dt className="text-muted-foreground">{field.label}:</dt>
             <dd className="font-medium">{displayFieldValue(field, values[field.name])}</dd>
           </div>
@@ -49,7 +49,7 @@ export function AutofillSummary({
       <button
         type="button"
         onClick={onEdit}
-        className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-brand underline underline-offset-4 hover:text-cta-hover"
+        className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-brand underline underline-offset-4 hover:text-cta-hover"
       >
         <PencilIcon aria-hidden className="size-4" />
         {group.edit}

@@ -25,7 +25,7 @@ export default function HomePage() {
       {/* Hero: tick one or more types, then the form opens at the first. */}
       {/* The hero runs up under the floating header, as on saphe.com. */}
       <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
-        <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16 lg:pt-8 lg:pb-10">
+        <div className="page-container py-12 sm:py-16 lg:pt-8 lg:pb-12">
           <div>
             <div className="max-w-2xl space-y-4 lg:max-w-none">
               {/* Headline after the four U's (owner, 2026-12-03): ultra
@@ -34,7 +34,10 @@ export default function HomePage() {
                   urgency is only the documented maximum per month, never a
                   fake deadline, and keeps "op til". */}
               <h1 className="font-heading text-4xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-6xl">
-                <SavingsHeadline /> på dine forsikringer
+                {/* Two parts, the amount first, so the browser never splits
+                    the sentence in an odd place (owner, 2026-12-16). */}
+                <span className="block"><SavingsHeadline /></span>{" "}
+                <span className="block">på dine forsikringer</span>
               </h1>
               {/* Owner's copy, 2026-12-15: what to do. "2 ud af 3 sparer
                   penge" stands in the USP band right below, not here too. */}
@@ -54,7 +57,7 @@ export default function HomePage() {
       <UspHighlights />
 
       {/* How it works, then why people use us (owner, 2026-12-15). */}
-      <HowItWorks className="pt-10 sm:pt-16" />
+      <HowItWorks className="pt-section" />
 
       <BenefitsSection />
 

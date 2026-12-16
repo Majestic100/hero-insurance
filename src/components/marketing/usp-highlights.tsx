@@ -9,7 +9,7 @@ type Highlight = {
 };
 
 /** One row per point on phones (icon left, text right), three columns from lg. */
-const ITEM = "flex h-full items-center gap-4 px-1 py-5 text-left lg:gap-3 lg:px-5 lg:py-3";
+const ITEM = "flex h-full items-center gap-4 px-1 py-6 text-left lg:gap-3 lg:px-6 lg:py-3";
 
 function IconBubble({ children }: { children: ReactNode }) {
   return (
@@ -52,7 +52,7 @@ export function UspHighlights() {
     // From lg: one compact, wide row of three, so the whole band shows on a
     // laptop screen without scrolling (owner, 2026-12-15).
     <section aria-label="Derfor Bliv Godt Forsikret" className="border-b bg-white">
-      <ul className="mx-auto grid w-full max-w-5xl grid-cols-1 divide-y divide-primary/10 px-4 py-2 lg:max-w-6xl lg:grid-cols-3 lg:divide-x lg:divide-y-0 lg:py-3">
+      <ul className="page-container grid grid-cols-1 divide-y divide-primary/10 py-2 lg:grid-cols-3 lg:divide-x lg:divide-y-0 lg:py-3">
         {HIGHLIGHTS.map((item) => (
           <li key={item.key} className={ITEM}>
             <IconBubble>{item.icon}</IconBubble>

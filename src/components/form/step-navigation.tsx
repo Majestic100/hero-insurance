@@ -45,38 +45,43 @@ export function StepNavigation({
           <span>100 % gratis og uforpligtende</span>
         </p>
       )}
-      <div className="flex gap-3">
-      {canGoBack && (
+      {/* The main button first, under the last field and on its left edge,
+          full width on phones; "Tilbage" as a quiet text button after it
+          (layout rules: one primary action per screen). */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
         <Button
-          type="button"
-          variant="outline"
-          className="h-11 flex-1 sm:flex-none"
-          onClick={onBack}
+          type="submit"
+          variant="cta"
+          size="lg"
+          className={cn("w-full sm:w-auto", incomplete && "opacity-50")}
           disabled={busy}
+          data-incomplete={incomplete || undefined}
         >
-          <ChevronLeftIcon />
-          Tilbage
+          {isLast ? (
+            <>
+              {busy ? "Sender..." : "Send forespørgsel"}
+              <SendIcon />
+            </>
+          ) : (
+            <>
+              Næste
+              <ChevronRightIcon />
+            </>
+          )}
         </Button>
-      )}
-      <Button
-        type="submit"
-        variant="cta"
-        className={cn("h-11 flex-1 sm:ml-auto sm:flex-none", incomplete && "opacity-50")}
-        disabled={busy}
-        data-incomplete={incomplete || undefined}
-      >
-        {isLast ? (
-          <>
-            {busy ? "Sender..." : "Send forespørgsel"}
-            <SendIcon />
-          </>
-        ) : (
-          <>
-            Næste
-            <ChevronRightIcon />
-          </>
+        {canGoBack && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="lg"
+            className="w-full sm:w-auto"
+            onClick={onBack}
+            disabled={busy}
+          >
+            <ChevronLeftIcon />
+            Tilbage
+          </Button>
         )}
-      </Button>
       </div>
     </div>
   );

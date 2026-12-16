@@ -49,7 +49,7 @@ export default function PriceIncreasePage() {
     <main className="flex flex-1 flex-col">
       {/* The hero runs up under the floating header, as on the homepage. */}
       <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
-        <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16">
+        <div className="page-container py-12 sm:py-16">
           <div className="max-w-2xl space-y-4 lg:max-w-3xl">
             <h1 className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance min-[360px]:text-4xl sm:text-5xl">
               Er din forsikring blevet dyrere igen?
@@ -71,7 +71,7 @@ export default function PriceIncreasePage() {
       <UspHighlights />
 
       <section aria-labelledby="derfor-stiger-prisen">
-        <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
+        <div className="page-container py-section">
           {/* AI-generated photo (2026-12-08) of a made-up person: never
               present it as a customer or put a quote next to it. */}
           <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
@@ -89,9 +89,9 @@ export default function PriceIncreasePage() {
               className="aspect-[16/9] w-full rounded-2xl object-cover"
             />
           </div>
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          <ul className="mt-12 grid gap-4 md:grid-cols-3">
             {REASONS.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="rounded-2xl border bg-card p-5 sm:p-6">
+              <li key={title} className="rounded-2xl border bg-card p-6 sm:p-6">
                 <span className="flex size-12 items-center justify-center rounded-xl bg-secondary text-foreground">
                   <Icon aria-hidden className="size-6" />
                 </span>

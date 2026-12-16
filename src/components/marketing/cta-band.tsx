@@ -18,9 +18,9 @@ export function CtaBand({
   return (
     // A rounded card inset from the edges, like the footer card below it
     // (after saphe.com), so the two blue blocks read as separate cards.
-    <section className="px-2 pt-2 sm:px-4 sm:pt-4">
-      <div className="rounded-[28px] bg-primary text-primary-foreground">
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-14">
+    <section className="page-container pt-4">
+      <div className="section-panel bg-primary text-primary-foreground">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-2">
             <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
               {title}
@@ -28,7 +28,7 @@ export function CtaBand({
             <p className="opacity-90">{text}</p>
           </div>
           {/* Light button: the band is the brand blue, so the usual cta button would vanish into it. */}
-          <Button asChild size="lg" variant="secondary" className="h-12 w-full text-base font-semibold sm:w-auto sm:px-8">
+          <Button asChild size="lg" variant="secondary" className="w-full font-semibold sm:w-auto">
             <Link href={href}>
               {label}
               <ArrowRightIcon aria-hidden />

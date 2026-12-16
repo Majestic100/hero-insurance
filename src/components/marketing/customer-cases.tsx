@@ -12,11 +12,11 @@ export function CustomerCases() {
   const cases = publishableCases();
   if (cases.length === 0) return null;
   return (
-    <section aria-labelledby="cases" className="mx-auto w-full max-w-5xl px-4 py-14 sm:py-20">
+    <section aria-labelledby="cases" className="page-container py-section">
       <SectionHeading id="cases" title="Rigtige kunder, rigtige priser" />
       <ul className="mt-8 grid gap-4 md:grid-cols-3">
         {cases.map((item) => (
-          <li key={`${item.firstName}-${item.city}`} className="flex flex-col rounded-2xl border bg-card p-5 shadow-sm">
+          <li key={`${item.firstName}-${item.city}`} className="flex flex-col rounded-2xl border bg-card p-6">
             <p className="font-semibold">
               {item.firstName}, {item.city}
             </p>

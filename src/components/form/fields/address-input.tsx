@@ -155,7 +155,7 @@ export function AddressInput({
           maxLength={200}
           autoComplete="off"
           spellCheck={false}
-          className={cn("h-11 pl-9 text-base md:text-base", picked && "pr-10")}
+          className={cn("h-12 pl-9 text-base md:text-base", picked && "pr-10")}
           {...describedBy(field, ids, error)}
         />
         {picked && (

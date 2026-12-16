@@ -53,13 +53,13 @@ export function ReceiptView() {
 
       {receipt ? (
         // data-clarity-mask: the name and contact details stay out of Clarity.
-        <section aria-labelledby="kvittering" data-clarity-mask="true" className="rounded-2xl border bg-card p-5">
+        <section aria-labelledby="kvittering" data-clarity-mask="true" className="rounded-2xl border bg-card p-6">
           <h2 id="kvittering" className="font-semibold">
             Kvittering
           </h2>
           <dl className="mt-3 divide-y text-sm">
             {rows.map(([label, value]) => (
-              <div key={label} className="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:gap-4">
+              <div key={label} className="flex flex-col gap-1 py-3 sm:flex-row sm:gap-4">
                 <dt className="text-muted-foreground sm:w-36 sm:shrink-0">{label}</dt>
                 <dd className="font-medium break-words">{value}</dd>
               </div>
