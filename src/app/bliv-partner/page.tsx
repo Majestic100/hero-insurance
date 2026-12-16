@@ -108,7 +108,7 @@ export default function BecomePartnerPage() {
               <Icon aria-hidden className="size-6 shrink-0 text-foreground" />
               <div>
                 <h3 className="font-semibold">{title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+                <p className="mt-1 text-base text-muted-foreground">{text}</p>
               </div>
             </li>
           ))}

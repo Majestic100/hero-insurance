@@ -16,7 +16,7 @@ import { SocialIcon } from "./social-icons";
  * from sm up (CLAUDE.md rule 5).
  */
 const linkClass =
-  "inline-flex min-h-11 items-center text-[15px] text-muted-foreground transition-colors hover:text-brand sm:min-h-8 lg:text-base";
+  "inline-flex min-h-11 items-center text-base text-muted-foreground transition-colors hover:text-brand sm:min-h-8 lg:text-base";
 
 const ABOUT_LINKS = [
   { href: "/om-os", label: "Om os" },
@@ -96,7 +96,7 @@ export function SiteFooter() {
             >
               <Logo className="h-12 lg:h-14" />
             </Link>
-            <p className="max-w-xs text-[15px] text-muted-foreground lg:max-w-md lg:flex-1 lg:text-base lg:leading-relaxed">
+            <p className="max-w-xs text-base text-muted-foreground lg:max-w-md lg:flex-1 lg:text-base">
               Én formular for alle dine forsikringer. Op til 3 forsikringsselskaber og formidlere giver dig et tilbud.
             </p>
             <nav aria-label="Følg os" className="lg:ml-auto">
@@ -160,14 +160,14 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
-              <li className="text-[15px] text-muted-foreground transition-colors hover:text-brand lg:text-base [&_button]:sm:min-h-8">
+              <li className="text-base text-muted-foreground transition-colors hover:text-brand lg:text-base [&_button]:sm:min-h-8">
                 <ConsentSettingsButton />
               </li>
             </FooterGroup>
           </div>
         </div>
 
-        <p className="mt-12 border-t pt-6 text-sm text-muted-foreground lg:mt-16 lg:pt-8 lg:text-[15px]">
+        <p className="mt-12 border-t pt-6 text-sm text-muted-foreground lg:mt-16 lg:pt-8 lg:text-base">
           © {SITE.name} · Drevet af {COMPANY.name}
           {COMPANY.cvr && <> · CVR {COMPANY.cvr}</>}
           {COMPANY.address && <> · {COMPANY.address}</>} ·{" "}

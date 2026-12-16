@@ -32,7 +32,7 @@ export function CrossSell({ current, selected, addedLater, onChange }: CrossSell
   return (
     <section aria-labelledby="also-offers" className="rounded-xl border bg-cream p-4">
       <h2 id="also-offers" className="font-semibold">Vil du også have tilbud på?</h2>
-      <p className="mt-1 text-sm text-muted-foreground">
+      <p className="mt-1 text-base text-muted-foreground">
         Valgfrit. Flere forsikringer hos samme selskab giver ofte samlerabat.
       </p>
       <ul className="mt-3 grid auto-rows-fr gap-2 sm:grid-cols-2">

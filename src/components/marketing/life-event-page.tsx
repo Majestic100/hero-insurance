@@ -67,7 +67,7 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
                   <ArrowRightIcon aria-hidden />
                 </Link>
               </Button>
-              <p className="mt-3 text-sm text-muted-foreground">
+              <p className="mt-3 text-base text-muted-foreground">
                 Gratis og uforpligtende. Du kan tilføje eller fjerne forsikringer i formularen.
               </p>
             </div>

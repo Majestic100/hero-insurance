@@ -32,7 +32,7 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={cn(
-            "mb-2 text-sm font-semibold tracking-wide uppercase",
+            "mb-2 text-sm font-semibold tracking-[0.08em] uppercase",
             inverse ? "text-white/75" : "text-muted-foreground",
           )}
         >

@@ -59,7 +59,7 @@ export function ConsentCheckbox({
           className={short ? "mt-0.5 size-6" : "mt-0.5 size-5"}
           {...describedBy(field, ids, error)}
         />
-        <div className="min-w-0 flex-1 space-y-1 text-sm leading-relaxed">
+        <div className="min-w-0 flex-1 space-y-1 text-base">
           <label htmlFor={ids.input} className="block cursor-pointer">
             <span className="sr-only">{field.label}: </span>
             {short ? <span className="text-base font-semibold">{short}</span> : field.text}
@@ -86,7 +86,7 @@ export function ConsentCheckbox({
                       <DialogTitle className="pr-8 font-heading text-xl leading-tight text-foreground">
                         {field.label}
                       </DialogTitle>
-                      <DialogDescription className="text-[0.95rem] leading-relaxed text-foreground">
+                      <DialogDescription className="text-base text-foreground">
                         {field.text}
                       </DialogDescription>
                     </DialogHeader>

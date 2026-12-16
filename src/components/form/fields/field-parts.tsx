@@ -53,7 +53,7 @@ export function FieldLabel({ field, ids }: { field: FieldConfig; ids: FieldIds }
   return (
     <Label
       htmlFor={ids.input}
-      className={cn("text-base leading-snug", field.hideLabel && "sr-only")}
+      className={cn("text-base", field.hideLabel && "sr-only")}
     >
       <LabelText field={field} />
     </Label>
@@ -65,7 +65,7 @@ export function FieldLegend({ field }: { field: FieldConfig }) {
   return (
     <legend
       className={cn(
-        "mb-3 flex items-center gap-2 text-base leading-snug font-medium",
+        "mb-3 flex items-center gap-2 text-base font-medium",
         field.hideLabel && "sr-only",
       )}
     >
@@ -85,7 +85,7 @@ export function FieldDescription({
     return null;
   }
   return (
-    <p id={ids.description} className="text-sm text-muted-foreground">
+    <p id={ids.description} className="text-base text-muted-foreground">
       {field.description}
     </p>
   );
@@ -97,7 +97,7 @@ export function FieldError({ ids, error }: { ids: FieldIds; error?: string }) {
   }
   return (
     // Never colour alone: an icon and the text (colour brief, 2026-12-09).
-    <p id={ids.error} role="alert" className="flex items-start gap-2 text-sm font-medium text-destructive">
+    <p id={ids.error} role="alert" className="flex items-start gap-2 text-base font-medium text-destructive">
       <CircleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
       <span>{error}</span>
     </p>

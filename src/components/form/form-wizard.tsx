@@ -403,7 +403,7 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
               <div className="space-y-4 border-t pt-6">
                 <h2 className="font-semibold">Sidste skridt: godkend og modtag tilbud</h2>
                 <FieldGrid step={step} fields={consentFieldsShown} control={form.control} />
-                <p className="flex items-start gap-2 text-sm text-muted-foreground">
+                <p className="flex items-start gap-2 text-base text-muted-foreground">
                   <ShieldCheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-foreground" />
                   Gratis og uforpligtende. Dine oplysninger deles kun med de
                   selskaber, der skal give dig tilbud.
@@ -423,7 +423,7 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
             {completeError && (
               <p
                 role="alert"
-                className="flex items-start gap-2 rounded-lg border border-destructive bg-destructive-soft p-4 text-sm font-medium text-destructive"
+                className="flex items-start gap-2 rounded-lg border border-destructive bg-destructive-soft p-4 text-base font-medium text-destructive"
               >
                 <CircleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
                 <span>{completeError}</span>
@@ -504,7 +504,7 @@ function FieldGrid({
 /** One line on the last step: what the user is asking for offers on. */
 function SelectedSummary({ types }: { types: InsuranceType[] }) {
   return (
-    <p className="rounded-lg bg-accent px-4 py-3 text-sm">
+    <p className="rounded-lg bg-accent px-4 py-3 text-base">
       <span className="text-muted-foreground">Du får tilbud på: </span>
       <span className="font-medium">
         {types.map((type) => INSURANCE_TYPE_INFO[type].shortLabel).join(", ")}

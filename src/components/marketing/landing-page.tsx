@@ -86,7 +86,7 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
                     className="rounded-2xl bg-card p-card"
                   >
                     <h3 className="font-semibold">{item.title}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                    <p className="mt-1 text-base text-muted-foreground">
                       {item.text}
                     </p>
                   </li>
@@ -209,7 +209,7 @@ function Checklist({ checklist }: { checklist: NonNullable<LandingPageContent["c
             </span>
             <div>
               <h3 className="font-semibold">{title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+              <p className="mt-1 text-base text-muted-foreground">{text}</p>
             </div>
           </li>
         ))}

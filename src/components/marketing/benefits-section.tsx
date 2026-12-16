@@ -62,7 +62,7 @@ export function BenefitsSection() {
             <dl className="mt-6 space-y-3 border-b pb-6">
               {STATS.map(({ value, label }) => (
                 <div key={value} className="flex items-baseline gap-4">
-                  <dt className="w-24 shrink-0 font-heading text-2xl font-bold sm:w-28">{value}</dt>
+                  <dt className="w-24 shrink-0 font-heading text-2xl font-semibold tabular-nums sm:w-28">{value}</dt>
                   <dd className="text-muted-foreground">{label}</dd>
                 </div>
               ))}

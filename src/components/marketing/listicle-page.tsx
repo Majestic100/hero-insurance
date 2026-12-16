@@ -80,7 +80,7 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
           </ul>
         </aside>
 
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+        <p className="mt-6 max-w-3xl text-lg text-muted-foreground md:text-xl">
           {content.intro}
         </p>
 
@@ -101,7 +101,7 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
               <h2 className="max-w-3xl font-heading text-2xl leading-[1.2] font-semibold tracking-tight md:text-3xl">
                 {index + 1}. {title}
               </h2>
-              <p className="mt-3 max-w-3xl leading-relaxed md:text-lg">{text}</p>
+              <p className="mt-3 max-w-3xl md:text-lg">{text}</p>
               {cta && (
                 <p className="mt-3">
                   <Link

@@ -60,7 +60,7 @@ export function UspHighlights() {
               <span className="block font-heading text-xl leading-tight font-semibold text-foreground lg:text-lg">
                 {item.value}
               </span>
-              <span className="mt-1 block text-base leading-snug text-muted-foreground lg:mt-0.5 lg:text-sm">
+              <span className="mt-1 block text-base text-muted-foreground lg:mt-0.5">
                 {item.label}
               </span>
             </span>

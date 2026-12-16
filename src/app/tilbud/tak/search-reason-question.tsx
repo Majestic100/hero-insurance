@@ -80,7 +80,7 @@ export function SearchReasonQuestion({ submissionId }: { submissionId: string })
         </Button>
       </div>
       {state === "error" && (
-        <p role="alert" className="mt-2 flex items-start gap-2 text-sm font-medium text-destructive">
+        <p role="alert" className="mt-2 flex items-start gap-2 text-base font-medium text-destructive">
           <CircleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
           Vi kunne ikke gemme dit svar. Prøv igen om lidt.
         </p>

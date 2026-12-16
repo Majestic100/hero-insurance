@@ -23,7 +23,7 @@ export function CustomerCases() {
             <p className="text-sm text-muted-foreground">
               {item.types.map((type) => INSURANCE_TYPE_INFO[type].shortLabel).join(", ")}
             </p>
-            <dl className="mt-4 grid grid-cols-3 gap-2 text-sm">
+            <dl className="mt-4 grid grid-cols-3 gap-2 text-sm tabular-nums">
               <div>
                 <dt className="text-muted-foreground">Før</dt>
                 <dd className="font-medium">{kr(item.priceBefore)}</dd>
