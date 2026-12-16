@@ -344,7 +344,13 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
       >
         {/* On desktop the column shows how far the user has come. */}
         <div className="lg:hidden">
-          <StepProgress index={index} total={steps.length} value={progressValue} />
+          <StepProgress
+            index={index}
+            total={steps.length}
+            value={progressValue}
+            onBack={index > 0 ? () => goTo(steps[index - 1].id) : undefined}
+            busy={form.formState.isSubmitting}
+          />
         </div>
 
         <div className="flex-1 sm:flex-none">
