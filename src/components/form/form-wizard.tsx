@@ -50,6 +50,7 @@ import { FieldRenderer, fieldPath } from "./field-renderer";
 import { FormSidebar } from "./form-sidebar";
 import { SavingsBanner } from "./savings-banner";
 import { StepNavigation } from "./step-navigation";
+import { MobileFormBar } from "./mobile-form-bar";
 import { StepProgress } from "./step-progress";
 import { useAutofill } from "./use-autofill";
 
@@ -320,10 +321,11 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
     // shrinks as insurances are added; 280 px, the sidebar width in the
     // layout rules) and the form (at most 560 px, the form width) side by
     // side, inside the page width so both line up with the header. Phones:
-    // the form only.
+    // the form only. The form page has no header (owner, 2026-12-16), so the
+    // column sticks 24 px from the top.
     <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:items-start lg:gap-12">
-      <div className="hidden lg:sticky lg:top-[calc(var(--header-h)+1rem)] lg:block">
-        <div className="flex h-[calc(100dvh-var(--header-h)-2rem)] max-h-[52rem] flex-col overflow-y-auto rounded-2xl border bg-card p-6">
+      <div className="hidden lg:sticky lg:top-6 lg:block">
+        <div className="flex h-[calc(100dvh-3rem)] max-h-[52rem] flex-col overflow-y-auto rounded-2xl border bg-card p-6">
         <FormSidebar
           steps={steps}
           index={index}
@@ -342,16 +344,26 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
         data-clarity-mask="true"
         className="flex flex-1 flex-col lg:w-full lg:max-w-form lg:pt-4 lg:pb-16"
       >
-        {/* On desktop the column shows how far the user has come. */}
-        <div className="lg:hidden">
-          <StepProgress
+        {/* On desktop the column shows how far the user has come. On phones
+            and tablets the bar at the top does, with the chosen insurances
+            behind one button (MobileFormBar). */}
+        {index === 0 ? (
+          <div className="lg:hidden">
+            <StepProgress index={index} total={steps.length} value={progressValue} />
+          </div>
+        ) : (
+          <MobileFormBar
+            steps={steps}
             index={index}
-            total={steps.length}
+            selected={selected}
             value={progressValue}
-            onBack={index > 0 ? () => goTo(steps[index - 1].id) : undefined}
+            onGoTo={goTo}
+            onAdd={(type) => setInsuranceAdded(type, true)}
+            onRemove={(type) => setInsuranceAdded(type, false)}
+            onBack={() => goTo(steps[index - 1].id)}
             busy={form.formState.isSubmitting}
           />
-        </div>
+        )}
 
         <div className="flex-1 sm:flex-none">
           <div className="mt-6 space-y-2 lg:mt-0">

@@ -206,6 +206,10 @@ export function SiteHeader() {
   // throughout (owner, 2026-12-01).
   const hasHero = pathname === "/" || LANDING_PAGE_LIST.some((page) => page.path === pathname);
   const solid = !hasHero || !atTop;
+  // No header at all in the form itself, so nothing pulls the user out of
+  // the flow, not even the logo (owner, 2026-12-16). The thank-you page
+  // keeps the full header.
+  if (pathname === "/tilbud") return null;
 
   return (
     // On phones (below 768 px) it slides out of view while scrolling down

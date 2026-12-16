@@ -431,6 +431,26 @@ test("on desktop the column next to the form adds and removes insurances", async
   await expect(column.getByRole("button", { name: "Fjern Bil" })).toHaveCount(0);
 });
 
+test("on phones a button at the top opens the chosen insurances in a sheet", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "desktop", "The sheet is for phones and tablets.");
+  await page.goto("/tilbud?forsikring=bil&trin=videre");
+  await page.getByRole("button", { name: /1 forsikring/ }).click();
+  const sheet = page.getByRole("dialog", { name: "Din forespørgsel" });
+  const steps = sheet.getByRole("list", { name: "Trin" }).getByRole("listitem");
+  await expect(steps).toHaveCount(2);
+
+  // The other types are shown at once; adding one keeps the sheet open.
+  await sheet.getByRole("button", { name: "Rejse (tilføj)" }).click();
+  await expect(steps).toHaveCount(3);
+  await sheet.getByRole("button", { name: "Fjern Rejse" }).click();
+  await expect(steps).toHaveCount(2);
+
+  await sheet.getByRole("button", { name: "Fortsæt" }).click();
+  await expect(sheet).toBeHidden();
+  await expect(page.getByRole("button", { name: /1 forsikring/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bilforsikring");
+});
+
 test("the car page finds the car and opens the form with the plate filled in", async ({ page }) => {
   await page.goto("/bilforsikring");
   const check = page.locator("#tjek-din-bil");

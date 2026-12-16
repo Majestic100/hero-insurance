@@ -26,9 +26,11 @@ type ChoiceCardsProps = {
 };
 
 /**
- * Multi-select as large cards, easy to tap on mobile. "list" shows
- * full-width rows (min. 56px); "grid" shows compact tiles with an icon,
- * 2 per row on mobile and 3 from the `sm` breakpoint (min. 96px tall).
+ * Multi-select as cards. "list" shows full-width rows (min. 56px); "grid"
+ * shows small tiles with an icon, 3 per row on phones and 4 from the `sm`
+ * breakpoint (min. 72px tall, well above the 44px tap target). Small on
+ * purpose (owner, 2026-12-16): more types fit on one screen, which makes
+ * it easier to pick several.
  */
 export function ChoiceCards({
   field,
@@ -58,7 +60,7 @@ export function ChoiceCards({
       <FieldLegend field={field} />
       <FieldDescription field={field} ids={ids} />
       <div
-        className={cn("grid gap-3", isGrid && "grid-cols-2 sm:grid-cols-3")}
+        className={cn("grid", isGrid ? "grid-cols-3 gap-2 sm:grid-cols-4" : "gap-3")}
       >
         {field.options.map((option, index) => {
           const optionId = `${ids.input}-${option.value}`;
@@ -71,7 +73,7 @@ export function ChoiceCards({
               className={cn(
                 "relative flex cursor-pointer rounded-lg border border-border-control bg-card transition-colors hover:border-muted-foreground has-[[data-state=checked]]:border-brand has-[[data-state=checked]]:bg-selected has-focus-visible:ring-2 has-focus-visible:ring-offset-2 has-focus-visible:ring-ring",
                 isGrid
-                  ? "min-h-24 flex-col items-center justify-center gap-2 px-3 pt-6 pb-3 text-center"
+                  ? "min-h-18 flex-col items-center justify-center gap-1.5 px-1.5 pt-4 pb-2 text-center"
                   : "min-h-14 items-center gap-4 px-4 py-3",
               )}
             >
@@ -82,7 +84,7 @@ export function ChoiceCards({
                 onCheckedChange={(state) => toggle(option.value, state === true)}
                 onBlur={onBlur}
                 aria-invalid={error ? true : undefined}
-                className={cn(isGrid ? "absolute top-2 right-2" : "size-5")}
+                className={cn(isGrid ? "absolute top-1.5 right-1.5" : "size-5")}
               />
               {Icon && (
                 <Icon
@@ -90,7 +92,7 @@ export function ChoiceCards({
                   className="size-6 shrink-0 text-muted-foreground"
                 />
               )}
-              <span className={cn("grid gap-1", isGrid && "text-sm")}>
+              <span className={cn("grid gap-1", isGrid && "text-xs leading-tight sm:text-sm")}>
                 <span className="font-medium">{option.label}</span>
                 {option.description && (
                   <span className="text-sm text-muted-foreground">
