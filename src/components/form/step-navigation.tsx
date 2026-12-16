@@ -47,7 +47,9 @@ export function StepNavigation({
       )}
       {/* The main button first, under the last field and on its left edge,
           full width on phones; "Tilbage" as a quiet text button after it
-          (layout rules: one primary action per screen). */}
+          (layout rules: one primary action per screen). On phones
+          "Tilbage" is at the top next to the step count (StepProgress), so
+          the sticky bar holds only the main button. */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
         <Button
           type="submit"
@@ -74,7 +76,7 @@ export function StepNavigation({
             type="button"
             variant="ghost"
             size="lg"
-            className="w-full sm:w-auto"
+            className="hidden sm:inline-flex"
             onClick={onBack}
             disabled={busy}
           >
