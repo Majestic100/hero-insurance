@@ -26,10 +26,10 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
         formularen er gemt i denne fane, så du ikke skal starte forfra.
       </p>
       <div className="flex flex-col gap-3 sm:flex-row">
-        <Button type="button" variant="cta" className="h-11" onClick={() => retry()}>
+        <Button type="button" variant="cta" size="lg" onClick={() => retry()}>
           Prøv igen
         </Button>
-        <Button asChild variant="outline" className="h-11">
+        <Button asChild variant="outline" size="lg">
           <Link href="/">Til forsiden</Link>
         </Button>
       </div>

@@ -17,10 +17,10 @@ export default function NotFound() {
         Linket er måske forældet, eller adressen er skrevet forkert.
       </p>
       <div className="flex flex-col gap-3 sm:flex-row">
-        <Button asChild variant="cta" className="h-11">
+        <Button asChild variant="cta" size="lg">
           <Link href="/tilbud">Få tilbud på forsikring</Link>
         </Button>
-        <Button asChild variant="outline" className="h-11">
+        <Button asChild variant="outline" size="lg">
           <Link href="/">Til forsiden</Link>
         </Button>
       </div>

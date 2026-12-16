@@ -115,7 +115,7 @@ async function StatusView({ searchParams }: { searchParams: SearchParams }) {
         </p>
       ) : null}
 
-      <form method="post" action="/api/partner/status" className="group flex flex-col gap-5">
+      <form method="post" action="/api/partner/status" className="group flex flex-col gap-6">
         <input type="hidden" name="token" value={token} />
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-2 font-medium">Hvordan gik det med kunden?</legend>
@@ -155,7 +155,7 @@ async function StatusView({ searchParams }: { searchParams: SearchParams }) {
           </p>
         </div>
 
-        <Button type="submit" variant="cta" className="h-12 text-base">
+        <Button type="submit" variant="cta" size="lg">
           Gem status
         </Button>
       </form>

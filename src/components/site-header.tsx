@@ -216,12 +216,12 @@ export function SiteHeader() {
     // iPhone, so the bar is near-opaque there instead.
     <header
       data-hidden={hidden}
-      className="sticky top-0 z-40 h-(--header-h) px-2 pt-3 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform max-md:data-[hidden=true]:not-has-[:focus-visible]:-translate-y-full motion-reduce:transition-none sm:px-4 lg:pt-4"
+      className="sticky top-0 z-40 h-(--header-h) px-2 pt-2 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform max-md:data-[hidden=true]:not-has-[:focus-visible]:-translate-y-full motion-reduce:transition-none sm:px-4 lg:pt-4"
     >
       <div
         data-solid={solid}
         className={cn(
-          "mx-auto flex h-15 w-full max-w-6xl items-center justify-between gap-3 rounded-[20px] border pr-2 pl-4 backdrop-blur-md transition-[background-color,border-color,color] duration-300 motion-reduce:transition-none max-md:backdrop-blur-none lg:h-18 lg:pr-4 lg:pl-10",
+          "mx-auto flex h-16 w-full max-w-[calc(var(--container-page)+2rem)] items-center justify-between gap-3 rounded-[20px] border pr-2 pl-2 backdrop-blur-md transition-[background-color,border-color,color] duration-300 motion-reduce:transition-none max-md:backdrop-blur-none sm:pl-4 lg:pr-2",
           solid
             ? "border-white/15 bg-primary/95 text-white shadow-lg shadow-primary/15 supports-[backdrop-filter]:bg-primary/90 max-md:bg-primary"
             : "border-white/70 bg-white/45 text-foreground shadow-none max-md:bg-white/85",
@@ -236,11 +236,14 @@ export function SiteHeader() {
           {!inForm && (
             <Button
               asChild
+              size="lg"
               className={cn(
-                "hidden h-11 rounded-full px-5 font-semibold transition-colors sm:inline-flex",
+                // Outlined, not filled: the filled button on each screen is
+                // the page's own (one primary action, layout rules).
+                "hidden rounded-full border-2 font-semibold transition-colors sm:inline-flex",
                 solid
-                  ? "bg-white text-brand hover:bg-cream focus-visible:ring-white focus-visible:ring-offset-primary"
-                  : "bg-brand text-white hover:bg-cta-hover active:bg-cta-pressed",
+                  ? "border-white bg-transparent text-white hover:bg-white/10 focus-visible:ring-white focus-visible:ring-offset-primary"
+                  : "border-brand bg-transparent text-brand hover:bg-brand/10",
               )}
             >
               <Link href="/tilbud">
@@ -268,7 +271,7 @@ function DesktopNav({ pathname, solid }: { pathname: string; solid: boolean }) {
               {INSURANCES.map(({ href, label, Icon }) => (
                 <li key={href}>
                   <NavigationMenuLink asChild active={pathname === href}>
-                    <Link href={href} className="flex-row items-center gap-3 px-3 py-2.5">
+                    <Link href={href} className="flex-row items-center gap-3 px-3 py-3">
                       <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-secondary">
                         <Icon aria-hidden className="size-5 text-brand" />
                       </span>
@@ -408,7 +411,7 @@ function MobileNav({
           {!inForm && (
             <div className="sticky bottom-0 -mx-4 mt-auto -mb-4 border-t bg-background px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <SheetClose asChild>
-                <Button asChild variant="cta" className="h-12 w-full text-base">
+                <Button asChild variant="cta" size="lg" className="w-full">
                   <Link href="/tilbud">
                     Få tilbud
                     <ArrowRightIcon aria-hidden />

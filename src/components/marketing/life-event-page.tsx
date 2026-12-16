@@ -40,7 +40,7 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
     <main className="flex flex-1 flex-col">
       {/* The hero runs up under the floating header, as on the homepage. */}
       <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
-        <div className="mx-auto grid w-full max-w-5xl items-center gap-8 px-4 py-10 sm:py-16 md:grid-cols-[3fr_2fr] md:gap-12">
+        <div className="page-container grid items-center gap-8 py-12 sm:py-16 md:grid-cols-[3fr_2fr] md:gap-12">
           <div className="space-y-4">
             <h1 className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance min-[360px]:text-4xl sm:text-5xl">
               {page.heading}
@@ -52,7 +52,7 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
                 return (
                   <li
                     key={type}
-                    className="flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-sm font-medium"
+                    className="flex items-center gap-2 rounded-full border bg-card px-3 py-2 text-sm font-medium"
                   >
                     <Icon aria-hidden className="size-4 text-foreground" />
                     {INSURANCE_TYPE_INFO[type].label}
@@ -61,7 +61,7 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
               })}
             </ul>
             <div className="pt-2">
-              <Button asChild size="lg" variant="cta" className="h-12 w-full text-base sm:w-auto sm:px-8">
+              <Button asChild size="lg" variant="cta" className="w-full sm:w-auto">
                 <Link href={href}>
                   {page.ctaLabel}
                   <ArrowRightIcon aria-hidden />
@@ -89,11 +89,11 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
       <UspHighlights />
 
       <section aria-labelledby="det-skal-paa-plads">
-        <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
+        <div className="page-container py-section">
           <SectionHeading id="det-skal-paa-plads" title={page.checklistTitle} intro={page.checklistIntro} />
-          <ol className="mt-10 grid gap-4 md:grid-cols-2">
+          <ol className="mt-12 grid gap-4 md:grid-cols-2">
             {page.checklist.map((item, index) => (
-              <li key={item.title} className="rounded-2xl border bg-card p-5 sm:p-6">
+              <li key={item.title} className="rounded-2xl border bg-card p-6 sm:p-6">
                 <span className="flex size-10 items-center justify-center rounded-xl bg-secondary font-heading text-lg font-semibold text-foreground">
                   {index + 1}
                 </span>
@@ -113,7 +113,7 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
 
       {page.extra && (
         <section aria-labelledby={page.extra.id} className="bg-secondary">
-          <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:py-20">
+          <div className="mx-auto w-full max-w-[calc(var(--container-measure)+2*var(--space-page))] px-page py-section">
             <SectionHeading id={page.extra.id} title={page.extra.title} />
             <ul className="mt-6 space-y-4">
               {page.extra.paragraphs.map((text) => (
@@ -131,7 +131,7 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
 
       <FaqList items={page.faq} />
 
-      <section aria-label="Kilder og flere anledninger" className="mx-auto w-full max-w-5xl px-4 pb-16">
+      <section aria-label="Kilder og flere anledninger" className="page-container pb-section">
         <p className="text-sm text-muted-foreground">
           Kilder:{" "}
           {page.sources.map((source, index) => (

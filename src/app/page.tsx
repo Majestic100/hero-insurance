@@ -25,7 +25,7 @@ export default function HomePage() {
       {/* Hero: tick one or more types, then the form opens at the first. */}
       {/* The hero runs up under the floating header, as on saphe.com. */}
       <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
-        <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16 lg:pt-8 lg:pb-10">
+        <div className="page-container py-12 sm:py-16 lg:pt-8 lg:pb-12">
           <div>
             <div className="max-w-2xl space-y-4 lg:max-w-none">
               {/* Headline after the four U's (owner, 2026-12-03): ultra
@@ -54,7 +54,7 @@ export default function HomePage() {
       <UspHighlights />
 
       {/* How it works, then why people use us (owner, 2026-12-15). */}
-      <HowItWorks className="pt-10 sm:pt-16" />
+      <HowItWorks className="pt-section" />
 
       <BenefitsSection />
 

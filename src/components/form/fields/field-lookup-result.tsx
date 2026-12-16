@@ -55,13 +55,13 @@ export function FieldLookupResult({
   return (
     <p aria-live="polite" className="min-h-5 text-sm">
       {current?.status === "found" && (
-        <span className="flex items-center gap-1.5 font-medium">
+        <span className="flex items-center gap-2 font-medium">
           <CheckIcon aria-hidden className="size-4 shrink-0 text-success" />
           {current.text}
         </span>
       )}
       {current?.status === "not-found" && (
-        <span className="flex items-center gap-1.5 text-muted-foreground">
+        <span className="flex items-center gap-2 text-muted-foreground">
           <InfoIcon aria-hidden className="size-4 shrink-0" />
           {current.text}
         </span>

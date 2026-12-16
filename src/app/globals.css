@@ -55,6 +55,26 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /*
+   * Layout tokens (owner's layout rules, Isaac's "Layout & Composition",
+   * 2026-12-16). Spacing stays on Tailwind's 4 px scale, using only
+   * 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 (1, 2, 3, 4, 6, 8, 12, 16, 24, 32).
+   * The named values below change with the screen width (see :root), so
+   * one class gives the right value on phone, tablet and desktop.
+   *   inside a component 4-8, related items 12-24, groups 32-48,
+   *   page sections 64-128 (about half on phones).
+   */
+  --spacing-page: var(--space-page);       /* side margin: 16 phone, 32 tablet and up */
+  --spacing-section: var(--space-section); /* between page sections: 48, 64, 96 */
+  --spacing-group: var(--space-group);     /* between groups: 32, 48 */
+  --spacing-card: var(--space-card);       /* card padding: 16, 24, 32 */
+  --spacing-gutter: var(--space-gutter);   /* grid gutter: 16, 24 */
+  /* Max widths: page content 1280, body text 65ch, forms and dialogs 560. */
+  --container-page: 80rem;
+  --container-measure: 65ch;
+  --container-form: 35rem;
+  --container-dialog: 35rem;
 }
 
 :root {
@@ -130,14 +150,64 @@
   --ring: oklch(0.556 0 0);
 }
 
-/* Height of the floating header (top gap + bar), see site-header.tsx. */
+/* Height of the floating header (top gap + 64 px bar), see site-header.tsx. */
 :root {
   --header-h: 4.5rem;
 }
 @media (min-width: 64rem) {
   :root {
-    --header-h: 5.5rem;
+    --header-h: 5rem;
   }
+}
+
+/*
+ * Values of the layout tokens per screen width. Below 640 px: one column,
+ * 16 px margins, half the section spacing. 12 columns on desktop, 8 on
+ * tablet, 4 on phones; every grid here uses 1, 2, 3 or 4 columns, which
+ * all divide those.
+ */
+:root {
+  --space-page: 1rem;
+  --space-section: 3rem;
+  --space-group: 2rem;
+  --space-card: 1rem;
+  --space-gutter: 1rem;
+}
+@media (min-width: 40rem) {
+  :root {
+    --space-page: 2rem;
+    --space-section: 4rem;
+    --space-card: 1.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --space-section: 6rem;
+    --space-group: 3rem;
+    --space-card: 2rem;
+    --space-gutter: 1.5rem;
+  }
+}
+
+/*
+ * The page container: content at most 1280 px wide, centred, with the side
+ * margin outside it, so every section's content starts at the same left
+ * edge.
+ */
+@utility page-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(var(--container-page) + 2 * var(--space-page));
+  padding-inline: var(--space-page);
+}
+
+@utility section-panel {
+  /* A tinted panel for one page section. It sits inside page-container, so
+     its outer edge lines up with the text edge of the plain sections. */
+  border-radius: 28px;
+  padding: 3rem 1.5rem;
+  @media (min-width: 40rem) { padding: 4rem 2rem; }
+  @media (min-width: 64rem) { padding: 4rem 3rem; }
 }
 
 @layer base {

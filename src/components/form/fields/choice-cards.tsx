@@ -71,7 +71,7 @@ export function ChoiceCards({
               className={cn(
                 "relative flex cursor-pointer rounded-lg border border-border-control bg-card transition-colors hover:border-muted-foreground has-[[data-state=checked]]:border-brand has-[[data-state=checked]]:bg-selected has-focus-visible:ring-2 has-focus-visible:ring-offset-2 has-focus-visible:ring-ring",
                 isGrid
-                  ? "min-h-24 flex-col items-center justify-center gap-2 px-3 pt-5 pb-3 text-center"
+                  ? "min-h-24 flex-col items-center justify-center gap-2 px-3 pt-6 pb-3 text-center"
                   : "min-h-14 items-center gap-4 px-4 py-3",
               )}
             >
@@ -90,7 +90,7 @@ export function ChoiceCards({
                   className="size-6 shrink-0 text-muted-foreground"
                 />
               )}
-              <span className={cn("grid gap-0.5", isGrid && "text-sm")}>
+              <span className={cn("grid gap-1", isGrid && "text-sm")}>
                 <span className="font-medium">{option.label}</span>
                 {option.description && (
                   <span className="text-sm text-muted-foreground">

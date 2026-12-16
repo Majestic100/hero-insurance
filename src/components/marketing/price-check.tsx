@@ -46,8 +46,8 @@ export function PriceCheck() {
 
   return (
     // The header's width on a light blue card, like "Sådan virker det".
-    <section aria-labelledby="hvad-betaler-du" className="px-4">
-      <div className="mx-auto w-full max-w-6xl rounded-[28px] bg-secondary px-5 py-10 sm:px-10 sm:py-16 lg:px-12">
+    <section aria-labelledby="hvad-betaler-du" className="page-container">
+      <div className="section-panel bg-secondary">
         <SectionHeading
           id="hvad-betaler-du"
           title="Hvad betaler du i dag?"
@@ -58,7 +58,7 @@ export function PriceCheck() {
           method="get"
           onSubmit={onSubmit}
           aria-label="Hvad betaler du i dag?"
-          className="mt-8 rounded-2xl border bg-card p-5 shadow-sm sm:p-8"
+          className="mt-8 rounded-2xl border bg-card p-6 sm:p-8"
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
@@ -108,7 +108,7 @@ export function PriceCheck() {
           </div>
 
           {estimate ? (
-            <p aria-live="polite" className="mt-5 rounded-lg bg-accent p-4">
+            <p aria-live="polite" className="mt-6 rounded-lg bg-accent p-4">
               Andre med {label} betaler typisk{" "}
               <strong className="font-semibold">
                 {kr(estimate.min)} til {kr(estimate.max)}
@@ -117,7 +117,7 @@ export function PriceCheck() {
             </p>
           ) : null}
 
-          <Button type="submit" size="lg" variant="cta" className="mt-6 h-12 w-full text-base sm:w-auto sm:px-8">
+          <Button type="submit" size="lg" variant="cta" className="mt-6 w-full sm:w-auto">
             Se hvad du kan spare
             <ArrowRightIcon aria-hidden />
           </Button>

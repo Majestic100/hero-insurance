@@ -56,31 +56,31 @@ const STEPS: { title: string; text: ReactNode; picture: ReactNode }[] = [
 
 export function HowItWorks({ className }: { className?: string }) {
   return (
-    // The card has the header's width (max-w-6xl), so it lines up with the
+    // The panel sits in the page container, so it lines up with the
     // header, hero and USP band, and the hero's light blue instead of the
     // dark blue (owner, 2026-12-15: a red thread from the hero).
     <section
       id="saadan-virker-det"
       aria-labelledby="saadan-virker-det-titel"
-      className={cn("scroll-mt-24 px-4", className)}
+      className={cn("scroll-mt-24", className)}
     >
-      <div className="mx-auto w-full max-w-6xl rounded-[28px] bg-secondary">
-        <div className="px-5 py-14 sm:px-10 sm:py-16 lg:px-12">
+      <div className="page-container">
+        <div className="section-panel bg-secondary">
           <SectionHeading id="saadan-virker-det-titel" eyebrow="Sådan virker det" title={TITLE} />
-          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <ol className="mt-12 grid gap-gutter sm:grid-cols-2 lg:grid-cols-3">
             {STEPS.map((step, index) => (
-              <li key={step.title} className="flex flex-col overflow-hidden rounded-2xl bg-card shadow-sm">
+              <li key={step.title} className="flex flex-col overflow-hidden rounded-2xl bg-card">
                 <div
                   aria-hidden
-                  className="pointer-events-none flex h-48 items-center justify-center border-b bg-background px-5 py-4 select-none"
+                  className="pointer-events-none flex h-48 items-center justify-center border-b bg-background px-6 py-4 select-none"
                 >
                   {step.picture}
                 </div>
-                <div className="flex gap-4 p-5 sm:p-6">
+                <div className="flex gap-4 p-6 sm:p-6">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-lg font-semibold text-primary-foreground">
                     {index + 1}
                   </span>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <h3 className="text-lg leading-snug font-semibold">
                       <span className="sr-only">Trin {index + 1}: </span>
                       {step.title}
@@ -113,7 +113,7 @@ function PickerPicture() {
             <div
               key={type}
               className={cn(
-                "relative flex flex-col items-center gap-1.5 rounded-xl border bg-card py-3 text-[11px] font-medium",
+                "relative flex flex-col items-center gap-2 rounded-xl border bg-card py-3 text-[11px] font-medium",
                 checked ? "border-brand bg-selected" : "border-border-control",
               )}
             >
@@ -128,7 +128,7 @@ function PickerPicture() {
           );
         })}
       </div>
-      <div className="inline-flex items-center gap-1.5 rounded-full bg-cta px-3.5 py-2 text-xs font-semibold text-cta-foreground">
+      <div className="inline-flex items-center gap-2 rounded-full bg-cta px-4 py-2 text-xs font-semibold text-cta-foreground">
         Få mine tilbud
         <ArrowRightIcon className="size-3.5" />
       </div>
@@ -150,17 +150,17 @@ const MILEAGE = (() => {
 function QuestionPicture() {
   const options = MILEAGE.options.slice(0, 3).map((option) => option.label);
   return (
-    <div className="w-full max-w-60 rounded-xl border bg-card p-3 shadow-sm">
+    <div className="w-full max-w-60 rounded-xl border bg-card p-3">
       <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
         <div className="h-full w-3/5 rounded-full bg-success" />
       </div>
-      <p className="mt-2.5 text-xs font-semibold">{MILEAGE.label}</p>
-      <div className="mt-2 space-y-1.5">
+      <p className="mt-3 text-xs font-semibold">{MILEAGE.label}</p>
+      <div className="mt-2 space-y-2">
         {options.map((option, i) => (
           <div
             key={option}
             className={cn(
-              "flex items-center gap-2 rounded-lg border px-2.5 py-1 text-[11px]",
+              "flex items-center gap-2 rounded-lg border px-3 py-1 text-[11px]",
               i === 1 ? "border-brand bg-selected font-medium" : "border-border-control",
             )}
           >
@@ -196,7 +196,7 @@ function OffersPicture() {
         <div
           key={i}
           className={cn(
-            "flex items-center gap-2.5 rounded-xl border bg-card px-3 py-2 shadow-sm",
+            "flex items-center gap-3 rounded-xl border bg-card px-3 py-2",
             faded && "border-dashed opacity-60 shadow-none",
           )}
         >

@@ -21,7 +21,7 @@ export function EuPlateBand() {
   return (
     <span
       aria-hidden
-      className="flex w-11 shrink-0 flex-col items-center justify-center gap-0.5 self-stretch"
+      className="flex w-11 shrink-0 flex-col items-center justify-center gap-1 self-stretch"
       style={{ backgroundColor: EU_BLUE }}
     >
       <svg viewBox="0 0 24 24" className="size-7">

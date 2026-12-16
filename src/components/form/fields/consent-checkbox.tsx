@@ -67,7 +67,7 @@ export function ConsentCheckbox({
           </label>
           {short ? (
             <>
-              <p className="flex items-center gap-1.5 text-muted-foreground">
+              <p className="flex items-center gap-2 text-muted-foreground">
                 <CheckIcon aria-hidden className="size-4 shrink-0 text-foreground" />
                 Dit samtykke kan altid trækkes tilbage.
               </p>
@@ -102,12 +102,13 @@ export function ConsentCheckbox({
                   </div>
                   <DialogFooter className="border-t bg-muted/50 p-4">
                     <DialogClose asChild>
-                      <Button variant="outline" className="h-11">
+                      <Button variant="outline" size="lg">
                         Luk
                       </Button>
                     </DialogClose>
                     <Button
-                      className="h-11 bg-cta text-cta-foreground hover:bg-cta-hover active:bg-cta-pressed"
+                      size="lg"
+                      className="bg-cta text-cta-foreground hover:bg-cta-hover active:bg-cta-pressed"
                       onClick={() => {
                         onChange(true);
                         setOpen(false);

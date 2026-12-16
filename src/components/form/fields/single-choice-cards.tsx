@@ -81,7 +81,7 @@ export function SingleChoiceCards({
               {Icon && (
                 <Icon aria-hidden className="size-5 shrink-0 text-muted-foreground" />
               )}
-              <span className="grid gap-0.5">
+              <span className="grid gap-1">
                 <span className="font-medium">{option.label}</span>
                 {option.description && (
                   <span className="text-sm text-muted-foreground">

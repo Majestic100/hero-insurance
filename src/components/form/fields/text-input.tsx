@@ -58,7 +58,7 @@ export function TextInput({
         <p id={ids.input} className="text-base leading-snug font-medium">
           {field.label}
         </p>
-        <p aria-live="polite" className="flex h-11 items-center text-base">
+        <p aria-live="polite" className="flex h-12 items-center text-base">
           {value ? value : <span className="text-muted-foreground">Udfyldes fra postnummeret</span>}
         </p>
       </div>
@@ -110,7 +110,7 @@ export function TextInput({
           {...inputProps}
           ref={inputRef}
           type={input.type}
-          className="h-11 text-base md:text-base"
+          className="h-12 text-base md:text-base"
         />
       )}
       {field.lookup && !error && (

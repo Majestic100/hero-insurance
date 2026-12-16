@@ -33,7 +33,7 @@ export function SearchReasonQuestion({ submissionId }: { submissionId: string })
 
   if (state === "done") {
     return (
-      <p role="status" className="flex items-center gap-2 rounded-2xl border bg-card p-5 font-medium">
+      <p role="status" className="flex items-center gap-2 rounded-2xl border bg-card p-6 font-medium">
         <CheckIcon aria-hidden className="size-5 shrink-0 text-success" />
         Tak for dit svar.
       </p>
@@ -41,7 +41,7 @@ export function SearchReasonQuestion({ submissionId }: { submissionId: string })
   }
 
   return (
-    <section aria-labelledby={`${id}-title`} className="rounded-2xl border bg-card p-5">
+    <section aria-labelledby={`${id}-title`} className="rounded-2xl border bg-card p-6">
       <h2 id={`${id}-title`} className="font-semibold">
         Hvad fik dig til at søge tilbud i dag?{" "}
         <span className="font-normal text-muted-foreground">(valgfrit)</span>
@@ -55,7 +55,7 @@ export function SearchReasonQuestion({ submissionId }: { submissionId: string })
             id={`${id}-select`}
             value={reason}
             onChange={(event) => setReason(event.target.value)}
-            className="h-11 w-full appearance-none rounded-md border border-input bg-transparent px-3 pr-10 text-base shadow-xs outline-none hover:border-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="h-12 w-full appearance-none rounded-md border border-input bg-transparent px-3 pr-10 text-base shadow-xs outline-none hover:border-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <option value="">Vælg</option>
             {SEARCH_REASON_OPTIONS.map((option) => (
@@ -72,7 +72,7 @@ export function SearchReasonQuestion({ submissionId }: { submissionId: string })
         <Button
           type="button"
           variant="cta"
-          className="h-11 sm:px-6"
+          size="lg"
           disabled={!reason || state === "sending"}
           onClick={send}
         >

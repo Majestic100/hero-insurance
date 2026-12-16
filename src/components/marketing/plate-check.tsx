@@ -74,9 +74,9 @@ export function PlateCheck({ className }: { className?: string }) {
   const resultId = `${id}-result`;
 
   return (
-    <div className={cn("rounded-2xl border bg-card p-5 shadow-md sm:p-6", className)}>
+    <div className={cn("rounded-2xl border bg-card p-6 shadow-md sm:p-6", className)}>
       {state.status === "found" ? (
-        <div id={resultId} aria-live="polite" className="space-y-5">
+        <div id={resultId} aria-live="polite" className="space-y-6">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-success-soft">
               <CheckIcon aria-hidden className="size-5 text-success" />
@@ -95,7 +95,7 @@ export function PlateCheck({ className }: { className?: string }) {
             type="button"
             size="lg"
             variant="cta"
-            className="h-13 w-full text-base"
+            className="w-full"
             onClick={() => continueToForm(state.plate)}
           >
             Få tilbud på bilforsikring
@@ -145,7 +145,7 @@ export function PlateCheck({ className }: { className?: string }) {
           </div>
 
           {state.status === "invalid" && (
-            <p id={errorId} className="flex items-center gap-1.5 text-sm font-medium text-destructive">
+            <p id={errorId} className="flex items-center gap-2 text-sm font-medium text-destructive">
               <InfoIcon aria-hidden className="size-4 shrink-0" />
               Tjek nummerpladen. Den består af 2 til 7 bogstaver og tal.
             </p>
@@ -155,7 +155,7 @@ export function PlateCheck({ className }: { className?: string }) {
             type="submit"
             size="lg"
             variant="cta"
-            className="h-13 w-full text-base"
+            className="w-full"
             disabled={state.status === "loading"}
           >
             {state.status === "loading" ? (
@@ -173,7 +173,7 @@ export function PlateCheck({ className }: { className?: string }) {
 
           <div aria-live="polite" className="text-sm">
             {state.status === "not-found" && (
-              <p className="flex gap-1.5 text-muted-foreground">
+              <p className="flex gap-2 text-muted-foreground">
                 <InfoIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
                 <span>
                   Vi kan ikke finde {state.plate} i Motorregistret. Tjek, at den er skrevet
@@ -190,7 +190,7 @@ export function PlateCheck({ className }: { className?: string }) {
               </p>
             )}
             {state.status === "unavailable" && (
-              <p className="flex gap-1.5 text-muted-foreground">
+              <p className="flex gap-2 text-muted-foreground">
                 <InfoIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
                 <span>
                   Vi kan ikke slå bilen op lige nu.{" "}

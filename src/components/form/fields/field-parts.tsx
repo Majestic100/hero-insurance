@@ -97,7 +97,7 @@ export function FieldError({ ids, error }: { ids: FieldIds; error?: string }) {
   }
   return (
     // Never colour alone: an icon and the text (colour brief, 2026-12-09).
-    <p id={ids.error} role="alert" className="flex items-start gap-1.5 text-sm font-medium text-destructive">
+    <p id={ids.error} role="alert" className="flex items-start gap-2 text-sm font-medium text-destructive">
       <CircleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
       <span>{error}</span>
     </p>

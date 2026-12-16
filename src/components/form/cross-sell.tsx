@@ -60,7 +60,7 @@ export function CrossSell({ current, selected, addedLater, onChange }: CrossSell
                 >
                   {added && <CheckIcon className="size-3.5" strokeWidth={3} />}
                 </span>
-                <span className="grid flex-1 gap-0.5">
+                <span className="grid flex-1 gap-1">
                   <span className="font-medium">{INSURANCE_TYPE_INFO[type].shortLabel}</span>
                   <span className="text-sm text-muted-foreground">
                     {added ? "Tilføjet. Du får spørgsmålene bagefter." : CROSS_SELL_PITCH[type]}

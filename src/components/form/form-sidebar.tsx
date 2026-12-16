@@ -62,7 +62,7 @@ export function FormSidebar({ steps, index, selected, onGoTo, onAdd, onRemove }:
           </div>
           <div
             aria-hidden
-            className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted"
+            className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"
           >
             <div className="h-full rounded-full bg-success transition-[width] duration-500" style={{ width: `${share}%` }} />
           </div>

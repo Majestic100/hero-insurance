@@ -22,7 +22,7 @@ import {
 } from "@/lib/tracking/consent";
 import { useConsent } from "@/lib/tracking/consent-context";
 
-const BUTTON = "h-11";
+const BUTTON = "w-full sm:w-auto";
 
 /**
  * Cookie consent. Shown until the user chooses, and again from
@@ -110,15 +110,15 @@ export function ConsentBanner() {
             </Link>
           </p>
           <div className={`grid shrink-0 gap-3 ${STATISTICS_ENABLED ? "grid-cols-3" : "grid-cols-2"}`}>
-            <Button variant="outline" className={BUTTON} onClick={() => all(false)}>
+            <Button variant="outline" size="lg" className={BUTTON} onClick={() => all(false)}>
               Afvis
             </Button>
             {STATISTICS_ENABLED ? (
-              <Button variant="outline" className={BUTTON} onClick={() => setChoosing(true)}>
+              <Button variant="outline" size="lg" className={BUTTON} onClick={() => setChoosing(true)}>
                 Vælg selv
               </Button>
             ) : null}
-            <Button variant="outline" className={BUTTON} onClick={() => all(true)}>
+            <Button variant="outline" size="lg" className={BUTTON} onClick={() => all(true)}>
               Accepter
             </Button>
           </div>
@@ -160,10 +160,10 @@ function ConsentDialog({
           event.preventDefault();
           (event.currentTarget as HTMLElement | null)?.focus();
         }}
-        className="max-h-[90svh] gap-5 overflow-y-auto rounded-2xl p-5 sm:max-w-2xl sm:p-8"
+        className="max-h-[90svh] gap-6 overflow-y-auto rounded-2xl p-6 sm:max-w-2xl sm:p-8"
       >
         <DialogHeader className="text-left sm:text-left">
-          <DialogTitle className="flex items-center gap-2.5 font-heading text-xl font-semibold">
+          <DialogTitle className="flex items-center gap-3 font-heading text-xl font-semibold">
             <ShieldCheckIcon aria-hidden className="size-6 shrink-0" />
             Vi respekterer dit privatliv
           </DialogTitle>
@@ -197,16 +197,16 @@ function ConsentDialog({
               {STATISTICS_ENABLED ? (
                 <Button
                   variant="ghost"
-                  className="order-last col-span-2 h-11 font-semibold sm:order-none sm:mr-auto"
+                  className="order-last col-span-2 font-semibold sm:order-none sm:mr-auto"
                   onClick={onChoose}
                 >
                   Tilpas cookies
                 </Button>
               ) : null}
-              <Button variant="outline" className="h-11 font-semibold sm:px-6" onClick={() => onAll(false)}>
+              <Button variant="outline" size="lg" className="font-semibold" onClick={() => onAll(false)}>
                 Kun nødvendige
               </Button>
-              <Button variant="cta" className="h-11 sm:px-8" onClick={() => onAll(true)}>
+              <Button variant="cta" size="lg" onClick={() => onAll(true)}>
                 Accepter
               </Button>
             </div>
@@ -251,7 +251,7 @@ function ChooseCategories({
           Læs mere
         </Link>
       </p>
-      <Button className="h-11 w-full sm:w-auto" onClick={() => onSave({ marketing, statistics })}>
+      <Button size="lg" className="w-full sm:w-auto" onClick={() => onSave({ marketing, statistics })}>
         Gem valg
       </Button>
     </div>

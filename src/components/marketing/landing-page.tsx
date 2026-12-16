@@ -41,7 +41,7 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
       ) : (
         /* The hero runs up under the floating header, as on saphe.com. */
         <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
-          <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16">
+          <div className="page-container py-12 sm:py-16">
             <div className="max-w-2xl space-y-4 lg:max-w-none">
               <p className="flex items-center gap-2 text-sm font-medium">
                 <Icon aria-hidden className="size-5" />
@@ -53,8 +53,8 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
               <SavingsHighlight />
               <p className="text-lg text-muted-foreground">{page.intro}</p>
             </div>
-            <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-10">
-              <Button asChild size="lg" variant="cta" className="h-12 text-base sm:px-8">
+            <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-12">
+              <Button asChild size="lg" variant="cta" >
                 <Link href={formHref}>
                   Få tilbud
                   <ArrowRightIcon aria-hidden />
@@ -69,12 +69,12 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
 
       {page.checklist && <Checklist checklist={page.checklist} />}
 
-      <HowItWorks className="pt-6 sm:pt-10" />
+      <HowItWorks className="pt-section" />
 
       {/* A light blue card, like the tips on the homepage. */}
-      <section className="px-2 pt-2 sm:px-4 sm:pt-4">
-        <div className="rounded-[28px] bg-secondary">
-          <div className="mx-auto grid w-full max-w-5xl gap-10 px-4 py-14 sm:px-6 sm:py-20 md:grid-cols-[3fr_2fr]">
+      <section className="page-container pt-section">
+        <div className="section-panel bg-secondary">
+          <div className="grid gap-12 md:grid-cols-[3fr_2fr]">
             <div>
               <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
                 {page.coverage.title}
@@ -83,7 +83,7 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
                 {page.coverage.items.map((item) => (
                   <li
                     key={item.title}
-                    className="rounded-2xl bg-card p-5 shadow-sm"
+                    className="rounded-2xl bg-card p-card"
                   >
                     <h3 className="font-semibold">{item.title}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">
@@ -120,9 +120,9 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
       <FaqList items={page.faq} />
 
       {page.plateCheck ? (
-        <section aria-labelledby="tjek-din-bil-nu" className="px-2 pt-2 sm:px-4 sm:pt-4">
-          <div className="rounded-[28px] bg-primary text-primary-foreground">
-            <div className="mx-auto grid w-full max-w-5xl items-center gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1fr_26rem] lg:gap-14">
+        <section aria-labelledby="tjek-din-bil-nu" className="page-container">
+          <div className="section-panel bg-primary text-primary-foreground">
+            <div className="grid items-center gap-8 lg:grid-cols-[1fr_26rem] lg:gap-12">
               <div className="space-y-3">
                 <h2
                   id="tjek-din-bil-nu"
@@ -165,7 +165,7 @@ function PlateCheckHero({ page }: { page: LandingPageContent }) {
   const Icon = INSURANCE_ICONS[page.insuranceType];
   return (
     <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
-      <div className="mx-auto grid w-full max-w-5xl gap-6 px-4 pt-8 pb-12 sm:pt-14 sm:pb-16 lg:grid-cols-[1fr_26rem] lg:gap-x-14 lg:gap-y-8">
+      <div className="page-container grid gap-6 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:grid-cols-[1fr_26rem] lg:gap-x-12 lg:gap-y-8">
         <div className="space-y-3 lg:self-end">
           <p className="flex items-center gap-2 text-sm font-medium">
             <Icon aria-hidden className="size-5" />
@@ -181,7 +181,7 @@ function PlateCheckHero({ page }: { page: LandingPageContent }) {
           <PlateCheck />
         </div>
 
-        <div className="space-y-5">
+        <div className="space-y-6">
           <p className="text-lg text-muted-foreground">{page.intro}</p>
           <ul className="grid gap-2 sm:grid-cols-3 lg:grid-cols-1">
             {HERO_POINTS.map((point) => (
@@ -199,11 +199,11 @@ function PlateCheckHero({ page }: { page: LandingPageContent }) {
 
 function Checklist({ checklist }: { checklist: NonNullable<LandingPageContent["checklist"]> }) {
   return (
-    <section aria-labelledby="det-skal-du-bruge" className="mx-auto w-full max-w-5xl px-4 py-14 sm:py-20">
+    <section aria-labelledby="det-skal-du-bruge" className="page-container py-section">
       <SectionHeading id="det-skal-du-bruge" title={checklist.title} intro={checklist.intro} />
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {checklist.items.map(({ title, text }) => (
-          <li key={title} className="flex gap-4 rounded-2xl border bg-card p-5 shadow-sm">
+          <li key={title} className="flex gap-4 rounded-2xl border bg-card p-6">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary">
               <CheckIcon aria-hidden className="size-5 text-foreground" />
             </span>

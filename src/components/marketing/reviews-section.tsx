@@ -23,7 +23,7 @@ const STAR_LEG = "M50.3 67.4 L65.5 63.6 L71.7 83.2 Z";
  */
 export function TrustpilotStars({ value, className }: { value: number; className?: string }) {
   return (
-    <span className={cn("flex gap-0.5", className)} aria-hidden>
+    <span className={cn("flex gap-1", className)} aria-hidden>
       {[1, 2, 3, 4, 5].map((n) => {
         const fill = Math.round(Math.min(Math.max(value - (n - 1), 0), 1) * 2) / 2;
         return (
@@ -50,8 +50,8 @@ function formatDate(iso: string) {
 /** Shown until there are reviews in config/reviews.ts: asks for the first ones. */
 function ReviewsInvite({ profileUrl }: { profileUrl: string }) {
   return (
-    <section aria-labelledby="anmeldelser" className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
-      <div className="flex flex-col gap-6 rounded-[28px] border bg-card p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-10">
+    <section aria-labelledby="anmeldelser" className="page-container py-section">
+      <div className="flex flex-col gap-6 rounded-[28px] border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div className="space-y-3">
           <TrustpilotStars value={5} className="[&>svg]:size-7" />
           <h2 id="anmeldelser" className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight sm:text-4xl">
@@ -66,7 +66,7 @@ function ReviewsInvite({ profileUrl }: { profileUrl: string }) {
           href={profileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-cta px-5 py-2 text-center font-medium text-cta-foreground transition-colors hover:bg-cta-hover active:bg-cta-pressed"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-cta px-6 py-2 text-center font-medium text-cta-foreground transition-colors hover:bg-cta-hover active:bg-cta-pressed"
         >
           Skriv en anmeldelse på Trustpilot
           <ExternalLinkIcon aria-hidden className="size-4" />
@@ -86,7 +86,7 @@ export function ReviewsSection({ config = REVIEWS }: { config?: ReviewsConfig })
   const score = shown.trustScore.toLocaleString("da-DK", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   return (
-    <section aria-labelledby="anmeldelser" className="mx-auto w-full max-w-5xl px-4 py-16 sm:py-24">
+    <section aria-labelledby="anmeldelser" className="page-container py-section">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
           <h2 id="anmeldelser" className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight sm:text-4xl">
@@ -105,7 +105,7 @@ export function ReviewsSection({ config = REVIEWS }: { config?: ReviewsConfig })
           href={shown.profileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-1.5 font-medium text-brand underline underline-offset-4"
+          className="inline-flex min-h-11 items-center gap-2 font-medium text-brand underline underline-offset-4"
         >
           Se alle anmeldelser på Trustpilot
           <ExternalLinkIcon aria-hidden className="size-4" />
@@ -114,7 +114,7 @@ export function ReviewsSection({ config = REVIEWS }: { config?: ReviewsConfig })
 
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shown.reviews.map((review) => (
-          <li key={review.url} className="flex flex-col gap-3 rounded-2xl border bg-card p-5">
+          <li key={review.url} className="flex flex-col gap-3 rounded-2xl border bg-card p-6">
             <TrustpilotStars value={review.stars} />
             <span className="sr-only">{review.stars} ud af 5 stjerner</span>
             {review.title ? <h3 className="font-semibold">{review.title}</h3> : null}

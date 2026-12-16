@@ -110,7 +110,7 @@ export function GuidedChat({ visible }: { visible: boolean }) {
         hidden={!open}
         className="flex max-h-[min(38rem,calc(100dvh-8rem))] w-96 flex-col overflow-hidden rounded-[28px] border bg-card shadow-2xl shadow-primary/25 outline-none"
       >
-        <div className="flex items-center gap-3 bg-primary px-5 py-4 text-primary-foreground">
+        <div className="flex items-center gap-3 bg-primary px-6 py-4 text-primary-foreground">
           <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white">
             <LogoMonogram className="h-5" />
           </span>
@@ -136,7 +136,7 @@ export function GuidedChat({ visible }: { visible: boolean }) {
             <p
               key={index}
               className={cn(
-                "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm",
+                "max-w-[85%] rounded-2xl px-4 py-3 text-sm",
                 message.from === "us"
                   ? "rounded-bl-md bg-card text-foreground shadow-xs"
                   : "ml-auto rounded-br-md bg-primary text-primary-foreground",
@@ -178,7 +178,7 @@ export function GuidedChat({ visible }: { visible: boolean }) {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => toggle(type)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border-control px-3 text-sm font-medium transition-colors hover:border-brand aria-pressed:border-brand aria-pressed:bg-selected focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none"
+                      className="inline-flex h-9 items-center gap-2 rounded-full border border-border-control px-3 text-sm font-medium transition-colors hover:border-brand aria-pressed:border-brand aria-pressed:bg-selected focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
                       {selected ? (
                         <CheckIcon aria-hidden className="size-4 text-brand" strokeWidth={3} />

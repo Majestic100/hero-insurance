@@ -23,7 +23,7 @@ export const metadata: Metadata = {
  */
 export default function ThankYouPage() {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-8 px-4 py-10 sm:py-16">
+    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-8 px-4 py-12 sm:py-16">
       <ReceiptView />
 
       <h2 className="font-heading text-xl font-semibold tracking-tight">Det sker nu</h2>
@@ -70,7 +70,7 @@ export default function ThankYouPage() {
         </ul>
       </section>
 
-      <Button asChild variant="outline" className="h-11 w-full sm:w-auto sm:self-start">
+      <Button asChild variant="outline" size="lg" className="w-full sm:w-auto sm:self-start">
         <Link href="/">Til forsiden</Link>
       </Button>
     </main>

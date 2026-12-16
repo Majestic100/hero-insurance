@@ -3,7 +3,7 @@ import { SAVINGS_CLAIM } from "@/config/site";
 /** The savings claim under the heading of each insurance step. */
 export function SavingsBanner() {
   return (
-    <p className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-sm font-medium">
+    <p className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-2 text-sm font-medium">
       {SAVINGS_CLAIM}
     </p>
   );
