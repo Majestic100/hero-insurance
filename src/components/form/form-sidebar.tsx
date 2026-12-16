@@ -267,20 +267,30 @@ function BundleMeter({ count }: { count: number }) {
           {count === 1 ? "forsikring valgt" : "forsikringer valgt"}
         </span>
       </p>
+      {/* Each level's number sits under its own segment, so the meter never
+          needs a second line of numbers squeezed next to the status. */}
       <div aria-hidden className="mt-3 grid grid-cols-3 gap-1">
         {BUNDLE_LEVELS.map((min, i) => (
-          <span
-            key={min}
-            className={cn(
-              "h-1.5 rounded-full transition-colors duration-300",
-              i < level ? "bg-success" : "bg-card",
-            )}
-          />
+          <span key={min} className="grid gap-1">
+            <span
+              className={cn(
+                "h-1.5 rounded-full transition-colors duration-300",
+                i < level ? "bg-success" : "bg-card",
+              )}
+            />
+            <span
+              className={cn(
+                "text-center text-xs tabular-nums text-muted-foreground",
+                i < level && "font-medium text-foreground",
+              )}
+            >
+              {i === BUNDLE_LEVELS.length - 1 ? `${min}+` : min}
+            </span>
+          </span>
         ))}
       </div>
-      <p className="mt-2 flex justify-between gap-2 text-xs text-muted-foreground">
-        <span className={cn(level > 0 && "font-medium text-foreground")}>{bundleText(count)}</span>
-        <span aria-hidden className="tabular-nums">3 · 4 · 5+</span>
+      <p className={cn("mt-2 text-xs text-muted-foreground", level > 0 && "font-medium text-foreground")}>
+        {bundleText(count)}
       </p>
       <p className="mt-1 text-xs text-muted-foreground">
         Mange selskaber giver samlerabat. Selskabet fastsætter den.
