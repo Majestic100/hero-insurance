@@ -7,7 +7,9 @@ export function FinalCta() {
     <section aria-labelledby="kom-i-gang" className="page-container pb-section">
       <div className="section-panel bg-secondary">
         <h2 id="kom-i-gang" className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-4xl">
-          <SavingsHeadline /> på dine forsikringer
+          {/* Two parts below 1024 px, like the hero. */}
+          <span className="block lg:inline"><SavingsHeadline /></span>{" "}
+          <span className="block lg:inline">på dine forsikringer</span>
         </h2>
         <p className="mt-3 text-lg text-muted-foreground">
           Udfyld én formular på 2 minutter, og få tilbud fra op til 3 forsikringsselskaber.

@@ -34,7 +34,10 @@ export default function HomePage() {
                   urgency is only the documented maximum per month, never a
                   fake deadline, and keeps "op til". */}
               <h1 className="font-heading text-4xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-6xl">
-                <SavingsHeadline /> på dine forsikringer
+                {/* Two parts, the amount first, so the browser never splits
+                    the sentence in an odd place (owner, 2026-12-16). */}
+                <span className="block"><SavingsHeadline /></span>{" "}
+                <span className="block">på dine forsikringer</span>
               </h1>
               {/* Owner's copy, 2026-12-15: what to do. "2 ud af 3 sparer
                   penge" stands in the USP band right below, not here too. */}
