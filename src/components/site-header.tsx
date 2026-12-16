@@ -206,10 +206,10 @@ export function SiteHeader() {
   // throughout (owner, 2026-12-01).
   const hasHero = pathname === "/" || LANDING_PAGE_LIST.some((page) => page.path === pathname);
   const solid = !hasHero || !atTop;
-  // In the form itself only the logo stays, so nothing pulls the user out of
-  // the flow (owner, 2026-12-16, as Valino and Findforsikring do). The logo
-  // still leads home. The thank-you page keeps the full header.
-  const formOnly = pathname === "/tilbud";
+  // No header at all in the form itself, so nothing pulls the user out of
+  // the flow, not even the logo (owner, 2026-12-16). The thank-you page
+  // keeps the full header.
+  if (pathname === "/tilbud") return null;
 
   return (
     // On phones (below 768 px) it slides out of view while scrolling down
@@ -232,7 +232,7 @@ export function SiteHeader() {
         )}
       >
         <Wordmark solid={solid} />
-        {!formOnly && <DesktopNav pathname={pathname} solid={solid} />}
+        <DesktopNav pathname={pathname} solid={solid} />
         <div className="flex items-center gap-2">
           {/* Same header on every page (owner, 2026-12-01); only "Få tilbud"
               is left out in the form, where the user already is. Answers
@@ -256,7 +256,7 @@ export function SiteHeader() {
               </Link>
             </Button>
           )}
-          {!formOnly && <MobileNav pathname={pathname} solid={solid} inForm={inForm} />}
+          <MobileNav pathname={pathname} solid={solid} inForm={inForm} />
         </div>
       </div>
     </header>
