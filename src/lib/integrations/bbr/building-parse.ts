@@ -4,6 +4,9 @@
  */
 
 export type BbrBuilding = {
+  id_lokalId?: string | null;
+  /** The plot (BBR_Grund id), for the owner of the property. */
+  grund?: string | null;
   status?: string | null;
   byg021BygningensAnvendelse?: string | null;
   byg026Opfoerelsesaar?: number | null;

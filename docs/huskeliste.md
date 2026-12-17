@@ -635,16 +635,12 @@ rigtige leads.
   starter nu med boligens adresse. Vælges den på listen, udfyldes
   boligareal, byggeår og tagtype fra BBR, og adressen genbruges på
   "Dine oplysninger". Brugeren kan altid rette tallene.
-- [ ] **Indbo i lejlighed:** BBR giver kun areal for huse, ikke for den
-  enkelte lejlighed, så lejere udfylder selv arealet. Boligtypen
-  (lejlighed, rækkehus, villa) udfyldes nu fra BBR for alle adresser
-  (2026-12-10). Arealet kan hentes fra BBR's enheder, hvis adressesøgningen
-  også viser etage og dør. Ejeren vil gerne have det (2026-12-10). Det
-  kræver nye opslag i Datafordeler, som skal prøves af mod det rigtige
-  register, og Datafordeler-nøglen findes ikke i cloud-sessionerne. Byg
-  det derfor fra en session på ejerens computer (med `.env.local`).
-  Ejer eller lejer udfyldes ikke automatisk: registret viser, hvem der
-  ejer bygningen, ikke om den besøgende bor til leje.
+- [x] **Indbo i lejlighed:** Når kunden vælger en adresse med etage og
+  dør (fx "Jyllands Allé 20, st. 1"), hentes lejlighedens eget areal fra
+  BBR's enhed (testet på blivgodtforsikret.dk 2026-12-17: 43 m²). Ejer,
+  andelshaver eller lejer forvælges for huse ud fra ejerforholdet i BBR,
+  og kunden kan altid ændre det. For lejligheder forvælges intet, fordi
+  registret ikke siger, om den besøgende bor til leje.
 - [x] **MotorAPI-nøgle (nummerplader, modul 6):** `MOTORAPI_API_KEY` er
   sat i Vercel for Production og Preview (2026-11-02). Tjek selv, at det
   virker: vælg Bilforsikring i formularen, skriv en rigtig nummerplade,
