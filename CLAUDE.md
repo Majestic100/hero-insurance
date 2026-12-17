@@ -90,6 +90,8 @@ src/
       partner/status/         POST: status from the e-mail confirmation page (token)
       cron/deliver-leads/     GET: Vercel Cron: retries deliveries and GHL sync,
                               outcomes to Meta, retention (CRON_SECRET)
+      cron/ad-spend/          GET: Vercel Cron (hourly): Meta ad spend per ad and
+                              day into meta_ad_insights_daily (CRON_SECRET)
       ghl/feedback/           POST: survey answers from GoHighLevel (?key=)
       funnel/                 POST: cookieless step counter of the quote form
       postnummer/, adresser/, bbr/, nummerplade/
@@ -125,6 +127,8 @@ src/
       license-plate/          vehicle data for a plate (MotorAPI, for now)
       ghl/                    GoHighLevel: leads to the follow-up workflow,
                               survey answers back (see its README)
+      meta-ads/               Meta Marketing API: ad spend for the lead economics
+                              reports (report_daily, report_ads; see its README)
     tracking/                 consent, Meta Pixel and Conversions API (see README)
     utils.ts                  cn() helper for shadcn
 supabase/
@@ -300,6 +304,17 @@ belongs there.
   `/api/meta-event` with the pixel's event id; the Lead carries this visit's
   fbclid when `_fbc` is missing; every Lead-stage event carries the lead's
   value in DKK (`src/config/meta-values.ts`, kept low on purpose).
+- **Lead economics** (2026-12-17): migration
+  `20261217120000_ad_spend_and_lead_revenue.sql` (`meta_ad_insights_daily`,
+  `partner_prices`, views `lead_delivery_revenue` and `report_daily`,
+  functions `report_ads` and `upsert_meta_ad_insights`) is applied on dev
+  (tested, rolled back), not yet on production (needs the owner's OK).
+  Env `META_ADS_ACCESS_TOKEN` (system user, `ads_read`) and
+  `META_AD_ACCOUNT_ID` (`1302425435313698`, "Bliv Godt Forsikret I Ad
+  account", business Hero Media) not set yet. Ads need
+  `utm_id={{ad.id}}`. Supabase is the system of record; GHL is the
+  follow-up tool; no Windsor.ai, Make or PII Google Sheet (owner's
+  decision pending confirmation, see the checklist).
 - **E-mail (SMTP)**: `SMTP_USER`, `SMTP_PASSWORD` (Simply.com), optional
   `SMTP_HOST`, `SMTP_PORT`, `MAIL_FROM`, `ALERT_EMAIL`; per e-mail partner
   `PARTNER_<ID>_EMAIL`. Not set yet. Used for partners with

@@ -33,6 +33,18 @@ describe("attribution", () => {
     expect(cleaned).toEqual({ utm_source: "meta", utm_content: "x".repeat(200) });
   });
 
+  it("keeps the Meta ad id only when it is digits", () => {
+    expect(attributionFromUrl("?utm_source=meta&utm_id=120235496237810259", "/")).toEqual({
+      utm_source: "meta",
+      utm_id: "120235496237810259",
+      landing_page: "/",
+    });
+    expect(attributionFromUrl("?utm_source=meta&utm_id={{ad.id}}", "/")).toEqual({
+      utm_source: "meta",
+      landing_page: "/",
+    });
+  });
+
   it("rejects input that is not an object", () => {
     expect(cleanAttribution("meta")).toBeUndefined();
     expect(cleanAttribution(null)).toBeUndefined();

@@ -497,6 +497,23 @@ rigtige leads.
 
 ## Konti og adgang
 
+- [ ] **Annonceforbrug og indtjening pr. lead (2026-12-17).** Supabase
+  henter nu selv forbruget pr. annonce og dag fra Meta (ingen Windsor.ai,
+  Make eller Google Sheet) og regner omkostning pr. lead, omsætning og
+  margin ud. Forslaget er, at Supabase er stedet for alle tal, og
+  GoHighLevel er arbejdsværktøjet. Fire ting til dig:
+  1. **Databaseændring i produktion** (`20261217120000_ad_spend_and_lead_revenue.sql`):
+     testet på dev, kører i produktion når du siger OK.
+  2. **Token til Meta** (systembruger med `ads_read` på annoncekontoen
+     "Bliv Godt Forsikret I Ad account", 1302425435313698) og to
+     miljøvariabler i Vercel: `META_ADS_ACCESS_TOKEN`, `META_AD_ACCOUNT_ID`.
+     Grok-prompt: `prompts/grok-meta-annoncedata-vercel.md` i projektmappen.
+  3. **`utm_id={{ad.id}}` i URL-parametrene på alle Meta-annoncer**, ellers
+     kan et lead ikke kobles til annoncens forbrug.
+  4. **Prisen pr. lead pr. partner** (fx BA Agentur), og om et "Dårligt
+     lead" krediteres. Indtil prisen står i `partner_prices`, viser
+     rapporten omsætning som tom, ikke 0 kr.
+
 - [ ] **Bilflowet, 2026-12-15: tre ting til dig.**
   1. ~~Databaseændring i produktion~~ (`20261215120000_funnel_completed_event.sql`):
      kørt 2026-12-15 med dit OK. "Trin gennemført" tælles nu ved siden af
