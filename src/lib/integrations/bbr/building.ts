@@ -5,6 +5,7 @@ import { datafordelerQuery } from "@/lib/integrations/datafordeler/client";
 import { createTtlCache } from "../cache";
 import {
   buildingFacts,
+  pickHome,
   tenureFromBbr,
   unitFacts,
   type BbrBygningResponse,
@@ -22,6 +23,8 @@ const QUERY = `query ($address: String, $now: DafDateTime!) {
     where: { husnummer: { eq: $address } }
   ) {
     nodes {
+      id_lokalId
+      grund
       status
       byg021BygningensAnvendelse
       byg026Opfoerelsesaar
@@ -41,13 +44,6 @@ const UNIT_FIELDS = `id_lokalId status bygning enh020EnhedensAnvendelse
 const UNIT_BY_ADDRESS = `query ($id: String, $now: DafDateTime!) {
   BBR_Enhed(first: 5, virkningstid: $now, registreringstid: $now, where: { adresseIdentificerer: { eq: $id } }) {
     nodes { ${UNIT_FIELDS} }
-  }
-}`;
-
-/** The home buildings' ids and plots on a house number. */
-const BUILDING_IDS = `query ($address: String, $now: DafDateTime!) {
-  BBR_Bygning(first: 50, virkningstid: $now, registreringstid: $now, where: { husnummer: { eq: $address } }) {
-    nodes { id_lokalId status grund byg021BygningensAnvendelse }
   }
 }`;
 
@@ -105,27 +101,17 @@ async function ownershipCode(plotId: string, now: string): Promise<string | unde
   return property?.ejendommensEjerforholdskode ?? undefined;
 }
 
+/** Tenure from a building's units and its plot's owner, looked up side by side. */
 async function tenureOf(buildingId: string, plotId: string | null | undefined, unit: BbrUnit | undefined, now: string) {
-  const units =
-    unit ??
-    (await nodes<"BBR_Enhed", BbrUnit>("BBR_Enhed", UNITS_IN_BUILDING, { id: buildingId, now })).find(
-      (candidate) => candidate.enh045Udlejningsforhold,
-    );
-  const code = plotId ? await ownershipCode(plotId, now) : undefined;
-  return tenureFromBbr(code, units?.enh045Udlejningsforhold);
-}
-
-/** Tenure for a house number: from its largest home building. */
-async function houseTenure(addressId: string, now: string): Promise<BuildingFacts["tenure"]> {
-  const buildings = await nodes<
-    "BBR_Bygning",
-    { id_lokalId?: string | null; status?: string | null; grund?: string | null; byg021BygningensAnvendelse?: string | null }
-  >("BBR_Bygning", BUILDING_IDS, { address: addressId, now });
-  const home = buildings.find(
-    (building) => building.id_lokalId && !["9", "10", "11"].includes(building.status ?? "") &&
-      /^1[1-4]\d$/.test(building.byg021BygningensAnvendelse ?? ""),
-  );
-  return home?.id_lokalId ? tenureOf(home.id_lokalId, home.grund, undefined, now) : undefined;
+  const [letting, code] = await Promise.all([
+    unit
+      ? unit.enh045Udlejningsforhold
+      : nodes<"BBR_Enhed", BbrUnit>("BBR_Enhed", UNITS_IN_BUILDING, { id: buildingId, now }).then(
+          (units) => units.find((candidate) => candidate.enh045Udlejningsforhold)?.enh045Udlejningsforhold,
+        ),
+    plotId ? ownershipCode(plotId, now) : undefined,
+  ]);
+  return tenureFromBbr(code, letting);
 }
 
 /** Facts for an address with floor and door: the apartment's own unit. */
@@ -173,8 +159,10 @@ export async function lookupBuilding(addressId: string): Promise<BuildingFacts |
   let facts = buildingFacts(data);
   if (data.BBR_Bygning?.nodes?.length) {
     // A house number. Tenure only for a single home, not a whole block.
-    if (facts && facts.residenceType !== "apartment") {
-      const tenure = await optional("house tenure", () => houseTenure(key, now));
+    const home = pickHome(data.BBR_Bygning.nodes);
+    if (facts && facts.residenceType !== "apartment" && home?.id_lokalId) {
+      const buildingId = home.id_lokalId;
+      const tenure = await optional("house tenure", () => tenureOf(buildingId, home.grund, undefined, now));
       if (tenure) facts = { ...facts, tenure };
     }
   } else {
