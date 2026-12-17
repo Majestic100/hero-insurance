@@ -1,7 +1,8 @@
 /**
  * Campaign attribution: the UTM parameters and landing page of the visit
  * that ends in a lead (2026-12-09), so lead quality can be measured per
- * funnel and ad (utm_campaign=listicle_bil, utm_content={{ad.name}}).
+ * funnel and ad (utm_campaign=listicle_bil, utm_content={{ad.name}},
+ * utm_id={{ad.id}}).
  *
  * Kept in memory only, like the Meta click id (meta-ids.ts): no cookie and
  * no storage, so it needs no consent. It survives client-side navigation
@@ -15,6 +16,9 @@ export const UTM_KEYS = [
   "utm_campaign",
   "utm_content",
   "utm_term",
+  // Meta: the ad id ({{ad.id}}, 2026-12-17), the key that joins a lead to
+  // the ad's spend in meta_ad_insights_daily. Digits only.
+  "utm_id",
 ] as const;
 
 export type Attribution = Partial<Record<(typeof UTM_KEYS)[number] | "landing_page", string>>;
@@ -35,6 +39,9 @@ export function cleanAttribution(input: unknown): Attribution | undefined {
     if (typeof value === "string" && value.trim()) {
       result[key] = value.trim().slice(0, MAX_LENGTH);
     }
+  }
+  if (result.utm_id && !/^\d{1,30}$/.test(result.utm_id)) {
+    delete result.utm_id;
   }
   // The landing page is only a path on our own site, never a full URL.
   if (result.landing_page && !result.landing_page.startsWith("/")) {

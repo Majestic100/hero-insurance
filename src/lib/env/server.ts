@@ -67,6 +67,30 @@ export function getMetaEnv(): MetaEnv | undefined {
 }
 
 /**
+ * Meta Marketing API, for ad spend per ad and day (2026-12-17, read only).
+ * Optional: without it, the ad spend cron does nothing and the reports
+ * show no spend.
+ * - META_ADS_ACCESS_TOKEN: a system user token from Business Settings
+ *   with the permission ads_read on the ad account (not the Conversions
+ *   API token, which cannot read insights).
+ * - META_AD_ACCOUNT_ID: the ad account id, digits only (without "act_").
+ */
+const metaAdsEnvSchema = z.object({
+  META_ADS_ACCESS_TOKEN: z.string().min(20),
+  META_AD_ACCOUNT_ID: z.string().regex(/^\d{5,30}$/),
+});
+
+export type MetaAdsEnv = z.infer<typeof metaAdsEnvSchema>;
+
+export function getMetaAdsEnv(): MetaAdsEnv | undefined {
+  const result = metaAdsEnvSchema.safeParse({
+    META_ADS_ACCESS_TOKEN: process.env.META_ADS_ACCESS_TOKEN || undefined,
+    META_AD_ACCOUNT_ID: process.env.META_AD_ACCOUNT_ID?.replace(/^act_/, "") || undefined,
+  });
+  return result.success ? result.data : undefined;
+}
+
+/**
  * Datafordeler (Danish public registers: addresses, BBR). Optional: without
  * it, lookups are off and users fill in the fields themselves.
  */
