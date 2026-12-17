@@ -24,6 +24,13 @@ Our side is two small pieces, both off until their env var is set:
   `partner_names` (who will contact the customer, e.g. "A, B og C"),
   `partner_count`, `marketing_consent`, `marketing_consent_version`,
   `marketing_consent_at`, `source`.
+  The home and the vehicle, each fact in its own field (2026-12-17):
+  `property_insurance`, `property_address`, `home_type`, `build_year`,
+  `living_area`, `roof_type`, `tenure`, each with a `<name>_source`
+  ("Fra BBR", "Rettet af kunden" or "Udfyldt af kunden"; worked out on the
+  server in `src/lib/leads/registry-data.ts`), and `vehicle_plate`,
+  `vehicle_make`, `vehicle_model`, `vehicle_year`, `vehicle_fuel`,
+  `vehicle_source` ("Motorregistret").
   `marketing_consent: true` is the only permission to send marketing
   (e-mail, SMS, calls) from Hero Media; the consent text names the sender
   and the channels (`src/config/forms/consents.ts`).
@@ -49,7 +56,9 @@ Our side is two small pieces, both off until their env var is set:
   | invalid, not_interested, unreachable    | Dårligt lead | lost        |
 
   Our server calls the GHL API directly: `POST /contacts/upsert` (by
-  e-mail and phone, so it is the contact the follow-up created), then
+  e-mail and phone, so it is the contact the follow-up created) with the
+  whole payload above as custom fields, by bare key (`build_year`, not
+  `contact.build_year`: GHL silently ignores that form), then
   `POST /opportunities/` for a delivery's first sync and
   `PUT /opportunities/{id}` after that, remembering the opportunity id
   (`lead_deliveries.ghl_opportunity_id`). Each delivery gets its own card,
@@ -66,7 +75,8 @@ Our side is two small pieces, both off until their env var is set:
 
 ## Setting it up in GHL (owner)
 
-1. **Custom fields** on the contact: `lead_id`, `insurance_types`,
+1. **Custom fields** on the contact (all of them exist in "Bliv Godt
+   Forsikret" since 2026-12-17; a field missing in GHL is skipped): `lead_id`, `insurance_types`,
    `birth_year`, `rki` (text), `answers_summary` (large text, shown when
    calling), `search_reason`, `utm_campaign`, `utm_content`,
    `landing_page` (text), `marketing_consent` (checkbox or text). Address, postal code

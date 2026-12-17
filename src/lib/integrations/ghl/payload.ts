@@ -5,7 +5,16 @@ import {
 import { MEMBERSHIP_OPTIONS } from "@/config/forms/steps/membership";
 import { searchReasonLabel } from "@/config/forms/steps/search-reason";
 import { cleanAttribution } from "@/lib/tracking/attribution";
-import { buildAnswersSummary, type StoredInsurance } from "./summary";
+import { formConfig } from "@/config/forms";
+import type { InsuranceType } from "@/config/forms/insurance-types";
+import type { FormConfig } from "@/config/forms/types";
+import {
+  buildAnswersSummary,
+  displayValue,
+  factOrigins,
+  ORIGIN_LABELS,
+  type StoredInsurance,
+} from "./summary";
 
 /**
  * What we send to GoHighLevel for one lead, and how we read the survey
@@ -96,7 +105,120 @@ export type GhlContactPayload = {
   marketing_consent_version: string;
   marketing_consent_at: string;
   source: "blivgodtforsikret";
+} & PropertyFields & VehicleFields;
+
+/**
+ * The home the lead is about, as fields of their own (owner, 2026-12-17):
+ * the first of house, home contents, change of ownership and holiday home.
+ * Each fact has a "_source": "Fra BBR", "Rettet af kunden" or "Udfyldt af
+ * kunden" (BBR had nothing). Empty strings when there is no home.
+ */
+export type PropertyFields = {
+  property_insurance: string;
+  property_address: string;
+  home_type: string;
+  home_type_source: string;
+  build_year: string;
+  build_year_source: string;
+  living_area: string;
+  living_area_source: string;
+  roof_type: string;
+  roof_type_source: string;
+  tenure: string;
+  tenure_source: string;
 };
+
+/** The vehicle found in the motor register for the first plate in the lead. */
+export type VehicleFields = {
+  vehicle_plate: string;
+  vehicle_make: string;
+  vehicle_model: string;
+  vehicle_year: string;
+  vehicle_fuel: string;
+  /** "Motorregistret" when found there, else "". */
+  vehicle_source: string;
+};
+
+const PROPERTY_TYPES: readonly InsuranceType[] = [
+  "house",
+  "home_contents",
+  "change_of_ownership",
+  "holiday_home",
+];
+
+/** The field holding the kind of home, per property step. */
+const HOME_TYPE_FIELD = ["houseType", "residenceType", "holidayHomeType"];
+
+export function propertyFields(insurances: readonly StoredInsurance[]): PropertyFields {
+  const rows = PROPERTY_TYPES.flatMap((type) => insurances.filter((item) => item.insurance_type === type));
+  const row = rows[0];
+  const answers = (row?.answers ?? {}) as Record<string, unknown>;
+  // Each fact from the first home step that has it (tenure is only asked
+  // for home contents, the house type only for a house).
+  const pick = (names: readonly string[]) => {
+    for (const candidate of rows) {
+      const values = (candidate.answers ?? {}) as Record<string, unknown>;
+      const step = (formConfig as FormConfig).steps.find((item) => item.insuranceType === candidate.insurance_type);
+      const field = step?.fields.find((item) => names.includes(item.name) && values[item.name] !== undefined);
+      if (field) {
+        return {
+          value: displayValue(field, values[field.name]) ?? "",
+          source: ORIGIN_LABELS[factOrigins(values)[field.name] ?? ""] ?? "",
+        };
+      }
+    }
+    return { value: "", source: "" };
+  };
+  const address = answers.address as { text?: unknown } | undefined;
+  const homeType = pick(HOME_TYPE_FIELD);
+  const buildYear = pick(["buildYear"]);
+  const livingArea = pick(["livingArea"]);
+  const roof = pick(["roofType"]);
+  const tenure = pick(["tenure"]);
+  return {
+    property_insurance: row && isInsuranceType(row.insurance_type) ? INSURANCE_TYPE_INFO[row.insurance_type].label : "",
+    property_address: typeof address?.text === "string" ? address.text : "",
+    home_type: homeType.value,
+    home_type_source: homeType.source,
+    build_year: buildYear.value,
+    build_year_source: buildYear.source,
+    living_area: livingArea.value,
+    living_area_source: livingArea.source,
+    roof_type: roof.value,
+    roof_type_source: roof.source,
+    tenure: tenure.value,
+    tenure_source: tenure.source,
+  };
+}
+
+export function vehicleFields(insurances: readonly StoredInsurance[]): VehicleFields {
+  for (const row of insurances) {
+    const answers = (row.answers ?? {}) as Record<string, unknown>;
+    const registry = answers.registry as Record<string, { source?: string; summary?: Record<string, unknown> }> | undefined;
+    const record = registry?.licensePlate;
+    if (record?.source !== "motorapi" || !record.summary) continue;
+    const summary = record.summary;
+    return {
+      vehicle_plate: typeof answers.licensePlate === "string" ? answers.licensePlate : "",
+      vehicle_make: summary.make ? String(summary.make) : "",
+      vehicle_model: [summary.model, summary.variant].filter(Boolean).join(" "),
+      vehicle_year: summary.model_year ? String(summary.model_year) : "",
+      vehicle_fuel: summary.fuel_type ? String(summary.fuel_type) : "",
+      vehicle_source: "Motorregistret",
+    };
+  }
+  const plate = insurances
+    .map((row) => (row.answers as Record<string, unknown> | null)?.licensePlate)
+    .find((value): value is string => typeof value === "string" && value !== "");
+  return {
+    vehicle_plate: plate ?? "",
+    vehicle_make: "",
+    vehicle_model: "",
+    vehicle_year: "",
+    vehicle_fuel: "",
+    vehicle_source: "",
+  };
+}
 
 /** "A", "A og B", "A, B og C". */
 export function joinDanish(names: readonly string[]): string {
@@ -147,7 +269,25 @@ export function buildGhlContactPayload(lead: GhlLeadInput): GhlContactPayload {
     marketing_consent_version: lead.marketing_consent ? (lead.marketing_consent_version ?? "") : "",
     marketing_consent_at: lead.marketing_consent ? (lead.marketing_consent_at ?? "") : "",
     source: "blivgodtforsikret",
+    ...propertyFields(lead.insurances),
+    ...vehicleFields(lead.insurances),
   };
+}
+
+/** Payload fields GHL has as standard contact fields, or does not keep. */
+const NOT_CUSTOM = new Set([
+  "first_name", "last_name", "email", "phone", "address", "postal_code", "city", "source", "partner_count",
+]);
+
+/**
+ * The payload as GHL contact custom fields (by key, without "contact."), for the
+ * contact upsert. Empty values are sent too, so an old value is cleared.
+ * Every name must exist as a custom field in GHL (see the README).
+ */
+export function ghlCustomFields(payload: GhlContactPayload): { key: string; fieldValue: string }[] {
+  return Object.entries(payload)
+    .filter(([name]) => !NOT_CUSTOM.has(name))
+    .map(([name, value]) => ({ key: name, fieldValue: String(value ?? "") }));
 }
 
 export type GhlFeedback = {

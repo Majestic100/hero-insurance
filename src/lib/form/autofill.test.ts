@@ -118,9 +118,76 @@ describe("splitAddress", () => {
     });
   });
 
-  it("leaves typed addresses alone", () => {
-    expect(splitAddress({ text: "Egevej 5, 4030 Tune" })).toBeUndefined();
+  it("keeps floor and door in the street", () => {
+    expect(splitAddress({ text: "Jyllands Allé 20, st. 1, 8000 Aarhus C", id: ADDRESS_ID })).toEqual({
+      street: "Jyllands Allé 20, st. 1",
+      postalCode: "8000",
+      city: "Aarhus C",
+    });
+    expect(splitAddress({ text: "Testvej 1, 2. tv, 2100 København Ø" })?.street).toBe("Testvej 1, 2. tv");
+  });
+
+  it("splits typed addresses, with or without commas", () => {
+    expect(splitAddress({ text: "Egevej 5, 4030 Tune" })).toEqual({
+      street: "Egevej 5",
+      postalCode: "4030",
+      city: "Tune",
+    });
+    expect(splitAddress({ text: "Tretommervej 30A 8240 Risskov" })).toEqual({
+      street: "Tretommervej 30A",
+      postalCode: "8240",
+      city: "Risskov",
+    });
+  });
+
+  it("gives nothing without a house number or a postal code and city", () => {
     expect(splitAddress({ text: "Egevej 5", id: ADDRESS_ID })).toBeUndefined();
+    expect(splitAddress({ text: "Egevej, 4030 Tune" })).toBeUndefined();
+    expect(splitAddress({ text: "Egevej 5 4030" })).toBeUndefined();
+  });
+});
+
+describe("address-city and address-copy", () => {
+  const step: StepConfig = {
+    id: "kontakt",
+    title: "Kontakt",
+    fields: [
+      { type: "address", name: "homeAddress", label: "Din adresse" },
+      { type: "text", name: "postalCode", label: "Postnummer" },
+      {
+        type: "text",
+        name: "city",
+        label: "By",
+        optional: true,
+        autofill: { from: ["homeAddress", "postalCode"], lookup: "address-city" },
+      },
+    ],
+  };
+  const city = step.fields[2];
+
+  it("reads the city from the address text", () => {
+    expect(getAutofillRequests(step, [city], { homeAddress: picked })).toEqual([
+      { target: "city", lookup: "address-city", value: "Tune" },
+    ]);
+  });
+
+  it("falls back to the postal code when the address has no city", () => {
+    expect(
+      getAutofillRequests(step, [city], { homeAddress: { text: "Egevej" }, postalCode: "4030" }),
+    ).toEqual([{ target: "city", lookup: "address-city", url: "/api/postnummer/4030" }]);
+  });
+
+  it("copies an address from an insurance step while it is selected", () => {
+    const copy: FieldConfig = {
+      type: "address",
+      name: "homeAddress",
+      label: "Din adresse",
+      autofill: { from: ["house.address", "holiday_home.address"], lookup: "address-copy" },
+    };
+    const values = { insuranceTypes: ["holiday_home"], holiday_home: { address: picked }, house: { address: { text: "Andet 1, 1000 By" } } };
+    expect(getAutofillRequests({ ...step, fields: [copy] }, [copy], values)).toEqual([
+      { target: "homeAddress", lookup: "address-copy", value: picked },
+    ]);
   });
 });
 

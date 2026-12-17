@@ -32,6 +32,9 @@ export const homeContentsFields: readonly FieldConfig[] = [
       { value: "tenant", label: "Lejer" },
       { value: "cooperative", label: "Andelshaver" },
     ],
+    // Picked in advance only when BBR is clear (owner, 2026-12-17), and
+    // left open as a question: the customer may rent where the owner lives.
+    autofill: { from: "address", lookup: "bbr-tenure" },
   },
   {
     type: "number",
@@ -41,8 +44,8 @@ export const homeContentsFields: readonly FieldConfig[] = [
     min: 10,
     max: 1000,
     unit: "m²",
-    // BBR only knows the area of houses; for apartments it is left empty
-    // (the block's area is not the apartment's, and the address has no door).
+    // The house's area, or the apartment's own when the address has floor
+    // and door; empty for a block picked without them.
     autofill: { from: "address", lookup: "bbr-living-area" },
     autofillGroup: BBR_GROUP,
   },

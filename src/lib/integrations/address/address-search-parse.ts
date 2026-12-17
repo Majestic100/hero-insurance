@@ -9,10 +9,17 @@ export const DAR_ID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export type AddressSuggestion = {
-  /** DAR husnummer id, used for the BBR lookup. */
+  /** DAR husnummer id, or DAR adresse id for an apartment; both work
+   *  for the BBR lookup. */
   id: string;
   /** E.g. "Strandvejen 100, 2900 Hellerup". */
   text: string;
+};
+
+export type DarAdresseResponse = {
+  DAR_Adresse?: {
+    nodes?: { id_lokalId?: string | null; adressebetegnelse?: string | null }[];
+  };
 };
 
 export type DarHusnummerResponse = {
@@ -21,9 +28,16 @@ export type DarHusnummerResponse = {
   };
 };
 
-/** Trimmed, single spaces; undefined when too short or too long. */
+/**
+ * Trimmed, single spaces, and a comma before a postal code, as DAR writes
+ * it ("Tretommervej 30A 8240" -> "Tretommervej 30A, 8240"); undefined when
+ * too short or too long.
+ */
 export function normalizeAddressQuery(query: string): string | undefined {
-  const normalized = query.replace(/\s+/g, " ").trim();
+  const normalized = query
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/(\d[A-Za-zÆØÅæøå]?) (\d{4})(?=$| )/, "$1, $2");
   return normalized.length >= ADDRESS_QUERY_MIN_LENGTH &&
     normalized.length <= ADDRESS_QUERY_MAX_LENGTH
     ? normalized
@@ -63,6 +77,39 @@ export function mergeSuggestions(
     for (const node of response.DAR_Husnummer?.nodes ?? []) {
       const id = node.id_lokalId;
       const text = node.adgangsadressebetegnelse?.trim();
+      if (id && text && !byId.has(id)) {
+        byId.set(id, { id, text });
+      }
+    }
+  }
+  return [...byId.values()].slice(0, limit);
+}
+
+/**
+ * The start of a DAR unit address (with floor and door) when the user typed
+ * one after the house number: "jyllands allé 20 st 1" -> "jyllands allé 20,
+ * st. 1". Undefined when the query has no floor.
+ */
+export function unitPrefix(query: string): string | undefined {
+  const match = /^(.*?\d+[A-Za-zÆØÅæøå]?),? (st|kl|\d{1,2})\.?(?: (\S{1,4}))?(?:,.*)?$/i.exec(query);
+  if (!match) {
+    return undefined;
+  }
+  const floor = match[2].toLocaleLowerCase("da-DK");
+  const door = match[3]?.replace(/\.$/, "").toLocaleLowerCase("da-DK");
+  return `${match[1]}, ${floor}.${door ? ` ${door}` : ""}`;
+}
+
+/** Unit suggestions (with floor and door), without duplicates, in order. */
+export function unitSuggestions(
+  responses: readonly DarAdresseResponse[],
+  limit = ADDRESS_SUGGESTION_LIMIT,
+): AddressSuggestion[] {
+  const byId = new Map<string, AddressSuggestion>();
+  for (const response of responses) {
+    for (const node of response.DAR_Adresse?.nodes ?? []) {
+      const id = node.id_lokalId;
+      const text = node.adressebetegnelse?.trim();
       if (id && text && !byId.has(id)) {
         byId.set(id, { id, text });
       }

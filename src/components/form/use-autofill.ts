@@ -46,7 +46,9 @@ export function useAutofill(
         if (
           cancelled ||
           !fitsField(field, value) ||
-          !mayAutofill(form.getValues(path), lastFilled.current[path])
+          // Parts of "Din adresse" always follow it: they are only shown
+          // when the address cannot be split.
+          !(field.fallbackFor || mayAutofill(form.getValues(path), lastFilled.current[path], value))
         ) {
           return;
         }

@@ -8,16 +8,8 @@ import {
 
 export const caravanFields: readonly FieldConfig[] = [
   {
-    type: "single-choice",
-    name: "caravanType",
-    label: "Hvad skal forsikres?",
-    options: [
-      { value: "caravan", label: "Campingvogn" },
-      { value: "motorhome", label: "Autocamper" },
-      { value: "folding", label: "Telt- eller foldevogn" },
-    ],
-  },
-  {
+    // First, like car and MC (owner, 2026-12-17): the plate finds make,
+    // model and year in the motor register, so they are not asked.
     type: "text",
     name: "licensePlate",
     label: "Nummerplade",
@@ -29,6 +21,16 @@ export const caravanFields: readonly FieldConfig[] = [
     pattern: LICENSE_PLATE_PATTERN,
     patternMessage: LICENSE_PLATE_MESSAGE,
     lookup: "dk-license-plate",
+  },
+  {
+    type: "single-choice",
+    name: "caravanType",
+    label: "Hvad skal forsikres?",
+    options: [
+      { value: "caravan", label: "Campingvogn" },
+      { value: "motorhome", label: "Autocamper" },
+      { value: "folding", label: "Telt- eller foldevogn" },
+    ],
   },
   {
     type: "text",
@@ -48,15 +50,24 @@ export const caravanFields: readonly FieldConfig[] = [
     hideIfLookupFound: "licensePlate",
   },
   {
-    // An amount, not a range: fits every insurer's price groups.
-    type: "number",
-    name: "value",
+    // Ranges, not an amount (owner, 2026-12-17): few know the exact value,
+    // and buttons are quicker than typing. Fine enough for the insurers'
+    // price groups.
+    type: "single-choice",
+    name: "valueRange",
     label: "Hvad er den værd?",
     description: "Ca. hvad du ville kunne sælge den for.",
-    placeholder: "Fx 150.000",
-    min: 1000,
-    max: 10000000,
-    unit: "kr.",
+    layout: "grid",
+    options: [
+      { value: "under_50000", label: "Under 50.000 kr." },
+      { value: "50000_100000", label: "50.000-100.000 kr." },
+      { value: "100000_200000", label: "100.000-200.000 kr." },
+      { value: "200000_350000", label: "200.000-350.000 kr." },
+      { value: "350000_500000", label: "350.000-500.000 kr." },
+      { value: "500000_750000", label: "500.000-750.000 kr." },
+      { value: "over_750000", label: "Over 750.000 kr." },
+      { value: "unknown", label: "Ved ikke" },
+    ],
   },
   {
     type: "single-choice",
