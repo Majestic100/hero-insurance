@@ -31,6 +31,9 @@ export async function GET(request: Request) {
     return Response.json({ error: "unauthorized" }, { status: 401 });
   }
   const adSpend = await syncMetaAdSpend();
+  // One line per run, so the Vercel logs show whether Meta accepted the
+  // token even on days without spend (counts and dates only).
+  console.info("[meta-ads] ad spend sync:", JSON.stringify(adSpend));
   return Response.json(
     { adSpend },
     { status: adSpend.status === "failed" ? 502 : 200, headers: { "Cache-Control": "no-store" } },
