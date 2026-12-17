@@ -308,7 +308,7 @@ belongs there.
   `20261217120000_ad_spend_and_lead_revenue.sql` (`meta_ad_insights_daily`,
   `partner_prices`, views `lead_delivery_revenue` and `report_daily`,
   functions `report_ads` and `upsert_meta_ad_insights`) is applied on dev
-  (tested, rolled back), not yet on production (needs the owner's OK).
+  (tested, rolled back) and production (owner's OK, 2026-12-17).
   Env `META_ADS_ACCESS_TOKEN` (system user, `ads_read`) and
   `META_AD_ACCOUNT_ID` (`1302425435313698`, "Bliv Godt Forsikret I Ad
   account", business Hero Media) not set yet. Ads need
