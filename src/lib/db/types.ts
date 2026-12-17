@@ -354,9 +354,126 @@ export type Database = {
         }
         Relationships: []
       }
+      meta_ad_insights_daily: {
+        Row: {
+          ad_id: string
+          ad_name: string | null
+          adset_id: string | null
+          adset_name: string | null
+          campaign_id: string | null
+          campaign_name: string | null
+          currency: string
+          day: string
+          fetched_at: string
+          impressions: number
+          link_clicks: number
+          meta_leads: number
+          spend: number
+        }
+        Insert: {
+          ad_id: string
+          ad_name?: string | null
+          adset_id?: string | null
+          adset_name?: string | null
+          campaign_id?: string | null
+          campaign_name?: string | null
+          currency?: string
+          day: string
+          fetched_at?: string
+          impressions?: number
+          link_clicks?: number
+          meta_leads?: number
+          spend?: number
+        }
+        Update: {
+          ad_id?: string
+          ad_name?: string | null
+          adset_id?: string | null
+          adset_name?: string | null
+          campaign_id?: string | null
+          campaign_name?: string | null
+          currency?: string
+          day?: string
+          fetched_at?: string
+          impressions?: number
+          link_clicks?: number
+          meta_leads?: number
+          spend?: number
+        }
+        Relationships: []
+      }
+      partner_prices: {
+        Row: {
+          bad_leads_credited: boolean
+          created_at: string
+          note: string | null
+          partner_id: string
+          price_dkk: number
+          valid_from: string
+        }
+        Insert: {
+          bad_leads_credited?: boolean
+          created_at?: string
+          note?: string | null
+          partner_id: string
+          price_dkk: number
+          valid_from: string
+        }
+        Update: {
+          bad_leads_credited?: boolean
+          created_at?: string
+          note?: string | null
+          partner_id?: string
+          price_dkk?: number
+          valid_from?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
-      [_ in never]: never
+      lead_delivery_revenue: {
+        Row: {
+          ad_id: string | null
+          delivery_id: string | null
+          lead_day: string | null
+          lead_id: string | null
+          partner_id: string | null
+          partner_status: string | null
+          price_dkk: number | null
+          revenue_dkk: number | null
+          status: string | null
+          utm_campaign: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_deliveries_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      report_daily: {
+        Row: {
+          bad_leads: number | null
+          contacted: number | null
+          cost_per_lead_dkk: number | null
+          day: string | null
+          deliveries_failed: number | null
+          deliveries_sent: number | null
+          leads: number | null
+          leads_from_ads: number | null
+          link_clicks: number | null
+          margin_dkk: number | null
+          meta_leads: number | null
+          quoted: number | null
+          revenue_dkk: number | null
+          sold: number | null
+          spend_dkk: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       claim_lead_deliveries: {
@@ -403,6 +520,29 @@ export type Database = {
         Args: { answers_after: string; delete_after: string }
         Returns: Json
       }
+      report_ads: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          ad_id: string
+          ad_name: string
+          adset_id: string
+          adset_name: string
+          bad_leads: number
+          campaign_id: string
+          campaign_name: string
+          cost_per_lead_dkk: number
+          deliveries_sent: number
+          leads: number
+          link_clicks: number
+          margin_dkk: number
+          meta_leads: number
+          quoted: number
+          revenue_dkk: number
+          sold: number
+          spend_dkk: number
+        }[]
+      }
+      upsert_meta_ad_insights: { Args: { p_rows: Json }; Returns: number }
     }
     Enums: {
       [_ in never]: never
