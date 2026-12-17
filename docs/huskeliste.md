@@ -487,8 +487,8 @@ rigtige leads.
   Make eller Google Sheet) og regner omkostning pr. lead, omsætning og
   margin ud. Forslaget er, at Supabase er stedet for alle tal, og
   GoHighLevel er arbejdsværktøjet. Fire ting til dig:
-  1. **Databaseændring i produktion** (`20261217120000_ad_spend_and_lead_revenue.sql`):
-     testet på dev, kører i produktion når du siger OK.
+  1. ~~Databaseændring i produktion~~ (`20261217120000_ad_spend_and_lead_revenue.sql`):
+     kørt 2026-12-17 med dit OK.
   2. **Token til Meta** (systembruger med `ads_read` på annoncekontoen
      "Bliv Godt Forsikret I Ad account", 1302425435313698) og to
      miljøvariabler i Vercel: `META_ADS_ACCESS_TOKEN`, `META_AD_ACCOUNT_ID`.
