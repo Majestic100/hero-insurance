@@ -14,7 +14,7 @@ import type { FieldConfig, FormConfig } from "@/config/forms/types";
 
 export type StoredInsurance = { insurance_type: string; answers: unknown };
 
-function displayValue(field: FieldConfig, value: unknown): string | undefined {
+export function displayValue(field: FieldConfig, value: unknown): string | undefined {
   if (value === undefined || value === null || value === "") return undefined;
   switch (field.type) {
     case "single-choice":
@@ -37,6 +37,19 @@ function displayValue(field: FieldConfig, value: unknown): string | undefined {
     default:
       return String(value);
   }
+}
+
+/** Where a home fact came from (src/lib/leads/registry-data.ts), in Danish. */
+export const ORIGIN_LABELS: Record<string, string> = {
+  bbr: "Fra BBR",
+  changed: "Rettet af kunden",
+  customer: "Udfyldt af kunden",
+};
+
+/** Per field name: "bbr", "changed" or "customer", from the saved BBR record. */
+export function factOrigins(values: Record<string, unknown>): Record<string, string> {
+  const registry = values.registry as { bbr?: { origin?: Record<string, string> } } | undefined;
+  return registry?.bbr?.origin ?? {};
 }
 
 /** "Toyota Yaris 1.0, 2018" from the motor register data saved with the lead. */
@@ -69,9 +82,11 @@ export function buildAnswersSummary(
     if (!isInsuranceType(type)) return [];
     const step = config.steps.find((candidate) => candidate.insuranceType === type);
     const values = (answers ?? {}) as Record<string, unknown>;
+    const origin = factOrigins(values);
     const lines = (step?.fields ?? []).flatMap((field) => {
       const shown = displayValue(field, values[field.name]);
-      return shown === undefined ? [] : [`${field.label}: ${shown}`];
+      const from = ORIGIN_LABELS[origin[field.name] ?? ""];
+      return shown === undefined ? [] : [`${field.label}: ${shown}${from ? ` (${from.charAt(0).toLowerCase()}${from.slice(1)})` : ""}`];
     });
     lines.push(...describeRegistry(values.registry));
     return [`${INSURANCE_TYPE_INFO[type].label}\n${lines.map((line) => `- ${line}`).join("\n")}`];

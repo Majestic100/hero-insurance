@@ -6,6 +6,8 @@ import {
   buildingFacts,
   RESIDENCE_TYPE_BY_BBR_CODE,
   ROOF_TYPE_BY_BBR_CODE,
+  tenureFromBbr,
+  unitFacts,
 } from "./building-parse";
 
 const house = {
@@ -53,13 +55,16 @@ describe("buildingFacts", () => {
     }
   });
 
-  it("leaves out facts BBR does not have", () => {
+  it("leaves out facts BBR does not have, and a missing roof is unknown", () => {
     const sparse = { ...house, byg026Opfoerelsesaar: null, byg033Tagdaekningsmateriale: "80" };
     expect(buildingFacts({ BBR_Bygning: { nodes: [sparse] } })).toEqual({
       livingArea: 124,
       residenceType: "detached_house",
       houseType: "detached",
+      roofType: "unknown",
     });
+    const none = { ...house, byg033Tagdaekningsmateriale: null };
+    expect(buildingFacts({ BBR_Bygning: { nodes: [none] } })?.roofType).toBe("unknown");
   });
 
   it("maps every BBR roof to a roof option in the form", () => {
@@ -69,5 +74,29 @@ describe("buildingFacts", () => {
         expect(options).toContain(value);
       }
     }
+  });
+});
+
+describe("unitFacts and tenureFromBbr", () => {
+  it("reads an apartment's own area, else its total area", () => {
+    expect(unitFacts({ enh020EnhedensAnvendelse: "140", enh027ArealTilBeboelse: 72 })).toEqual({
+      residenceType: "apartment",
+      livingArea: 72,
+    });
+    expect(unitFacts({ enh020EnhedensAnvendelse: "140", enh026EnhedensSamledeAreal: 80 })).toEqual({
+      residenceType: "apartment",
+      livingArea: 80,
+    });
+    expect(unitFacts({ enh020EnhedensAnvendelse: "320" })).toBeUndefined();
+    expect(unitFacts({ enh020EnhedensAnvendelse: "140", status: "11" })).toBeUndefined();
+  });
+
+  it("picks tenure only when BBR is clear", () => {
+    expect(tenureFromBbr("41", undefined)).toBe("cooperative");
+    expect(tenureFromBbr("20", undefined)).toBe("tenant");
+    expect(tenureFromBbr("30", "1")).toBe("tenant");
+    expect(tenureFromBbr("10", "2")).toBe("owner");
+    expect(tenureFromBbr("10", undefined)).toBeUndefined();
+    expect(tenureFromBbr(undefined, undefined)).toBeUndefined();
   });
 });

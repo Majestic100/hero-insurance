@@ -27,7 +27,71 @@ export type BuildingFacts = {
   houseType?: string;
   /** A holidayHomeType option of the holiday home step. */
   holidayHomeType?: string;
+  /** A tenure option of the home contents step, only when BBR is clear. */
+  tenure?: "owner" | "tenant" | "cooperative";
 };
+
+/** A BBR unit (enhed): an apartment, or the home in a house. */
+export type BbrUnit = {
+  id_lokalId?: string | null;
+  status?: string | null;
+  bygning?: string | null;
+  enh020EnhedensAnvendelse?: string | null;
+  enh026EnhedensSamledeAreal?: number | null;
+  enh027ArealTilBeboelse?: number | null;
+  enh045Udlejningsforhold?: string | null;
+};
+
+/** Unit use codes (enh020) for homes: apartments and houses. */
+const HOME_UNIT_CODES: Record<string, string> = {
+  "110": "detached_house",
+  "120": "detached_house",
+  "121": "terraced_house",
+  "122": "detached_house",
+  "130": "terraced_house",
+  "131": "terraced_house",
+  "132": "terraced_house",
+  "140": "apartment",
+  "150": "other", // dormitory
+  "190": "other",
+};
+
+/**
+ * The facts of an apartment from its own BBR unit (an address with floor
+ * and door): the kind of home and its living area (enh027, else enh026).
+ */
+export function unitFacts(unit: BbrUnit | undefined): BuildingFacts | undefined {
+  if (!unit || GONE_STATUS.has(unit.status ?? "")) {
+    return undefined;
+  }
+  const residence = HOME_UNIT_CODES[unit.enh020EnhedensAnvendelse ?? ""];
+  if (!residence) {
+    return undefined;
+  }
+  const facts: BuildingFacts = { residenceType: residence };
+  const area = unit.enh027ArealTilBeboelse || unit.enh026EnhedensSamledeAreal;
+  if (area && area > 0) {
+    facts.livingArea = area;
+  }
+  return facts;
+}
+
+/**
+ * Owner, tenant or cooperative member, only when BBR is clear (owner,
+ * 2026-12-17; in doubt, nothing is picked and the customer answers):
+ * - ownership code 41 (private housing cooperative): cooperative
+ * - code 20 (social housing) or the unit is let (enh045 "1"): tenant
+ * - code 10 (private person) and used by the owner (enh045 "2"): owner
+ */
+export function tenureFromBbr(
+  ownershipCode: string | null | undefined,
+  letting: string | null | undefined,
+): BuildingFacts["tenure"] {
+  if (ownershipCode === "41") return "cooperative";
+  if (ownershipCode === "20" || letting === "1") return "tenant";
+  if (ownershipCode === "10" && letting === "2") return "owner";
+  return undefined;
+}
 
 /**
  * BBR use codes (byg021) for a single home: farmhouse, detached, semi-
@@ -90,10 +154,10 @@ export const ROOF_TYPE_BY_BBR_CODE: Record<string, string | undefined> = {
   "6": "hard", // metal
   "7": "thatch",
   "10": "hard", // fibre cement without asbestos
-  "11": "other", // PVC
+  "11": "hard", // PVC (owner, 2026-12-17)
   "12": "other", // glass
   "20": "other", // green roof
-  "80": undefined, // no roof
+  "80": "unknown", // no roof
   "90": "other",
 };
 
@@ -146,9 +210,7 @@ export function buildingFacts(data: BbrBygningResponse): BuildingFacts | undefin
   if (home.byg039BygningensSamledeBoligAreal && home.byg039BygningensSamledeBoligAreal > 0) {
     facts.livingArea = home.byg039BygningensSamledeBoligAreal;
   }
-  const roof = ROOF_TYPE_BY_BBR_CODE[home.byg033Tagdaekningsmateriale ?? ""];
-  if (roof) {
-    facts.roofType = roof;
-  }
+  // No roof material in BBR: "Ved ikke" (owner, 2026-12-17).
+  facts.roofType = ROOF_TYPE_BY_BBR_CODE[home.byg033Tagdaekningsmateriale ?? ""] ?? "unknown";
   return Object.keys(facts).length > 0 ? facts : undefined;
 }

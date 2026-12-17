@@ -87,6 +87,26 @@ export function isInsuranceType(value: unknown): value is InsuranceType {
   );
 }
 
+/**
+ * Other words people and ads use in links (owner, 2026-12-17), e.g.
+ * ?forsikring=sommerhus. Only for reading links: our own links use the slug.
+ */
+export const SLUG_ALIASES: Readonly<Record<string, InsuranceType>> = {
+  mc: "motorcycle_atv_moped",
+  knallert: "motorcycle_atv_moped",
+  atv: "motorcycle_atv_moped",
+  bolig: "house",
+  sommerhus: "holiday_home",
+  "båd": "boat",
+  hund: "pet",
+  kat: "pet",
+};
+
+/** The type of a slug or alias, in any letter case; undefined when unknown. */
 export function insuranceTypeFromSlug(slug: string): InsuranceType | undefined {
-  return INSURANCE_TYPES.find((type) => INSURANCE_TYPE_INFO[type].slug === slug);
+  const key = slug.trim().toLocaleLowerCase("da-DK");
+  return (
+    INSURANCE_TYPES.find((type) => INSURANCE_TYPE_INFO[type].slug === key) ??
+    SLUG_ALIASES[key]
+  );
 }

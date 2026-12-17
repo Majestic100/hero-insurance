@@ -1,5 +1,6 @@
 import type { FormConfig } from "@/config/forms/types";
-import type { FormValues } from "./step-sequence";
+import type { InsuranceType } from "@/config/forms/insurance-types";
+import { getSelectedTypes, type FormValues } from "./step-sequence";
 
 /**
  * Keeps the user's answers in sessionStorage, so a reload, the back button
@@ -67,4 +68,35 @@ export function clearDraft(): void {
   } catch {
     // Ignore: nothing to clear.
   }
+}
+
+/**
+ * Contact answers about the person, not about what is insured: they stay
+ * when a link starts a new request (owner, 2026-12-17: name, phone and
+ * e-mail; birth year and RKI are about the person too).
+ */
+export const PERSON_FIELDS = ["fullName", "phone", "email", "birthYear", "rkiRegistered"] as const;
+
+/**
+ * Whether a link's types belong to a different request than the draft: the
+ * draft had types chosen and none of them is in the link (e.g. a draft for
+ * a house, then an ad for car insurance). Then the draft's addresses, home
+ * and vehicle answers would be someone else's or out of date.
+ */
+export function linkStartsNewRequest(
+  draft: FormValues | undefined,
+  linkTypes: readonly InsuranceType[],
+): boolean {
+  if (!draft || linkTypes.length === 0) return false;
+  const before = getSelectedTypes(draft);
+  return before.length > 0 && !linkTypes.some((type) => before.includes(type));
+}
+
+/** Only the person's answers from a draft, so nothing type specific carries over. */
+export function personOnly(draft: FormValues): FormValues {
+  const kept: FormValues = {};
+  for (const name of PERSON_FIELDS) {
+    if (draft[name] !== undefined) kept[name] = draft[name];
+  }
+  return kept;
 }

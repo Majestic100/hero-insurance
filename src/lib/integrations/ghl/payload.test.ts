@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { buildGhlContactPayload, joinDanish, parseGhlFeedback } from "./payload";
+import {
+  buildGhlContactPayload,
+  ghlCustomFields,
+  joinDanish,
+  parseGhlFeedback,
+  propertyFields,
+  vehicleFields,
+} from "./payload";
 
 const LEAD_ID = "11111111-1111-4111-8111-111111111111";
 
@@ -136,5 +143,83 @@ describe("parseGhlFeedback", () => {
     expect(parseGhlFeedback({ lead_id: "not-a-uuid", contacted: "Ja" })).toBeNull();
     expect(parseGhlFeedback({ lead_id: LEAD_ID })).toBeNull();
     expect(parseGhlFeedback("nonsense")).toBeNull();
+  });
+});
+
+describe("home and vehicle fields", () => {
+  const ADDRESS = { id: "0a3f5097-146a-32b8-e044-0003ba298018", text: "Tretommervej 30A, 8240 Risskov" };
+  const insurances = [
+    {
+      insurance_type: "house",
+      answers: {
+        address: ADDRESS,
+        houseType: "detached",
+        buildYear: 1963,
+        livingArea: 180,
+        roofType: "hard",
+        registry: { bbr: { origin: { houseType: "bbr", buildYear: "bbr", livingArea: "changed" } } },
+      },
+    },
+    { insurance_type: "home_contents", answers: { address: ADDRESS, tenure: "owner", registry: { bbr: { origin: {} } } } },
+    {
+      insurance_type: "car",
+      answers: {
+        licensePlate: "AB12345",
+        registry: { licensePlate: { source: "motorapi", summary: { make: "Toyota", model: "Yaris", model_year: 2018, fuel_type: "Benzin" } } },
+      },
+    },
+  ];
+
+  it("gives each home fact its own field and where it came from", () => {
+    expect(propertyFields(insurances)).toEqual({
+      property_insurance: "Husforsikring",
+      property_address: ADDRESS.text,
+      home_type: "Villa eller parcelhus",
+      home_type_source: "Fra BBR",
+      build_year: "1963",
+      build_year_source: "Fra BBR",
+      living_area: "180 m²",
+      living_area_source: "Rettet af kunden",
+      roof_type: "Hårdt tag",
+      roof_type_source: "",
+      tenure: "Ejer",
+      tenure_source: "",
+    });
+  });
+
+  it("gives the vehicle from the motor register", () => {
+    expect(vehicleFields(insurances)).toEqual({
+      vehicle_plate: "AB12345",
+      vehicle_make: "Toyota",
+      vehicle_model: "Yaris",
+      vehicle_year: "2018",
+      vehicle_fuel: "Benzin",
+      vehicle_source: "Motorregistret",
+    });
+    expect(vehicleFields([]).vehicle_source).toBe("");
+  });
+
+  it("sends custom fields by their bare key, without contact details", () => {
+    const payload = buildGhlContactPayload({
+      id: LEAD_ID,
+      created_at: "2026-12-17T12:00:00Z",
+      first_name: "Test",
+      last_name: "Testesen",
+      email: "test@example.dk",
+      phone: "12345678",
+      street_address: "Tretommervej 30A",
+      postal_code: "8240",
+      city: "Risskov",
+      birth_year: 1985,
+      rki_status: "no",
+      membership: null,
+      search_reason: null,
+      insurances,
+      marketing_consent: false,
+    });
+    const fields = ghlCustomFields(payload);
+    expect(fields).toContainEqual({ key: "build_year_source", fieldValue: "Fra BBR" });
+    expect(fields.map((field) => field.key)).not.toContain("email");
+    expect(fields.every((field) => !field.key.startsWith("contact."))).toBe(true);
   });
 });

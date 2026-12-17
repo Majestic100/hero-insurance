@@ -7,6 +7,7 @@ import {
   INSURANCE_TYPE_INFO,
   INSURANCE_TYPES,
   insuranceTypeFromSlug,
+  SLUG_ALIASES,
 } from "./insurance-types";
 
 const MIGRATIONS_DIR = join(process.cwd(), "supabase", "migrations");
@@ -40,6 +41,22 @@ describe("insurance types", () => {
       const { slug } = INSURANCE_TYPE_INFO[type];
       expect(slug).toMatch(/^[a-z0-9-]+$/);
       expect(insuranceTypeFromSlug(slug)).toBe(type);
+    }
+  });
+
+  it("read the aliases from links, in any letter case", () => {
+    expect(insuranceTypeFromSlug("mc")).toBe("motorcycle_atv_moped");
+    expect(insuranceTypeFromSlug("Knallert")).toBe("motorcycle_atv_moped");
+    expect(insuranceTypeFromSlug("atv")).toBe("motorcycle_atv_moped");
+    expect(insuranceTypeFromSlug("bolig")).toBe("house");
+    expect(insuranceTypeFromSlug("sommerhus")).toBe("holiday_home");
+    expect(insuranceTypeFromSlug("båd")).toBe("boat");
+    expect(insuranceTypeFromSlug("hund")).toBe("pet");
+    expect(insuranceTypeFromSlug("kat")).toBe("pet");
+    expect(insuranceTypeFromSlug(" BIL ")).toBe("car");
+    expect(insuranceTypeFromSlug("pension")).toBeUndefined();
+    for (const alias of Object.keys(SLUG_ALIASES)) {
+      expect(INSURANCE_TYPES.some((type) => INSURANCE_TYPE_INFO[type].slug === alias)).toBe(false);
     }
   });
 });

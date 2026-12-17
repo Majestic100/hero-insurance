@@ -50,10 +50,11 @@ async function fillContact(page: Page) {
   await page.getByLabel("Fulde navn", { exact: true }).fill("Test Testesen");
   await page.getByLabel("E-mail", { exact: true }).fill("Test@Example.dk");
   await page.getByLabel("Telefonnummer", { exact: true }).fill("+45 12 34 56 78");
-  await page.getByLabel("Adresse", { exact: true }).fill("Testvej 1");
-  await page.getByLabel("Postnummer", { exact: true }).fill("2100");
-  // The city follows the postal code; it is not a field of its own.
-  await expect(page.getByText("København Ø", { exact: true })).toBeVisible();
+  // One address field with suggestions; street, postal code and city are
+  // read from it, not asked for.
+  await page.getByRole("combobox", { name: "Din adresse" }).fill("egevej 5");
+  await page.getByRole("option", { name: EGEVEJ.text }).click();
+  await expect(page.getByLabel("Postnummer", { exact: true })).toHaveCount(0);
   await page.getByLabel("Dit fødselsår", { exact: true }).fill("1985");
   await page.getByRole("radio", { name: "Nej" }).click();
   // The consent is on the same step: the caller ticks it and sends.
@@ -227,19 +228,76 @@ test("answers and contact details survive back, another page and a reload", asyn
   expect(draft).not.toContain("consent");
 });
 
-test("the postal code fills in the city, and a new code replaces it", async ({ page }) => {
+test("an address that cannot be split asks for street and postal code", async ({ page }) => {
   await page.goto("/tilbud?forsikring=rejse");
   await expect(page).toHaveURL(/\?trin=rejse$/);
   await fillTravel(page);
 
-  // The city is not a field of its own (owner, 2026-12-15): it follows the code.
-  await expect(page.getByLabel("By", { exact: true })).toHaveCount(0);
+  const address = page.getByRole("combobox", { name: "Din adresse" });
+  await expect(page.getByLabel("Postnummer", { exact: true })).toHaveCount(0);
+  // No house number and no postal code: the parts are asked for after the
+  // user leaves the field.
+  await address.fill("Testvej");
+  await expect(page.getByLabel("Postnummer", { exact: true })).toHaveCount(0);
+  await address.press("Tab");
+  await page.getByLabel("Vejnavn og husnummer", { exact: true }).fill("Testvej 1");
   const postalCode = page.getByLabel("Postnummer", { exact: true });
   await postalCode.fill("2100");
+  // The city is not a field of its own (owner, 2026-12-15): it follows the code.
+  await expect(page.getByLabel("By", { exact: true })).toHaveCount(0);
   await expect(page.getByText("København Ø", { exact: true })).toBeVisible();
   await postalCode.fill("8000");
   await expect(page.getByText("Aarhus C", { exact: true })).toBeVisible();
-  await expect(page.getByText("København Ø", { exact: true })).toHaveCount(0);
+
+  // A typed address with postal code and city is split like a picked one.
+  await address.fill("Tretommervej 30A 8240 Risskov");
+  await expect(page.getByLabel("Postnummer", { exact: true })).toHaveCount(0);
+});
+
+test("a type alias picks the type, and another type link starts a new request", async ({
+  page,
+}) => {
+  await page.goto("/tilbud?forsikring=hus");
+  await page.getByRole("combobox", { name: "Husets adresse" }).fill("egevej 5");
+  await page.getByRole("option", { name: EGEVEJ.text }).click();
+  // The name from an earlier visit is kept; the house answers are not.
+  await page.evaluate(() => {
+    const draft = JSON.parse(sessionStorage.getItem("hero-insurance:form-draft") ?? "{}");
+    draft.values.fullName = "Test Testesen";
+    sessionStorage.setItem("hero-insurance:form-draft", JSON.stringify(draft));
+  });
+
+  await page.goto("/tilbud?forsikring=MC");
+  await expect(page).toHaveURL(/\?trin=mc-atv-knallert$/);
+  const draft = await page.evaluate(() => sessionStorage.getItem("hero-insurance:form-draft"));
+  const { values } = JSON.parse(draft ?? "{}") as { values: Record<string, unknown> };
+  expect(values.insuranceTypes).toEqual(["motorcycle_atv_moped"]);
+  expect(values.fullName).toBe("Test Testesen");
+  expect((values.house as Record<string, unknown> | undefined)?.address).toBeUndefined();
+
+  // An unknown value is ignored, and the request stays as it was.
+  await page.goto("/tilbud?forsikring=pension");
+  const after = await page.evaluate(() => sessionStorage.getItem("hero-insurance:form-draft"));
+  expect((JSON.parse(after ?? "{}") as { values: Record<string, unknown> }).values.insuranceTypes).toEqual([
+    "motorcycle_atv_moped",
+  ]);
+});
+
+test("camping starts with the plate and hides what the register knows", async ({ page }) => {
+  await page.goto("/tilbud?forsikring=camping");
+  await expect(page.getByRole("heading", { name: "Campingforsikring" })).toBeVisible();
+  // The plate is the first question.
+  const plate = page.getByRole("textbox", { name: /^Nummerplade/ });
+  const plateBox = await plate.boundingBox();
+  const typeBox = await page.getByRole("radio", { name: "Campingvogn" }).boundingBox();
+  expect(plateBox!.y).toBeLessThan(typeBox!.y);
+  await expect(page.getByLabel("Mærke og model", { exact: true })).toBeVisible();
+  await plate.fill("AB 12 345");
+  await expect(page.getByText("Toyota Yaris 1.0 (2018)")).toBeVisible();
+  await expect(page.getByLabel("Mærke og model", { exact: true })).toHaveCount(0);
+  await expect(page.getByLabel("Årgang", { exact: true })).toHaveCount(0);
+  // The value is a range, not a number to type.
+  await expect(page.getByRole("radio", { name: "200.000-350.000 kr." })).toBeVisible();
 });
 
 test("a type link replaces the types of an earlier visit", async ({ page }) => {
@@ -317,8 +375,11 @@ test("an address that is not on the list can be typed by hand", async ({ page })
   await page.getByRole("radio", { name: "Række- eller dobbelthus" }).click();
   await next(page);
   await expect(page.getByRole("heading", { name: "Dine oplysninger" })).toBeVisible();
-  // Not picked from the list, so the contact address is not filled in.
-  await expect(page.getByLabel("Adresse", { exact: true })).toHaveValue("");
+  // The typed address is used on the contact step too, ready to change.
+  const home = page.getByRole("region", { name: "Din adresse" });
+  await expect(home).toContainText("Ny Vej 1, 9999 Nyby");
+  await home.getByRole("button", { name: "Ret adresse" }).click();
+  await expect(page.getByRole("combobox", { name: "Din adresse" })).toHaveValue("Ny Vej 1, 9999 Nyby");
 });
 
 test("the homepage picker takes several types, or none", async ({ page }) => {

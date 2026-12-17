@@ -21,6 +21,7 @@ const raw = {
   fullName: " Test Testesen ",
   email: "Test@Example.DK",
   phone: "+45 12 34 56 78",
+  homeAddress: { text: "Testvej 1, 2100 København Ø" },
   streetAddress: "Testvej 1",
   postalCode: "2100",
   city: "København Ø",

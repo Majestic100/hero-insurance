@@ -19,7 +19,8 @@ import {
   type InsuranceType,
 } from "@/config/forms/insurance-types";
 import type { AutofillGroup, FieldConfig, FormConfig, StepConfig } from "@/config/forms/types";
-import { draftableValues, loadDraft, saveDraft } from "@/lib/form/draft";
+import { sameValue } from "@/lib/form/autofill";
+import { draftableValues, linkStartsNewRequest, loadDraft, personOnly, saveDraft } from "@/lib/form/draft";
 import { forgetPlateForForm, readPlateForForm } from "@/lib/form/plate-prefill";
 import { forgetPriceForForm, readPriceForForm } from "@/lib/form/price-prefill";
 import {
@@ -59,23 +60,26 @@ function getInitialValues(
   config: FormConfig,
   preselect: string[],
 ): FormValues {
+  const draft = loadDraft(config.version);
+  const preselected = preselect
+    .flatMap((value) => value.split(","))
+    .map(insuranceTypeFromSlug)
+    .filter((type): type is InsuranceType => type !== undefined);
+  // A link for other types than the draft's starts a new request: only the
+  // person's name, phone and e-mail carry over, never an address, a home or
+  // a vehicle from the earlier visit (owner, 2026-12-17). Unknown values in
+  // the link are ignored and leave the draft as it is.
   const values: FormValues = {
     ...buildDefaultValues(config),
-    ...loadDraft(config.version),
+    ...(draft && linkStartsNewRequest(draft, preselected) ? personOnly(draft) : draft),
   };
-  if (preselect.length > 0) {
-    const preselected = preselect
-      .flatMap((value) => value.split(","))
-      .map(insuranceTypeFromSlug)
-      .filter((type): type is InsuranceType => type !== undefined);
-    // The link's types replace the ones from an earlier visit (owner,
-    // 2026-12-15): ?forsikring=bil never brings back a forgotten "Hus". The
-    // draft's answers stay, so a type chosen again is still filled in.
-    if (preselected.length > 0) {
-      values[INSURANCE_SELECTION_FIELD] = getSelectedTypes({
-        [INSURANCE_SELECTION_FIELD]: preselected,
-      });
-    }
+  // The link's types replace the ones from an earlier visit (owner,
+  // 2026-12-15): ?forsikring=bil never brings back a forgotten "Hus". The
+  // draft's answers stay, so a type chosen again is still filled in.
+  if (preselected.length > 0) {
+    values[INSURANCE_SELECTION_FIELD] = getSelectedTypes({
+      [INSURANCE_SELECTION_FIELD]: preselected,
+    });
   }
   // A plate checked on the car landing page (/bilforsikring): fill it in, so the
   // car step opens with the vehicle already found.
@@ -205,7 +209,7 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
   const ownValues = stepValues(step, values);
   const isAutofilled = (field: FieldConfig) => {
     const path = fieldPath(step, field);
-    return path in autofilled && Object.is(ownValues[field.name], autofilled[path]);
+    return path in autofilled && sameValue(ownValues[field.name], autofilled[path]);
   };
   const isCollapsed = (field: FieldConfig) => {
     const group = field.autofillGroup;
@@ -217,6 +221,22 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
     }
     return isAutofilled(field);
   };
+  // Street, postal code and city follow "Din adresse" and are only shown
+  // when it cannot be split, after the user has picked or left the field.
+  const { touchedFields } = form.formState;
+  const showFallback = (field: FieldConfig) => {
+    const name = field.fallbackFor;
+    if (!name) return true;
+    const address = ownValues[name] as { text?: unknown; id?: unknown } | undefined;
+    if (typeof address?.text !== "string" || !address.text.trim()) return false;
+    const touched = (step.insuranceType
+      ? (touchedFields[step.insuranceType] as Record<string, unknown> | undefined)?.[name]
+      : touchedFields[name]) as boolean | undefined;
+    if (!address.id && !touched) return false;
+    return visibleFields.some(
+      (other) => other.fallbackFor === name && !other.optional && !isAutofilled(other),
+    );
+  };
   // A register lookup (license plate) tells the form what it found, so
   // fields the register answers (make, model) can be hidden.
   const onLookupResult = (field: FieldConfig, value: string, found: boolean) => {
@@ -225,7 +245,7 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
   };
   // Consents get their own group at the end of the step.
   const mainFields = visibleFields.filter(
-    (field) => !field.advanced && field.type !== "consent",
+    (field) => !field.advanced && field.type !== "consent" && showFallback(field),
   );
   const consentFieldsShown = visibleFields.filter((field) => field.type === "consent");
   const advancedFields = visibleFields.filter((field) => field.advanced);
