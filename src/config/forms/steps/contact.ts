@@ -7,10 +7,12 @@ import { MEMBERSHIP_OPTIONS } from "./membership";
  * it is kept in the draft. Max lengths match the database constraints.
  */
 /**
- * The home address from the house or home contents step: shown as one line
- * with "Ret adresse", so the address is only asked once (owner, 2026-12-15).
- * Only those two: a holiday home or a home being sold is not where the
- * customer lives.
+ * "Din adresse": one field with suggestions from DAR (owner, 2026-12-17).
+ * Copied from the first property step that has an address (house, home
+ * contents, change of ownership, holiday home) and then shown as one line
+ * with "Ret adresse", so the address is only asked once. A holiday home or
+ * a home being sold is not always where the customer lives, so those come
+ * last; the customer can change it.
  */
 const ADDRESS_GROUP: AutofillGroup = {
   id: "address",
@@ -18,6 +20,13 @@ const ADDRESS_GROUP: AutofillGroup = {
   edit: "Ret adresse",
   whole: true,
 };
+
+const PROPERTY_ADDRESSES = [
+  "house.address",
+  "home_contents.address",
+  "change_of_ownership.address",
+  "holiday_home.address",
+] as const;
 
 export const contactFields: readonly FieldConfig[] = [
   {
@@ -50,15 +59,26 @@ export const contactFields: readonly FieldConfig[] = [
     autoComplete: "email",
   },
   {
+    type: "address",
+    name: "homeAddress",
+    label: "Din adresse",
+    description: "Skriv vejnavn og husnummer, og vælg adressen på listen.",
+    placeholder: "Fx Strandvejen 12, 2900",
+    autoComplete: "street-address",
+    autofill: { from: PROPERTY_ADDRESSES, lookup: "address-copy" },
+    autofillGroup: ADDRESS_GROUP,
+  },
+  // Street, postal code and city are stored and sent as before. They are
+  // read from "Din adresse" and only shown when it cannot be split.
+  {
     type: "text",
     name: "streetAddress",
-    label: "Adresse",
-    description: "Vejnavn og husnummer, evt. etage og dør.",
+    label: "Vejnavn og husnummer",
+    description: "Evt. etage og dør.",
     maxLength: 200,
     autoComplete: "address-line1",
-    // The home address from an earlier step, so it is not typed twice.
-    autofill: { from: ["house.address", "home_contents.address"], lookup: "address-street" },
-    autofillGroup: ADDRESS_GROUP,
+    autofill: { from: "homeAddress", lookup: "address-street" },
+    fallbackFor: "homeAddress",
   },
   {
     type: "text",
@@ -68,20 +88,21 @@ export const contactFields: readonly FieldConfig[] = [
     maxLength: 4,
     autoComplete: "postal-code",
     width: "half",
-    autofill: { from: ["house.address", "home_contents.address"], lookup: "address-postal-code" },
-    autofillGroup: ADDRESS_GROUP,
+    autofill: { from: "homeAddress", lookup: "address-postal-code" },
+    fallbackFor: "homeAddress",
   },
   {
     type: "text",
     name: "city",
     label: "By",
     maxLength: 100,
-    // Not a field to fill in (owner, 2026-12-15): it follows the postal code.
+    // Not a field to fill in (owner, 2026-12-15): from the address text,
+    // else from the postal code.
     readOnly: true,
     optional: true,
     width: "half",
-    autofill: { from: "postalCode", lookup: "dk-postal-code-city" },
-    autofillGroup: ADDRESS_GROUP,
+    autofill: { from: ["homeAddress", "postalCode"], lookup: "address-city" },
+    fallbackFor: "homeAddress",
   },
   {
     type: "year",

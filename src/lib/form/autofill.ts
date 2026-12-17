@@ -15,14 +15,17 @@ import { stepValues } from "./visibility";
  * directly from the source (parts of an address).
  */
 
-type Lookup =
-  | {
-      /** The endpoint to call for this source value, or undefined to skip. */
-      url: (source: unknown) => string | undefined;
-      /** The value to fill in from the endpoint's JSON response. */
-      read: (body: unknown) => unknown;
-    }
-  | { derive: (source: unknown) => unknown };
+/**
+ * A lookup derives the value from the source, calls an endpoint, or both:
+ * derive first, the endpoint when deriving gives nothing.
+ */
+type Lookup = {
+  derive?: (source: unknown) => unknown;
+  /** The endpoint to call for this source value, or undefined to skip. */
+  url?: (source: unknown) => string | undefined;
+  /** The value to fill in from the endpoint's JSON response. */
+  read?: (body: unknown) => unknown;
+};
 
 /** The DAR id of an address picked from the list. */
 function addressId(source: unknown): string | undefined {
@@ -30,27 +33,62 @@ function addressId(source: unknown): string | undefined {
   return typeof id === "string" && id ? id : undefined;
 }
 
+function addressText(source: unknown): string | undefined {
+  const text = (source as Partial<AddressValue> | null | undefined)?.text;
+  return typeof text === "string" && text.trim() ? text.replace(/\s+/g, " ").trim() : undefined;
+}
+
+/** Floor and door in a DAR address: "st. tv", "1. 2", "kl.", "th". */
+const UNIT_PART = /^((st|kl|\d{1,2})\.?(\s+\S{1,4})?|tv|th|mf)$/i;
+
 /**
- * Splits a DAR address text: "Strandvejen 100, Reersø, 4281 Gørlev" ->
- * street "Strandvejen 100", postal code "4281", city "Gørlev". Only for
- * addresses picked from the list, whose format we know.
+ * Splits an address: "Strandvejen 100, Reersø, 4281 Gørlev" -> street
+ * "Strandvejen 100", postal code "4281", city "Gørlev". Floor and door stay
+ * in the street ("Jyllands Allé 20, st. 1"); a district name is dropped.
+ * Works for typed text too, with or without commas, as long as it has a
+ * house number and ends in "<postal code> <city>".
  */
 export function splitAddress(
   source: unknown,
 ): { street: string; postalCode: string; city: string } | undefined {
-  if (!addressId(source)) {
+  const text = addressText(source);
+  const match = text ? /^(.+?),?\s+(\d{4})\s+(\S.*)$/.exec(text) : null;
+  if (!match) {
     return undefined;
   }
-  const parts = (source as AddressValue).text.split(",").map((part) => part.trim());
-  const match = /^(\d{4}) (.+)$/.exec(parts.at(-1) ?? "");
-  if (parts.length < 2 || !match || !parts[0]) {
+  const [first, ...rest] = match[1].split(",").map((part) => part.trim()).filter(Boolean);
+  if (!first || !/\d/.test(first)) {
     return undefined;
   }
-  return { street: parts[0], postalCode: match[1], city: match[2] };
+  const street = [first, ...rest.filter((part) => UNIT_PART.test(part))].join(", ");
+  return { street, postalCode: match[2], city: match[3].trim() };
 }
 
+function postalCodeUrl(code: unknown): string | undefined {
+  const value = typeof code === "string" ? code.trim() : "";
+  return /^\d{4}$/.test(value) ? `/api/postnummer/${value}` : undefined;
+}
+
+/** The BBR fact each BBR lookup fills in (also used on the server). */
+export const BBR_FACT_BY_LOOKUP = {
+  "bbr-build-year": "buildYear",
+  "bbr-living-area": "livingArea",
+  "bbr-roof-type": "roofType",
+  "bbr-residence-type": "residenceType",
+  "bbr-house-type": "houseType",
+  "bbr-holiday-home-type": "holidayHomeType",
+  "bbr-tenure": "tenure",
+} as const satisfies Partial<Record<AutofillLookup, string>>;
+
 function bbr(
-  key: "buildYear" | "livingArea" | "roofType" | "residenceType" | "houseType" | "holidayHomeType",
+  key:
+    | "buildYear"
+    | "livingArea"
+    | "roofType"
+    | "residenceType"
+    | "houseType"
+    | "holidayHomeType"
+    | "tenure",
 ): Lookup {
   return {
     url: (source) => {
@@ -61,25 +99,35 @@ function bbr(
   };
 }
 
+function readCity(body: unknown): string | undefined {
+  const city = (body as { city?: unknown } | null)?.city;
+  return typeof city === "string" && city.trim() ? city.trim() : undefined;
+}
+
 const LOOKUPS: Record<AutofillLookup, Lookup> = {
-  "dk-postal-code-city": {
-    url: (source) => {
-      const code = typeof source === "string" ? source.trim() : "";
-      return /^\d{4}$/.test(code) ? `/api/postnummer/${code}` : undefined;
-    },
-    read: (body) => {
-      const city = (body as { city?: unknown } | null)?.city;
-      return typeof city === "string" && city.trim() ? city.trim() : undefined;
-    },
-  },
+  "dk-postal-code-city": { url: postalCodeUrl, read: readCity },
   "bbr-build-year": bbr("buildYear"),
   "bbr-living-area": bbr("livingArea"),
   "bbr-roof-type": bbr("roofType"),
   "bbr-residence-type": bbr("residenceType"),
   "bbr-house-type": bbr("houseType"),
   "bbr-holiday-home-type": bbr("holidayHomeType"),
+  "bbr-tenure": bbr("tenure"),
   "address-street": { derive: (source) => splitAddress(source)?.street },
   "address-postal-code": { derive: (source) => splitAddress(source)?.postalCode },
+  // The city as written in the address; else from a postal code field.
+  "address-city": {
+    derive: (source) => splitAddress(source)?.city,
+    url: postalCodeUrl,
+    read: readCity,
+  },
+  "address-copy": {
+    derive: (source) => {
+      const text = addressText(source);
+      const id = addressId(source);
+      return text ? { text, ...(id ? { id } : {}) } : undefined;
+    },
+  },
 };
 
 export type AutofillRequest = {
@@ -106,32 +154,31 @@ function isFilled(value: unknown): boolean {
 }
 
 /**
- * The source value: a field in the same step, or "<type>.<field>" in an
- * insurance step, counted only while that insurance is selected.
+ * The filled source values, in order: fields in the same step, or
+ * "<type>.<field>" in an insurance step, counted only while that
+ * insurance is selected.
  */
-function readSource(
+function readSources(
   step: StepConfig,
   values: FormValues,
   from: string | readonly string[],
-): unknown {
+): unknown[] {
   const own = stepValues(step, values);
   const selected = getSelectedTypes(values);
-  for (const path of typeof from === "string" ? [from] : from) {
-    const dot = path.indexOf(".");
-    const first = dot === -1 ? path : path.slice(0, dot);
-    const rest = path.slice(dot + 1);
-    const isInsurance =
-      dot !== -1 && (INSURANCE_TYPES as readonly string[]).includes(first);
-    const value = isInsurance
-      ? selected.includes(first as (typeof selected)[number])
-        ? (values[first] as FormValues | undefined)?.[rest]
-        : undefined
-      : own[path];
-    if (isFilled(value)) {
-      return value;
-    }
-  }
-  return undefined;
+  return (typeof from === "string" ? [from] : from)
+    .map((path) => {
+      const dot = path.indexOf(".");
+      const first = dot === -1 ? path : path.slice(0, dot);
+      const rest = path.slice(dot + 1);
+      const isInsurance =
+        dot !== -1 && (INSURANCE_TYPES as readonly string[]).includes(first);
+      return isInsurance
+        ? selected.includes(first as (typeof selected)[number])
+          ? (values[first] as FormValues | undefined)?.[rest]
+          : undefined
+        : own[path];
+    })
+    .filter(isFilled);
 }
 
 /** The lookups to run for a step's current values. */
@@ -145,26 +192,40 @@ export function getAutofillRequests(
       return [];
     }
     const { lookup } = field.autofill;
-    const source = readSource(step, values, field.autofill.from);
-    if (!isFilled(source)) {
-      return [];
-    }
     const definition = LOOKUPS[lookup];
-    if ("derive" in definition) {
-      const value = definition.derive(source);
-      return value === undefined ? [] : [{ target: field.name, lookup, value }];
+    // The first source that gives something wins.
+    for (const source of readSources(step, values, field.autofill.from)) {
+      const value = definition.derive?.(source);
+      if (value !== undefined) {
+        return [{ target: field.name, lookup, value }];
+      }
+      const url = definition.read ? definition.url?.(source) : undefined;
+      if (url) {
+        return [{ target: field.name, lookup, url }];
+      }
     }
-    const url = definition.url(source);
-    return url ? [{ target: field.name, lookup, url }] : [];
+    return [];
   });
 }
 
+/** Same value, also for objects (an address). */
+export function sameValue(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) {
+    return true;
+  }
+  return (
+    typeof a === "object" && a !== null && typeof b === "object" && b !== null &&
+    JSON.stringify(a) === JSON.stringify(b)
+  );
+}
+
 /**
- * Whether a lookup may write the field: only when it is empty or still
- * holds the value we filled in last time (the user has not changed it).
+ * Whether a lookup may write the field: only when it is empty, still
+ * holds the value we filled in last time (the user has not changed it),
+ * or already holds the new value (back on the step, from the draft).
  */
-export function mayAutofill(current: unknown, lastFilled: unknown): boolean {
-  return !isFilled(current) || current === lastFilled;
+export function mayAutofill(current: unknown, lastFilled: unknown, next?: unknown): boolean {
+  return !isFilled(current) || sameValue(current, lastFilled) || sameValue(current, next);
 }
 
 /** Whether the field accepts the value, so autofill never makes it invalid. */
@@ -193,6 +254,8 @@ export function fitsField(field: FieldConfig, value: unknown): boolean {
     case "single-choice":
     case "select":
       return field.options.some((option) => option.value === value);
+    case "address":
+      return addressText(value) !== undefined;
     default:
       return false;
   }
@@ -224,7 +287,7 @@ export async function runAutofill(request: AutofillRequest): Promise<unknown> {
     return request.value;
   }
   const definition = LOOKUPS[request.lookup];
-  if (!("read" in definition)) {
+  if (!definition.read) {
     return undefined;
   }
   let body = responses.get(request.url);

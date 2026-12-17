@@ -5,6 +5,7 @@ import { PARTNERS, partnerGhlPipeline } from "@/config/partners";
 import { getSupabaseServerClient } from "@/lib/db/server";
 import { getGhlApiEnv, type GhlApiEnv } from "@/lib/env/server";
 import { findStage, ghlPhone, opportunityRequest, opportunityTarget } from "./opportunity-stage";
+import { buildGhlContactPayload, ghlCustomFields, type GhlLeadInput } from "./payload";
 
 const API = "https://services.leadconnectorhq.com";
 const API_VERSION = "2021-07-28";
@@ -26,7 +27,10 @@ type PendingRow = {
   partner_status_at: string | null;
   ghl_attempts: number;
   ghl_opportunity_id: string | null;
-  leads: { first_name: string; last_name: string; email: string; phone: string };
+  leads: Omit<GhlLeadInput, "insurances" | "partner_names" | "marketing_consent"> & {
+    lead_insurances: { insurance_type: string; answers: unknown }[];
+    consents: { consent_type: string; granted: boolean; consent_version: string; recorded_at: string }[];
+  };
 };
 
 type Pipeline = { id: string; name: string; stages: { id: string; name: string }[] };
@@ -78,7 +82,9 @@ export async function syncGhlOpportunities(
       .from("lead_deliveries")
       .select(
         "id, partner_id, insurance_types, partner_status, partner_status_at, ghl_attempts, ghl_opportunity_id, " +
-          "leads (first_name, last_name, email, phone)",
+          "leads (id, created_at, first_name, last_name, email, phone, street_address, postal_code, city, " +
+          "birth_year, rki_status, membership, search_reason, attribution, " +
+          "lead_insurances (insurance_type, answers), consents (consent_type, granted, consent_version, recorded_at))",
       )
       .eq("ghl_status", "pending")
       .order("updated_at")
@@ -162,6 +168,17 @@ async function syncOne(
     return { ok: false, error: stage.error };
   }
   try {
+    // The whole lead on the contact, each fact in a field of its own
+    // (owner, 2026-12-17), so the call script and workflows can use it.
+    const marketing = row.leads.consents.find((consent) => consent.consent_type === "marketing" && consent.granted);
+    const lead = buildGhlContactPayload({
+      ...row.leads,
+      insurances: row.leads.lead_insurances,
+      partner_names: PARTNERS.filter((candidate) => candidate.id === row.partner_id).map((candidate) => candidate.name),
+      marketing_consent: marketing !== undefined,
+      marketing_consent_version: marketing?.consent_version ?? null,
+      marketing_consent_at: marketing?.recorded_at ?? null,
+    });
     const contact = (await ghlFetch(env, "/contacts/upsert", {
       method: "POST",
       body: JSON.stringify({
@@ -170,7 +187,12 @@ async function syncOne(
         lastName: row.leads.last_name,
         email: row.leads.email,
         phone: ghlPhone(row.leads.phone),
+        address1: lead.address || undefined,
+        postalCode: lead.postal_code || undefined,
+        city: lead.city || undefined,
+        country: "DK",
         source: "blivgodtforsikret",
+        customFields: ghlCustomFields(lead),
       }),
     })) as { contact?: { id?: string } };
     const contactId = contact.contact?.id;

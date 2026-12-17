@@ -74,6 +74,12 @@ type BaseField = {
    * finds nothing (see src/lib/form/visibility.ts).
    */
   hideIfLookupFound?: string;
+  /**
+   * Filled from the named address field of the same step and not shown
+   * while that works (street, postal code and city from "Din adresse").
+   * Shown, for the user to fill in, only when the address cannot be split.
+   */
+  fallbackFor?: string;
 };
 
 export type AutofillGroup = {
@@ -151,8 +157,9 @@ export type TextFormat = "email" | "phone-dk" | "postal-code-dk";
  * - dk-postal-code-city: the city for a Danish postal code (DAR)
  * - bbr-build-year, bbr-living-area, bbr-roof-type: facts about the home
  *   on an address picked from the list (BBR)
- * - address-street, address-postal-code: parts of an address picked from
- *   the list
+ * - address-street, address-postal-code, address-city: parts of an
+ *   address (the city from the postal code when the text has none)
+ * - address-copy: the same address, from an earlier step
  */
 export type AutofillLookup =
   | "dk-postal-code-city"
@@ -162,8 +169,11 @@ export type AutofillLookup =
   | "bbr-residence-type"
   | "bbr-house-type"
   | "bbr-holiday-home-type"
+  | "bbr-tenure"
   | "address-street"
-  | "address-postal-code";
+  | "address-postal-code"
+  | "address-city"
+  | "address-copy";
 
 export type TextField = BaseField & {
   type: "text";

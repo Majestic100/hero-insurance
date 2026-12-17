@@ -23,13 +23,28 @@ rigtige leads.
   - Navn kommer som fornavn og efternavn som før, men kunden skriver det i
     ét felt. Vi deler ved sidste mellemrum ("Anne Marie Hansen" bliver
     fornavn "Anne Marie", efternavn "Hansen").
-  - By kommer fra postnummeret og kan være tom, hvis postnummeret er ukendt.
+  - Kunden skriver sin adresse i ét felt ("Din adresse") med forslag fra
+    adresseregistret (2026-12-17). Vejnavn og husnummer, postnummer og by
+    sendes som før. Er en boligadresse allerede valgt (hus, indbo, ejerskifte
+    eller fritidshus), genbruges den med en "Ret adresse"-knap. Bemærk: ved
+    fritidshus og ejerskifte er det boligens adresse, som kunden kan rette,
+    hvis de bor et andet sted.
+  - By kommer fra adressen, ellers fra postnummeret, og kan være tom.
   - Boligtype, areal, byggeår og tagtype kommer fra BBR, når adressen er
-    valgt på listen. Kunden kan rette dem.
+    valgt på listen. Kunden kan rette dem. Mangler BBR tagtypen, står der
+    "Ved ikke". Med etage og dør (fx "Jyllands Allé 20 st 1") hentes
+    lejlighedens eget areal.
+  - Indbo: "Ejer eller lejer du?" er forvalgt, når BBR er klar (andel,
+    almen bolig eller udlejet, eller privat ejer, der selv bor der). Ellers
+    intet forvalg. Kunden kan altid ændre det.
+  - Partnerne og GHL kan se, om hvert boligtal kom fra BBR, blev rettet af
+    kunden eller blev udfyldt af kunden.
   - Båd: kun type, mærke og model og værdi er krævet. Resten er valgfrit.
   - MC: mærke, model og årgang kommer fra nummerpladen. Uden nummerplade
     vælger kunden dem selv.
-  - Camping: mærke, model og årgang spørges ikke, når nummerpladen findes.
+  - Camping: nummerpladen er første spørgsmål, og mærke, model og årgang
+    spørges ikke, når den findes. Værdien er et interval (fx
+    "200.000-350.000 kr."), ikke et beløb (2026-12-17).
   - Rejse: afbestilling er valgfri.
   - Ejerskifte: tilstandsrapport er valgfri.
   - Liv: forsikringssum er nu et interval med "Ved ikke", ikke et beløb.

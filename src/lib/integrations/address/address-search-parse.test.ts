@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { casingVariants, mergeSuggestions, normalizeAddressQuery } from "./address-search-parse";
+import { casingVariants, mergeSuggestions, normalizeAddressQuery, unitPrefix } from "./address-search-parse";
 
 describe("normalizeAddressQuery", () => {
   it("trims and collapses spaces, and rejects too short or long queries", () => {
@@ -41,5 +41,21 @@ describe("mergeSuggestions", () => {
       { id: "a", text: "Egevej 5, 4030 Tune" },
       { id: "b", text: "Egevej 5, 4060 Kirke Såby" },
     ]);
+  });
+});
+
+describe("unitPrefix and the postal code comma", () => {
+  it("adds the comma DAR writes before a postal code", () => {
+    expect(normalizeAddressQuery("Tretommervej 30A 8240")).toBe("Tretommervej 30A, 8240");
+    expect(normalizeAddressQuery("Tretommervej 30A 8240 Risskov")).toBe("Tretommervej 30A, 8240 Risskov");
+  });
+
+  it("reads floor and door after the house number", () => {
+    expect(unitPrefix("Jyllands Allé 20 st 1")).toBe("Jyllands Allé 20, st. 1");
+    expect(unitPrefix("Jyllands Allé 20, st. 1, 8000 Aarhus C")).toBe("Jyllands Allé 20, st. 1");
+    expect(unitPrefix("Testvej 4 2. tv")).toBe("Testvej 4, 2. tv");
+    expect(unitPrefix("Testvej 4 1")).toBe("Testvej 4, 1.");
+    expect(unitPrefix("Tretommervej 30A, 8240 Risskov")).toBeUndefined();
+    expect(unitPrefix("Testvej 4")).toBeUndefined();
   });
 });

@@ -51,6 +51,7 @@ export async function submitLead(
   submissionId: string,
   tracking: LeadTracking,
 ): Promise<SubmitLeadResult> {
+  values = withHomeAddress(values);
   const result = buildFormSchema(formConfig, values).safeParse(values);
   if (!result.success) {
     const fields = [
@@ -121,4 +122,22 @@ async function saveBrowserContext(leadId: string, browser: BrowserContext) {
   if (error) {
     console.error("[leads] saving the Meta browser context failed:", error.code);
   }
+}
+
+/**
+ * A page loaded before "Din adresse" (2026-12-17) sends street, postal
+ * code and city only: build the address from them, so it is not refused.
+ */
+export function withHomeAddress(values: FormValues): FormValues {
+  const address = values.homeAddress as { text?: unknown } | undefined;
+  if (typeof address?.text === "string" && address.text.trim()) {
+    return values;
+  }
+  const street = typeof values.streetAddress === "string" ? values.streetAddress.trim() : "";
+  const postalCode = typeof values.postalCode === "string" ? values.postalCode.trim() : "";
+  const city = typeof values.city === "string" ? values.city.trim() : "";
+  if (!street || !postalCode) {
+    return values;
+  }
+  return { ...values, homeAddress: { text: `${street}, ${postalCode} ${city}`.trim() } };
 }
