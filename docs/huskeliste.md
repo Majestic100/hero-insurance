@@ -749,6 +749,12 @@ lancering]** er løst.
 
 Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
 
+- 2026-12-18: UTM-parametre, landingsside og `fbclid` må ligge i
+  sessionStorage, men kun efter ja til marketingcookies (ePrivacy). Uden
+  det ja bliver de kun i hukommelsen for den sideindlæsning. Afvisning
+  eller tilbagetrækning sletter dem. Et nyt link med UTM eller `fbclid`
+  vinder over det gemte. Privatlivspolitikken og cookiepolitikken nævner
+  det (18. december 2026).
 - 2026-12-14: Bilforsikring til Meta-annoncer ligger på
   `https://blivgodtforsikret.dk/bilforsikring` (samme side som til Google;
   `/bil` sender videre dertil). Nummerplade-tjek øverst og nederst, derefter
