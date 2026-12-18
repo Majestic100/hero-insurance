@@ -146,7 +146,7 @@ export type SelectField = BaseField & {
  * Built-in formats: each sets the keyboard on mobile, normalizes the value
  * and checks it with a Danish error message.
  * - email: lowercased, must look like an email address
- * - phone-dk: spaces and +45 removed, must be 8 digits
+ * - phone-dk: spaces, hyphens and a +45 or 0045 prefix removed, must be 8 digits
  * - postal-code-dk: must be 4 digits
  */
 export type TextFormat = "email" | "phone-dk" | "postal-code-dk";

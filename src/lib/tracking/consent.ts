@@ -64,6 +64,17 @@ export function parseConsent(
   return { marketing: match[2] === "1", statistics: match[3] === "1" };
 }
 
+/** The consent cookie in this browser, or undefined on the server and before a choice. */
+export function readBrowserConsent(): TrackingConsent | undefined {
+  if (typeof document === "undefined") return undefined;
+  return parseConsent(readCookie(document.cookie, CONSENT_COOKIE));
+}
+
+/** True only after the visitor has accepted marketing cookies. */
+export function hasMarketingConsent(): boolean {
+  return readBrowserConsent()?.marketing === true;
+}
+
 /** Reads one cookie from a Cookie header or document.cookie string. */
 export function readCookie(
   cookieString: string | null | undefined,
