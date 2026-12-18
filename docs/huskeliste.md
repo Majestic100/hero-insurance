@@ -393,8 +393,8 @@ rigtige leads.
   tilfredse brugere om en anmeldelse; linket står i
   `src/lib/integrations/ghl/README.md`. GHL får nu også `search_reason`
   og kampagnen (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`,
-  `landing_page`, 2026-12-09), så du kan se pr. kontakt, hvilken annonce
-  den kom fra. Vis først stjerner på siden, når
+  `utm_term`, `utm_id`, `landing_page`), så du kan se pr. kontakt, hvilken
+  annonce den kom fra. Vis først stjerner på siden, når
   der er rigtige anmeldelser.
 - [ ] **Anmeldelser på forsiden (live 2026-11-30):** sektionen "Det siger
   brugerne" står under "Sådan virker det". Indtil der er anmeldelser,
@@ -593,6 +593,12 @@ rigtige leads.
   projektfilerne: `prompts/claude-ghl-service-sms-og-markedsfoering.md`
   (GHL, til Claude) og `prompts/grok-vercel-ghl-webhook.md` (Vercel, til
   Grok).
+- [ ] **GoHighLevel-felter `utm_id` og `utm_term` (2026-12-18):** leadet
+  sender nu også annonce-id (`utm_id`, Meta `{{ad.id}}`) og søgeordet
+  (`utm_term`) til GHL. Nøglerne hedder præcis `utm_id` og `utm_term`, både
+  i webhook-payloaden og som brugerdefinerede felter (uden `contact.` foran).
+  Tjek at de to felter findes i "Bliv Godt Forsikret", og at inbound-webhooken
+  mapper de samme navne. Et felt der mangler i GHL bliver sprunget over.
 - [ ] **Sæt opfølgningen op i GoHighLevel (modul 9, til sidst):** brugerdefinerede
   felter, et spørgeskema og to workflows (opfølgning efter 3 dage og
   svarene tilbage til os), plus to nøgler i Vercel:
