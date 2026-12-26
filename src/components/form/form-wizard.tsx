@@ -340,9 +340,9 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
     // Desktop: the column (a card as tall as the screen, so it never grows or
     // shrinks as insurances are added; 280 px, the sidebar width in the
     // layout rules) and the form (at most 560 px, the form width) side by
-    // side, inside the page width so both line up with the header. Phones:
-    // the form only. The form page has no header (owner, 2026-12-16), so the
-    // column sticks 24 px from the top.
+    // side, centered together on the screen (owner, 2026-12-26; the page sets
+    // the width, see app/tilbud/page.tsx). Phones: the form only. The form page
+    // has no header (owner, 2026-12-16), so the column sticks 24 px from the top.
     <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:items-start lg:gap-12">
       <div className="hidden lg:sticky lg:top-6 lg:block">
         <div className="flex h-[calc(100dvh-3rem)] max-h-[52rem] flex-col overflow-y-auto rounded-2xl border bg-card p-6">
