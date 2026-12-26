@@ -101,7 +101,8 @@ export function AnnouncementBar() {
 
   return (
     <div ref={bar} role="region" aria-label="Besked" className="relative border-b bg-white text-foreground">
-      <p className="mx-auto max-w-measure px-12 py-3 text-center text-sm">
+      {/* As wide as the bar, so the message is one line from tablet up (owner, 2026-12-26). */}
+      <p className="max-w-none px-12 py-3 text-center text-sm">
         {announcement.text}{" "}
         {announcement.link && (
           <Link href={announcement.link.href} className="font-semibold whitespace-nowrap text-brand underline underline-offset-4 hover:text-primary">
