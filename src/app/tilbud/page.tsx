@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { FormWizardSkeleton } from "@/components/form/form-wizard";
@@ -27,6 +28,17 @@ export default function QuotePage() {
         <p className="text-muted-foreground">
           Udfyld én formular, og få tilbud fra op til 3 forsikringsselskaber og formidlere.
         </p>
+        {/* Gone after the first step, not only for screen readers: a hidden
+            link would still take keyboard focus. */}
+        <div className="text-sm group-has-data-later-step/quote:hidden">
+          <p>Gratis og uforpligtende. Du vælger selv, om du vil tage imod et tilbud.</p>
+          <Link
+            href="/partnere"
+            className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-4"
+          >
+            Se, hvem der kan kontakte dig
+          </Link>
+        </div>
       </div>
       {/* The wizard reads the URL (current step), so it renders on the client. */}
       <Suspense fallback={<FormWizardSkeleton />}>

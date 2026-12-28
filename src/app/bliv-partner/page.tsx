@@ -22,7 +22,7 @@ import { pageMetadata } from "@/lib/seo/page-metadata";
 export const metadata = pageMetadata({
   path: "/bliv-partner",
   title: "Bliv partner",
-  description: `Få forespørgsler fra private, der selv har bedt om tilbud på deres forsikringer hos ${SITE.name}.`,
+  description: `Bliv partner hos ${SITE.name}, og få forespørgsler fra private, der selv har bedt om tilbud på deres forsikringer. Se, hvordan samarbejdet fungerer.`,
 });
 
 const MAILTO = `mailto:${SITE.email}?subject=${encodeURIComponent("Bliv partner")}`;

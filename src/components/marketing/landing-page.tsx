@@ -7,14 +7,14 @@ import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList } from "@/components/marketing/faq-list";
 import { HowItWorks } from "@/components/marketing/how-it-works";
+import { InfoTable } from "@/components/marketing/info-table";
 import { LinkedText } from "@/components/marketing/linked-text";
 import { PlateCheck } from "@/components/marketing/plate-check";
 import { SavingsHighlight } from "@/components/marketing/savings-highlight";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
 import { Button } from "@/components/ui/button";
-import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
-import { landingPageLabel, type LandingPageContent } from "@/config/landing-pages";
+import { landingPageLabel, landingPageQuoteHref, type LandingPageContent } from "@/config/landing-pages";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 /** "Bilforsikring" -> "bilforsikring"; keeps "MC, ATV" as it is. */
@@ -44,8 +44,7 @@ function LandingPageBreadcrumbs({ page }: { page: LandingPageContent }) {
 
 /** A landing page for one insurance type. Every button opens the form with it preselected. */
 export function LandingPage({ page }: { page: LandingPageContent }) {
-  const info = INSURANCE_TYPE_INFO[page.insuranceType];
-  const formHref = `/tilbud?forsikring=${info.slug}`;
+  const formHref = landingPageQuoteHref(page);
 
   return (
     <main className="flex flex-1 flex-col">
@@ -126,14 +125,19 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-sm text-muted-foreground">
-                Selskaberne vurderer prisen forskelligt. Derfor kan det betale
-                sig at få tilbud fra flere.
+              <p className="mt-6">
+                Selskaberne vurderer prisen forskelligt.{" "}
+                <Link href={formHref} className="font-medium text-brand underline underline-offset-4">
+                  Få tilbud og sammenlign
+                </Link>
+                .
               </p>
             </div>
           </div>
         </div>
       </section>
+
+      {page.details && <Details details={page.details} />}
 
       <FaqList items={page.faq} />
 
@@ -206,6 +210,22 @@ function PlateCheckHero({ page }: { page: LandingPageContent }) {
           </ul>
         </div>
       </div>
+    </section>
+  );
+}
+
+function Details({ details }: { details: NonNullable<LandingPageContent["details"]> }) {
+  return (
+    <section aria-labelledby="overblik" className="page-container pt-section">
+      <InfoTable id="overblik" table={details.table} />
+      {details.sections.map(({ title, text }) => (
+        <div key={title} className="mt-8 max-w-3xl">
+          <h3 className="font-heading text-xl font-semibold tracking-tight sm:text-2xl">{title}</h3>
+          <p className="mt-2">
+            <LinkedText text={text} />
+          </p>
+        </div>
+      ))}
     </section>
   );
 }
