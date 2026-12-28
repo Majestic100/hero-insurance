@@ -509,13 +509,12 @@ rigtige leads.
   ulykke, rejse, MC og sundhed. Skal de blive stående?
 - [x] **Kilde på `/sundhedsforsikring`** (2026-12-28): Din Sundhedsforsikring
   bliver stående som kilde (dit valg), selv om de selv sælger forsikringer.
-- [ ] **Redaktionel standard på `/om-os`** (2026-12-28): siden lover, at fakta,
-  tal og regler tjekkes i kilderne, før en guide udgives, at kilder og dato
-  står på hver guide, og at ingen kan købe en placering. Bekræft, at det
-  passer, og hvem der gør det fremover, før siden går live. Ret datoen i
-  bylinen, hver gang en guide ændres.
-- [ ] **`/om-os`, `/partnere` og guideoversigten `/guide`** (2026-12-28): læs
-  dem igennem. Teksten om partnere bygges af `src/config/partners.ts`, så
+- [x] **Redaktionel standard på `/om-os`** (bekræftet af dig 2026-12-28):
+  fakta, tal og regler tjekkes i kilderne, før en guide udgives, kilder og
+  dato står på hver guide, fejl rettes, og ingen kan købe en placering. Ret
+  datoen i bylinen, hver gang en guide ændres.
+- [x] **`/om-os`, `/partnere` og guideoversigten `/guide`** (godkendt af dig
+  2026-12-28). Teksten om partnere bygges af `src/config/partners.ts`, så
   antal og navne følger med, når der kommer flere.
 - [ ] **Bliv partner** (`/bliv-partner`): gennemgå teksten. Henvendelser går
   til kontakt-e-mailen.
