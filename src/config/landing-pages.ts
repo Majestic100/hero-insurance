@@ -1,6 +1,10 @@
 import { INSURANCE_TYPE_INFO, INSURANCE_TYPES, type InsuranceType } from "./forms/insurance-types";
 
-/** A table with one text per column in every row. */
+/**
+ * A table with one text per column in every row. Texts may hold
+ * [anchor](/path) links. When every text is empty, the table is a form to
+ * compare your own offers with.
+ */
 export type LandingPageTable = {
   title: string;
   /** The name of the first column. None: only read out, not shown. */
@@ -16,7 +20,9 @@ export type LandingPageBlock =
   /** Short subsections with a heading each. */
   | { subsections: readonly { title: string; text: string }[] }
   | { checklist: readonly string[] }
-  | { steps: readonly { title: string; text: string }[] };
+  | { steps: readonly { title: string; text: string }[] }
+  /** The page's own action again: the plate check, or a button to the form. */
+  | { cta: true };
 
 export type LandingPageSection = {
   id: string;
@@ -57,7 +63,8 @@ export type LandingPageContent = {
   };
   /** Links to related pages in a sentence or two, as [anchor](/path). */
   readMore?: string;
-  priceFactors: {
+  /** Left out only when `article` explains the price in a section of its own. */
+  priceFactors?: {
     title: string;
     items: readonly string[];
     /** Only shown in `article`: text before and after the list. */
@@ -66,12 +73,14 @@ export type LandingPageContent = {
   };
   /**
    * The longer version of the page, in reading order. The words stand for the
-   * page's own `coverage`, `priceFactors` and the three steps. Without
-   * "how-it-works" the steps stay above the article, as on the other pages.
+   * page's own `coverage`, `priceFactors`, three steps and `checklist`. The
+   * steps and the checklist stay above the article when they are not in it.
    */
-  article?: readonly ("coverage" | "price" | "how-it-works" | LandingPageSection)[];
+  article?: readonly ("coverage" | "price" | "how-it-works" | "checklist" | LandingPageSection)[];
   /** The heading over the three steps, when the page has its own. */
   howItWorksTitle?: string;
+  /** A line below the three steps. May hold [anchor](/path) links. */
+  howItWorksNote?: string;
   /** A table after the coverage section, with short subsections below it. Texts may hold [anchor](/path) links. */
   details?: { table: LandingPageTable; sections: readonly { title: string; text: string }[] };
   faq: readonly { question: string; answer: string }[];
@@ -85,16 +94,34 @@ export type LandingPageContent = {
   checklist?: { title: string; intro: string; items: readonly { title: string; text: string }[] };
 };
 
+/** Who gets the request; the same answer on every page that asks. */
+const WHO_CONTACTS_ME = {
+  question: "Hvem kontakter mig, når jeg har bedt om tilbud?",
+  answer:
+    "De forsikringsselskaber og formidlere, du giver samtykke til. De kontakter dig på telefon eller e-mail. Du kan se, hvem de er, på [siden med partnere](/partnere).",
+} as const;
+
+/** The columns of a form for comparing the visitor's own offers. */
+const OFFER_COLUMNS = ["Dit nuværende selskab", "Tilbud 1", "Tilbud 2"] as const;
+
+function offerRows(labels: readonly string[]) {
+  return labels.map((label) => ({ label, cells: OFFER_COLUMNS.map(() => "") }));
+}
+
+const OFFER_TABLE_NOTE =
+  "Brug skemaet som huskeliste, når du har din police og dine tilbud foran dig. Dækning og vilkår varierer mellem selskaberne.";
+
 export const LANDING_PAGES = {
   car: {
     insuranceType: "car",
     path: "/bilforsikring",
-    metaTitle: "Bilforsikring: få op til 3 tilbud",
+    metaTitle: "Billig bilforsikring: få tilbud på din bilforsikring",
+    brandInTitle: false,
     metaDescription:
-      "Få op til 3 tilbud på bilforsikring. Skriv din nummerplade, så finder vi bilen. Sammenlign pris og dækning. Gratis og uforpligtende.",
+      "Vil du finde en billig bilforsikring? Få tilbud på din bil og sammenlign pris, dækning og selvrisiko på samme grundlag. Gratis og uforpligtende.",
     heading: "Få tilbud på din bilforsikring",
     intro:
-      "Skriv din nummerplade, så henter vi bilens oplysninger i Motorregistret. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+      "Skriv din nummerplade, så henter vi bilens oplysninger i Motorregistret. Svar derefter på få spørgsmål om dig og din kørsel, og få tilbud fra forsikringsselskaber og formidlere. Du bestemmer selv, om du vil skifte. Vil du hellere beholde den forsikring, du har, gør du bare det. Det er gratis og uforpligtende.",
     coverage: {
       title: "Hvad dækker en bilforsikring?",
       answer:
@@ -109,15 +136,13 @@ export const LANDING_PAGES = {
           text: "Frivillig. Dækker skader på din egen bil, fx ved uheld, brand og tyveri. Kræves ofte, hvis bilen er købt på lån eller leaset.",
         },
         {
-          title: "Tilvalg",
-          text: "Fx vejhjælp, glasskade, førerpladsdækning og lånebil. Hvad der er med som standard, varierer fra selskab til selskab.",
+          title: "Delkasko og tilvalg",
+          text: "Delkasko dækker typisk fx brand og tyveri, men ikke uheld. Du kan ofte vælge vejhjælp, glasskade, førerpladsdækning og lånebil til. Hvad der er med som standard, varierer fra selskab til selskab.",
         },
       ],
     },
-    readMore:
-      "Har du lige købt bil? Læs om [forsikring til ny bil](/forsikring-til-ny-bil), eller se, [hvad en elbilforsikring dækker](/elbilforsikring). Har du campingvogn eller autocamper, kan du få tilbud på en [campingforsikring](/campingforsikring) i samme formular.",
     priceFactors: {
-      title: "Det påvirker prisen",
+      title: "Hvad påvirker prisen på en bilforsikring?",
       items: [
         "Bilens mærke, model, alder og værdi",
         "Hvor langt du kører om året",
@@ -127,6 +152,136 @@ export const LANDING_PAGES = {
         "Hvor stor en selvrisiko du vælger",
       ],
     },
+    howItWorksTitle: "Sådan får du tilbud på din bilforsikring",
+    howItWorksNote:
+      "Din forespørgsel går til de forsikringsselskaber og formidlere, du giver samtykke til. Se, [hvem der kan give dig tilbud](/partnere).",
+    article: [
+      {
+        id: "billig",
+        title: "Hvordan finder jeg en billig bilforsikring?",
+        blocks: [
+          {
+            text: "En billig bilforsikring er det laveste tilbud, når dækningen er den samme. Sammenlign derfor kun priser på tilbud med samme dækning, samme selvrisiko, samme antal kilometer om året og samme førere. Er et tilbud meget billigere end de andre, så se efter, om noget mangler, eller om selvrisikoen er højere.",
+          },
+          {
+            checklist: [
+              "Find din nuværende police, så du kender dækning, selvrisiko og årspris",
+              "Vælg mellem ansvar, delkasko og kasko, før du sammenligner priser",
+              "Oplys et realistisk antal kilometer om året",
+              "Se på prisen for et helt år med gebyrer",
+              "En højere selvrisiko kan give en lavere pris, men så betaler du mere selv, når skaden sker",
+            ],
+          },
+          {
+            text: "Har du lige købt bilen, så læs om [forsikring til ny bil](/forsikring-til-ny-bil). Er du i tvivl om tidspunktet, kan du se, [hvornår det er en anledning til at skifte forsikring](/guide/hvornaar-skifte-forsikring).",
+          },
+        ],
+      },
+      "coverage",
+      {
+        id: "ansvar-delkasko-kasko",
+        title: "Ansvar, delkasko eller kasko?",
+        blocks: [
+          {
+            text: "Forskellen er, hvad der er dækket på din egen bil. Ansvar dækker kun skader, du laver på andre. Delkasko lægger typisk fx brand og tyveri til. Kasko dækker også skader på din egen bil ved uheld. Ansvarsforsikringen er lovpligtig og indgår derfor, uanset hvad du vælger.",
+          },
+          {
+            table: {
+              title: "Ansvar, delkasko og kasko",
+              columns: ["Ansvar", "Delkasko", "Kasko"],
+              rows: [
+                { label: "Lovpligtig", cells: ["Ja", "Nej", "Nej"] },
+                {
+                  label: "Skader på andre personer og deres ting",
+                  cells: ["Ja", "Ja, gennem ansvarsforsikringen", "Ja, gennem ansvarsforsikringen"],
+                },
+                { label: "Skader på egen bil ved uheld", cells: ["Nej", "Typisk ikke", "Ja"] },
+                { label: "Brand og tyveri af egen bil", cells: ["Nej", "Typisk ja", "Ja"] },
+                {
+                  label: "Typisk relevant når",
+                  cells: [
+                    "Bilen har lav værdi, og du selv kan bære tabet af den",
+                    "Du vil dække fx brand og tyveri, men ikke uheld",
+                    "Bilen er nyere, eller lånet eller leasingaftalen kræver det",
+                  ],
+                },
+              ],
+            },
+            note: "Indholdet i delkasko varierer mellem selskaberne. Det samme gør dækning og vilkår i øvrigt.",
+          },
+          {
+            text: "Kører du på el, er der flere ting at spørge til, fx batteri og ladekabel. Læs om [elbilforsikring](/elbilforsikring).",
+          },
+        ],
+      },
+      "price",
+      {
+        id: "fri-km",
+        title: "Bilforsikring med fri km eller km-begrænsning",
+        blocks: [
+          {
+            text: "Hvor langt bilen kører om året, påvirker prisen, fordi mere kørsel giver større risiko for skader. Nogle forsikringer har en øvre grænse for antal kilometer. Med fri km er der ikke en grænse. Kører du kun lidt, kan en forsikring med færre kilometer passe bedre til dit behov end fri km.",
+          },
+          {
+            text: "Oplys et realistisk tal. Du kan fx sammenligne kilometerstanden ved de to seneste syn. Kører du mere end oplyst, kan det få betydning for prisen og for erstatningen. Giv derfor selskabet besked, hvis din kørsel ændrer sig.",
+          },
+        ],
+      },
+      {
+        id: "friskade",
+        title: "Hvad er friskade?",
+        blocks: [
+          {
+            text: "Friskade betyder, at visse typer skader er undtaget fra selvrisiko. I nogle policer påvirker de heller ikke din bonus. Det kan fx være brand, tyveri eller sammenstød med dyr. Hvilke skader der er med, og om friskade er et tilvalg, afhænger af selskabet. Tjek derfor vilkårene i hvert tilbud.",
+          },
+        ],
+      },
+      {
+        id: "motorforsikring",
+        title: "Motorforsikring og bilforsikring",
+        blocks: [
+          {
+            text: "Motorforsikring bliver ofte brugt som et andet ord for bilforsikring. Ordet kan også dække andre motorkøretøjer. Har du autocamper eller campingvogn, kan du læse om [campingforsikring](/campingforsikring).",
+          },
+        ],
+      },
+      {
+        id: "sammenlign",
+        title: "Sådan sammenligner du tilbud på bilforsikring",
+        blocks: [
+          {
+            text: "Læg din nuværende police ved siden af tilbuddene, og gå dem igennem punkt for punkt. Så kan du se, om prisen er forskellig, fordi dækningen er det. Tjek, før du ser på prisen:",
+          },
+          {
+            checklist: [
+              "Er dækningen den samme i alle tilbud?",
+              "Er selvrisikoen og antallet af kilometer det samme?",
+              "Har selskabet regnet med dine skadefri år?",
+              "Er de tilvalg, du har brug for, med i prisen?",
+            ],
+          },
+          {
+            table: {
+              title: "Skema til at sammenligne tilbud på bilforsikring",
+              rowHeader: "Tjekpunkt",
+              columns: OFFER_COLUMNS,
+              rows: offerRows([
+                "Årspris inkl. gebyrer",
+                "Dækning (ansvar / delkasko / kasko)",
+                "Selvrisiko",
+                "Km om året / fri km",
+                "Tilvalg (vejhjælp, glas, førerplads, lånebil)",
+                "Skadefri år / bonus overført",
+              ]),
+            },
+            note: OFFER_TABLE_NOTE,
+          },
+          { cta: true },
+        ],
+      },
+      "how-it-works",
+      "checklist",
+    ],
     plateCheck: true,
     checklist: {
       title: "Det skal du bruge",
@@ -152,6 +307,11 @@ export const LANDING_PAGES = {
     },
     faq: [
       {
+        question: "Hvordan finder jeg en billig bilforsikring?",
+        answer:
+          "Sammenlign tilbud med samme dækning, selvrisiko, antal kilometer og førere. Det laveste tilbud på samme grundlag er det billigste. Er dækningen forskellig, kan prisen ikke sammenlignes direkte.",
+      },
+      {
         question: "Skal jeg kende bilens data?",
         answer:
           "Nej. Skriv nummerpladen, så henter vi mærke, model og motor i Motorregistret. Har bilen ikke nummerplade endnu, skriver du selv mærke, model og årgang.",
@@ -166,17 +326,34 @@ export const LANDING_PAGES = {
         answer:
           "Du kan stadig få tilbud. Leasingaftalen kræver som regel kasko, og det kan du vælge i formularen.",
       },
+      {
+        question: "Hvad betyder fri km?",
+        answer:
+          "At forsikringen ikke har en øvre grænse for, hvor langt bilen må køre om året. Har den en grænse, skal du give selskabet besked, hvis du kommer til at køre mere.",
+      },
+      {
+        question: "Hvad er friskade?",
+        answer:
+          "Skader, hvor du efter vilkårene ikke skal betale selvrisiko. I nogle policer påvirker de heller ikke din bonus. Hvilke skader der er med, varierer mellem selskaberne.",
+      },
+      {
+        question: "Er motorforsikring det samme som bilforsikring?",
+        answer:
+          "Ja, for det meste. Motorforsikring bliver ofte brugt som et andet ord for bilforsikring, men kan også dække andre motorkøretøjer.",
+      },
+      WHO_CONTACTS_ME,
     ],
   },
   home_contents: {
     insuranceType: "home_contents",
     path: "/indboforsikring",
-    metaTitle: "Indboforsikring: få op til 3 tilbud",
+    metaTitle: "Indboforsikring: få tilbud og se, hvad den dækker",
+    brandInTitle: false,
     metaDescription:
-      "Få op til 3 tilbud på indboforsikring, uanset om du bor til leje eller ejer. Sammenlign pris og dækning. Gratis og uforpligtende.",
+      "Få tilbud på indboforsikring, uanset om du bor til leje eller ejer. Se, hvad den dækker, og hvad der påvirker prisen. Gratis og uforpligtende.",
     heading: "Få tilbud på din indboforsikring",
     intro:
-      "Indboforsikringen dækker dine ting derhjemme, uanset om du bor til leje eller ejer. Skriv din adresse, og svar på få spørgsmål.",
+      "En indboforsikring dækker dine ting derhjemme, fx møbler, tøj og elektronik. Den gælder, uanset om du bor til leje eller ejer din bolig. Skriv din adresse, og svar på få spørgsmål. Så kan forsikringsselskaber og formidlere give dig et tilbud, og du bestemmer selv, om du vil skifte.",
     coverage: {
       title: "Hvad dækker en indboforsikring?",
       answer:
@@ -196,10 +373,13 @@ export const LANDING_PAGES = {
         },
       ],
     },
-    readMore:
-      "Bor du i lejlighed, så læs om [lejlighedsforsikring](/lejlighedsforsikring). Ejer du et hus, dækkes selve bygningen af en [husforsikring](/husforsikring). Er I lige flyttet sammen, så læs om [forsikring ved sammenflytning](/forsikring-ved-sammenflytning).",
+    howItWorksTitle: "Sådan får du tilbud på din indboforsikring",
+    howItWorksNote:
+      "Din forespørgsel går til de forsikringsselskaber og formidlere, du giver samtykke til. Se, [hvem der kan give dig tilbud](/partnere).",
     priceFactors: {
-      title: "Det påvirker prisen",
+      title: "Hvad koster en indboforsikring?",
+      answer:
+        "Der er ikke én fast pris. Den afhænger især af, hvor meget dit indbo er værd, altså forsikringssummen. Selskaberne ser også på boligens størrelse og type, hvor du bor, hvor mange I er i husstanden, og hvor stor en selvrisiko du vælger. Tilvalg som udvidet cykel- og elektronikdækning kan gøre prisen højere.",
       items: [
         "Hvor meget dit indbo er værd (forsikringssummen)",
         "Boligens størrelse og type",
@@ -208,6 +388,127 @@ export const LANDING_PAGES = {
         "Hvor stor en selvrisiko du vælger",
       ],
     },
+    article: [
+      "coverage",
+      {
+        id: "daekket-eller-tilvalg",
+        title: "Hvad er dækket, og hvad er ofte et tilvalg?",
+        blocks: [
+          {
+            text: "De fleste indboforsikringer har den samme kerne, men grænser og tilvalg er forskellige. Tabellen viser, hvad der typisk er med, og hvad du ofte selv skal vælge til.",
+          },
+          {
+            table: {
+              title: "Typisk dækning og tilvalg i en indboforsikring",
+              rowHeader: "Hændelse eller dækning",
+              columns: ["Typisk med", "Ofte tilvalg", "Note"],
+              rows: [
+                {
+                  label: "Brand, vandskade, indbrud og tyveri af dine ting",
+                  cells: ["Ja", "Nej", "Der kan være beløbsgrænser for fx smykker og kontanter"],
+                },
+                {
+                  label: "Ansvar for skade på andre",
+                  cells: ["Ja", "Nej", "Gælder dig og din husstand"],
+                },
+                {
+                  label: "Retshjælp",
+                  cells: ["Ja", "Nej", "Dækker typisk en del af udgifterne ved visse private retssager"],
+                },
+                {
+                  label: "Cykel",
+                  cells: [
+                    "Ofte kun op til en beløbsgrænse",
+                    "Udvidet cykeldækning",
+                    "Tjek beløbet, og om der er krav til låsen",
+                  ],
+                },
+                {
+                  label: "Elektronik",
+                  cells: [
+                    "Ved fx brand og indbrud",
+                    "Udvidet elektronikdækning",
+                    "Kan fx omfatte kortslutning",
+                  ],
+                },
+                {
+                  label: "Pludselig skade",
+                  cells: ["Typisk ikke", "Ja", "Fx hvis du taber eller vælter noget, så det går i stykker"],
+                },
+              ],
+            },
+            note: "Dækning og vilkår varierer mellem selskaberne.",
+          },
+        ],
+      },
+      "price",
+      {
+        id: "billig",
+        title: "Hvordan finder jeg en billig indboforsikring?",
+        blocks: [
+          {
+            text: "Sammenlign tilbud med samme forsikringssum, samme selvrisiko og samme tilvalg. Ellers kan en lavere pris bare betyde, at du er dækket ringere. Vælg kun de tilvalg, du har brug for, og se på prisen for et helt år med gebyrer.",
+          },
+          {
+            text: "Pas på med at sætte forsikringssummen for lavt for at få en lavere pris. Er dit indbo mere værd end summen, er du underforsikret. Så kan du få en lavere erstatning, også ved en mindre skade. Gå boligen igennem rum for rum, og læg sammen, hvad det ville koste at købe tingene igen.",
+          },
+          {
+            text: "Mange selskaber giver samlerabat. Du kan derfor bede om tilbud på flere forsikringer i samme formular, fx både indbo og [ulykkesforsikring](/ulykkesforsikring).",
+          },
+        ],
+      },
+      {
+        id: "til-leje",
+        title: "Indboforsikring, når du bor til leje",
+        blocks: [
+          {
+            text: "Bor du til leje, dækker udlejers forsikring kun bygningen. Den dækker ikke dine møbler, dit tøj og din elektronik, hvis der sker en brand, en vandskade eller et indbrud. Den dækker heller ikke dit ansvar, hvis du laver skade på andre. Det gør en indboforsikring typisk.",
+          },
+          {
+            text: "Bor I flere sammen uden at være en familie, så spørg selskabet, hvem forsikringen dækker. Du kan se, hvem der forsikrer hvad i leje-, andels- og ejerboliger, på siden om [lejlighedsforsikring](/lejlighedsforsikring).",
+          },
+        ],
+      },
+      {
+        id: "sammenlign",
+        title: "Sådan sammenligner du tilbud på indboforsikring",
+        blocks: [
+          {
+            text: "Find din nuværende police frem, og gå tilbuddene igennem ét punkt ad gangen. Er to tilbud forskellige i pris, kan du se her, om dækningen også er det. Kig især efter beløbsgrænser. De bestemmer, hvor meget du højst kan få for fx en cykel, smykker eller elektronik.",
+          },
+          {
+            table: {
+              title: "Skema til at sammenligne tilbud på indboforsikring",
+              rowHeader: "Tjekpunkt",
+              columns: OFFER_COLUMNS,
+              rows: offerRows([
+                "Årspris inkl. gebyrer",
+                "Forsikringssum",
+                "Selvrisiko",
+                "Ansvar og retshjælp",
+                "Cykel og elektronik",
+                "Beløbsgrænser",
+              ]),
+            },
+            note: OFFER_TABLE_NOTE,
+          },
+          { cta: true },
+        ],
+      },
+      {
+        id: "indbo-og-hus",
+        title: "Indboforsikring og husforsikring",
+        blocks: [
+          {
+            text: "Indboforsikringen dækker de ting, du kan tage med, når du flytter. Ejer du et hus, dækkes selve bygningen af en [husforsikring](/husforsikring). Det er to forskellige forsikringer, og du kan få tilbud på begge i samme formular.",
+          },
+          {
+            text: "Flytter du, skal selskabet have din nye adresse. Flytter I sammen, har I måske to indboforsikringer, hvor I kun har brug for én. Læs om [forsikring ved sammenflytning](/forsikring-ved-sammenflytning).",
+          },
+        ],
+      },
+      "how-it-works",
+    ],
     faq: [
       {
         question: "Hvor meget er mit indbo værd?",
@@ -224,17 +525,34 @@ export const LANDING_PAGES = {
         answer:
           "Ofte kun op til et bestemt beløb. Har du en dyr cykel, kan du spørge til en udvidet cykeldækning, når du får tilbuddene.",
       },
+      {
+        question: "Hvad koster en indboforsikring?",
+        answer:
+          "Prisen er forskellig fra husstand til husstand. Den afhænger af forsikringssummen, boligens størrelse og type, hvor du bor, hvor mange I er, og hvilken selvrisiko du vælger. Du får en konkret pris i de tilbud, du modtager.",
+      },
+      {
+        question: "Hvad dækker indboforsikringen ikke?",
+        answer:
+          "Den dækker ikke selve bygningen eller din bil, og almindeligt slid er typisk heller ikke med. Taber du noget, så det går i stykker, kræver det som regel, at du har valgt pludselig skade til. Læs undtagelserne i betingelserne.",
+      },
+      {
+        question: "Hvad sker der med indboforsikringen, når jeg flytter?",
+        answer:
+          "Den kan normalt flytte med, men selskabet skal have din nye adresse. Spørg, om begge boliger er dækket, mens du flytter. Prisen kan ændre sig, fordi den blandt andet afhænger af boligen og af, hvor du bor.",
+      },
+      WHO_CONTACTS_ME,
     ],
   },
   house: {
     insuranceType: "house",
     path: "/husforsikring",
-    metaTitle: "Husforsikring: få op til 3 tilbud",
+    metaTitle: "Billig husforsikring: få tilbud på din husforsikring",
+    brandInTitle: false,
     metaDescription:
-      "Få op til 3 tilbud på husforsikring. Skriv adressen, så henter vi husets data i BBR. Sammenlign pris og dækning. Gratis og uforpligtende.",
+      "Vil du finde en billig husforsikring? Få tilbud på dit hus og sammenlign pris, dækning, tilvalg og selvrisiko. Gratis og uforpligtende.",
     heading: "Få tilbud på din husforsikring",
     intro:
-      "Skriv husets adresse, så henter vi boligareal, byggeår og tagtype i BBR. Du kan altid rette tallene, før du sender.",
+      "En husforsikring dækker selve bygningen, fx ved brand, storm og skybrud. Skriv husets adresse i formularen, så henter vi boligareal, byggeår og tagtype i BBR. Du kan altid rette tallene. Derefter kan forsikringsselskaber og formidlere give dig et tilbud, og du vælger selv, om du vil skifte.",
     coverage: {
       title: "Hvad dækker en husforsikring?",
       answer:
@@ -242,7 +560,7 @@ export const LANDING_PAGES = {
       items: [
         {
           title: "Bygningen",
-          text: "Skader på huset ved fx brand, storm, skybrud og indbrud. Kræves som regel, hvis huset har lån.",
+          text: "Skader på huset ved fx brand, storm, skybrud og indbrud. Banken eller realkreditinstituttet kræver ofte, at huset er forsikret, hvis det har lån.",
         },
         {
           title: "Rør og installationer",
@@ -250,23 +568,204 @@ export const LANDING_PAGES = {
         },
         {
           title: "Svamp og insekter",
-          text: "Dækning mod svamp og insektangreb indgår typisk i en husforsikring.",
+          text: "Dækning mod svamp og insektangreb indgår typisk i en husforsikring, men kan også være et tilvalg.",
         },
       ],
     },
-    readMore:
-      "Skal du købe hus, kan en [ejerskifteforsikring til køber](/ejerskifteforsikring) dække skjulte fejl, som ikke står i tilstandsrapporten. Læs også om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
-    priceFactors: {
-      title: "Det påvirker prisen",
-      items: [
-        "Husets størrelse og byggeår",
-        "Tagtype (fx tegl, strå eller tagpap)",
-        "Hvor huset ligger",
-        "Hvilke tilvalg du vælger, fx rør og stikledninger",
-        "Hvor stor en selvrisiko du vælger",
-      ],
-    },
+    howItWorksTitle: "Sådan får du tilbud på din husforsikring",
+    howItWorksNote:
+      "Når du skriver adressen, henter vi husets data i BBR, så du slipper for at finde dem selv. Din forespørgsel går til de forsikringsselskaber og formidlere, du giver samtykke til. Se, [hvem der kan give dig tilbud](/partnere).",
+    article: [
+      {
+        id: "billig",
+        title: "Hvordan finder jeg en billig husforsikring?",
+        blocks: [
+          {
+            text: "Sammenlign tilbud med samme dækning og samme selvrisiko. Det laveste beløb er kun billigst, hvis du får det samme for pengene. Tjek især, om skjulte rør og stikledninger er med i prisen eller skal vælges til. Det varierer mellem selskaberne og kan forklare en stor del af forskellen på to tilbud.",
+          },
+          {
+            checklist: [
+              "Tjek, at boligareal, byggeår og tagtype er ens i alle tilbud",
+              "Vælg de samme tilvalg, før du sammenligner prisen",
+              "Se efter, om selvrisikoen er forskellig fra skade til skade",
+              "Se på prisen for et helt år med gebyrer",
+              "Læs undtagelserne, især hvis huset er ældre eller har stråtag",
+            ],
+          },
+        ],
+      },
+      "coverage",
+      {
+        id: "pris",
+        title: "Hvad påvirker prisen på en husforsikring?",
+        blocks: [
+          {
+            table: {
+              title: "Det påvirker prisen på en husforsikring",
+              rowHeader: "Faktor",
+              columns: ["Hvorfor det betyder noget", "Hvad du kan gøre"],
+              rows: [
+                {
+                  label: "Husets størrelse og byggeår",
+                  cells: [
+                    "Et større hus koster mere at genopføre, og husets alder har betydning for risikoen for skader",
+                    "Ret tallene fra BBR, hvis de ikke passer",
+                  ],
+                },
+                {
+                  label: "Tagtype",
+                  cells: [
+                    "Taget har betydning for, hvor store skaderne kan blive, især ved stråtag",
+                    "Tjek, at tagtypen er rigtig i alle tilbud",
+                  ],
+                },
+                {
+                  label: "Beliggenhed",
+                  cells: [
+                    "Risikoen for fx skybrud, storm og indbrud er ikke den samme overalt",
+                    "Spørg, hvad der gælder ved skybrud på din adresse",
+                  ],
+                },
+                {
+                  label: "Tilvalg (rør og stikledninger)",
+                  cells: [
+                    "Flere dækninger gør typisk prisen højere",
+                    "Vælg de samme tilvalg i alle tilbud, før du sammenligner",
+                  ],
+                },
+                {
+                  label: "Selvrisiko",
+                  cells: [
+                    "En højere selvrisiko giver typisk en lavere pris",
+                    "Vælg et beløb, du kan betale, hvis skaden sker",
+                  ],
+                },
+              ],
+            },
+            note: "Dækning og vilkår varierer mellem selskaberne.",
+          },
+          {
+            text: "Selskaberne vurderer prisen forskelligt. [Få tilbud og sammenlign](/tilbud?forsikring=hus).",
+          },
+        ],
+      },
+      {
+        id: "straatag",
+        title: "Husforsikring med stråtag",
+        blocks: [
+          {
+            text: "Tagtypen betyder meget for prisen, og det gælder især stråtag. En brand i et stråtag kan give større skader end en brand under andre tagtyper. Derfor er et hus med stråtag typisk dyrere at forsikre. Vi henter tagtypen i BBR, og du kan rette den i formularen, hvis den ikke passer.",
+          },
+          {
+            text: "Vilkårene kan også være anderledes. Tjek i hvert tilbud, om der er krav til fx brandsikring, skorsten eller brændeovn, og om selvrisikoen er højere ved brand.",
+          },
+        ],
+      },
+      {
+        id: "standard-eller-tilvalg",
+        title: "Standard eller tilvalg? Det skal du tjekke i tilbuddene",
+        blocks: [
+          {
+            text: "Den samme dækning kan være standard ét sted og et tilvalg et andet. Et billigere tilbud kan derfor dække mindre. Gå hvert tilbud igennem for de her punkter:",
+          },
+          {
+            checklist: [
+              "Skjulte rør: rør, der ligger skjult i fx vægge og gulve",
+              "Stikledninger: rør og ledninger i jorden mellem huset og det offentlige net",
+              "Udvidet vandskade: vandskader, som den almindelige dækning ikke omfatter",
+              "Svamp og insekter: om det er med, og om råd også er dækket",
+            ],
+          },
+          {
+            text: "Mangler en dækning i det ene tilbud, så spørg, hvad den koster at lægge til. Så kan du se den reelle forskel på prisen.",
+          },
+        ],
+      },
+      {
+        id: "sammenlign",
+        title: "Sådan sammenligner du tilbud på husforsikring",
+        blocks: [
+          {
+            text: "Læg din nuværende police ved siden af tilbuddene, og gå dem igennem ét punkt ad gangen. Så kan du se, om prisen er forskellig, fordi dækningen er det.",
+          },
+          {
+            table: {
+              title: "Skema til at sammenligne tilbud på husforsikring",
+              rowHeader: "Tjekpunkt",
+              columns: OFFER_COLUMNS,
+              rows: offerRows([
+                "Årspris inkl. gebyrer",
+                "Selvrisiko (kan variere pr. skadetype)",
+                "Skjulte rør og stikledninger",
+                "Svamp og insekter",
+                "Forsikringssum",
+                "Undtagelser",
+              ]),
+            },
+            note: OFFER_TABLE_NOTE,
+          },
+          { cta: true },
+        ],
+      },
+      {
+        id: "hus-indbo-ejerskifte",
+        title: "Husforsikring, indboforsikring eller ejerskifteforsikring?",
+        blocks: [
+          {
+            text: "En husforsikring kaldes også en villaforsikring. Den dækker bygningen, men hverken dine ting eller de skjulte fejl, der var i huset, da du købte det.",
+          },
+          {
+            table: {
+              title: "Husforsikring, indboforsikring og ejerskifteforsikring",
+              columns: ["Husforsikring", "Indboforsikring", "Ejerskifteforsikring"],
+              rows: [
+                {
+                  label: "Hvad dækkes",
+                  cells: [
+                    "Selve bygningen, fx ved brand, storm og skybrud",
+                    "Dine ting, fx møbler, tøj og elektronik",
+                    "Skjulte fejl fra før overtagelsen, som ikke står i rapporterne",
+                  ],
+                },
+                {
+                  label: "Hvem har typisk brug for den",
+                  cells: ["Husejere", "Både lejere og ejere", "Boligkøbere"],
+                },
+                {
+                  label: "Læs mere",
+                  cells: [
+                    "Du er på siden nu",
+                    "[Om indboforsikring](/indboforsikring)",
+                    "[Om ejerskifteforsikring](/ejerskifteforsikring)",
+                  ],
+                },
+              ],
+            },
+            note: "Dækning og vilkår varierer mellem selskaberne.",
+          },
+          {
+            text: "Bor du i ejerlejlighed, er bygningen som regel forsikret gennem ejerforeningen. Læs i stedet om [lejlighedsforsikring](/lejlighedsforsikring). Et sommerhus har sin egen [fritidshusforsikring](/fritidshusforsikring). Skal du købe hus, kan du se, hvad der skal på plads, i guiden om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
+          },
+        ],
+      },
+      "how-it-works",
+    ],
     faq: [
+      {
+        question: "Hvordan finder jeg en billig husforsikring?",
+        answer:
+          "Sammenlign tilbud med samme dækning, tilvalg og selvrisiko. Tjek især, om skjulte rør og stikledninger er med. Et tilbud kan være billigere, fordi det dækker mindre.",
+      },
+      {
+        question: "Hvad koster en husforsikring?",
+        answer:
+          "Prisen er forskellig fra hus til hus. Den afhænger af husets størrelse og byggeår, tagtypen, hvor huset ligger, dine tilvalg og selvrisikoen. Du får en konkret pris i de tilbud, du modtager.",
+      },
+      {
+        question: "Er stråtag dyrere at forsikre?",
+        answer:
+          "Typisk ja, fordi en brand kan give større skader. Hvor stor forskellen er, afhænger af huset og selskabet. Tjek også, om der er særlige krav til huset i betingelserne.",
+      },
       {
         question: "Hvorfor spørger I om tagtypen?",
         answer:
@@ -282,6 +781,7 @@ export const LANDING_PAGES = {
         answer:
           "Ja. Vælg også ejerskifteforsikring i formularen, så får du tilbud på begge dele.",
       },
+      WHO_CONTACTS_ME,
     ],
   },
   accident_health: {
@@ -487,7 +987,7 @@ export const LANDING_PAGES = {
       ],
     },
     readMore:
-      "Skal du købe eller sælge sommerhus? Læs om [ejerskifteforsikring til køber og sælger](/ejerskifteforsikring).",
+      "Bor du i huset hele året, hører det i stedet under en almindelig [husforsikring](/husforsikring). Skal du købe eller sælge sommerhus? Læs om [ejerskifteforsikring til køber og sælger](/ejerskifteforsikring).",
     priceFactors: {
       title: "Det påvirker prisen",
       items: [

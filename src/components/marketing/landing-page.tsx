@@ -8,11 +8,10 @@ import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList } from "@/components/marketing/faq-list";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { InfoTable } from "@/components/marketing/info-table";
-import { LandingPageArticle } from "@/components/marketing/landing-page-article";
+import { Checklist, LandingPageArticle } from "@/components/marketing/landing-page-article";
 import { LinkedText } from "@/components/marketing/linked-text";
 import { PlateCheck } from "@/components/marketing/plate-check";
 import { SavingsHighlight } from "@/components/marketing/savings-highlight";
-import { SectionHeading } from "@/components/marketing/section-heading";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
 import { Button } from "@/components/ui/button";
 import { landingPageLabel, landingPageQuoteHref, type LandingPageContent } from "@/config/landing-pages";
@@ -77,10 +76,10 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
 
       <UspHighlights />
 
-      {page.checklist && <Checklist checklist={page.checklist} />}
+      {page.checklist && !page.article?.includes("checklist") && <Checklist checklist={page.checklist} />}
 
       {!page.article?.includes("how-it-works") && (
-        <HowItWorks title={page.howItWorksTitle} className="pt-section" />
+        <HowItWorks title={page.howItWorksTitle} note={page.howItWorksNote} className="pt-section" />
       )}
 
       {page.article ? <LandingPageArticle page={page} /> : <CoverageAndPrice page={page} />}
@@ -151,29 +150,31 @@ function CoverageAndPrice({ page }: { page: LandingPageContent }) {
               </p>
             )}
           </div>
-          <div>
-            <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
-              {page.priceFactors.title}
-            </h2>
-            <ul className="mt-6 space-y-3">
-              {page.priceFactors.items.map((item) => (
-                <li key={item} className="flex gap-3">
-                  <CheckIcon
-                    aria-hidden
-                    className="mt-0.5 size-5 shrink-0 text-foreground"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6">
-              Selskaberne vurderer prisen forskelligt.{" "}
-              <Link href={landingPageQuoteHref(page)} className="font-medium text-brand underline underline-offset-4">
-                Få tilbud og sammenlign
-              </Link>
-              .
-            </p>
-          </div>
+          {page.priceFactors && (
+            <div>
+              <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
+                {page.priceFactors.title}
+              </h2>
+              <ul className="mt-6 space-y-3">
+                {page.priceFactors.items.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <CheckIcon
+                      aria-hidden
+                      className="mt-0.5 size-5 shrink-0 text-foreground"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6">
+                Selskaberne vurderer prisen forskelligt.{" "}
+                <Link href={landingPageQuoteHref(page)} className="font-medium text-brand underline underline-offset-4">
+                  Få tilbud og sammenlign
+                </Link>
+                .
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -235,27 +236,6 @@ function Details({ details }: { details: NonNullable<LandingPageContent["details
           </p>
         </div>
       ))}
-    </section>
-  );
-}
-
-function Checklist({ checklist }: { checklist: NonNullable<LandingPageContent["checklist"]> }) {
-  return (
-    <section aria-labelledby="det-skal-du-bruge" className="page-container py-section">
-      <SectionHeading id="det-skal-du-bruge" title={checklist.title} intro={checklist.intro} />
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-        {checklist.items.map(({ title, text }) => (
-          <li key={title} className="flex gap-4 rounded-2xl border bg-card p-6">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary">
-              <CheckIcon aria-hidden className="size-5 text-foreground" />
-            </span>
-            <div>
-              <h3 className="font-semibold">{title}</h3>
-              <p className="mt-1 text-base text-muted-foreground">{text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

@@ -22,6 +22,7 @@ function articleTexts(page: LandingPageContent): string[] {
       ? []
       : part.blocks.flatMap((block) => {
           if ("text" in block) return [block.text];
+          if ("table" in block) return block.table.rows.flatMap((row) => row.cells);
           if ("subsections" in block) return block.subsections.map((item) => item.text);
           return [];
         }),
@@ -177,12 +178,17 @@ describe("landing page texts", () => {
 
   it("opens the longer pages with 40 to 60 words, and does not promise a number of offers", () => {
     const pages = LANDING_PAGE_LIST.filter((page) => page.article);
-    expect(pages.map((page) => page.path)).toEqual(["/campingforsikring", "/ejerskifteforsikring"]);
+    expect(Object.fromEntries(pages.map((page) => [page.path, page.faq.length]))).toEqual({
+      "/bilforsikring": 8,
+      "/husforsikring": 7,
+      "/indboforsikring": 7,
+      "/campingforsikring": 9,
+      "/ejerskifteforsikring": 9,
+    });
     for (const page of pages) {
       const words = page.intro.split(/\s+/).length;
       expect(words, page.path).toBeGreaterThanOrEqual(40);
       expect(words, page.path).toBeLessThanOrEqual(60);
-      expect(page.faq).toHaveLength(9);
       expect(JSON.stringify(page)).not.toContain("op til 3");
     }
   });
@@ -218,6 +224,7 @@ describe("landing page texts", () => {
           page.coverage.answer,
           page.readMore ?? "",
           ...page.coverage.items.map((item) => item.text),
+          page.howItWorksNote ?? "",
           ...articleTexts(page),
           ...(page.details?.sections.map((item) => item.text) ?? []),
           ...page.faq.map((item) => item.answer),
@@ -235,7 +242,7 @@ describe("landing page texts", () => {
         for (const { href } of parseInlineLinks(text)) {
           if (!href) continue;
           expect(href).not.toBe(from);
-          expect(existsSync(path.join(__dirname, href, "page.tsx")), `${from} -> ${href}`).toBe(true);
+          expect(existsSync(path.join(__dirname, href.split("?")[0], "page.tsx")), `${from} -> ${href}`).toBe(true);
         }
       }
     }

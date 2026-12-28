@@ -113,8 +113,14 @@ export default function PriceIncreasePage() {
             </Link>
           </p>
           <p className="mt-4">
-            Det gælder også forsikringer, man sjældent tænker på. Har du campingvogn eller
-            autocamper, kan du få tilbud på en{" "}
+            Vil du starte med bilen, kan du læse, hvordan du{" "}
+            <Link
+              href="/bilforsikring"
+              className="font-medium text-brand underline underline-offset-4"
+            >
+              sammenligner tilbud på bilforsikring
+            </Link>
+            . Har du campingvogn eller autocamper, kan du også få tilbud på en{" "}
             <Link
               href="/campingforsikring"
               className="font-medium text-brand underline underline-offset-4"
