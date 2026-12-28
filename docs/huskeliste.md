@@ -473,10 +473,12 @@ rigtige leads.
   formularen med Indbo) og `/elbilforsikring` (nummerpladefelt som
   `/bilforsikring`). Se efter 2 til 3 måneder i Search Console, om de
   konkurrerer med `/indboforsikring` og `/forsikring-til-ny-bil`.
-- [ ] **"Op til 3 tilbud" og partnerlisten (audit fase 2, 2026-12-28):**
-  `/partnere` viser kun BA Agentur, men siden lover op til 3 tilbud. Beslut:
-  kommer der flere partnere (så tilføjes de i `src/config/partners.ts`),
-  eller skal "op til 3" væk fra hele siden og `/llms.txt`?
+- [x] **"Op til 3 tilbud" og partnerlisten** (2026-12-28): teksten bliver
+  stående, for der kommer flere partnere. Send navn, CVR og typer, så
+  tilføjes de i `src/config/partners.ts`. Ny brødtekst skriver "tilbud".
+- [ ] **Længere tekst på `/campingforsikring` og `/ejerskifteforsikring`**
+  (2026-12-28): læs dem igennem, gerne med en partner, især afsnittene om
+  sælgers ansvar, 5 eller 10 år og stilstand.
 - [ ] **Bliv partner** (`/bliv-partner`): gennemgå teksten. Henvendelser går
   til kontakt-e-mailen.
 - [ ] **Tekster** på forsiden og i formularen (overskrifter, hjælpetekster).

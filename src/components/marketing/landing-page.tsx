@@ -8,6 +8,7 @@ import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList } from "@/components/marketing/faq-list";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { InfoTable } from "@/components/marketing/info-table";
+import { LandingPageArticle } from "@/components/marketing/landing-page-article";
 import { LinkedText } from "@/components/marketing/linked-text";
 import { PlateCheck } from "@/components/marketing/plate-check";
 import { SavingsHighlight } from "@/components/marketing/savings-highlight";
@@ -78,64 +79,11 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
 
       {page.checklist && <Checklist checklist={page.checklist} />}
 
-      <HowItWorks className="pt-section" />
+      {!page.article?.includes("how-it-works") && (
+        <HowItWorks title={page.howItWorksTitle} className="pt-section" />
+      )}
 
-      {/* A light blue card, like the tips on the homepage. */}
-      <section className="page-container pt-section">
-        <div className="section-panel bg-secondary">
-          <div className="grid gap-12 md:grid-cols-[3fr_2fr]">
-            <div>
-              <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
-                {page.coverage.title}
-              </h2>
-              <p className="mt-4">
-                <LinkedText text={page.coverage.answer} />
-              </p>
-              <ul className="mt-6 space-y-4">
-                {page.coverage.items.map((item) => (
-                  <li
-                    key={item.title}
-                    className="rounded-2xl bg-card p-card"
-                  >
-                    <h3 className="font-semibold">{item.title}</h3>
-                    <p className="mt-1 text-base text-muted-foreground">
-                      {item.text}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-              {page.readMore && (
-                <p className="mt-6">
-                  <LinkedText text={page.readMore} />
-                </p>
-              )}
-            </div>
-            <div>
-              <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
-                {page.priceFactors.title}
-              </h2>
-              <ul className="mt-6 space-y-3">
-                {page.priceFactors.items.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <CheckIcon
-                      aria-hidden
-                      className="mt-0.5 size-5 shrink-0 text-foreground"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6">
-                Selskaberne vurderer prisen forskelligt.{" "}
-                <Link href={formHref} className="font-medium text-brand underline underline-offset-4">
-                  Få tilbud og sammenlign
-                </Link>
-                .
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {page.article ? <LandingPageArticle page={page} /> : <CoverageAndPrice page={page} />}
 
       {page.details && <Details details={page.details} />}
 
@@ -168,6 +116,67 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
         />
       )}
     </main>
+  );
+}
+
+/** What it covers next to what affects the price: a light blue card, like the tips on the homepage. */
+function CoverageAndPrice({ page }: { page: LandingPageContent }) {
+  return (
+    <section className="page-container pt-section">
+      <div className="section-panel bg-secondary">
+        <div className="grid gap-12 md:grid-cols-[3fr_2fr]">
+          <div>
+            <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
+              {page.coverage.title}
+            </h2>
+            <p className="mt-4">
+              <LinkedText text={page.coverage.answer} />
+            </p>
+            <ul className="mt-6 space-y-4">
+              {page.coverage.items.map((item) => (
+                <li
+                  key={item.title}
+                  className="rounded-2xl bg-card p-card"
+                >
+                  <h3 className="font-semibold">{item.title}</h3>
+                  <p className="mt-1 text-base text-muted-foreground">
+                    {item.text}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            {page.readMore && (
+              <p className="mt-6">
+                <LinkedText text={page.readMore} />
+              </p>
+            )}
+          </div>
+          <div>
+            <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
+              {page.priceFactors.title}
+            </h2>
+            <ul className="mt-6 space-y-3">
+              {page.priceFactors.items.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <CheckIcon
+                    aria-hidden
+                    className="mt-0.5 size-5 shrink-0 text-foreground"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6">
+              Selskaberne vurderer prisen forskelligt.{" "}
+              <Link href={landingPageQuoteHref(page)} className="font-medium text-brand underline underline-offset-4">
+                Få tilbud og sammenlign
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

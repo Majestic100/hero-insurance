@@ -6,9 +6,27 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { GUIDE_PAGES } from "@/config/guides";
 import { LIFE_EVENT_PAGES } from "@/config/life-events";
 import { listicleMetadata, PAID_LISTICLES } from "@/config/listicles";
-import { findLandingPage, LANDING_PAGE_LIST, landingPageQuoteHref } from "@/config/landing-pages";
+import {
+  findLandingPage,
+  LANDING_PAGE_LIST,
+  landingPageQuoteHref,
+  type LandingPageContent,
+} from "@/config/landing-pages";
 import { breadcrumbSchema, faqPageSchema } from "@/lib/seo/structured-data";
 import { parseInlineLinks, plainText } from "@/lib/text/inline-links";
+
+/** Every text in a page's longer article that may hold links. */
+function articleTexts(page: LandingPageContent): string[] {
+  return (page.article ?? []).flatMap((part) =>
+    typeof part === "string"
+      ? []
+      : part.blocks.flatMap((block) => {
+          if ("text" in block) return [block.text];
+          if ("subsections" in block) return block.subsections.map((item) => item.text);
+          return [];
+        }),
+  );
+}
 
 /** robots.ts and sitemap.ts read VERCEL_ENV at import, so import fresh. */
 async function load(vercelEnv: string | undefined, productionUrl = "blivgodtforsikret.dk") {
@@ -157,10 +175,30 @@ describe("landing page texts", () => {
     }
   });
 
+  it("opens the longer pages with 40 to 60 words, and does not promise a number of offers", () => {
+    const pages = LANDING_PAGE_LIST.filter((page) => page.article);
+    expect(pages.map((page) => page.path)).toEqual(["/campingforsikring", "/ejerskifteforsikring"]);
+    for (const page of pages) {
+      const words = page.intro.split(/\s+/).length;
+      expect(words, page.path).toBeGreaterThanOrEqual(40);
+      expect(words, page.path).toBeLessThanOrEqual(60);
+      expect(page.faq).toHaveLength(9);
+      expect(JSON.stringify(page)).not.toContain("op til 3");
+    }
+  });
+
   it("fills every column in the tables", () => {
-    for (const { path: from, details } of LANDING_PAGE_LIST) {
-      for (const row of details?.table.rows ?? []) {
-        expect(row.cells.length, `${from}: ${row.label}`).toBe(details?.table.columns.length);
+    for (const { path: from, details, article } of LANDING_PAGE_LIST) {
+      const tables = [
+        ...(details ? [details.table] : []),
+        ...(article ?? []).flatMap((part) =>
+          typeof part === "string" ? [] : part.blocks.flatMap((block) => ("table" in block ? [block.table] : [])),
+        ),
+      ];
+      for (const table of tables) {
+        for (const row of table.rows) {
+          expect(row.cells.length, `${from}: ${row.label}`).toBe(table.columns.length);
+        }
       }
     }
   });
@@ -179,6 +217,8 @@ describe("landing page texts", () => {
         texts: [
           page.coverage.answer,
           page.readMore ?? "",
+          ...page.coverage.items.map((item) => item.text),
+          ...articleTexts(page),
           ...(page.details?.sections.map((item) => item.text) ?? []),
           ...page.faq.map((item) => item.answer),
         ],

@@ -3,10 +3,25 @@ import { INSURANCE_TYPE_INFO, INSURANCE_TYPES, type InsuranceType } from "./form
 /** A table with one text per column in every row. */
 export type LandingPageTable = {
   title: string;
-  /** The name of the first column. */
-  rowHeader: string;
+  /** The name of the first column. None: only read out, not shown. */
+  rowHeader?: string;
   columns: readonly string[];
   rows: readonly { label: string; cells: readonly string[] }[];
+};
+
+/** One piece of a longer section. Texts may hold [anchor](/path) links. */
+export type LandingPageBlock =
+  | { text: string }
+  | { table: LandingPageTable; note?: string }
+  /** Short subsections with a heading each. */
+  | { subsections: readonly { title: string; text: string }[] }
+  | { checklist: readonly string[] }
+  | { steps: readonly { title: string; text: string }[] };
+
+export type LandingPageSection = {
+  id: string;
+  title: string;
+  blocks: readonly LandingPageBlock[];
 };
 
 /**
@@ -42,7 +57,21 @@ export type LandingPageContent = {
   };
   /** Links to related pages in a sentence or two, as [anchor](/path). */
   readMore?: string;
-  priceFactors: { title: string; items: readonly string[] };
+  priceFactors: {
+    title: string;
+    items: readonly string[];
+    /** Only shown in `article`: text before and after the list. */
+    answer?: string;
+    note?: string;
+  };
+  /**
+   * The longer version of the page, in reading order. The words stand for the
+   * page's own `coverage`, `priceFactors` and the three steps. Without
+   * "how-it-works" the steps stay above the article, as on the other pages.
+   */
+  article?: readonly ("coverage" | "price" | "how-it-works" | LandingPageSection)[];
+  /** The heading over the three steps, when the page has its own. */
+  howItWorksTitle?: string;
   /** A table after the coverage section, with short subsections below it. Texts may hold [anchor](/path) links. */
   details?: { table: LandingPageTable; sections: readonly { title: string; text: string }[] };
   faq: readonly { question: string; answer: string }[];
@@ -604,10 +633,10 @@ export const LANDING_PAGES = {
     metaTitle: "Campingforsikring: tilbud på campingvogn og autocamper",
     brandInTitle: false,
     metaDescription:
-      "Få op til 3 tilbud på forsikring til campingvogn, autocamper eller teltvogn. Sammenlign pris og dækning. Gratis og uforpligtende.",
-    heading: "Få tilbud på forsikring til din campingvogn",
+      "Hvad koster forsikring til campingvogn eller autocamper? Se, hvad der påvirker prisen, og få tilbud. Gratis og uforpligtende.",
+    heading: "Få tilbud på campingforsikring til campingvogn, autocamper og teltvogn",
     intro:
-      "Skriv nummerpladen, så henter vi oplysningerne i Motorregistret. Fortæl, hvad den er værd, og hvilken dækning du ønsker.",
+      "En campingforsikring kan dække din campingvogn, autocamper eller teltvogn, fx ved brand, tyveri, storm og færdselsskader. Hvad du har brug for, afhænger af typen. En autocamper skal have lovpligtig ansvarsforsikring, mens kasko er frivillig for alle tre. Skriv nummerpladen, og få tilbud fra forsikringsselskaber og formidlere med én formular.",
     coverage: {
       title: "Hvad dækker en campingforsikring?",
       answer:
@@ -615,40 +644,208 @@ export const LANDING_PAGES = {
       items: [
         {
           title: "Kasko",
-          text: "Skader på selve vognen, fx ved uheld, storm, brand og tyveri.",
+          text: "Dækker skader på selve vognen eller autocamperen, fx ved brand, tyveri, storm og færdselsskader. Kasko er frivillig, men har du lånt til vognen, kan långiveren kræve den. Se efter i betingelserne, hvilke skader der er med.",
         },
         {
           title: "Ansvar",
-          text: "En autocamper skal have lovpligtig ansvarsforsikring. For en campingvogn dækker bilens ansvarsforsikring, når den er koblet til.",
+          text: "En autocamper skal have en lovpligtig ansvarsforsikring. Den dækker skader, du laver på andre og deres ting. For en campingvogn er det bilens ansvarsforsikring, der dækker skader på andre, når vognen er koblet til.",
         },
         {
-          title: "Indbo i vognen",
-          text: "Dine ting i vognen. Tjek, om din indboforsikring dækker dem, eller om du skal vælge en dækning til.",
+          title: "Indbo og fortelt",
+          text: "Ejendele i vognen og fortelt kan kræve en særskilt eller udvidet dækning. Det afhænger af selskabet. Spørg også, hvad din [indboforsikring](/indboforsikring) dækker, når du har tingene med på ferie.",
         },
       ],
     },
+    howItWorksTitle: "Sådan får du tilbud på campingforsikring",
     priceFactors: {
       title: "Det påvirker prisen",
       items: [
         "Vognens type, årgang og værdi",
         "Om den står fast på en campingplads",
+        "Hvor den bliver opbevaret uden for sæsonen",
         "Hvilken dækning du vælger",
         "Hvor stor en selvrisiko du vælger",
       ],
     },
+    article: [
+      "coverage",
+      {
+        id: "typer",
+        title: "Campingvogn, autocamper eller teltvogn – hvad gælder?",
+        blocks: [
+          {
+            table: {
+              title: "Forsikring af campingvogn, autocamper og teltvogn",
+              columns: ["Campingvogn", "Autocamper", "Teltvogn"],
+              rows: [
+                {
+                  label: "Lovpligtig ansvar",
+                  cells: [
+                    "Dækkes af bilens ansvarsforsikring, når den er koblet til",
+                    "Ja, lovpligtig ansvarsforsikring",
+                    "Dækkes typisk af bilens ansvarsforsikring under kørsel (tjek vilkår)",
+                  ],
+                },
+                {
+                  label: "Kasko",
+                  cells: [
+                    "Frivillig, dækker skader på selve vognen",
+                    "Frivillig, dækker skader på selve autocamperen",
+                    "Frivillig, afhænger af selskab og værdi",
+                  ],
+                },
+                {
+                  label: "Indbo og fortelt",
+                  cells: [
+                    "Kan kræve ekstra dækning, vilkår varierer",
+                    "Kan kræve ekstra dækning, vilkår varierer",
+                    "Kan kræve ekstra dækning, vilkår varierer",
+                  ],
+                },
+                {
+                  label: "Typisk behov",
+                  cells: [
+                    "Kasko til vognen, evt. indbo og fortelt",
+                    "Lovpligtig ansvar og kasko, evt. indbo",
+                    "Tjek, om bil- og indboforsikring rækker, eller tilkøb særskilt dækning",
+                  ],
+                },
+              ],
+            },
+            note: "Dækning og vilkår varierer mellem forsikringsselskaberne.",
+          },
+          {
+            subsections: [
+              {
+                title: "Campingvogn",
+                text: "Bilens ansvarsforsikring dækker skader, som vognen laver på andre, når den er koblet til. Den dækker ikke selve campingvognen. Skader på vognen ved fx storm, brand, tyveri eller uheld kræver en kaskoforsikring. Når du beder om tilbud, skal du blandt andet oplyse vognens årgang og værdi.",
+              },
+              {
+                title: "Autocamper",
+                text: "En autocamper forsikres som et motorkøretøj. Ansvarsforsikringen skal være på plads, før den må køre på vejen. Kasko er frivillig, men uden kasko betaler du selv for skader på autocamperen, hvis du er skyld i uheldet.",
+              },
+              {
+                title: "Teltvogn",
+                text: "En teltvogn bliver trukket af bilen ligesom en campingvogn. Bilens ansvarsforsikring dækker typisk skader på andre under kørsel. Om teltvognen, teltet og udstyret selv er dækket, afhænger af din aftale. Tjek først, hvad din bil- og indboforsikring dækker. Rækker det ikke, kan du få tilbud på en særskilt dækning.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "lovpligtigt",
+        title: "Er det lovpligtigt at forsikre en campingvogn?",
+        blocks: [
+          {
+            text: "Nej, du skal ikke tegne en særskilt forsikring for en campingvogn. Når den er koblet til bilen, dækker bilens lovpligtige ansvarsforsikring skader, vognen laver på andre. En autocamper skal derimod have sin egen ansvarsforsikring. Kasko, som dækker skader på selve vognen eller autocamperen, er frivillig for begge.",
+          },
+          {
+            text: "Spørg selskabet, hvad der gælder, når campingvognen ikke er koblet til bilen, fx hvis den står på en campingplads og laver skade på noget, der tilhører naboen. Har du lånt til vognen, så se også efter, om låneaftalen kræver kasko.",
+          },
+        ],
+      },
+      {
+        id: "pris",
+        title: "Hvad koster det at forsikre en campingvogn eller autocamper?",
+        blocks: [
+          {
+            text: "Prisen afhænger af, hvad du skal forsikre, og hvordan du bruger det. Type, årgang og værdi betyder noget, og det gør det også, om vognen er fastligger eller kørende. Derudover påvirker dækningen og selvrisikoen prisen. Derfor får du først en konkret pris, når selskaberne kender din vogn.",
+          },
+          {
+            text: "Leder du efter en billig forsikring til campingvognen, så sammenlign tilbud med samme dækning og samme selvrisiko. En lavere pris kan skyldes, at selvrisikoen er højere, eller at indbo og fortelt ikke er med. Du kan se på partnerlisten, [hvem der kan give dig tilbud](/partnere).",
+          },
+        ],
+      },
+      "price",
+      {
+        id: "fastligger",
+        title: "Fastligger eller kørende campingvogn?",
+        blocks: [
+          {
+            text: "En fastligger står på den samme plads hele året eller hele sæsonen. En kørende campingvogn er med på ferie og bliver flyttet flere gange om året. Brugen kan påvirke både prisen og vilkårene, så den skal oplyses, når du beder om tilbud.",
+          },
+          {
+            subsections: [
+              {
+                title: "Vognen står fast",
+                text: "Oplys, om det er en helårsplads eller en sæsonplads, og om vognen bliver stående om vinteren. Spørg, hvad der gælder for storm og indbrud, når der ikke er nogen på pladsen, og om forteltet er med. Spørg også, om vognen er dækket, når den bliver kørt til og fra pladsen.",
+              },
+              {
+                title: "Vognen er med på tur",
+                text: "Oplys, at vognen bliver brugt til kørsel. Spørg, om dækningen også gælder i udlandet, og hvor længe ad gangen. Spørg også, om vejhjælp er med til både bil og campingvogn.",
+              },
+              {
+                title: "Hvis brugen ændrer sig",
+                text: "Går vognen fra at være med på ferie til at stå fast på en plads, eller omvendt, skal selskabet have det at vide. Ellers kan det få betydning for dækningen.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "vinter",
+        title: "Vinteropbevaring og stilstand",
+        blocks: [
+          {
+            text: "Mange campingvogne og autocampere står stille om vinteren. Der kan være særlige vilkår for den periode, så se efter i betingelserne, før sæsonen slutter. Det kan du tjekke:",
+          },
+          {
+            checklist: [
+              "Om opbevaringsstedet har betydning, fx udendørs, i carport eller i en aflåst hal",
+              "Om tyveri og storm er dækket hele vinteren, og om der er krav til låse",
+              "Om forteltet er dækket, hvis det bliver stående uden for sæsonen",
+              "Om selskabet tilbyder stilstandsdækning på en autocamper",
+            ],
+          },
+          {
+            text: "Afleverer du nummerpladerne på en autocamper for vinteren, kan forsikringen ophøre. Spørg derfor selskabet om stilstandsdækning, før du afmelder den, så du ved, om autocamperen stadig er dækket ved fx brand og tyveri.",
+          },
+        ],
+      },
+      "how-it-works",
+    ],
     faq: [
       {
         question: "Er min campingvogn dækket af bilforsikringen?",
         answer:
-          "Bilens ansvarsforsikring dækker skader, campingvognen laver på andre, når den er koblet til. Skader på selve campingvognen kræver en kaskoforsikring.",
+          "Kun delvist. Bilens ansvarsforsikring dækker skader, som campingvognen laver på andre personer og deres ting, når den er koblet til bilen. Skader på selve campingvognen er ikke med. De kræver en kaskoforsikring til vognen. Dine ting i vognen kan være dækket af din indboforsikring, men det afhænger af selskabet.",
       },
       {
-        question: "Står vognen fast på en campingplads?",
+        question: "Skal en autocamper have ansvarsforsikring?",
         answer:
-          "Fortæl det, når du beder om tilbud. Det påvirker både pris og dækning.",
+          "Ja. En autocamper er et motorkøretøj, og derfor er ansvarsforsikringen lovpligtig. Den dækker skader, du laver på andre personer og deres ting. Den dækker ikke skader på selve autocamperen. Det kræver kasko, som er frivillig. Har du lånt til autocamperen, eller leaser du den, kan aftalen dog kræve kasko.",
       },
       {
-        question: "Kan jeg få tilbud på en autocamper?",
+        question: "Er det lovpligtigt at forsikre en campingvogn?",
+        answer:
+          "Nej, ikke særskilt. Bilens lovpligtige ansvarsforsikring dækker skader på andre, når vognen er koblet til. Kasko til selve campingvognen er frivillig.",
+      },
+      {
+        question: "Hvad koster det at forsikre en campingvogn?",
+        answer:
+          "Det kan vi ikke sætte ét tal på, fordi prisen er forskellig fra vogn til vogn. Den afhænger af type, årgang og værdi, om vognen står fast eller bliver flyttet, hvilken dækning du vælger, og hvor stor selvrisikoen er. Udfyld formularen, så kan forsikringsselskaber og formidlere give dig en konkret pris.",
+      },
+      {
+        question: "Står vognen fast på en campingplads (fastligger) – hvad betyder det?",
+        answer:
+          "Det kan påvirke både pris og dækning, så fortæl det, når du beder om tilbud. Oplys også, om det er en helårsplads eller en sæsonplads.",
+      },
+      {
+        question: "Er fortelt og indbo i vognen dækket?",
+        answer:
+          "Ikke altid. Hos nogle selskaber er det med, hos andre skal du vælge det til. Tjek også, hvad din indboforsikring dækker, når tingene er med på ferie.",
+      },
+      {
+        question: "Hvad gælder, når vognen står stille om vinteren?",
+        answer:
+          "Det står i betingelserne. Tjek, om opbevaringsstedet har betydning, og om tyveri og storm er dækket hele vinteren. Har du en autocamper, kan du spørge om stilstandsdækning, før du afleverer nummerpladerne.",
+      },
+      {
+        question: "Kan jeg få tilbud på forsikring til en teltvogn?",
+        answer: "Ja. Vælg telt- eller foldevogn, når du udfylder formularen.",
+      },
+      {
+        question: "Kan jeg få tilbud på autocamper?",
         answer: "Ja. Vælg autocamper, når du udfylder formularen.",
       },
     ],
@@ -771,14 +968,14 @@ export const LANDING_PAGES = {
     metaTitle: "Ejerskifteforsikring: tilbud til køber og sælger",
     brandInTitle: false,
     metaDescription:
-      "Få tilbud på ejerskifteforsikring som køber eller sælger. Sammenlign pris, løbetid og dækning. Gratis og uforpligtende.",
+      "Hvilken ejerskifteforsikring skal du vælge? Se forskellen på 5 og 10 år, standard og udvidet, og få tilbud. Gratis og uforpligtende.",
     heading: "Få tilbud på ejerskifteforsikring",
     intro:
-      "Skal du sælge eller købe hus? Fortæl os om boligen, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud på ejerskifteforsikringen.",
+      "En ejerskifteforsikring dækker skjulte fejl og skader på boligen, som ikke står i tilstandsrapporten eller elinstallationsrapporten. Køber tegner den før overtagelsen, og sælger betaler halvdelen af den forsikring, sælger har tilbudt. Fortæl os om boligen, og få tilbud fra forsikringsselskaber og formidlere med én formular, uanset om du køber eller sælger.",
     coverage: {
-      title: "Hvad dækker en ejerskifteforsikring?",
+      title: "Hvad dækker en ejerskifteforsikring – og hvad dækker den ikke?",
       answer:
-        "En ejerskifteforsikring dækker fejl og skader på boligen, som var der ved overtagelsen, men ikke står i tilstandsrapporten eller elinstallationsrapporten, fx skjulte vandskader. Køber tegner forsikringen. Tilbyder sælger den og betaler halvdelen, er sælger som udgangspunkt fri for ansvaret for skjulte fejl.",
+        "Forsikringen dækker skjulte fejl og skader, som var der ved overtagelsen, fx en skjult vandskade eller fejl i taget. Den dækker ikke forhold, som allerede står i tilstandsrapporten eller elinstallationsrapporten. Skader, der først opstår efter overtagelsen, hører til i husforsikringen. Selskaberne kan også have egne undtagelser, så læs betingelserne.",
       items: [
         {
           title: "Skjulte fejl",
@@ -792,33 +989,247 @@ export const LANDING_PAGES = {
           title: "Udvidet dækning",
           text: "Dækningen kan udvides, fx til stikledninger. Det koster mere, men dækker flere typer skader.",
         },
+        {
+          title: "Det dækker den ikke",
+          text: "Forhold, der allerede fremgår af tilstandsrapporten eller elinstallationsrapporten, og fejl, du kendte til ved overtagelsen. Selskabet kan også have taget forbehold i policen.",
+        },
       ],
     },
-    readMore:
-      "Køber du hus, skal du også tage stilling til [husforsikring til den nye bolig](/husforsikring), og køber du sommerhus, findes der en særlig [sommerhusforsikring](/fritidshusforsikring). Læs mere om [forsikring ved boligkøb](/forsikring-ved-boligkoeb), eller se [hvilke partnere der kan give dig tilbud](/partnere).",
     priceFactors: {
-      title: "Det påvirker prisen",
+      title: "Hvad koster en ejerskifteforsikring?",
+      answer:
+        "En ejerskifteforsikring er en engangspræmie. Du betaler altså én gang for hele perioden og ikke hvert år. Der findes ikke én fast pris, for selskaberne regner på den enkelte bolig. Det her påvirker prisen:",
       items: [
         "Boligens pris, størrelse og byggeår",
         "Hvad tilstandsrapporten viser",
         "Hvor lang dækningsperioden er",
         "Om du vælger udvidet dækning",
+        "Hvor stor selvrisikoen er",
       ],
+      note:
+        "Er du køber, så sammenlign prisen efter sælgers halvdel, altså det beløb, du selv skal betale. Sælgers andel er halvdelen af prisen på den forsikring, sælger har tilbudt. Vælger du en dyrere forsikring, betaler du selv forskellen.",
     },
+    article: [
+      {
+        id: "hvad-er",
+        title: "Hvad er en ejerskifteforsikring?",
+        blocks: [
+          {
+            text: "En ejerskifteforsikring er en forsikring, som køber kan tegne, når en bolig skifter ejer. Den dækker skjulte fejl og skader på boligen, som ikke står i tilstandsrapporten og elinstallationsrapporten. Forsikringen betales én gang og gælder typisk i 5 eller 10 år fra overtagelsen.",
+          },
+          {
+            text: "Forsikringen hænger sammen med de to rapporter. De beskriver boligens synlige tilstand og elinstallationer, så køber kender forholdene på forhånd. Ejerskifteforsikringen er til de fejl, som rapporterne ikke fangede. Det gælder også, når du køber sommerhus, hvor du desuden skal tage stilling til en [sommerhusforsikring](/fritidshusforsikring).",
+          },
+        ],
+      },
+      "coverage",
+      {
+        id: "koeber-eller-saelger",
+        title: "Køber eller sælger? Hvem gør hvad",
+        blocks: [
+          {
+            subsections: [
+              {
+                title: "Hvis du er køber",
+                text: "Du tegner forsikringen, og den skal være på plads før overtagelsen. Du må gerne vælge et andet selskab end det, sælger har tilbudt. Sælger betaler stadig halvdelen af prisen på den forsikring, der blev tilbudt. Få overblik over de andre forsikringer, du skal tage stilling til, i guiden om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
+              },
+              {
+                title: "Hvis du er sælger",
+                text: "Du får lavet en tilstandsrapport og en elinstallationsrapport, indhenter et tilbud på en ejerskifteforsikring og tilbyder at betale halvdelen. Så er du som udgangspunkt fri for ansvaret for skjulte fejl. Du skal stadig fortælle køber om de fejl, du kender til. Ellers kan du have et ansvar alligevel.",
+              },
+            ],
+          },
+          {
+            table: {
+              title: "Køber og sælger ved ejerskifteforsikring",
+              columns: ["Køber", "Sælger"],
+              rows: [
+                { label: "Rolle", cells: ["Tegner ejerskifteforsikringen", "Tilbyder ejerskifteforsikringen"] },
+                { label: "Betaling", cells: ["Betaler sin andel", "Betaler halvdelen af den tilbudte forsikring"] },
+                { label: "Valg af selskab", cells: ["Må vælge et andet selskab end det tilbudte", "–"] },
+                { label: "Hvornår", cells: ["Før overtagelsen", "Ved salget"] },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        id: "5-eller-10-aar",
+        title: "Ejerskifteforsikring 5 eller 10 år?",
+        blocks: [
+          {
+            text: "Løbetid og dækning er to forskellige valg. Løbetiden er, hvor længe forsikringen gælder fra overtagelsen, typisk 5 eller 10 år. Dækningen er, hvad den omfatter: standard eller udvidet. En 10-årig forsikring giver længere tid til at opdage en skjult fejl, men dækker ikke nødvendigvis flere slags fejl.",
+          },
+          {
+            table: {
+              title: "5-årig, 10-årig og udvidet ejerskifteforsikring",
+              columns: ["5-årig", "10-årig", "Udvidet dækning"],
+              rows: [
+                { label: "Løbetid fra overtagelsen", cells: ["5 år", "10 år", "Afhænger af valgt løbetid"] },
+                { label: "Skjulte fejl uden for rapporterne", cells: ["Ja", "Ja", "Ja"] },
+                {
+                  label: "Stikledninger og ekstra forhold",
+                  cells: [
+                    "Afhænger af selskabets vilkår",
+                    "Afhænger af selskabets vilkår",
+                    "Ofte med eller som tilvalg",
+                  ],
+                },
+                {
+                  label: "Prisniveau",
+                  cells: ["Lavere end 10-årig", "Højere end 5-årig", "Koster mere end standard"],
+                },
+              ],
+            },
+            note: "Dækning og undtagelser varierer mellem selskaberne. Tjek altid betingelserne i hvert tilbud.",
+          },
+          {
+            text: "Tænk over, hvor længe du regner med at blive boende, og hvor lang tid der kan gå, før en skjult fejl viser sig. Vælger du 5 år, kan du spørge, om forsikringen kan forlænges, og hvad det i så fald koster. Hos nogle selskaber følger den udvidede dækning med en bestemt løbetid, så se efter, hvad hvert tilbud indeholder.",
+          },
+        ],
+      },
+      {
+        id: "standard-eller-udvidet",
+        title: "Standard eller udvidet dækning?",
+        blocks: [
+          {
+            text: "Standarddækningen gælder skjulte fejl og skader på selve boligen. Forhold uden for husets mure er som regel ikke med. En udvidet dækning kan typisk tilføje flere forhold, fx stikledninger, som er de rør, der ligger i jorden mellem huset og det offentlige net. Den koster mere end standard.",
+          },
+          {
+            text: "Der er ikke én fast definition af udvidet dækning, og vilkårene varierer mellem selskaberne. To tilbud med samme navn kan altså dække forskelligt. Det kan du spørge om:",
+          },
+          {
+            checklist: [
+              "Hvilke forhold er med i den udvidede dækning, som ikke er med i standard?",
+              "Er stikledninger med, eller skal de vælges til?",
+              "Er der et loft over, hvad selskabet betaler for de ekstra forhold?",
+              "Er selvrisikoen den samme som i standarddækningen?",
+            ],
+          },
+        ],
+      },
+      "price",
+      {
+        id: "hvilken",
+        title: "Hvilken ejerskifteforsikring skal jeg vælge?",
+        blocks: [
+          {
+            text: "Det afhænger af boligen, og af hvor længe du vil være dækket. Tag først stilling til løbetiden, altså 5 eller 10 år, og til dækningen, altså standard eller udvidet. Sammenlign derefter selvrisiko, undtagelser og din pris efter sælgers halvdel. Tilbud kan bedst sammenlignes, når løbetid og dækning er ens.",
+          },
+          {
+            checklist: [
+              "Løbetid: Gælder forsikringen i 5 eller 10 år fra overtagelsen?",
+              "Dækning og tillæg: Er det standard eller udvidet, og er fx stikledninger med?",
+              "Selvrisiko: Hvor meget betaler du selv pr. skade, og er der et samlet loft?",
+              "Undtagelser: Har selskabet taget forbehold for bestemte dele af boligen?",
+              "Din pris: Hvad skal du selv betale, når sælgers halvdel er trukket fra?",
+            ],
+          },
+          {
+            text: "Vi kårer ikke et bestemt selskab, og valget er dit. Du kan se på partnerlisten, [hvem der kan give dig tilbud](/partnere).",
+          },
+        ],
+      },
+      {
+        id: "husforsikring",
+        title: "Husforsikring og ejerskifteforsikring – hvad er forskellen?",
+        blocks: [
+          {
+            text: "En [husforsikring](/husforsikring) dækker det, der sker med bygningen, mens du ejer den. En ejerskifteforsikring dækker skjulte fejl, der var der, da du overtog den. Den ene erstatter ikke den anden.",
+          },
+          {
+            table: {
+              title: "Husforsikring og ejerskifteforsikring",
+              columns: ["Husforsikring", "Ejerskifteforsikring"],
+              rows: [
+                {
+                  label: "Hvad dækkes",
+                  cells: [
+                    "Skader på bygningen efter overtagelse, fx brand, storm og skybrud",
+                    "Skjulte fejl og skader fra før overtagelsen, som ikke står i rapporterne",
+                  ],
+                },
+                { label: "Betaling", cells: ["Løbende præmie", "Engangspræmie"] },
+                { label: "Varighed", cells: ["Løbende aftale", "5 eller 10 år fra overtagelsen"] },
+                { label: "Hvem tegner", cells: ["Boligejeren", "Køber ved boligkøb"] },
+              ],
+            },
+          },
+          {
+            text: "Begge dele skal du tage stilling til, før du får nøglerne. Se rækkefølgen i guiden om [forsikring, når du køber bolig](/forsikring-ved-boligkoeb).",
+          },
+        ],
+      },
+      {
+        id: "saadan-faar-du-tilbud",
+        title: "Sådan får du tilbud på ejerskifteforsikring",
+        blocks: [
+          {
+            steps: [
+              {
+                title: "Vælg køber eller sælger",
+                text: "Vi spørger, hvilken side af handlen du er på. Du kan få tilbud i begge roller.",
+              },
+              {
+                title: "Fortæl om boligen",
+                text: "Skriv adressen, og svar på få spørgsmål, fx om salgspris, byggeår og boligareal.",
+              },
+              {
+                title: "Selskaberne kontakter dig",
+                text: "Du får tilbud fra forsikringsselskaber og formidlere og siger selv ja eller nej.",
+              },
+            ],
+          },
+          {
+            text: "Du kan indhente tilbud, også før tilstandsrapporten og elinstallationsrapporten er helt klar. Den endelige pris kan afhænge af, hvad rapporterne viser.",
+          },
+        ],
+      },
+    ],
     faq: [
       {
-        question: "Hvem betaler ejerskifteforsikringen?",
+        question: "Hvilken ejerskifteforsikring skal jeg vælge?",
         answer:
-          "Køber tegner den. Sælger skal tilbyde den og betale halvdelen for at slippe for ansvaret for skjulte fejl.",
+          "Det afhænger af boligen og af, hvor længe du vil være dækket. Sammenlign fem ting i hvert tilbud: løbetiden på 5 eller 10 år, om dækningen er standard eller udvidet, selvrisikoen, undtagelserne og din pris, når sælgers halvdel er trukket fra. Sørg for, at løbetid og dækning er ens, når du sammenligner priserne.",
       },
       {
-        question: "Hvad skal være klar?",
+        question: "Ejerskifteforsikring 5 eller 10 år – hvad er forskellen?",
         answer:
-          "Tilstandsrapport og elinstallationsrapport. Du kan godt få tilbud, før de er lavet.",
+          "Forskellen er, hvor længe du er dækket fra overtagelsen. En 10-årig forsikring koster mere end en 5-årig, men giver længere tid til at opdage skjulte fejl. Løbetiden siger ikke noget om, hvilke fejl der er dækket. Det afhænger af, om du vælger standard eller udvidet dækning, og af selskabets betingelser.",
       },
       {
-        question: "Kan jeg få tilbud, både når jeg sælger og køber?",
-        answer: "Ja. Vælg, om du er sælger eller køber, når du udfylder formularen.",
+        question: "Skal sælger betale halvdelen af ejerskifteforsikringen?",
+        answer:
+          "Ja, hvis sælger vil være fri for ansvaret for skjulte fejl. Så skal sælger tilbyde en ejerskifteforsikring og betale halvdelen af prisen på den. Vælger køber et andet selskab, betaler sælger stadig halvdelen af prisen på den forsikring, der blev tilbudt. Er købers valg dyrere, betaler køber selv forskellen.",
+      },
+      {
+        question: "Skal jeg tage den ejerskifteforsikring, sælger tilbyder?",
+        answer:
+          "Nej. Du må vælge et andet selskab, og sælger betaler stadig halvdelen af prisen på den forsikring, sælger tilbød. Du kan også helt lade være med at tegne en, men så står du som udgangspunkt selv med udgiften til skjulte fejl.",
+      },
+      {
+        question: "Hvad er forskellen på standard og udvidet dækning?",
+        answer:
+          "Standard dækker skjulte fejl og skader på selve boligen. Udvidet dækning kan tilføje flere forhold, fx stikledninger, og koster mere. Hvad der er med, varierer mellem selskaberne.",
+      },
+      {
+        question: "Hvornår skal ejerskifteforsikringen være på plads?",
+        answer: "Før overtagelsen, altså inden du får nøglerne til boligen.",
+      },
+      {
+        question: "Hvad er forskellen på husforsikring og ejerskifteforsikring?",
+        answer:
+          "Husforsikringen dækker skader, der sker, mens du ejer huset, fx brand, storm og skybrud. Ejerskifteforsikringen dækker skjulte fejl fra før overtagelsen, som ikke står i rapporterne. Husforsikringen betaler du løbende, ejerskifteforsikringen kun én gang.",
+      },
+      {
+        question: "Er ejerskifteforsikring noget værd?",
+        answer:
+          "Det afhænger af boligen, prisen og hvor stor en risiko du selv vil tage. Forsikringen har kun betydning, hvis der viser sig en skjult fejl, som er dækket. Uden den står du som udgangspunkt selv med udgiften, når sælger er fri for ansvaret. Læs selvrisiko og undtagelser, før du beslutter dig.",
+      },
+      {
+        question: "Kan jeg få tilbud, før tilstandsrapporten er klar?",
+        answer:
+          "Ja. Du kan godt få tilbud, før tilstandsrapporten og elinstallationsrapporten er lavet. Den endelige pris kan afhænge af, hvad de viser.",
       },
     ],
   },
