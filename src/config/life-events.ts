@@ -112,7 +112,7 @@ export const BOUGHT_HOME: LifeEventContent = {
   checklist: [
     {
       title: "Husforsikring",
-      text: "Banker og realkreditinstitutter kræver stort set altid, at huset er brandforsikret, før de vil låne penge i det. Her kan du se, [hvad en husforsikring dækker](/husforsikring). Køber du en ejerlejlighed, er selve bygningen som regel forsikret gennem ejerforeningen. Læs mere om [lejlighedsforsikring](/lejlighedsforsikring).",
+      text: "Banker og realkreditinstitutter kræver stort set altid, at huset er brandforsikret, før de vil låne penge i det. Her kan du se, [hvad en husforsikring dækker](/husforsikring). Køber du en ejerlejlighed, er selve bygningen som regel forsikret gennem ejerforeningen. Læs mere om [lejlighedsforsikring](/lejlighedsforsikring). Køber du et fritidshus, skal det have en [sommerhusforsikring](/fritidshusforsikring).",
     },
     {
       title: "Ejerskifteforsikring",

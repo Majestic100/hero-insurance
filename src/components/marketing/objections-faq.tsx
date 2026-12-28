@@ -7,7 +7,7 @@ import { COMPANY } from "@/config/site";
 import { faqPageSchema } from "@/lib/seo/structured-data";
 
 /**
- * The four worries people have before they send (owner, 2026-12-15), as an
+ * What people ask before they send (owner, 2026-12-15 and 2026-12-28), as an
  * accordion. The FAQPage markup is built from the same answers, so it always
  * matches what the page shows. Answers may hold [anchor](/path) links.
  */
@@ -27,6 +27,21 @@ const OBJECTIONS: readonly { question: string; answer: string }[] = [
   {
     question: "Hvem får mine data?",
     answer: `Kun de forsikringsselskaber og formidlere, der giver dig tilbud. Se [hvem de er](/partnere) og læs [privatlivspolitikken](/privatlivspolitik). Bag Bliv Godt Forsikret står ${COMPANY.name} i Aarhus. CVR-nummeret står nederst på siden.`,
+  },
+  {
+    question: "Hvordan sammenligner jeg forsikringer?",
+    answer:
+      "Sammenlign tilbud med samme dækning og samme selvrisiko, og se på prisen for et helt år med gebyrer. Tjek også tilvalg og undtagelser, for et billigere tilbud kan dække mindre.",
+  },
+  {
+    question: "Kan jeg få tilbud på flere forsikringer på én gang?",
+    answer:
+      "Ja. Vælg alle de forsikringer, du vil have tilbud på, så svarer du på spørgsmålene i den samme formular.",
+  },
+  {
+    question: "Skal jeg selv opsige min gamle forsikring?",
+    answer:
+      "Som regel ikke. Siger du ja til et tilbud, sørger det nye selskab normalt for at opsige den gamle. Opsig den ikke selv, før den nye er på plads.",
   },
 ];
 

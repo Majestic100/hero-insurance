@@ -3,6 +3,7 @@ import { ComparisonTable } from "@/components/marketing/comparison-table";
 import { CustomerCases } from "@/components/marketing/customer-cases";
 import { FinalCta } from "@/components/marketing/final-cta";
 import { InsurancePicker } from "@/components/marketing/insurance-picker";
+import { BundleDiscount, CompareInsurances, InsuranceTypeLinks } from "@/components/marketing/home-guide";
 import { ObjectionsFaq } from "@/components/marketing/objections-faq";
 import { OfferPreview } from "@/components/marketing/offer-preview";
 import { PriceCheck } from "@/components/marketing/price-check";
@@ -13,8 +14,14 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { siteSchema } from "@/lib/seo/structured-data";
 
-/** Title and description are the site defaults. */
-export const metadata = pageMetadata({ path: "/" });
+// The visitor compares the offers, never us (CLAUDE.md rule 7).
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Sammenlign forsikringer: få tilbud på dine forsikringer",
+  brandInTitle: false,
+  description:
+    "Sammenlign forsikringer ved at få tilbud på bil, indbo, hus og flere forsikringer i én formular. Gratis og uforpligtende. Du bestemmer selv.",
+});
 
 // Copy reviewed by the owner and legal (docs/huskeliste.md). Only claims we
 // can document: no invented numbers, ratings or testimonials.
@@ -32,7 +39,7 @@ export default function HomePage() {
           <div>
             <div className="max-w-2xl space-y-4 lg:max-w-none">
               {/* Headline after the four U's (owner, 2026-12-03): ultra
-                  specific (the documented kroner amount, "op til 3"), unique
+                  specific (the documented kroner amount), unique
                   (one form for all types), urgent (what waiting costs). The
                   urgency is only the documented maximum per month, never a
                   fake deadline, and keeps "op til". */}
@@ -45,14 +52,21 @@ export default function HomePage() {
               {/* Owner's copy, 2026-12-15: what to do. "2 ud af 3 sparer
                   penge" stands in the USP band right below, not here too. */}
               <p className="text-lg text-muted-foreground sm:text-xl">
-                Udfyld én formular på 2 minutter, og få tilbud fra op til 3
-                forsikringsselskaber.
+                Udfyld én formular på 2 minutter, og få tilbud på dine
+                forsikringer.
               </p>
             </div>
 
             <div className="mt-8 lg:mt-6">
               <InsurancePicker />
             </div>
+            <p className="mt-8 max-w-3xl text-muted-foreground">
+              Bliv Godt Forsikret er en gratis tjeneste til dig, der vil have tilbud på dine
+              private forsikringer. Du vælger en eller flere forsikringer og svarer på få
+              spørgsmål. Derefter bliver du kontaktet om dit tilbud af de forsikringsselskaber og
+              formidlere, du giver samtykke til. Du sammenligner selv og bestemmer, om du vil
+              skifte.
+            </p>
           </div>
         </div>
       </section>
@@ -61,9 +75,14 @@ export default function HomePage() {
 
       {/* How it works, then why people use us (owner, 2026-12-15). */}
       <HowItWorks
+        title="Hvordan får jeg tilbud på forsikring?"
         note="Vil du kun have tilbud på bilen? Så start med nummerpladen på siden om [bilforsikring](/bilforsikring)."
         className="pt-section"
       />
+
+      <CompareInsurances />
+
+      <InsuranceTypeLinks />
 
       <BenefitsSection />
 
@@ -78,6 +97,8 @@ export default function HomePage() {
       <OfferPreview />
 
       <CustomerCases />
+
+      <BundleDiscount />
 
       <ObjectionsFaq />
 

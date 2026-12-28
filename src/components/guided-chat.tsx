@@ -78,7 +78,7 @@ export function GuidedChat({ visible }: { visible: boolean }) {
       { from: "user", text: names },
       {
         from: "us",
-        text: "Tak. Resten klarer du i en kort formular på få minutter. Op til 3 forsikringsselskaber og formidlere giver dig derefter et tilbud.",
+        text: "Tak. Resten klarer du i en kort formular på få minutter. Derefter bliver du kontaktet om dit tilbud.",
       },
     ]);
     setDone(true);

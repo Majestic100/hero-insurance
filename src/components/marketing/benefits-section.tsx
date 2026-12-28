@@ -27,7 +27,7 @@ const STATS = [
 ];
 
 const WITH: ReactNode[] = [
-  <><strong className="font-semibold">Op til 3 tilbud</strong> at vælge imellem</>,
+  <><strong className="font-semibold">Tilbud</strong>, du selv siger ja eller nej til</>,
   <><strong className="font-semibold">Du vælger selv</strong>, hvordan du vil være forsikret</>,
   <><strong className="font-semibold">Hurtigt, nemt, gratis</strong> og sikkert</>,
 ];

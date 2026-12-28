@@ -1,6 +1,14 @@
 import { cn } from "@/lib/utils";
 
 /**
+ * True when a title has a word too long for the usual heading size on a
+ * phone ("sommerhusforsikring"), so it needs a smaller one.
+ */
+export function hasLongWord(title: string): boolean {
+  return title.split(/\s+/).some((word) => word.length > 18);
+}
+
+/**
  * The heading every marketing section starts with: the title, an optional
  * intro line and, on a few sections only, a small label above (the
  * "eyebrow"). At most one eyebrow per three sections (taste-skill), so they
@@ -41,7 +49,10 @@ export function SectionHeading({
       ) : null}
       <h2
         id={id}
-        className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-4xl"
+        className={cn(
+          "font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-4xl",
+          hasLongWord(title) && "max-[389px]:text-2xl",
+        )}
       >
         {title}
       </h2>

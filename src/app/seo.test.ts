@@ -150,6 +150,7 @@ describe("titles and descriptions in search results", () => {
     const { landingPageMetadata } = await import("@/components/marketing/landing-page");
     const { SIGNS_LISTICLE } = await import("@/config/listicles");
     const metas = [
+      (await import("./page")).metadata,
       ...LANDING_PAGE_LIST.map(landingPageMetadata),
       ...LIFE_EVENT_PAGES.map(lifeEventMetadata),
       listicleMetadata(SIGNS_LISTICLE),
@@ -182,6 +183,7 @@ describe("landing page texts", () => {
       "/bilforsikring": 8,
       "/husforsikring": 7,
       "/indboforsikring": 7,
+      "/fritidshusforsikring": 7,
       "/campingforsikring": 9,
       "/ejerskifteforsikring": 9,
     });

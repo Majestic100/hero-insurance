@@ -81,6 +81,8 @@ export type LandingPageContent = {
   howItWorksTitle?: string;
   /** A line below the three steps. May hold [anchor](/path) links. */
   howItWorksNote?: string;
+  /** The closing call to action, when "Få tilbud på din <label>" does not fit. */
+  ctaTitle?: string;
   /** A table after the coverage section, with short subsections below it. Texts may hold [anchor](/path) links. */
   details?: { table: LandingPageTable; sections: readonly { title: string; text: string }[] };
   faq: readonly { question: string; answer: string }[];
@@ -744,7 +746,7 @@ export const LANDING_PAGES = {
             note: "Dækning og vilkår varierer mellem selskaberne.",
           },
           {
-            text: "Bor du i ejerlejlighed, er bygningen som regel forsikret gennem ejerforeningen. Læs i stedet om [lejlighedsforsikring](/lejlighedsforsikring). Et sommerhus har sin egen [fritidshusforsikring](/fritidshusforsikring). Skal du købe hus, kan du se, hvad der skal på plads, i guiden om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
+            text: "Bor du i ejerlejlighed, er bygningen som regel forsikret gennem ejerforeningen. Læs i stedet om [lejlighedsforsikring](/lejlighedsforsikring). Et sommerhus skal have sin egen [sommerhusforsikring](/fritidshusforsikring). Skal du købe hus, kan du se, hvad der skal på plads, i guiden om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
           },
         ],
       },
@@ -963,10 +965,10 @@ export const LANDING_PAGES = {
     metaTitle: "Sommerhusforsikring: få tilbud på dit fritidshus",
     brandInTitle: false,
     metaDescription:
-      "Få op til 3 tilbud på sommerhusforsikring til dit sommerhus eller kolonihavehus. Skriv adressen, så henter vi data i BBR.",
-    heading: "Få tilbud på forsikring til dit fritidshus",
+      "Få tilbud på sommerhusforsikring til dit sommerhus, fritidshus eller kolonihavehus. Skriv adressen, så henter vi data i BBR. Gratis.",
+    heading: "Få tilbud på sommerhusforsikring til dit fritidshus",
     intro:
-      "Skriv fritidshusets adresse, så henter vi areal, byggeår og tagtype i BBR. Du kan altid rette tallene, før du sender.",
+      "En sommerhusforsikring kaldes også en fritidshusforsikring. Den dækker selve bygningen, fx ved brand og storm, og du kan også få tilbud til et kolonihavehus. Skriv husets adresse i formularen, så henter vi areal, byggeår og tagtype i BBR. Du kan altid rette tallene, før du sender.",
     coverage: {
       title: "Hvad dækker en fritidshusforsikring?",
       answer:
@@ -986,10 +988,14 @@ export const LANDING_PAGES = {
         },
       ],
     },
-    readMore:
-      "Bor du i huset hele året, hører det i stedet under en almindelig [husforsikring](/husforsikring). Skal du købe eller sælge sommerhus? Læs om [ejerskifteforsikring til køber og sælger](/ejerskifteforsikring).",
+    ctaTitle: "Få tilbud på din sommerhusforsikring",
+    howItWorksTitle: "Sådan får du tilbud på din sommerhusforsikring",
+    howItWorksNote:
+      "Når du skriver adressen, henter vi husets data i BBR, så du slipper for at finde dem selv. Din forespørgsel går til de forsikringsselskaber og formidlere, du giver samtykke til. Se, [hvem der kan give dig tilbud](/partnere).",
     priceFactors: {
-      title: "Det påvirker prisen",
+      title: "Hvad koster en sommerhusforsikring?",
+      answer:
+        "Der er ikke én fast pris, for den afhænger af huset. Selskaberne ser især på størrelse, byggeår og tagtype, og et stråtag har stor betydning. De ser også på, hvor huset ligger, fx tæt på vandet, om du lejer det ud, og hvor stor en selvrisiko du vælger.",
       items: [
         "Husets størrelse og byggeår",
         "Tagtype, især stråtag",
@@ -998,6 +1004,145 @@ export const LANDING_PAGES = {
         "Hvor stor en selvrisiko du vælger",
       ],
     },
+    article: [
+      {
+        id: "hvad-er",
+        title: "Hvad er en sommerhusforsikring?",
+        blocks: [
+          {
+            text: "En sommerhusforsikring er en forsikring til et hus, du bruger i ferier og weekender, men ikke bor i hele året. Nogle selskaber kalder den en fritidshusforsikring. De to ord bruges om samme type forsikring. Den dækker bygningen, og du kan ofte få dine ting i huset med.",
+          },
+        ],
+      },
+      "coverage",
+      {
+        id: "kolonihavehus",
+        title: "Sommerhus, fritidshus og kolonihavehus",
+        blocks: [
+          {
+            text: "Et kolonihavehus regnes også som et fritidshus. Du får derfor tilbud på en kolonihaveforsikring i den samme formular. Vælg kolonihavehus, når vi spørger om hustypen, så selskaberne ved, hvad de skal give tilbud på.",
+          },
+          {
+            text: "Ligger huset i en haveforening, så spørg foreningen, om noget allerede er dækket, og hvad du selv skal forsikre. Skriv husets rigtige størrelse og byggeår, også hvis det er bygget til eller om.",
+          },
+        ],
+      },
+      "price",
+      {
+        id: "udlejning-og-vinter",
+        title: "Udlejning og vinterlukning",
+        blocks: [
+          {
+            subsections: [
+              {
+                title: "Når du lejer huset ud",
+                text: "Udlejning kan påvirke både dækningen og prisen. Fortæl derfor, at du lejer ud, når du beder om tilbud, også hvis det kun er få uger om året. Spørg, om skader, som lejere laver, er dækket, og om det samme gælder tyveri. Begynder du først at leje ud senere, skal selskabet have besked.",
+              },
+              {
+                title: "Når huset står tomt",
+                text: "Mange forsikringer stiller krav, når huset står tomt om vinteren. Det kan fx være, at du skal lukke for vandet. Følger du ikke kravene, kan det få betydning for erstatningen. Læs derfor vilkårene i hvert tilbud, og se, hvad du skal gøre, før du lukker huset ned.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "hus-eller-sommerhus",
+        title: "Husforsikring eller sommerhusforsikring?",
+        blocks: [
+          {
+            text: "Det afgørende er, hvordan du bruger huset. Bor du der hele året, hører det under en almindelig [husforsikring](/husforsikring). Bruger du det som fritidshus, hører det under en sommerhusforsikring. Er du i tvivl, så oplys, hvordan du bruger huset, når du beder om tilbud.",
+          },
+          {
+            table: {
+              title: "Husforsikring og sommerhusforsikring",
+              columns: ["Husforsikring", "Sommerhusforsikring / fritidshusforsikring"],
+              rows: [
+                {
+                  label: "Gælder for",
+                  cells: ["Et hus, du bor i hele året", "Sommerhus, fritidshus eller kolonihavehus"],
+                },
+                {
+                  label: "Bygningen",
+                  cells: [
+                    "Dækket ved fx brand, storm, skybrud og indbrud",
+                    "Dækket ved fx brand, storm, skybrud og indbrud",
+                  ],
+                },
+                {
+                  label: "Indbo",
+                  cells: [
+                    "Ikke med. Dækkes af en [indboforsikring](/indboforsikring)",
+                    "Kan være med eller vælges til. Spørg efter indbodækning til fritidshuset",
+                  ],
+                },
+                {
+                  label: "Udlejning",
+                  cells: [
+                    "Skal oplyses til selskabet",
+                    "Skal oplyses til selskabet. Kan påvirke dækning og pris",
+                  ],
+                },
+                {
+                  label: "Tomt om vinteren",
+                  cells: [
+                    "Sjældent aktuelt, når du bor i huset",
+                    "Ofte krav, fx om at lukke for vandet",
+                  ],
+                },
+              ],
+            },
+            note: "Dækning og vilkår varierer mellem selskaberne.",
+          },
+        ],
+      },
+      {
+        id: "sammenlign",
+        title: "Sådan sammenligner du tilbud på sommerhusforsikring",
+        blocks: [
+          {
+            text: "Læg din nuværende police ved siden af tilbuddene, og gå dem igennem ét punkt ad gangen. Så kan du se, om prisen er forskellig, fordi dækningen er det. Tjek, før du ser på prisen:",
+          },
+          {
+            checklist: [
+              "Er areal, byggeår og tagtype ens i alle tilbud?",
+              "Er dine ting i huset med, og op til hvilket beløb?",
+              "Ved selskabet, om du lejer huset ud?",
+              "Er rør og stikledninger med, eller skal de vælges til?",
+              "Hvilke krav er der, når huset står tomt?",
+            ],
+          },
+          {
+            table: {
+              title: "Skema til at sammenligne tilbud på sommerhusforsikring",
+              rowHeader: "Tjekpunkt",
+              columns: OFFER_COLUMNS,
+              rows: offerRows([
+                "Årspris inkl. gebyrer",
+                "Bygningen",
+                "Indbo i fritidshuset",
+                "Udlejning oplyst og dækket",
+                "Rør og stikledninger",
+                "Selvrisiko",
+                "Krav, når huset står tomt",
+              ]),
+            },
+            note: OFFER_TABLE_NOTE,
+          },
+          { cta: true },
+        ],
+      },
+      {
+        id: "koeb-eller-salg",
+        title: "Køb eller salg af sommerhus",
+        blocks: [
+          {
+            text: "Skal du købe eller sælge sommerhus, kan en ejerskifteforsikring også blive aktuel. Den dækker skjulte fejl fra før overtagelsen, mens sommerhusforsikringen dækker skader, der sker bagefter. Læs om [ejerskifteforsikring til køber og sælger](/ejerskifteforsikring).",
+          },
+        ],
+      },
+      "how-it-works",
+    ],
     faq: [
       {
         question: "Hvorfor spørger I, om jeg lejer huset ud?",
@@ -1013,6 +1158,21 @@ export const LANDING_PAGES = {
         answer:
           "Mange forsikringer stiller krav, fx om at lukke for vandet. Læs vilkårene i de tilbud, du får.",
       },
+      {
+        question: "Hvad koster en sommerhusforsikring?",
+        answer:
+          "Prisen er forskellig fra hus til hus. Den afhænger af størrelse, byggeår, tagtype, beliggenhed, udlejning og selvrisiko. Du får en konkret pris i de tilbud, du modtager.",
+      },
+      {
+        question: "Er indboet i sommerhuset dækket?",
+        answer:
+          "Ikke altid. Din almindelige indboforsikring dækker ofte ikke tingene i sommerhuset. Spørg, om indbo er med i tilbuddet, og hvilket beløb det er dækket op til.",
+      },
+      {
+        question: "Er sommerhusforsikring det samme som fritidshusforsikring?",
+        answer: "Ja. De to ord bruges om samme type forsikring. Hvilket ord selskabet bruger, siger ikke noget om dækningen.",
+      },
+      WHO_CONTACTS_ME,
     ],
   },
   motorcycle_atv_moped: {

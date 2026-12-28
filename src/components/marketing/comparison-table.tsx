@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 /**
  * Calling around yourself versus one form with us (owner, 2026-12-15). Only
- * what holds for our flow: one form, about 2 minutes, up to 3 offers, free,
+ * what holds for our flow: one form, about 2 minutes, free,
  * you choose. No percentages or amounts. It compares two ways of getting
  * offers, never insurers or products (CLAUDE.md rule 7), and the customer
  * compares the offers, not us.
@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 const ROWS = [
   { label: "Formularer og opkald", self: "Et opkald til hvert selskab", us: "Én formular" },
   { label: "Tid", self: "Du fortæller det hele igen hver gang", us: "Ca. 2 minutter" },
-  { label: "Tilbud", self: "Dem, du selv når at ringe efter", us: "Op til 3" },
+  { label: "Tilbud", self: "Dem, du selv når at ringe efter", us: "Tilbud fra de partnere, der modtager forespørgslen" },
   { label: "Hvem sammenligner", self: "Dig", us: "Dig, men tilbuddene kommer til dig" },
   { label: "Pris for dig", self: "Gratis, men det koster din tid", us: "Gratis" },
 ] as const;

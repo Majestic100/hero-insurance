@@ -476,6 +476,14 @@ rigtige leads.
 - [x] **"Op til 3 tilbud" og partnerlisten** (2026-12-28): teksten bliver
   stående, for der kommer flere partnere. Send navn, CVR og typer, så
   tilføjes de i `src/config/partners.ts`. Ny brødtekst skriver "tilbud".
+  Senere samme dag fjernet på forsiden, `/fritidshusforsikring`, i
+  topbjælken, footeren, chatten og de 3 trin. Står stadig på de øvrige
+  forsikringssider, guiderne, `/tilbud`, `/llms.txt` og i samtykketeksten.
+- [ ] **Forsiden og `/fritidshusforsikring`** (2026-12-28): nye sektioner om
+  at sammenligne, de 13 forsikringer og samlerabat, og en længere side om
+  sommerhusforsikring. Læs dem igennem. Forsidens titel begynder nu med
+  "Sammenlign forsikringer": det er kunden, der sammenligner. Kald os aldrig
+  en sammenligningstjeneste.
 - [ ] **Længere tekst på `/bilforsikring`, `/husforsikring` og
   `/indboforsikring`** (2026-12-28): læs dem igennem, gerne med en partner,
   især afsnittene om friskade, stråtag og tabellen med dækning og tilvalg
