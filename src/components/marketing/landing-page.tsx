@@ -12,10 +12,12 @@ import { Checklist, LandingPageArticle } from "@/components/marketing/landing-pa
 import { LinkedText } from "@/components/marketing/linked-text";
 import { PlateCheck } from "@/components/marketing/plate-check";
 import { SavingsHighlight } from "@/components/marketing/savings-highlight";
+import { hasLongWord } from "@/components/marketing/section-heading";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
 import { Button } from "@/components/ui/button";
 import { landingPageLabel, landingPageQuoteHref, type LandingPageContent } from "@/config/landing-pages";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { cn } from "@/lib/utils";
 
 /** "Bilforsikring" -> "bilforsikring"; keeps "MC, ATV" as it is. */
 function lowerFirst(text: string): string {
@@ -56,7 +58,12 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
           <div className="page-container py-12 sm:py-16">
             <div className="max-w-2xl space-y-4 lg:max-w-none">
               <LandingPageBreadcrumbs page={page} />
-              <h1 className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance min-[360px]:text-4xl sm:text-5xl">
+              <h1
+                className={cn(
+                  "font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-5xl",
+                  hasLongWord(page.heading) ? "max-[359px]:text-2xl" : "min-[360px]:text-4xl",
+                )}
+              >
                 {page.heading}
               </h1>
               <SavingsHighlight />
@@ -109,7 +116,7 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
         </section>
       ) : (
         <CtaBand
-          title={`Få tilbud på din ${lowerFirst(landingPageLabel(page))}`}
+          title={page.ctaTitle ?? `Få tilbud på din ${lowerFirst(landingPageLabel(page))}`}
           text="Det tager få minutter, og det er gratis og uforpligtende."
           href={formHref}
         />

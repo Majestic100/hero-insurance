@@ -48,7 +48,7 @@ const STEPS: { title: string; text: ReactNode; picture: ReactNode }[] = [
     title: "Selskaberne kontakter dig",
     text: (
       <>
-        Op til 3 selskaber giver dig et tilbud. <Key>Du siger selv ja eller nej.</Key>
+        Du bliver kontaktet om dit tilbud. <Key>Du siger selv ja eller nej.</Key>
       </>
     ),
     picture: <OffersPicture />,
@@ -197,7 +197,7 @@ function QuestionPicture() {
 
 /**
  * Step 3: companies getting in touch, one by phone and one by e-mail, and a
- * dashed third for "op til 3" (text at full contrast, only the icon
+ * dashed third still to come (text at full contrast, only the icon
  * fades). No prices, names or ranking.
  */
 function OffersPicture() {

@@ -102,7 +102,7 @@ export function SiteFooter() {
               <Logo className="h-12 lg:h-14" />
             </Link>
             <p className="max-w-xs text-base text-muted-foreground lg:max-w-md lg:flex-1 lg:text-base">
-              Én formular for alle dine forsikringer. Op til 3 forsikringsselskaber og formidlere giver dig et tilbud.
+              Én formular for alle dine forsikringer. Du får tilbud og vælger selv, om du vil skifte.
             </p>
             <nav aria-label="Følg os" className="lg:ml-auto">
               <ul className="flex gap-2">

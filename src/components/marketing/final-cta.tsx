@@ -12,7 +12,7 @@ export function FinalCta() {
           <span className="block lg:inline">på dine forsikringer</span>
         </h2>
         <p className="mt-3 text-lg text-muted-foreground">
-          Udfyld én formular på 2 minutter, og få tilbud fra op til 3 forsikringsselskaber.
+          Udfyld én formular på 2 minutter, og få tilbud på dine forsikringer.
         </p>
         <div className="mt-8">
           <InsurancePicker label="Vælg forsikringer igen" compact />

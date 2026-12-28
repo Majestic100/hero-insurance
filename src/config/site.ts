@@ -91,6 +91,6 @@ export const ANNOUNCEMENT: {
   link?: { href: string; label: string };
 } | null = {
   id: "2026-12-tre-tilbud",
-  text: "Få op til 3 tilbud på dine forsikringer med én formular. Gratis og uforpligtende.",
+  text: "Få tilbud på dine forsikringer med én formular. Gratis og uforpligtende.",
   link: { href: "/tilbud", label: "Få tilbud" },
 };

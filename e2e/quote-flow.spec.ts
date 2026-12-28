@@ -430,7 +430,7 @@ test("the homepage hides cases without data and marks up its questions", async (
     .locator('script[type="application/ld+json"]')
     .evaluateAll((nodes) => nodes.map((node) => JSON.parse(node.textContent ?? "{}")));
   const faq = schema.find((item) => item["@type"] === "FAQPage");
-  expect(faq.mainEntity).toHaveLength(4);
+  expect(faq.mainEntity).toHaveLength(7);
 
   // Every button to the form, and the second picker, lead to /tilbud.
   for (const link of await page.getByRole("link", { name: /Få mine tilbud/ }).all()) {
