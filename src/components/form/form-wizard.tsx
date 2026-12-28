@@ -40,6 +40,7 @@ import {
   findFirstInvalidStep,
 } from "@/lib/schemas/build-schema";
 import { progressPercent } from "@/lib/form/progress";
+import { cn } from "@/lib/utils";
 import {
   PRESELECT_PARAM,
   SKIP_SELECTION_STEP,
@@ -361,6 +362,7 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
       <form
         onSubmit={onSubmit}
         noValidate
+        data-later-step={index > 0 ? "" : undefined}
         data-clarity-mask="true"
         className="flex flex-1 flex-col lg:w-full lg:max-w-form lg:pt-4 lg:pb-16"
       >
@@ -387,13 +389,17 @@ function WizardForm({ config, onComplete, onStepChange, onStepComplete }: FormWi
 
         <div className="flex-1 sm:flex-none">
           <div className="mt-6 space-y-2 lg:mt-0">
-            <h1
+            <h2
               ref={headingRef}
               tabIndex={-1}
-              className="text-2xl font-semibold tracking-tight outline-none sm:text-3xl"
+              className={cn(
+                "font-semibold tracking-tight outline-none",
+                // The first step stands under the page's own title.
+                index === 0 ? "text-xl" : "text-2xl sm:text-3xl",
+              )}
             >
               {step.title}
-            </h1>
+            </h2>
             {step.description && (
               <p className="text-muted-foreground">{step.description}</p>
             )}

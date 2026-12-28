@@ -27,6 +27,7 @@ export const DEFAULT_SHARE_IMAGE = { src: "/og/default.png" } as const;
 export function pageMetadata({
   path,
   title,
+  brandInTitle = true,
   description,
   image = DEFAULT_SHARE_IMAGE,
   robots,
@@ -34,15 +35,17 @@ export function pageMetadata({
   path: string;
   /** Page title; the layout adds " | Bliv Godt Forsikret". None: the default title. */
   title?: string;
+  /** false: the title without the brand, to stay within 60 characters. */
+  brandInTitle?: boolean;
   description?: string;
   image?: ShareImage;
   robots?: Metadata["robots"];
 }): Metadata {
   // As in the browser tab: the layout's title template adds the brand.
-  const shareTitle = title ? `${title} | ${SITE.name}` : DEFAULT_TITLE;
+  const shareTitle = title ? (brandInTitle ? `${title} | ${SITE.name}` : title) : DEFAULT_TITLE;
   const shareDescription = description ?? DEFAULT_DESCRIPTION;
   return {
-    ...(title ? { title } : {}),
+    ...(title ? { title: brandInTitle ? title : { absolute: title } } : {}),
     ...(description ? { description } : {}),
     alternates: { canonical: path },
     openGraph: {

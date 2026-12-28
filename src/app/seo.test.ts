@@ -7,6 +7,8 @@ import { GUIDE_PAGES } from "@/config/guides";
 import { LIFE_EVENT_PAGES } from "@/config/life-events";
 import { listicleMetadata, PAID_LISTICLES } from "@/config/listicles";
 import { LANDING_PAGE_LIST } from "@/config/landing-pages";
+import { breadcrumbSchema, faqPageSchema } from "@/lib/seo/structured-data";
+import { parseInlineLinks, plainText } from "@/lib/text/inline-links";
 
 /** robots.ts and sitemap.ts read VERCEL_ENV at import, so import fresh. */
 async function load(vercelEnv: string | undefined, productionUrl = "blivgodtforsikret.dk") {
@@ -119,6 +121,106 @@ describe("share metadata (Facebook)", () => {
       expect(images[0].url).not.toBe("/og/default.png");
       expect(existsSync(path.join(__dirname, "../../public", images[0].url))).toBe(true);
       expect(images[0].alt).toBe(meta.openGraph?.title);
+    }
+  });
+});
+
+describe("titles and descriptions in search results", () => {
+  it("keeps every title within 60 characters and gives each page its own", async () => {
+    const { lifeEventMetadata } = await import("@/components/marketing/life-event-page");
+    const { landingPageMetadata } = await import("@/components/marketing/landing-page");
+    const { SIGNS_LISTICLE } = await import("@/config/listicles");
+    const metas = [
+      ...LANDING_PAGE_LIST.map(landingPageMetadata),
+      ...LIFE_EVENT_PAGES.map(lifeEventMetadata),
+      listicleMetadata(SIGNS_LISTICLE),
+    ];
+    // The Open Graph title is the full title, as in the browser tab.
+    const titles = metas.map((meta) => String(meta.openGraph?.title));
+    for (const title of titles) {
+      expect(title.length, title).toBeLessThanOrEqual(60);
+    }
+    expect(new Set(titles).size).toBe(titles.length);
+    for (const meta of metas) {
+      expect(String(meta.description).length, String(meta.description)).toBeLessThanOrEqual(155);
+    }
+  });
+});
+
+describe("landing page texts", () => {
+  it("answers the coverage question in 40 to 60 words", () => {
+    for (const page of LANDING_PAGE_LIST) {
+      const words = plainText(page.coverage.answer).split(/\s+/).length;
+      expect(page.coverage.title).toMatch(/\?$/);
+      expect(words, page.path).toBeGreaterThanOrEqual(40);
+      expect(words, page.path).toBeLessThanOrEqual(60);
+    }
+  });
+
+  it("only links to pages that exist, and never to itself", () => {
+    const pages = [
+      ...LANDING_PAGE_LIST.map((page) => ({
+        path: page.path,
+        texts: [page.coverage.answer, page.readMore ?? "", ...page.faq.map((item) => item.answer)],
+      })),
+      ...LIFE_EVENT_PAGES.map((page) => ({
+        path: page.path,
+        texts: [...page.checklist.map((item) => item.text), ...page.faq.map((item) => item.answer)],
+      })),
+    ];
+    for (const { path: from, texts } of pages) {
+      for (const text of texts) {
+        // Nothing left of the [anchor](/path) syntax for the visitor to see.
+        expect(plainText(text)).not.toMatch(/\]\(/);
+        for (const { href } of parseInlineLinks(text)) {
+          if (!href) continue;
+          expect(href).not.toBe(from);
+          expect(existsSync(path.join(__dirname, href, "page.tsx")), `${from} -> ${href}`).toBe(true);
+        }
+      }
+    }
+  });
+});
+
+describe("structured data", () => {
+  it("marks up the questions and answers as the visitor reads them", () => {
+    const schema = faqPageSchema([{ question: "Hvad?", answer: "Se [husforsikring](/husforsikring) her." }]);
+    expect(schema.mainEntity).toEqual([
+      {
+        "@type": "Question",
+        name: "Hvad?",
+        acceptedAnswer: { "@type": "Answer", text: "Se husforsikring her." },
+      },
+    ]);
+  });
+
+  it("numbers the breadcrumb and uses the canonical addresses", () => {
+    const schema = breadcrumbSchema([
+      { path: "/", label: "Forside" },
+      { path: "/bilforsikring", label: "Bilforsikring" },
+    ]);
+    expect(schema.itemListElement).toEqual([
+      { "@type": "ListItem", position: 1, name: "Forside", item: "https://blivgodtforsikret.dk" },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Bilforsikring",
+        item: "https://blivgodtforsikret.dk/bilforsikring",
+      },
+    ]);
+  });
+
+  it("has a logo file for the organization", () => {
+    expect(existsSync(path.join(__dirname, "../../public/images/logo.png"))).toBe(true);
+  });
+});
+
+describe("llms.txt", () => {
+  it("links to every landing page and guide", async () => {
+    const { GET } = await import("./llms.txt/route");
+    const text = await GET().text();
+    for (const page of [...LANDING_PAGE_LIST, ...GUIDE_PAGES]) {
+      expect(text).toContain(`https://blivgodtforsikret.dk${page.path})`);
     }
   });
 });

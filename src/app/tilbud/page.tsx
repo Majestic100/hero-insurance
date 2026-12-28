@@ -7,15 +7,27 @@ import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = pageMetadata({
   path: "/tilbud",
-  title: "Få tilbud",
-  description: "Vælg dine forsikringer og få tilbud.",
+  title: "Få tilbud på dine forsikringer",
+  description:
+    "Vælg de forsikringer, du vil have tilbud på, og udfyld én formular. Op til 3 forsikringsselskaber og formidlere giver dig et tilbud. Gratis.",
 });
 
 export default function QuotePage() {
   return (
     // Desktop: exactly as wide as the column (17.5rem), the gap (3rem) and the
     // form in FormWizard, so the two together sit in the middle of the screen.
-    <main className="mx-auto flex w-full max-w-[calc(var(--container-form)+2*var(--space-page))] flex-1 flex-col px-page pt-6 sm:pt-12 sm:pb-16 lg:max-w-[calc(17.5rem+3rem+var(--container-form)+2*var(--space-page))] lg:pt-6 lg:pb-0">
+    <main className="group/quote mx-auto flex w-full max-w-[calc(var(--container-form)+2*var(--space-page))] flex-1 flex-col px-page pt-6 sm:pt-12 sm:pb-16 lg:max-w-[calc(17.5rem+3rem+var(--container-form)+2*var(--space-page))] lg:pt-6 lg:pb-0">
+      {/* The page's one h1; the steps are h2. On the server, so search engines
+          see it. After the first step it is only for screen readers, so the
+          later steps keep their place on the screen. */}
+      <div className="mb-6 space-y-2 group-has-data-later-step/quote:sr-only">
+        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+          Få tilbud på dine forsikringer
+        </h1>
+        <p className="text-muted-foreground">
+          Udfyld én formular, og få tilbud fra op til 3 forsikringsselskaber og formidlere.
+        </p>
+      </div>
       {/* The wizard reads the URL (current step), so it renders on the client. */}
       <Suspense fallback={<FormWizardSkeleton />}>
         <QuoteForm config={formConfig} />

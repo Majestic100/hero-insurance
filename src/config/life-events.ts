@@ -18,6 +18,10 @@ export type LifeEventContent = {
   /** Short label for the footer and the hub page. */
   label: string;
   metaTitle: string;
+  /** false: the title stands alone, when " | Bliv Godt Forsikret" would make it over 60 characters. */
+  brandInTitle?: boolean;
+  /** Last part of the breadcrumb. */
+  breadcrumb: string;
   metaDescription: string;
   heading: string;
   intro: string;
@@ -27,6 +31,7 @@ export type LifeEventContent = {
   image: { src: string; alt: string };
   checklistTitle: string;
   checklistIntro: string;
+  /** The texts may hold [anchor](/path) links. */
   checklist: { title: string; text: string }[];
   /** An optional extra section, e.g. electric cars on the car page. */
   extra?: { id: string; title: string; paragraphs: string[] };
@@ -89,7 +94,8 @@ const SWITCH_FAQ: FaqItem = {
 export const BOUGHT_HOME: LifeEventContent = {
   path: "/forsikring-ved-boligkoeb",
   label: "Har du købt bolig?",
-  metaTitle: "Har du købt bolig? Få tilbud på dine forsikringer",
+  metaTitle: "Forsikring ved boligkøb: få tilbud",
+  breadcrumb: "Forsikring ved boligkøb",
   metaDescription:
     "Husforsikring, ejerskifteforsikring og indbo skal på plads, når du køber bolig. Få op til 3 tilbud på forsikringerne til den nye bolig med én formular.",
   heading: "Har du købt bolig? Så skal forsikringerne på plads",
@@ -106,19 +112,19 @@ export const BOUGHT_HOME: LifeEventContent = {
   checklist: [
     {
       title: "Husforsikring",
-      text: "Banker og realkreditinstitutter kræver stort set altid, at huset er brandforsikret, før de vil låne penge i det. Køber du en ejerlejlighed, er selve bygningen som regel forsikret gennem ejerforeningen.",
+      text: "Banker og realkreditinstitutter kræver stort set altid, at huset er brandforsikret, før de vil låne penge i det. Her kan du se, [hvad en husforsikring dækker](/husforsikring). Køber du en ejerlejlighed, er selve bygningen som regel forsikret gennem ejerforeningen.",
     },
     {
       title: "Ejerskifteforsikring",
-      text: "Er handlen sket med tilstandsrapport og elinstallationsrapport, tilbyder sælger en ejerskifteforsikring og betaler halvdelen af prisen. Den dækker skjulte skader, som ikke står i rapporterne. Du må gerne vælge et andet selskab, og sælger betaler stadig halvdelen af prisen på den forsikring, der blev tilbudt.",
+      text: "Er handlen sket med tilstandsrapport og elinstallationsrapport, tilbyder sælger en ejerskifteforsikring og betaler halvdelen af prisen. En [ejerskifteforsikring](/ejerskifteforsikring) dækker skjulte skader, som ikke står i rapporterne. Du må gerne vælge et andet selskab, og sælger betaler stadig halvdelen af prisen på den forsikring, der blev tilbudt.",
     },
     {
       title: "Indbo på den nye adresse",
-      text: "Har du allerede en indboforsikring, skal selskabet have den nye adresse. Prisen afhænger blandt andet af, hvor du bor, og et større hjem kan betyde, at forsikringssummen ikke længere passer til det, du ejer.",
+      text: "Har du allerede en [indboforsikring](/indboforsikring), skal selskabet have den nye adresse. Prisen afhænger blandt andet af, hvor du bor, og et større hjem kan betyde, at forsikringssummen ikke længere passer til det, du ejer.",
     },
     {
       title: "Resten af forsikringerne",
-      text: "Når du alligevel skal have tilbud på boligen, kan du tage bil, ulykke og de andre forsikringer med i samme formular. Så får du tilbud på det hele på én gang.",
+      text: "Når du alligevel skal have tilbud på boligen, kan du tage bil, ulykke og de andre forsikringer med i samme formular. Har du optaget et boliglån, kan en [livsforsikring](/livsforsikring) fx svare til restgælden.",
     },
   ],
   faq: [
@@ -150,7 +156,8 @@ export const BOUGHT_HOME: LifeEventContent = {
 export const NEW_CAR: LifeEventContent = {
   path: "/forsikring-til-ny-bil",
   label: "Har du købt bil?",
-  metaTitle: "Har du købt bil? Få tilbud på bilforsikringen",
+  metaTitle: "Forsikring til ny bil: få tilbud",
+  breadcrumb: "Forsikring til ny bil",
   metaDescription:
     "Ny eller brugt bil, benzin eller el? Bilen skal forsikres, før den må køre. Få op til 3 tilbud på bilforsikringen med én formular.",
   heading: "Har du købt bil? Så skal den forsikres",
@@ -175,7 +182,7 @@ export const NEW_CAR: LifeEventContent = {
     },
     {
       title: "Ny bil, nyt grundlag for prisen",
-      text: "Prisen på bilforsikring afhænger blandt andet af bilen, hvor meget du kører, og hvem der kører den. Skifter du bil, skifter grundlaget for prisen også.",
+      text: "Prisen på en [bilforsikring](/bilforsikring) afhænger blandt andet af bilen, hvor meget du kører, og hvem der kører den. Skifter du bil, skifter grundlaget for prisen også.",
     },
     {
       title: "Nummerpladen klarer resten",
@@ -219,7 +226,9 @@ export const NEW_CAR: LifeEventContent = {
 export const MOVING_IN_TOGETHER: LifeEventContent = {
   path: "/forsikring-ved-sammenflytning",
   label: "Flytter I sammen?",
-  metaTitle: "Flytter I sammen? Få tilbud på jeres forsikringer",
+  metaTitle: "Forsikring ved sammenflytning: få op til 3 tilbud",
+  brandInTitle: false,
+  breadcrumb: "Forsikring ved sammenflytning",
   metaDescription:
     "Når to husstande bliver til én, har I ofte to af hver forsikring. Få op til 3 tilbud på jeres samlede forsikringer med én formular.",
   heading: "Flytter I sammen? Så har I måske to af det hele",
@@ -236,7 +245,7 @@ export const MOVING_IN_TOGETHER: LifeEventContent = {
   checklist: [
     {
       title: "Én husstand, ofte én indboforsikring",
-      text: "En indboforsikring dækker typisk alle i husstanden. Flytter I sammen, kan I derfor have to forsikringer, der dækker det samme hjem. Selskabet skal vide, at I nu bor sammen.",
+      text: "En [indboforsikring](/indboforsikring) dækker typisk alle i husstanden. Flytter I sammen, kan I derfor have to forsikringer, der dækker det samme hjem. Selskabet skal vide, at I nu bor sammen.",
     },
     {
       title: "Forsikringssummen skal passe til to",
@@ -244,7 +253,7 @@ export const MOVING_IN_TOGETHER: LifeEventContent = {
     },
     {
       title: "Ulykkesforsikringen er personlig",
-      text: "En ulykkesforsikring dækker den eller de personer, der står på policen. At I bor sammen, ændrer ikke ved det.",
+      text: "En [ulykkesforsikring](/ulykkesforsikring) dækker den eller de personer, der står på policen. At I bor sammen, ændrer ikke ved det. Det samme gælder typisk en [sundhedsforsikring](/sundhedsforsikring).",
     },
     {
       title: "Hver jeres selskab",

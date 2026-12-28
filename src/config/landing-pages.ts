@@ -7,7 +7,8 @@ import { INSURANCE_TYPES, type InsuranceType } from "./forms/insurance-types";
  * src/components/marketing/landing-page.tsx.
  *
  * Keep the texts general and true for the Danish market. No prices or
- * numbers we cannot document.
+ * numbers we cannot document. Lengths and links are checked in
+ * src/app/seo.test.ts.
  */
 
 export type LandingPageContent = {
@@ -15,10 +16,20 @@ export type LandingPageContent = {
   /** Route path, also the canonical URL. */
   path: string;
   metaTitle: string;
+  /** false: the title stands alone, when " | Bliv Godt Forsikret" would make it over 60 characters. */
+  brandInTitle?: boolean;
   metaDescription: string;
   heading: string;
   intro: string;
-  coverage: { title: string; items: readonly { title: string; text: string }[] };
+  coverage: {
+    /** A question, e.g. "Hvad dækker en bilforsikring?". */
+    title: string;
+    /** The direct answer in 40 to 60 words, so it can be quoted on its own. May hold [anchor](/path) links. */
+    answer: string;
+    items: readonly { title: string; text: string }[];
+  };
+  /** Links to related pages in a sentence or two, as [anchor](/path). */
+  readMore?: string;
   priceFactors: { title: string; items: readonly string[] };
   faq: readonly { question: string; answer: string }[];
   /**
@@ -35,14 +46,16 @@ export const LANDING_PAGES = {
   car: {
     insuranceType: "car",
     path: "/bilforsikring",
-    metaTitle: "Bilforsikring: få tilbud på din bilforsikring",
+    metaTitle: "Bilforsikring: få op til 3 tilbud",
     metaDescription:
-      "Få tilbud på bilforsikring fra forsikringsselskaberne. Skriv din nummerplade, så finder vi bilen. Gratis og uforpligtende.",
+      "Få op til 3 tilbud på bilforsikring. Skriv din nummerplade, så finder vi bilen. Sammenlign pris og dækning. Gratis og uforpligtende.",
     heading: "Få tilbud på din bilforsikring",
     intro:
       "Skriv din nummerplade, så henter vi bilens oplysninger i Motorregistret. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
     coverage: {
       title: "Hvad dækker en bilforsikring?",
+      answer:
+        "En bilforsikring består af to dele. Ansvarsforsikringen er lovpligtig og dækker skader, du laver på andre personer og deres ting. Kaskoforsikringen er frivillig og dækker skader på din egen bil, fx ved uheld, brand og tyveri. Derudover kan du ofte vælge vejhjælp, glasskade og førerpladsdækning til.",
       items: [
         {
           title: "Ansvarsforsikring",
@@ -58,6 +71,8 @@ export const LANDING_PAGES = {
         },
       ],
     },
+    readMore:
+      "Har du lige købt bil? Læs om [forsikring til ny bil](/forsikring-til-ny-bil), også hvis det er en elbil. Har du campingvogn eller autocamper, kan du få tilbud på en [campingforsikring](/campingforsikring) i samme formular.",
     priceFactors: {
       title: "Det påvirker prisen",
       items: [
@@ -113,14 +128,16 @@ export const LANDING_PAGES = {
   home_contents: {
     insuranceType: "home_contents",
     path: "/indboforsikring",
-    metaTitle: "Indboforsikring: få tilbud på din indboforsikring",
+    metaTitle: "Indboforsikring: få op til 3 tilbud",
     metaDescription:
-      "Få tilbud på indboforsikring, uanset om du bor til leje eller ejer. Gratis og uforpligtende.",
+      "Få op til 3 tilbud på indboforsikring, uanset om du bor til leje eller ejer. Sammenlign pris og dækning. Gratis og uforpligtende.",
     heading: "Få tilbud på din indboforsikring",
     intro:
       "Indboforsikringen dækker dine ting derhjemme, uanset om du bor til leje eller ejer. Skriv din adresse, og svar på få spørgsmål.",
     coverage: {
       title: "Hvad dækker en indboforsikring?",
+      answer:
+        "En indboforsikring dækker dine ting i hjemmet, fx møbler, tøj og elektronik, ved blandt andet brand, vandskade, indbrud og tyveri. Den indeholder typisk også retshjælp og ansvar, hvis du laver skade på andre. Den gælder, uanset om du bor til leje eller ejer, og du kan ofte vælge fx cykel- og elektronikdækning til.",
       items: [
         {
           title: "Dine ting",
@@ -136,6 +153,8 @@ export const LANDING_PAGES = {
         },
       ],
     },
+    readMore:
+      "Ejer du et hus, dækkes selve bygningen af en [husforsikring](/husforsikring). Er I lige flyttet sammen, så læs om [forsikring ved sammenflytning](/forsikring-ved-sammenflytning).",
     priceFactors: {
       title: "Det påvirker prisen",
       items: [
@@ -167,14 +186,16 @@ export const LANDING_PAGES = {
   house: {
     insuranceType: "house",
     path: "/husforsikring",
-    metaTitle: "Husforsikring: få tilbud på din husforsikring",
+    metaTitle: "Husforsikring: få op til 3 tilbud",
     metaDescription:
-      "Få tilbud på husforsikring. Skriv adressen, så henter vi husets data i BBR. Gratis og uforpligtende.",
+      "Få op til 3 tilbud på husforsikring. Skriv adressen, så henter vi husets data i BBR. Sammenlign pris og dækning. Gratis og uforpligtende.",
     heading: "Få tilbud på din husforsikring",
     intro:
       "Skriv husets adresse, så henter vi boligareal, byggeår og tagtype i BBR. Du kan altid rette tallene, før du sender.",
     coverage: {
       title: "Hvad dækker en husforsikring?",
+      answer:
+        "En husforsikring dækker selve bygningen ved fx brand, storm, skybrud og indbrud. Dækning mod svamp og insektangreb indgår typisk, mens skjulte rør og stikledninger ofte er et tilvalg. Dine ting i huset er ikke med. De dækkes af en [indboforsikring](/indboforsikring), som du kan få tilbud på i samme formular.",
       items: [
         {
           title: "Bygningen",
@@ -190,6 +211,8 @@ export const LANDING_PAGES = {
         },
       ],
     },
+    readMore:
+      "Skal du købe hus, kan en [ejerskifteforsikring til køber](/ejerskifteforsikring) dække skjulte fejl, som ikke står i tilstandsrapporten. Læs også om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
     priceFactors: {
       title: "Det påvirker prisen",
       items: [
@@ -221,7 +244,7 @@ export const LANDING_PAGES = {
   accident_health: {
     insuranceType: "accident_health",
     path: "/ulykkesforsikring",
-    metaTitle: "Ulykkesforsikring: få tilbud på ulykkesforsikring",
+    metaTitle: "Ulykkesforsikring: få op til 3 tilbud",
     metaDescription:
       "Få tilbud på ulykkesforsikring til dig og din familie. Gratis og uforpligtende.",
     heading: "Få tilbud på ulykkesforsikring",
@@ -229,6 +252,8 @@ export const LANDING_PAGES = {
       "En ulykkesforsikring giver dig et beløb, hvis du kommer til skade og får varigt mén. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud. Vi spørger aldrig om dit helbred.",
     coverage: {
       title: "Hvad dækker en ulykkesforsikring?",
+      answer:
+        "En ulykkesforsikring udbetaler et engangsbeløb, hvis en ulykke giver dig varigt mén. Beløbet afhænger af méngraden og den forsikringssum, du har valgt. Mange forsikringer dækker også tandskader og behandling efter en ulykke. Behandling ved sygdom hører typisk til i en [sundhedsforsikring](/sundhedsforsikring), som er en forsikring for sig.",
       items: [
         {
           title: "Varigt mén",
@@ -244,6 +269,8 @@ export const LANDING_PAGES = {
         },
       ],
     },
+    readMore:
+      "Et beløb til familien, hvis du dør, hører til i en [livsforsikring](/livsforsikring). Du kan få tilbud på ulykkes-, sundheds- og livsforsikring i samme formular.",
     priceFactors: {
       title: "Det påvirker prisen",
       items: [
@@ -275,7 +302,7 @@ export const LANDING_PAGES = {
   health: {
     insuranceType: "health",
     path: "/sundhedsforsikring",
-    metaTitle: "Sundhedsforsikring: få tilbud på sundhedsforsikring",
+    metaTitle: "Sundhedsforsikring: få op til 3 tilbud",
     metaDescription:
       "Få tilbud på sundhedsforsikring til dig og din familie fra op til 3 forsikringsselskaber. Gratis og uforpligtende.",
     heading: "Få tilbud på sundhedsforsikring",
@@ -283,6 +310,8 @@ export const LANDING_PAGES = {
       "En sundhedsforsikring betaler for behandling, fx hos fysioterapeut, psykolog eller på privathospital, så du ikke skal vente så længe. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud. Vi spørger aldrig om dit helbred.",
     coverage: {
       title: "Hvad dækker en sundhedsforsikring?",
+      answer:
+        "En sundhedsforsikring betaler typisk for behandling hos fysioterapeut, kiropraktor og psykolog og ofte også for undersøgelse og operation på privathospital. Formålet er, at du kommer hurtigere til. Dækningen varierer fra selskab til selskab, og det står i betingelserne, hvilke behandlinger der er med, og hvor meget forsikringen betaler.",
       items: [
         {
           title: "Behandling",
@@ -298,6 +327,8 @@ export const LANDING_PAGES = {
         },
       ],
     },
+    readMore:
+      "Får du varigt mén efter en ulykke, er det en [ulykkesforsikring](/ulykkesforsikring), der udbetaler et beløb. Et beløb til familien, hvis du dør, hører til i en [livsforsikring](/livsforsikring).",
     priceFactors: {
       title: "Det påvirker prisen",
       items: [
@@ -328,7 +359,7 @@ export const LANDING_PAGES = {
   travel: {
     insuranceType: "travel",
     path: "/rejseforsikring",
-    metaTitle: "Rejseforsikring: få tilbud på din rejseforsikring",
+    metaTitle: "Rejseforsikring: få op til 3 tilbud",
     metaDescription:
       "Få tilbud på rejseforsikring til en enkelt rejse eller hele året, i Europa eller hele verden. Gratis og uforpligtende.",
     heading: "Få tilbud på din rejseforsikring",
@@ -336,6 +367,8 @@ export const LANDING_PAGES = {
       "Vælg, om du rejser én gang eller flere gange om året, hvor du skal hen, og hvem der skal med. Så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
     coverage: {
       title: "Hvad dækker en rejseforsikring?",
+      answer:
+        "En rejseforsikring dækker typisk behandling og hjemtransport, hvis du bliver syg eller kommer til skade på rejsen. Den kan også dække mistet bagage og udgifter ved forsinkelse. Afbestilling er ofte et tilvalg. Du kan vælge en forsikring til en enkelt rejse eller til hele året, og til Europa eller hele verden.",
       items: [
         {
           title: "Sygdom og hjemtransport",
@@ -351,6 +384,8 @@ export const LANDING_PAGES = {
         },
       ],
     },
+    readMore:
+      "Nogle [indboforsikringer](/indboforsikring) har rejsedækning med. Behandling herhjemme, fx hos en fysioterapeut, hører til i en [sundhedsforsikring](/sundhedsforsikring).",
     priceFactors: {
       title: "Det påvirker prisen",
       items: [
@@ -382,14 +417,17 @@ export const LANDING_PAGES = {
   holiday_home: {
     insuranceType: "holiday_home",
     path: "/fritidshusforsikring",
-    metaTitle: "Fritidshusforsikring: få tilbud på forsikring til sommerhuset",
+    metaTitle: "Sommerhusforsikring: få tilbud på dit fritidshus",
+    brandInTitle: false,
     metaDescription:
-      "Få tilbud på forsikring til dit sommerhus eller kolonihavehus. Skriv adressen, så henter vi husets data i BBR.",
+      "Få op til 3 tilbud på sommerhusforsikring til dit sommerhus eller kolonihavehus. Skriv adressen, så henter vi data i BBR.",
     heading: "Få tilbud på forsikring til dit fritidshus",
     intro:
       "Skriv fritidshusets adresse, så henter vi areal, byggeår og tagtype i BBR. Du kan altid rette tallene, før du sender.",
     coverage: {
       title: "Hvad dækker en fritidshusforsikring?",
+      answer:
+        "En fritidshusforsikring, også kaldet sommerhusforsikring, dækker skader på bygningen ved fx brand, storm, skybrud og indbrud. Dine ting i huset er ofte ikke dækket af din almindelige indboforsikring, så spørg efter indbodækning til fritidshuset. Lejer du huset ud, skal selskabet vide det, fordi udlejning kan påvirke dækningen.",
       items: [
         {
           title: "Bygningen",
@@ -405,6 +443,8 @@ export const LANDING_PAGES = {
         },
       ],
     },
+    readMore:
+      "Skal du købe eller sælge sommerhus? Læs om [ejerskifteforsikring til køber og sælger](/ejerskifteforsikring).",
     priceFactors: {
       title: "Det påvirker prisen",
       items: [
@@ -435,14 +475,17 @@ export const LANDING_PAGES = {
   motorcycle_atv_moped: {
     insuranceType: "motorcycle_atv_moped",
     path: "/mc-forsikring",
-    metaTitle: "MC-forsikring: få tilbud på forsikring til MC, ATV og knallert",
+    metaTitle: "MC-forsikring: få tilbud på MC, ATV og knallert",
+    brandInTitle: false,
     metaDescription:
       "Få tilbud på forsikring til motorcykel, ATV eller knallert. Skriv nummerpladen, så henter vi køretøjets data.",
     heading: "Få tilbud på forsikring til MC, ATV eller knallert",
     intro:
       "Skriv nummerpladen, så henter vi køretøjets oplysninger i Motorregistret. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
     coverage: {
-      title: "Hvad dækker forsikringen?",
+      title: "Hvad dækker en MC-forsikring?",
+      answer:
+        "En MC-forsikring består af en lovpligtig ansvarsforsikring og en frivillig kaskoforsikring. Ansvarsforsikringen dækker skader, du laver på andre med din motorcykel, ATV eller knallert på offentlig vej. Kaskoforsikringen dækker skader på dit eget køretøj, fx ved uheld, brand og tyveri. Dækning af fører, hjelm og beklædning er typisk tilvalg.",
       items: [
         {
           title: "Ansvarsforsikring",
@@ -488,14 +531,16 @@ export const LANDING_PAGES = {
   boat: {
     insuranceType: "boat",
     path: "/baadforsikring",
-    metaTitle: "Bådforsikring: få tilbud på forsikring til din båd",
+    metaTitle: "Bådforsikring: få op til 3 tilbud",
     metaDescription:
-      "Få tilbud på forsikring til sejlbåd, motorbåd eller speedbåd. Gratis og uforpligtende.",
+      "Få op til 3 tilbud på bådforsikring til sejlbåd, motorbåd eller speedbåd. Sammenlign pris og dækning. Gratis og uforpligtende.",
     heading: "Få tilbud på din bådforsikring",
     intro:
       "Fortæl os om din båd, hvor den ligger, og hvor du sejler. Så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
     coverage: {
       title: "Hvad dækker en bådforsikring?",
+      answer:
+        "En bådforsikring består typisk af ansvar og kasko. Ansvarsforsikringen dækker skader, du laver på andre både, personer og ting, og den er lovpligtig for hurtige motorbåde. Kasko dækker skader på din egen båd, fx ved grundstødning, storm, brand og tyveri. Elektronik, sejl og påhængsmotor kan kræve en særlig dækning.",
       items: [
         {
           title: "Ansvar",
@@ -542,14 +587,17 @@ export const LANDING_PAGES = {
   caravan: {
     insuranceType: "caravan",
     path: "/campingforsikring",
-    metaTitle: "Campingforsikring: få tilbud på campingvogn og autocamper",
+    metaTitle: "Campingforsikring: tilbud på campingvogn og autocamper",
+    brandInTitle: false,
     metaDescription:
-      "Få tilbud på forsikring til campingvogn, autocamper eller teltvogn. Gratis og uforpligtende.",
+      "Få op til 3 tilbud på forsikring til campingvogn, autocamper eller teltvogn. Sammenlign pris og dækning. Gratis og uforpligtende.",
     heading: "Få tilbud på forsikring til din campingvogn",
     intro:
       "Skriv nummerpladen, så henter vi oplysningerne i Motorregistret. Fortæl, hvad den er værd, og hvilken dækning du ønsker.",
     coverage: {
       title: "Hvad dækker en campingforsikring?",
+      answer:
+        "En campingforsikring dækker typisk skader på selve campingvognen, autocamperen eller teltvognen, fx ved uheld, storm, brand og tyveri. En autocamper skal også have en lovpligtig ansvarsforsikring. En campingvogn er dækket af ansvaret på bilens [bilforsikring](/bilforsikring), når den er koblet til. Dine ting i vognen kan kræve en ekstra dækning.",
       items: [
         {
           title: "Kasko",
@@ -594,7 +642,8 @@ export const LANDING_PAGES = {
   pet: {
     insuranceType: "pet",
     path: "/dyreforsikring",
-    metaTitle: "Dyreforsikring: få tilbud på forsikring til hund, kat og hest",
+    metaTitle: "Dyreforsikring: tilbud til hund, kat og hest",
+    brandInTitle: false,
     metaDescription:
       "Få tilbud på syge-, livs- og ansvarsforsikring til din hund, kat eller hest. Gratis og uforpligtende.",
     heading: "Få tilbud på forsikring til dit dyr",
@@ -602,6 +651,8 @@ export const LANDING_PAGES = {
       "Fortæl os om dit dyr, og hvad du vil have dækket. Så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
     coverage: {
       title: "Hvad dækker en dyreforsikring?",
+      answer:
+        "En dyreforsikring til hund, kat eller hest kan bestå af flere dele. Sygeforsikringen dækker dyrlægeregninger ved sygdom og skader. Livsforsikringen udbetaler et beløb, hvis dyret dør eller må aflives. Ansvarsforsikringen er lovpligtig for hunde og dækker skader, dyret laver på andre personer og deres ting.",
       items: [
         {
           title: "Sygdom og dyrlæge",
@@ -646,7 +697,7 @@ export const LANDING_PAGES = {
   life: {
     insuranceType: "life",
     path: "/livsforsikring",
-    metaTitle: "Livsforsikring: få tilbud på livsforsikring",
+    metaTitle: "Livsforsikring: få op til 3 tilbud",
     metaDescription:
       "Få tilbud på livsforsikring, der sikrer din familie eller dit boliglån. Gratis og uforpligtende.",
     heading: "Få tilbud på livsforsikring",
@@ -654,6 +705,8 @@ export const LANDING_PAGES = {
       "En livsforsikring udbetaler et beløb til dine efterladte, hvis du dør. Vælg beløbet, og hvad forsikringen skal sikre. Vi spørger aldrig om dit helbred.",
     coverage: {
       title: "Hvad dækker en livsforsikring?",
+      answer:
+        "En livsforsikring udbetaler et engangsbeløb til dine efterladte, hvis du dør. Beløbet kan fx svare til restgælden på boliglånet, så familien kan blive boende. Nogle livsforsikringer kan udvides med en udbetaling ved kritisk sygdom. Mange har allerede en livsforsikring gennem pensionen på arbejdet, og den kan du se på PensionsInfo.",
       items: [
         {
           title: "Udbetaling ved død",
@@ -669,6 +722,8 @@ export const LANDING_PAGES = {
         },
       ],
     },
+    readMore:
+      "Varigt mén efter en ulykke hører til i en [ulykkesforsikring](/ulykkesforsikring). Har du lige købt bolig med lån, så læs om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
     priceFactors: {
       title: "Det påvirker prisen",
       items: [
@@ -699,14 +754,17 @@ export const LANDING_PAGES = {
   change_of_ownership: {
     insuranceType: "change_of_ownership",
     path: "/ejerskifteforsikring",
-    metaTitle: "Ejerskifteforsikring: få tilbud, når du sælger eller køber bolig",
+    metaTitle: "Ejerskifteforsikring: tilbud til køber og sælger",
+    brandInTitle: false,
     metaDescription:
-      "Få tilbud på ejerskifteforsikring, når du sælger eller køber hus. Gratis og uforpligtende.",
+      "Få tilbud på ejerskifteforsikring som køber eller sælger. Sammenlign pris, løbetid og dækning. Gratis og uforpligtende.",
     heading: "Få tilbud på ejerskifteforsikring",
     intro:
       "Skal du sælge eller købe hus? Fortæl os om boligen, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud på ejerskifteforsikringen.",
     coverage: {
       title: "Hvad dækker en ejerskifteforsikring?",
+      answer:
+        "En ejerskifteforsikring dækker fejl og skader på boligen, som var der ved overtagelsen, men ikke står i tilstandsrapporten eller elinstallationsrapporten, fx skjulte vandskader. Køber tegner forsikringen. Tilbyder sælger den og betaler halvdelen, er sælger som udgangspunkt fri for ansvaret for skjulte fejl.",
       items: [
         {
           title: "Skjulte fejl",
@@ -722,6 +780,8 @@ export const LANDING_PAGES = {
         },
       ],
     },
+    readMore:
+      "Køber du hus, skal du også tage stilling til [husforsikring til den nye bolig](/husforsikring), og køber du sommerhus, findes der en særlig [sommerhusforsikring](/fritidshusforsikring). Læs mere om [forsikring ved boligkøb](/forsikring-ved-boligkoeb), eller se [hvilke partnere der kan give dig tilbud](/partnere).",
     priceFactors: {
       title: "Det påvirker prisen",
       items: [

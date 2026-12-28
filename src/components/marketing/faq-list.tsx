@@ -1,13 +1,18 @@
 import { ChevronDownIcon } from "lucide-react";
 import Link from "next/link";
 
+import { LinkedText } from "@/components/marketing/linked-text";
 import { SectionHeading } from "@/components/marketing/section-heading";
+import { JsonLd } from "@/components/seo/json-ld";
+import { faqPageSchema } from "@/lib/seo/structured-data";
 
 export type FaqItem = { question: string; answer: string };
 
 /**
  * Questions and answers. Native <details>, works without JavaScript. On
- * desktop the heading sits to the left of the questions.
+ * desktop the heading sits to the left of the questions. The FAQPage markup
+ * is built from the same items, so it always matches what the page shows.
+ * Use it at most once per page.
  */
 export function FaqList({
   items,
@@ -18,6 +23,7 @@ export function FaqList({
 }) {
   return (
     <section aria-labelledby="faq" className="page-container py-section">
+      <JsonLd data={faqPageSchema(items)} />
       <div className="grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
         <div>
           <SectionHeading id="faq" title={title} />
@@ -37,7 +43,9 @@ export function FaqList({
                   <ChevronDownIcon aria-hidden className="size-4 transition-transform group-open:rotate-180" />
                 </span>
               </summary>
-              <p className="px-6 pb-6 text-muted-foreground">{answer}</p>
+              <p className="px-6 pb-6 text-muted-foreground">
+                <LinkedText text={answer} />
+              </p>
             </details>
           ))}
         </div>

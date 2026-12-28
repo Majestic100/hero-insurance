@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { INSURANCE_ICONS } from "@/components/insurance-icons";
+import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList } from "@/components/marketing/faq-list";
 import { HowItWorks } from "@/components/marketing/how-it-works";
+import { LinkedText } from "@/components/marketing/linked-text";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
 import { Button } from "@/components/ui/button";
@@ -19,6 +21,7 @@ export function lifeEventMetadata(page: LifeEventContent): Metadata {
   return pageMetadata({
     path: page.path,
     title: page.metaTitle,
+    brandInTitle: page.brandInTitle,
     description: page.metaDescription,
     // public/og has a 1200x630 crop of each page's photo.
     image: { src: page.image.src.replace("/images/guides/", "/og/").replace(".webp", ".jpg") },
@@ -42,6 +45,12 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
       <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
         <div className="page-container grid items-center gap-8 py-12 sm:py-16 md:grid-cols-[3fr_2fr] md:gap-12">
           <div className="space-y-4">
+            <Breadcrumbs
+              crumbs={[
+                { path: HUB_PATH, label: "Hvornår skal du skifte forsikring?" },
+                { path: page.path, label: page.breadcrumb },
+              ]}
+            />
             <h1 className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance min-[360px]:text-4xl sm:text-5xl">
               {page.heading}
             </h1>
@@ -98,7 +107,7 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
                   {index + 1}
                 </span>
                 <h3 className="mt-4 text-lg font-semibold">{item.title}</h3>
-                <p className="mt-2 text-muted-foreground">{item.text}</p>
+                <p className="mt-2 text-muted-foreground"><LinkedText text={item.text} /></p>
               </li>
             ))}
           </ol>

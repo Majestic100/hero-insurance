@@ -109,7 +109,7 @@ const IMG = {
 export const SIGNS_LISTICLE: ListicleContent = {
   path: "/guide/tid-til-nye-tilbud",
   shareImage: "/og/gamle-mapper.jpg",
-  metaTitle: "7 tegn på, at det er tid til at hente nye tilbud på dine forsikringer",
+  metaTitle: "Tid til nye forsikringstilbud? 7 tegn",
   metaDescription:
     "Prisen er steget, du har været kunde i mange år, eller dit liv har ændret sig? Her er 7 gode anledninger til at se, hvad andre selskaber vil tilbyde dig.",
   indexed: true,
