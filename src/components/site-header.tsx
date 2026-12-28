@@ -27,6 +27,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { GUIDE_HUB } from "@/config/guides";
 import {
   LANDING_PAGE_LIST,
   LANDING_PAGE_MENU,
@@ -39,6 +40,7 @@ import { cn } from "@/lib/utils";
 /** Top-level links next to the "Forsikringer" menu. */
 const NAV_LINKS = [
   { href: "/#saadan-virker-det", label: "Sådan virker det" },
+  { href: GUIDE_HUB.path, label: GUIDE_HUB.label },
   { href: "/om-os", label: "Om os" },
   { href: "/kontakt", label: "Kontakt" },
 ] as const;

@@ -5,16 +5,25 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { blockTexts, type ArticleBlock } from "@/config/article";
 import { GUIDE_ARTICLES } from "@/config/guide-articles";
-import { GUIDE_PAGES } from "@/config/guides";
+import { GUIDE_HUB, GUIDE_PAGES } from "@/config/guides";
 import { LIFE_EVENT_PAGES } from "@/config/life-events";
 import { listicleMetadata, PAID_LISTICLES } from "@/config/listicles";
 import {
   findLandingPage,
+  LANDING_PAGE_GROUPS,
   LANDING_PAGE_LIST,
   landingPageQuoteHref,
   type LandingPageContent,
 } from "@/config/landing-pages";
-import { breadcrumbSchema, faqPageSchema } from "@/lib/seo/structured-data";
+import { describePartners, type PartnerConfig } from "@/config/partners";
+import {
+  breadcrumbSchema,
+  collectionPageSchema,
+  faqPageSchema,
+  guideSchema,
+  siteSchema,
+} from "@/lib/seo/structured-data";
+import { isoDate } from "@/lib/text/danish-date";
 import { parseInlineLinks, plainText } from "@/lib/text/inline-links";
 
 /** Every block in a page's longer article, also the ones below coverage and price. */
@@ -78,7 +87,7 @@ describe("sitemap.xml", () => {
     const paths = sitemap.map((entry) => new URL(entry.url).pathname);
     expect(paths).toContain("/");
     expect(paths).toContain("/tilbud");
-    for (const page of [...LANDING_PAGE_LIST, ...GUIDE_PAGES]) {
+    for (const page of [...LANDING_PAGE_LIST, GUIDE_HUB, ...GUIDE_PAGES]) {
       expect(paths).toContain(page.path);
     }
     expect(new Set(paths).size).toBe(paths.length);
@@ -98,9 +107,15 @@ describe("guide pages", () => {
     for (const page of SECTION_PAGES) {
       expect(listed).toContain(page.path);
     }
-    for (const page of GUIDE_PAGES) {
+    for (const page of [GUIDE_HUB, ...GUIDE_PAGES]) {
       expect(existsSync(path.join(__dirname, page.path, "page.tsx"))).toBe(true);
     }
+    expect(new Set(listed).size).toBe(listed.length);
+  });
+
+  it("shows every insurance page on the overview, once", () => {
+    const shown = LANDING_PAGE_GROUPS.flat().map((page) => page.path);
+    expect([...shown].sort()).toEqual(LANDING_PAGE_LIST.map((page) => page.path).sort());
   });
 });
 
@@ -163,6 +178,9 @@ describe("titles and descriptions in search results", () => {
       ...LIFE_EVENT_PAGES.map(lifeEventMetadata),
       ...GUIDE_ARTICLES.map(guideArticleMetadata),
       listicleMetadata(SIGNS_LISTICLE),
+      (await import("./guide/page")).metadata,
+      (await import("./om-os/page")).metadata,
+      (await import("./partnere/page")).metadata,
     ];
     // The Open Graph title is the full title, as in the browser tab.
     const titles = metas.map((meta) => String(meta.openGraph?.title));
@@ -322,8 +340,71 @@ describe("structured data", () => {
     ]);
   });
 
+  it("lets the page point at its breadcrumb by id", () => {
+    const crumbs = [{ path: "/", label: "Forside" }, GUIDE_HUB];
+    const page = collectionPageSchema({
+      path: GUIDE_HUB.path,
+      name: "Guides om forsikring",
+      description: "x",
+      items: [{ path: "/forsikringen-er-steget", label: "Er din forsikring steget?" }],
+    });
+    expect(page["@id"]).toBe("https://blivgodtforsikret.dk/guide#webpage");
+    expect(page.breadcrumb["@id"]).toBe(breadcrumbSchema(crumbs)["@id"]);
+    expect(page.mainEntity.itemListElement).toEqual([
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Er din forsikring steget?",
+        url: "https://blivgodtforsikret.dk/forsikringen-er-steget",
+      },
+    ]);
+  });
+
+  it("names the same organization as author and publisher of every guide", () => {
+    const [organization] = siteSchema()["@graph"];
+    for (const page of GUIDE_PAGES) {
+      const schema = guideSchema({
+        path: page.path,
+        headline: "x",
+        description: "x",
+        image: "/og/default.png",
+        updated: "28. december 2026",
+      });
+      expect(schema.author["@id"]).toBe(organization["@id"]);
+      expect(schema.publisher["@id"]).toBe(organization["@id"]);
+      expect(schema.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(schema.datePublished! <= schema.dateModified).toBe(true);
+    }
+  });
+
+  it("reads the date the visitor sees, and fails on a typo", () => {
+    expect(isoDate("28. december 2026")).toBe("2026-12-28");
+    expect(isoDate("3. maj 2027")).toBe("2027-05-03");
+    expect(() => isoDate("28 dec 2026")).toThrow();
+  });
+
   it("has a logo file for the organization", () => {
     expect(existsSync(path.join(__dirname, "../../public/images/logo.png"))).toBe(true);
+  });
+});
+
+describe("partners as text", () => {
+  const partner = (name: string): PartnerConfig => ({
+    id: "x",
+    name,
+    kind: "intermediary",
+    insuranceTypes: ["car"],
+  });
+
+  it("follows the partner list", () => {
+    expect(describePartners([partner("BA Agentur (formidler for Tryg)")])).toEqual({
+      count: "én partner",
+      names: "BA Agentur, som er formidler for Tryg",
+    });
+    expect(describePartners([partner("A"), partner("B (formidler for C)"), partner("D")])).toEqual({
+      count: "3 partnere",
+      names: "A, B (formidler for C) og D",
+    });
   });
 });
 
@@ -331,7 +412,7 @@ describe("llms.txt", () => {
   it("links to every landing page and guide", async () => {
     const { GET } = await import("./llms.txt/route");
     const text = await GET().text();
-    for (const page of [...LANDING_PAGE_LIST, ...GUIDE_PAGES]) {
+    for (const page of [...LANDING_PAGE_LIST, GUIDE_HUB, ...GUIDE_PAGES]) {
       expect(text).toContain(`https://blivgodtforsikret.dk${page.path})`);
     }
   });

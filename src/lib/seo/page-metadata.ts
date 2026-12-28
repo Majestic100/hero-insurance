@@ -24,6 +24,11 @@ export const DEFAULT_TITLE = `${SITE.name}: få tilbud på dine forsikringer`;
 
 export const DEFAULT_SHARE_IMAGE = { src: "/og/default.png" } as const;
 
+/** The 1200x630 crop in public/og of a photo in public/images/guides. */
+export function shareImageOf(photo: string): string {
+  return photo.replace("/images/guides/", "/og/").replace(".webp", ".jpg");
+}
+
 export function pageMetadata({
   path,
   title,

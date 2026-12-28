@@ -1,4 +1,4 @@
-import { GUIDE_PAGES } from "@/config/guides";
+import { GUIDE_HUB, GUIDE_PAGES } from "@/config/guides";
 import { LANDING_PAGE_LIST, landingPageLabel } from "@/config/landing-pages";
 import { COMPANY, SITE, SITE_URL } from "@/config/site";
 
@@ -27,6 +27,11 @@ export function GET() {
     ),
     "",
     "## Guides",
+    link(
+      "Alle guides om forsikring",
+      GUIDE_HUB.path,
+      "oversigt over guides og sider om forsikring ved boligkøb, bilkøb og flytning",
+    ),
     ...GUIDE_PAGES.map((page) => link(page.label, page.path)),
     "",
     "## Om tjenesten",

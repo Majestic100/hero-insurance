@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import { AllGuidesLink } from "@/components/marketing/all-guides-link";
 import { ArticleBlocks } from "@/components/marketing/article-blocks";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { Byline } from "@/components/marketing/byline";
@@ -9,9 +10,12 @@ import { FaqList } from "@/components/marketing/faq-list";
 import { QuoteCta } from "@/components/marketing/quote-cta";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { SourceList } from "@/components/marketing/source-list";
+import { JsonLd } from "@/components/seo/json-ld";
 import type { GuideArticleContent } from "@/config/guide-articles";
+import { GUIDE_HUB } from "@/config/guides";
 import { quoteFormHref } from "@/lib/form/url-params";
-import { pageMetadata } from "@/lib/seo/page-metadata";
+import { pageMetadata, shareImageOf } from "@/lib/seo/page-metadata";
+import { guideSchema } from "@/lib/seo/structured-data";
 
 export function guideArticleMetadata(guide: GuideArticleContent): Metadata {
   return pageMetadata({
@@ -20,7 +24,7 @@ export function guideArticleMetadata(guide: GuideArticleContent): Metadata {
     brandInTitle: false,
     description: guide.metaDescription,
     // public/og has a 1200x630 crop of each guide's photo.
-    image: { src: guide.image.src.replace("/images/guides/", "/og/").replace(".webp", ".jpg") },
+    image: { src: shareImageOf(guide.image.src) },
   });
 }
 
@@ -30,8 +34,17 @@ export function GuideArticlePage({ guide }: { guide: GuideArticleContent }) {
 
   return (
     <main className="flex flex-1 flex-col">
+      <JsonLd
+        data={guideSchema({
+          path: guide.path,
+          headline: guide.heading,
+          description: guide.metaDescription,
+          image: shareImageOf(guide.image.src),
+          updated: guide.updated,
+        })}
+      />
       <article className="mx-auto w-full max-w-3xl px-4 py-12 sm:py-16">
-        <Breadcrumbs crumbs={[{ path: guide.path, label: guide.breadcrumb }]} className="mb-4" />
+        <Breadcrumbs crumbs={[GUIDE_HUB, { path: guide.path, label: guide.breadcrumb }]} className="mb-4" />
         <Byline updated={guide.updated} />
         <h1 className="mt-4 font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance min-[360px]:text-4xl sm:text-5xl">
           {guide.heading}
@@ -81,6 +94,7 @@ export function GuideArticlePage({ guide }: { guide: GuideArticleContent }) {
       </article>
 
       <FaqList items={guide.faq} />
+      <AllGuidesLink className="page-container pb-section" />
 
       <CtaBand title={guide.ctaBand.title} text={guide.ctaBand.text} href={href} />
     </main>

@@ -2,6 +2,7 @@ import { ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { AllGuidesLink } from "@/components/marketing/all-guides-link";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { Byline } from "@/components/marketing/byline";
 import { CtaBand } from "@/components/marketing/cta-band";
@@ -11,10 +12,13 @@ import { LinkedText } from "@/components/marketing/linked-text";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { SourceList } from "@/components/marketing/source-list";
 import { KfstSourceNote } from "@/components/marketing/source-note";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import type { ArticleTable } from "@/config/article";
+import { GUIDE_HUB } from "@/config/guides";
 import { BOUGHT_HOME, MOVING_IN_TOGETHER, NEW_CAR, SOURCES } from "@/config/life-events";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { guideSchema } from "@/lib/seo/structured-data";
 
 /**
  * Hub page for the trigger map (2026-12-08): every moment that makes
@@ -27,13 +31,18 @@ import { pageMetadata } from "@/lib/seo/page-metadata";
  * the reader: it names moments and what changes, not what to choose
  * (CLAUDE.md rule 7). Image: AI-generated photo of a made-up person.
  */
+const PATH = "/guide/hvornaar-skifte-forsikring";
+const HEADING = "Hvornår skal du skifte forsikring?";
+const DESCRIPTION =
+  "Hvornår og hvordan skifter du forsikringsselskab? Se de typiske anledninger, opsigelsesvarsler og trinene i et skifte. Få tilbud med én formular.";
+const SHARE_IMAGE = "/og/papirer-ved-bordet.jpg";
+
 export const metadata = pageMetadata({
-  path: "/guide/hvornaar-skifte-forsikring",
+  path: PATH,
   title: "Skift forsikringsselskab: hvornår og hvordan du skifter",
   brandInTitle: false,
-  description:
-    "Hvornår og hvordan skifter du forsikringsselskab? Se de typiske anledninger, opsigelsesvarsler og trinene i et skifte. Få tilbud med én formular.",
-  image: { src: "/og/papirer-ved-bordet.jpg" },
+  description: DESCRIPTION,
+  image: { src: SHARE_IMAGE },
 });
 
 /** Shown in the byline. Change it when the content changes. */
@@ -276,14 +285,23 @@ const FAQ: FaqItem[] = [
 export default function WhenToSwitchPage() {
   return (
     <main className="flex flex-1 flex-col">
+      <JsonLd
+        data={guideSchema({
+          path: PATH,
+          headline: HEADING,
+          description: DESCRIPTION,
+          image: SHARE_IMAGE,
+          updated: UPDATED,
+        })}
+      />
       <article className="mx-auto w-full max-w-3xl px-4 py-12 sm:py-16">
         <Breadcrumbs
-          crumbs={[{ path: "/guide/hvornaar-skifte-forsikring", label: "Hvornår skal du skifte forsikring?" }]}
+          crumbs={[GUIDE_HUB, { path: PATH, label: HEADING }]}
           className="mb-4"
         />
         <Byline updated={UPDATED} />
         <h1 className="mt-4 font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance min-[360px]:text-4xl sm:text-5xl">
-          Hvornår skal du skifte forsikring?
+          {HEADING}
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
           Vi kan ikke sige, om du skal skifte. Men der er nogle øjeblikke, hvor mange ser deres
@@ -385,6 +403,7 @@ export default function WhenToSwitchPage() {
       </article>
 
       <FaqList items={FAQ} />
+      <AllGuidesLink className="page-container pb-section" />
 
       <CtaBand
         title="Er der sket noget nyt?"
