@@ -5,10 +5,12 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList, type FaqItem } from "@/components/marketing/faq-list";
+import { DataTable } from "@/components/marketing/info-table";
 import { LinkedText } from "@/components/marketing/linked-text";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { KfstSourceNote } from "@/components/marketing/source-note";
 import { Button } from "@/components/ui/button";
+import type { LandingPageTable } from "@/config/landing-pages";
 import { SITE } from "@/config/site";
 import { BOUGHT_HOME, MOVING_IN_TOGETHER, NEW_CAR, SOURCES } from "@/config/life-events";
 import { pageMetadata } from "@/lib/seo/page-metadata";
@@ -20,15 +22,16 @@ import { pageMetadata } from "@/lib/seo/page-metadata";
  * section here instead. Left out on purpose: claims, cancelled policies
  * and young drivers (partners must agree first), death and illness.
  *
- * The title asks "when should you switch", the copy never answers it for
+ * The heading asks "when should you switch", the copy never answers it for
  * the reader: it names moments and what changes, not what to choose
  * (CLAUDE.md rule 7). Image: AI-generated photo of a made-up person.
  */
 export const metadata = pageMetadata({
   path: "/guide/hvornaar-skifte-forsikring",
-  title: "Hvornår skal du skifte forsikring?",
+  title: "Skift forsikringsselskab: hvornår og hvordan du skifter",
+  brandInTitle: false,
   description:
-    "Prisstigning, boligkøb, ny bil, sammenflytning eller nyt i familien. Her er de øjeblikke, hvor mange ser deres forsikringer efter, og hvad der ændrer sig.",
+    "Hvornår og hvordan skifter du forsikringsselskab? Se de typiske anledninger, opsigelsesvarsler og trinene i et skifte. Få tilbud med én formular.",
   image: { src: "/og/papirer-ved-bordet.jpg" },
 });
 
@@ -161,17 +164,81 @@ const GROUPS: { id: string; title: string; moments: Moment[] }[] = [
   },
 ];
 
-const HOW_TO_SWITCH = [
-  "Det nye selskab sørger som regel for at opsige dine gamle forsikringer, når du flytter dem.",
-  "De fleste forsikringer kan opsiges med mindst en måneds varsel til udløbet af forsikringsåret, eller med 30 dages varsel til udgangen af en måned mod et gebyr. I det første år koster det ekstra at opsige.",
-  "Et tilbud forpligter dig ikke til noget. Du beslutter først, når du har tilbuddene.",
+const HOW_TO_SWITCH = {
+  id: "saadan-skifter-du",
+  title: "Sådan skifter du forsikringsselskab",
+  answer:
+    "Du skifter ved at få tilbud, vælge en startdato og lade det nye selskab opsige den gamle forsikring. Det nye selskab klarer som regel opsigelsen for dig. Sig ikke den gamle forsikring op, før den nye er på plads. Så undgår du en periode, hvor du ikke er dækket.",
+  steps: [
+    {
+      title: "1. Få tilbud og sammenlign",
+      text: "Vælg de forsikringer, du vil have tilbud på, og [få tilbud med én formular](/tilbud). Sammenlign dækning, selvrisiko og pris for et helt år med din nuværende police. Et tilbud forpligter dig ikke til noget. Du kan se, [hvem der kan give dig tilbud](/partnere).",
+    },
+    {
+      title: "2. Vælg startdato for den nye forsikring",
+      text: "Den nye forsikring skal begynde samme dag, som den gamle stopper. Spørg det nye selskab, hvilken dato der passer med dit opsigelsesvarsel.",
+    },
+    {
+      title: "3. Lad det nye selskab opsige den gamle",
+      text: "Når du siger ja, sørger det nye selskab som regel for opsigelsen. Det skal bruge navnet på dit nuværende selskab og gerne policenummeret. Spørg, om alle de forsikringer, du flytter, er med.",
+    },
+    {
+      title: "4. Tjek bekræftelsen",
+      text: "Se efter, at du har fået en bekræftelse på opsigelsen og en police fra det nye selskab. Tjek, at datoerne passer sammen, og at dækningen er den, du har sagt ja til.",
+    },
+  ],
+};
+
+const NOTICE_TABLE: LandingPageTable = {
+  title: "To måder at opsige en forsikring på",
+  columns: ["Til udløbet af forsikringsåret", "Med 30 dages varsel til udgangen af en måned"],
+  rows: [
+    { label: "Varsel", cells: ["Mindst en måned før forsikringsåret udløber", "30 dage til udgangen af en måned"] },
+    { label: "Gebyr", cells: ["Normalt ikke", "Ja. Det koster ekstra i det første år"] },
+    {
+      label: "Hvornår stopper forsikringen",
+      cells: ["Når forsikringsåret udløber", "Ved udgangen af en måned, når de 30 dage er gået"],
+    },
+    {
+      label: "Det skal du kende",
+      cells: ["Datoen, hvor forsikringsåret udløber. Den står i policen", "Gebyret. Det står i betingelserne eller på prislisten"],
+    },
+  ],
+};
+
+const SWITCH_SECTIONS: { id: string; title: string; texts: string[]; table?: LandingPageTable; note?: string }[] = [
+  {
+    id: "opsigelse",
+    title: "Hvornår kan du opsige din forsikring?",
+    texts: [
+      "De fleste forsikringer kan opsiges med mindst en måneds varsel til udløbet af forsikringsåret. Du kan som regel også opsige med 30 dages varsel til udgangen af en måned mod et gebyr. I det første år koster det ekstra. Livsforsikring og ejerskifteforsikring kan have andre regler.",
+    ],
+    table: NOTICE_TABLE,
+    note: "Vilkår og gebyrer varierer mellem selskaberne. Det, der står i dine egne betingelser, gælder.",
+  },
+  {
+    id: "hul-i-daekningen",
+    title: "Undgå hul i dækningen",
+    texts: [
+      "Der må ikke være dage mellem den gamle og den nye forsikring. Sker der en skade i den periode, er du ikke dækket. Det er særligt vigtigt for bilen, fordi ansvarsforsikringen i en [bilforsikring](/bilforsikring) er lovpligtig.",
+      "Vent derfor med at opsige selv, til du har en startdato fra det nye selskab. Har du husforsikring og lån i huset, vil banken eller realkreditinstituttet typisk også se, at huset er forsikret hele vejen igennem.",
+    ],
+  },
+  {
+    id: "efter-en-skade",
+    title: "Skift efter en skade",
+    texts: [
+      "Der kan gælde særlige vilkår, når du har haft en skade. I nogle betingelser kan både du og selskabet opsige med et kortere varsel i en periode efter skaden. Se efter i dine betingelser, hvad der gælder for dig.",
+      "En skade, der er sket, før du skifter, hører til hos det gamle selskab. Oplys dine tidligere skader, når det nye selskab spørger. Forkerte oplysninger kan få betydning for dækningen.",
+    ],
+  },
 ];
 
 const FAQ: FaqItem[] = [
   {
     question: "Skal jeg skifte forsikring?",
     answer:
-      "Det kan vi ikke svare på for dig, og vi giver ikke råd om, hvad du skal vælge. Det, vi kan, er at skaffe dig op til 3 tilbud med én formular, så du har noget at sammenligne med din nuværende pris og dækning.",
+      "Det kan vi ikke svare på for dig, og vi giver ikke råd om, hvad du skal vælge. Det, vi kan, er at skaffe dig tilbud med én formular, så du har noget at sammenligne med din nuværende pris og dækning.",
   },
   {
     question: "Hvor ofte skifter danskerne forsikring?",
@@ -181,7 +248,27 @@ const FAQ: FaqItem[] = [
   {
     question: "Kan jeg få tilbud på flere forsikringer på én gang?",
     answer:
-      "Ja. Du vælger de forsikringer, du vil have tilbud på, og udfylder én formular. Op til 3 forsikringsselskaber og formidlere kontakter dig med et tilbud.",
+      "Ja. Du vælger de forsikringer, du vil have tilbud på, og udfylder én formular. Derefter bliver du kontaktet om dit tilbud.",
+  },
+  {
+    question: "Hvordan skifter man forsikringsselskab?",
+    answer:
+      "Få tilbud, sammenlign dem med din nuværende police, og vælg en startdato. Når du siger ja, opsiger det nye selskab som regel den gamle forsikring for dig. Tjek til sidst, at datoerne passer sammen.",
+  },
+  {
+    question: "Skal jeg selv opsige min gamle forsikring?",
+    answer:
+      "Som regel ikke. Det nye selskab sørger normalt for det, når du flytter din forsikring. Vil du selv gøre det, så vent, til den nye er på plads.",
+  },
+  {
+    question: "Hvad er opsigelsesvarslet, når jeg skifter forsikring?",
+    answer:
+      "For de fleste forsikringer er det mindst en måned til udløbet af forsikringsåret. Du kan som regel også opsige med 30 dages varsel til udgangen af en måned mod et gebyr. I det første år koster det ekstra.",
+  },
+  {
+    question: "Kan jeg skifte forsikring efter en skade?",
+    answer:
+      "Ja, det kan du som regel, men der kan gælde særlige vilkår efter en skade. Se i dine betingelser, og oplys skaden, når du beder om tilbud.",
   },
 ];
 
@@ -219,7 +306,7 @@ export default function WhenToSwitchPage() {
         <nav aria-label="Indhold" className="mt-8 rounded-2xl border-l-4 border-foreground bg-secondary p-6 sm:p-6">
           <p className="font-semibold">Indhold</p>
           <ul className="mt-3 space-y-2">
-            {[...GROUPS, { id: "saadan-skifter-du", title: "Sådan foregår et skifte" }].map((group) => (
+            {[...GROUPS, HOW_TO_SWITCH, ...SWITCH_SECTIONS].map((group) => (
               <li key={group.id}>
                 <a href={`#${group.id}`} className="text-brand underline underline-offset-4">
                   {group.title}
@@ -256,15 +343,19 @@ export default function WhenToSwitchPage() {
           </section>
         ))}
 
-        <section aria-labelledby="saadan-skifter-du" className="mt-16 scroll-mt-24">
-          <SectionHeading id="saadan-skifter-du" title="Sådan foregår et skifte" />
-          <ol className="mt-6 list-decimal space-y-3 pl-6 marker:font-semibold marker:text-foreground">
-            {HOW_TO_SWITCH.map((text) => (
-              <li key={text}>{text}</li>
+        <section aria-labelledby={HOW_TO_SWITCH.id} className="mt-16 scroll-mt-24">
+          <SectionHeading id={HOW_TO_SWITCH.id} title={HOW_TO_SWITCH.title} />
+          <p className="mt-4">{HOW_TO_SWITCH.answer}</p>
+          <div className="mt-6 space-y-6">
+            {HOW_TO_SWITCH.steps.map((step) => (
+              <div key={step.title}>
+                <h3 className="text-lg font-semibold">{step.title}</h3>
+                <p className="mt-2 text-muted-foreground"><LinkedText text={step.text} /></p>
+              </div>
             ))}
-          </ol>
+          </div>
           <div className="mt-8 rounded-2xl border-2 border-foreground p-6 sm:p-6">
-            <p className="font-heading text-xl font-semibold">Få op til 3 tilbud med én formular</p>
+            <p className="font-heading text-xl font-semibold">Få tilbud med én formular</p>
             <p className="mt-2 text-muted-foreground">
               Vælg de forsikringer, du vil have tilbud på. Gratis og uforpligtende, og du vælger selv.
             </p>
@@ -276,6 +367,17 @@ export default function WhenToSwitchPage() {
             </Button>
           </div>
         </section>
+
+        {SWITCH_SECTIONS.map(({ id, title, texts, table, note }) => (
+          <section key={id} aria-labelledby={id} className="mt-16 scroll-mt-24">
+            <SectionHeading id={id} title={title} />
+            {texts.map((text) => (
+              <p key={text} className="mt-4"><LinkedText text={text} /></p>
+            ))}
+            {table && <DataTable table={table} className="mt-8" />}
+            {note && <p className="mt-3 text-sm text-muted-foreground">{note}</p>}
+          </section>
+        ))}
 
         <p className="mt-12 text-sm text-muted-foreground">
           Kilder:{" "}
@@ -298,7 +400,7 @@ export default function WhenToSwitchPage() {
 
       <CtaBand
         title="Er der sket noget nyt?"
-        text="Én formular, op til 3 tilbud. Gratis og uforpligtende, og du vælger selv."
+        text="Få tilbud med én formular. Gratis og uforpligtende, og du vælger selv."
       />
     </main>
   );

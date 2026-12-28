@@ -103,6 +103,10 @@ const WHO_CONTACTS_ME = {
     "De forsikringsselskaber og formidlere, du giver samtykke til. De kontakter dig på telefon eller e-mail. Du kan se, hvem de er, på [siden med partnere](/partnere).",
 } as const;
 
+/** Below the three steps: who gets the request. */
+const REQUEST_NOTE =
+  "Din forespørgsel går til de forsikringsselskaber og formidlere, du giver samtykke til. Se, [hvem der kan give dig tilbud](/partnere).";
+
 /** The columns of a form for comparing the visitor's own offers. */
 const OFFER_COLUMNS = ["Dit nuværende selskab", "Tilbud 1", "Tilbud 2"] as const;
 
@@ -155,8 +159,7 @@ export const LANDING_PAGES = {
       ],
     },
     howItWorksTitle: "Sådan får du tilbud på din bilforsikring",
-    howItWorksNote:
-      "Din forespørgsel går til de forsikringsselskaber og formidlere, du giver samtykke til. Se, [hvem der kan give dig tilbud](/partnere).",
+    howItWorksNote: REQUEST_NOTE,
     article: [
       {
         id: "billig",
@@ -376,8 +379,7 @@ export const LANDING_PAGES = {
       ],
     },
     howItWorksTitle: "Sådan får du tilbud på din indboforsikring",
-    howItWorksNote:
-      "Din forespørgsel går til de forsikringsselskaber og formidlere, du giver samtykke til. Se, [hvem der kan give dig tilbud](/partnere).",
+    howItWorksNote: REQUEST_NOTE,
     priceFactors: {
       title: "Hvad koster en indboforsikring?",
       answer:
@@ -440,6 +442,9 @@ export const LANDING_PAGES = {
               ],
             },
             note: "Dækning og vilkår varierer mellem selskaberne.",
+          },
+          {
+            text: "Har du hund, kan hundens lovpligtige ansvar være med, men det er det ikke altid. Læs om [dyreforsikring til hund, kat og hest](/dyreforsikring). En lille jolle eller kajak kan også være dækket. Har du en større båd, skal den have sin egen [bådforsikring](/baadforsikring).",
           },
         ],
       },
@@ -1234,12 +1239,13 @@ export const LANDING_PAGES = {
   boat: {
     insuranceType: "boat",
     path: "/baadforsikring",
-    metaTitle: "Bådforsikring: få op til 3 tilbud",
+    metaTitle: "Bådforsikring: få tilbud på sejlbåd, motorbåd og speedbåd",
+    brandInTitle: false,
     metaDescription:
-      "Få op til 3 tilbud på bådforsikring til sejlbåd, motorbåd eller speedbåd. Sammenlign pris og dækning. Gratis og uforpligtende.",
-    heading: "Få tilbud på din bådforsikring",
+      "Få tilbud på bådforsikring til sejlbåd, motorbåd eller speedbåd. Se, hvad der påvirker prisen, og hvad ansvar og kasko dækker. Gratis og uforpligtende.",
+    heading: "Få tilbud på bådforsikring til sejlbåd, motorbåd og speedbåd",
     intro:
-      "Fortæl os om din båd, hvor den ligger, og hvor du sejler. Så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+      "En bådforsikring kan dække skader, du laver på andre, og skader på din egen båd. Hvad du har brug for, afhænger af bådtypen og af, hvor du sejler. Fortæl os om din båd, hvor den ligger, og hvor du sejler. Så får du tilbud på din båd. Det er gratis og uforpligtende.",
     coverage: {
       title: "Hvad dækker en bådforsikring?",
       answer:
@@ -1259,21 +1265,184 @@ export const LANDING_PAGES = {
         },
       ],
     },
+    howItWorksTitle: "Sådan får du tilbud på din bådforsikring",
+    howItWorksNote: REQUEST_NOTE,
     priceFactors: {
-      title: "Det påvirker prisen",
+      title: "Hvad koster en bådforsikring?",
+      answer:
+        "Der er ikke én fast pris, for den afhænger af båden og af, hvordan du bruger den. Selskaberne ser på bådens type, længde, værdi og alder og på motorens størrelse. De ser også på, hvor båden ligger om sommeren og om vinteren, hvor du sejler, og hvor stor en selvrisiko du vælger.",
       items: [
         "Bådens type, længde, værdi og alder",
         "Motorens størrelse",
-        "Hvor båden ligger (havn, trailer eller land)",
+        "Hvor båden ligger om sommeren og om vinteren",
         "Hvor du sejler",
         "Hvor stor en selvrisiko du vælger",
       ],
     },
+    article: [
+      "coverage",
+      {
+        id: "ansvar-eller-kasko",
+        title: "Ansvar, kasko eller udvidet dækning?",
+        blocks: [
+          {
+            text: "Forskellen er, om forsikringen dækker andre eller din egen båd. Ansvar gælder skader på andre. Kasko gælder skader på din egen båd. Udstyr og særlige situationer kan kræve en udvidet dækning eller et tilvalg.",
+          },
+          {
+            table: {
+              title: "Ansvar, kasko og udvidet dækning på en båd",
+              columns: ["Ansvar", "Kasko", "Udvidet dækning / tilvalg"],
+              rows: [
+                { label: "Skader på andre", cells: ["Ja", "Nej", "Nej"] },
+                { label: "Skader på egen båd", cells: ["Nej", "Ja, fx ved grundstødning og storm", "Kan udvide kasko"] },
+                { label: "Brand og tyveri", cells: ["Nej", "Typisk ja", "Kan udvide kasko"] },
+                {
+                  label: "Bjergning og bugsering",
+                  cells: ["Typisk ikke", "Afhænger af vilkårene", "Kan være et tilvalg"],
+                },
+                {
+                  label: "Udstyr, sejl og påhængsmotor",
+                  cells: ["Nej", "Afhænger af vilkårene", "Kan kræve en særlig dækning"],
+                },
+                {
+                  label: "Lovpligtig",
+                  cells: ["Ja, for speedbåde under 15 meter og vandscootere", "Nej", "Nej"],
+                },
+              ],
+            },
+            note: "Dækning og vilkår varierer mellem selskaberne.",
+          },
+        ],
+      },
+      {
+        id: "lovpligtig",
+        title: "Skal min båd forsikres? Lovpligtig ansvar for speedbåde",
+        blocks: [
+          {
+            text: "Ansvarsforsikring er lovpligtig for speedbåde under 15 meter og for vandscootere. For andre både er den som udgangspunkt frivillig, men mange havne kræver den, før du kan få en plads. Kasko er altid frivillig efter loven. Har du lånt til båden, kan långiveren dog kræve, at den er kaskoforsikret.",
+          },
+          {
+            table: {
+              title: "Forsikring af forskellige bådtyper",
+              rowHeader: "Bådtype",
+              columns: ["Ansvarsforsikring", "Kasko", "Note"],
+              rows: [
+                {
+                  label: "Sejlbåd",
+                  cells: ["Frivillig, men kræves ofte af havnen", "Frivillig", "Spørg, om mast, rig og sejl er med"],
+                },
+                {
+                  label: "Motorbåd",
+                  cells: [
+                    "Kræves ofte af havnen. Lovpligtig, hvis båden regnes som en speedbåd",
+                    "Frivillig",
+                    "Oplys motorens størrelse og bådens topfart",
+                  ],
+                },
+                {
+                  label: "Speedbåd og vandscooter",
+                  cells: ["Lovpligtig. For speedbåde gælder det under 15 meter", "Frivillig", "Hav dokumentation for forsikringen med om bord"],
+                },
+                {
+                  label: "Jolle, kano og kajak",
+                  cells: ["Som udgangspunkt frivillig", "Frivillig", "Kan være dækket af indboforsikringen"],
+                },
+              ],
+            },
+            note: "Dækning og vilkår varierer mellem selskaberne. Et lån eller en havn kan stille egne krav.",
+          },
+        ],
+      },
+      {
+        id: "baadtyper",
+        title: "Sejlbåd, motorbåd eller speedbåd – hvad gælder?",
+        blocks: [
+          {
+            subsections: [
+              {
+                title: "Sejlbåd",
+                text: "På en sejlbåd er rig, mast og sejl en stor del af værdien. Spørg, om de er dækket på samme måde som skroget, og om dækningen også gælder, hvis du sejler kapsejlads.",
+              },
+              {
+                title: "Motorbåd",
+                text: "En motorbådsforsikring afhænger blandt andet af motorens størrelse. En hurtig motorbåd kan regnes som en speedbåd, og så er ansvarsforsikringen lovpligtig. Er du i tvivl, så spørg selskabet eller Søfartsstyrelsen.",
+              },
+              {
+                title: "Speedbåd",
+                text: "En speedbåd under 15 meter skal have en ansvarsforsikring, før du sejler. Det samme gælder en vandscooter. Vil du også være dækket for skader på din egen båd, skal du vælge kasko til.",
+              },
+            ],
+          },
+        ],
+      },
+      "price",
+      {
+        id: "billig",
+        title: "Hvordan finder jeg en billig bådforsikring?",
+        blocks: [
+          {
+            text: "Sammenlign tilbud med samme dækning, samme selvrisiko og samme sejladsområde. Ellers kan en lavere pris bare betyde, at du er dækket ringere. Oplys også den rigtige værdi af båden, inklusive motor og udstyr. Er værdien sat for lavt, kan du få en lavere erstatning, hvis der sker en skade.",
+          },
+          {
+            text: "Er du i tvivl om tidspunktet, kan du læse, [hvornår og hvordan du skifter forsikring](/guide/hvornaar-skifte-forsikring).",
+          },
+        ],
+      },
+      {
+        id: "smaa-baade",
+        title: "Små både, joller og kajakker",
+        blocks: [
+          {
+            text: "En lille jolle, kano eller kajak er nogle gange dækket af din [indboforsikring](/indboforsikring). Der kan være grænser for fx bådens længde, motorens størrelse og værdien. Se efter i vilkårene, før du køber en særskilt forsikring, så du ikke betaler for den samme dækning to gange.",
+          },
+        ],
+      },
+      {
+        id: "vinter-og-udland",
+        title: "Vinteropbevaring og sejlads i udlandet",
+        blocks: [
+          {
+            text: "Oplys, hvor båden ligger om sommeren, og hvor den står om vinteren. Det kan være i vandet, på land, i en hal eller på trailer. Spørg, hvad der gælder ved storm, brand og tyveri, mens båden ikke er i brug, og om den er dækket, når den bliver løftet eller transporteret.",
+          },
+          {
+            text: "Fortæl også, hvor du sejler. En forsikring kan være begrænset til bestemte farvande, og vilkårene varierer. Skal du længere væk end normalt, så spørg selskabet, før du tager af sted. Har du også campingvogn eller autocamper, kan du få tilbud på en [campingforsikring](/campingforsikring) i samme formular.",
+          },
+        ],
+      },
+      {
+        id: "sammenlign",
+        title: "Sådan sammenligner du tilbud på bådforsikring",
+        blocks: [
+          {
+            text: "Læg din nuværende police ved siden af tilbuddene, og gå dem igennem ét punkt ad gangen. Så kan du se, om prisen er forskellig, fordi dækningen er det.",
+          },
+          {
+            table: {
+              title: "Skema til at sammenligne tilbud på bådforsikring",
+              rowHeader: "Tjekpunkt",
+              columns: OFFER_COLUMNS,
+              rows: offerRows([
+                "Årspris inkl. gebyrer",
+                "Dækning (ansvar / kasko)",
+                "Bådens værdi inkl. udstyr",
+                "Motor, sejl og elektronik",
+                "Sejladsområde",
+                "Vinteropbevaring",
+                "Selvrisiko",
+              ]),
+            },
+            note: OFFER_TABLE_NOTE,
+          },
+          { cta: true },
+        ],
+      },
+      "how-it-works",
+    ],
     faq: [
       {
         question: "Skal min båd forsikres?",
         answer:
-          "Ansvarsforsikring er lovpligtig for motorbåde, der kan sejle hurtigt, og mange havne kræver den. Kasko er frivillig.",
+          "Ansvarsforsikring er lovpligtig for speedbåde under 15 meter og for vandscootere. Mange havne kræver den også for andre både. Kasko er frivillig, men kan være et krav, hvis du har lånt til båden.",
       },
       {
         question: "Er jollen eller kajakken dækket af indboforsikringen?",
@@ -1285,6 +1454,27 @@ export const LANDING_PAGES = {
         answer:
           "Fortæl, hvor du sejler, når du udfylder formularen. Dækningsområdet påvirker både pris og vilkår.",
       },
+      {
+        question: "Hvad koster en bådforsikring?",
+        answer:
+          "Prisen er forskellig fra båd til båd. Den afhænger af type, længde, værdi, alder, motor, plads, sejladsområde og selvrisiko. Du får en konkret pris i de tilbud, du modtager.",
+      },
+      {
+        question: "Hvad dækker en bådforsikring?",
+        answer:
+          "Ansvar dækker skader, du laver på andre både, personer og ting. Kasko dækker skader på din egen båd, fx ved grundstødning, storm, brand og tyveri. Udstyr, sejl og motor kan kræve en særlig dækning.",
+      },
+      {
+        question: "Er bådforsikring lovpligtig for speedbåde?",
+        answer:
+          "Ja, ansvarsforsikringen er lovpligtig for speedbåde under 15 meter. Det samme gælder vandscootere. Kasko er ikke lovpligtig.",
+      },
+      {
+        question: "Hvordan finder jeg en billig bådforsikring?",
+        answer:
+          "Sammenlign tilbud med samme dækning, selvrisiko og sejladsområde, og oplys den rigtige værdi af båden og udstyret. Et tilbud kan være billigere, fordi det dækker mindre.",
+      },
+      WHO_CONTACTS_ME,
     ],
   },
   caravan: {
@@ -1460,6 +1650,9 @@ export const LANDING_PAGES = {
           {
             text: "Afleverer du nummerpladerne på en autocamper for vinteren, kan forsikringen ophøre. Spørg derfor selskabet om stilstandsdækning, før du afmelder den, så du ved, om autocamperen stadig er dækket ved fx brand og tyveri.",
           },
+          {
+            text: "Har du også en båd, der skal ligge vinteren over, kan du læse om [bådforsikring](/baadforsikring).",
+          },
         ],
       },
       "how-it-works",
@@ -1516,14 +1709,14 @@ export const LANDING_PAGES = {
     metaTitle: "Dyreforsikring: tilbud til hund, kat og hest",
     brandInTitle: false,
     metaDescription:
-      "Få tilbud på syge-, livs- og ansvarsforsikring til din hund, kat eller hest. Sammenlign dækning og pris. Gratis og uforpligtende.",
-    heading: "Få tilbud på forsikring til dit dyr",
+      "Få tilbud på dyreforsikring til hund, kat eller hest. Se, hvad syge-, livs- og ansvarsforsikring dækker, og hvad der påvirker prisen. Gratis.",
+    heading: "Få tilbud på dyreforsikring til hund, kat og hest",
     intro:
-      "Fortæl os om dit dyr, og hvad du vil have dækket. Så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+      "En dyreforsikring kan hjælpe med dyrlægeregningen, hvis dit dyr bliver sygt eller kommer til skade. Du kan også få tilbud på livsforsikring og ansvar. Fortæl os om dit dyr, og hvad du vil have dækket. Så får du tilbud på forsikring til dit dyr. Du bestemmer selv, om du vil sige ja.",
     coverage: {
       title: "Hvad dækker en dyreforsikring?",
       answer:
-        "En dyreforsikring til hund, kat eller hest kan bestå af flere dele. Sygeforsikringen dækker dyrlægeregninger ved sygdom og skader. Livsforsikringen udbetaler et beløb, hvis dyret dør eller må aflives. Ansvarsforsikringen er lovpligtig for hunde og dækker skader, dyret laver på andre personer og deres ting.",
+        "En dyreforsikring til hund, kat eller hest kan bestå af flere dele. Sygeforsikringen dækker dyrlægeregninger ved sygdom og skader. Livsforsikringen udbetaler et beløb, hvis dyret dør eller må aflives. Ansvarsforsikringen dækker skader, dyret laver på andre personer og deres ting, og den er lovpligtig for hunde.",
       items: [
         {
           title: "Sygdom og dyrlæge",
@@ -1539,8 +1732,12 @@ export const LANDING_PAGES = {
         },
       ],
     },
+    howItWorksTitle: "Sådan får du tilbud på din dyreforsikring",
+    howItWorksNote: REQUEST_NOTE,
     priceFactors: {
-      title: "Det påvirker prisen",
+      title: "Hvad koster en dyreforsikring?",
+      answer:
+        "Der er ikke én fast pris, for den afhænger af dyret og af dækningen. Selskaberne ser på art, race og alder, og nogle racer kan være dyrere at forsikre end andre. Prisen afhænger også af, hvilke dækninger du vælger, hvor stor selvrisikoen er, og hvor du bor.",
       items: [
         "Dyrets art, race og alder",
         "Hvilke dækninger du vælger",
@@ -1548,6 +1745,129 @@ export const LANDING_PAGES = {
         "Hvor du bor",
       ],
     },
+    article: [
+      "coverage",
+      {
+        id: "hund-kat-hest",
+        title: "Hundeforsikring, katteforsikring og hesteforsikring",
+        blocks: [
+          {
+            text: "En dyreforsikring er en fælles betegnelse. Hvad du kan vælge, og hvad loven kræver, afhænger af, om du har hund, kat eller hest.",
+          },
+          {
+            table: {
+              title: "Forsikring til hund, kat og hest",
+              columns: ["Hund", "Kat", "Hest"],
+              rows: [
+                {
+                  label: "Ansvarsforsikring",
+                  cells: [
+                    "Lovpligtig for alle hunde",
+                    "Ikke lovpligtig",
+                    "Lovpligtig for skader, hesten laver, når den er løs",
+                  ],
+                },
+                {
+                  label: "Sygeforsikring (dyrlæge)",
+                  cells: ["Frivillig", "Frivillig", "Frivillig"],
+                },
+                {
+                  label: "Livsforsikring",
+                  cells: ["Frivillig", "Frivillig", "Frivillig"],
+                },
+                {
+                  label: "I formularen",
+                  cells: ["Vælg hund, og skriv race", "Vælg kat, og skriv race", "Vælg hest, og skriv race"],
+                },
+              ],
+            },
+            note: "Dækning og vilkår varierer mellem selskaberne.",
+          },
+          {
+            subsections: [
+              {
+                title: "Hundeforsikring",
+                text: "Alle hunde skal have en ansvarsforsikring. Derudover kan du vælge en sygeforsikring, der dækker dyrlægeregninger, og en livsforsikring. Når du beder om tilbud, kan du vælge, om ansvarsforsikringen også skal med.",
+              },
+              {
+                title: "Katteforsikring",
+                text: "En katteforsikring er typisk en sygeforsikring, og du kan vælge livsforsikring til. Der er ikke krav om ansvarsforsikring til katte. Laver katten skade på andres ting, kan det nogle gange være dækket af ansvaret i din [indboforsikring](/indboforsikring).",
+              },
+              {
+                title: "Hesteforsikring",
+                text: "En hesteejer skal have en ansvarsforsikring, der dækker skader, hesten laver, når den er løs. Syge- og livsforsikring er frivillige. Oplys, hvad hesten bliver brugt til, når selskabet kontakter dig, for det kan have betydning for vilkårene.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "hundeansvar",
+        title: "Skal min hund have ansvarsforsikring?",
+        blocks: [
+          {
+            text: "Ja. Ansvarsforsikring er lovpligtig for alle hunde i Danmark. Den dækker skader, hunden laver på andre personer, dyr og ting. Den kan være med i din [indboforsikring](/indboforsikring), men det er ikke altid tilfældet, så tjek dine vilkår. For katte er der ikke krav om en ansvarsforsikring.",
+          },
+        ],
+      },
+      "price",
+      {
+        id: "hvornaar",
+        title: "Hvornår skal jeg forsikre mit dyr?",
+        blocks: [
+          {
+            text: "Sygdomme, som dyret allerede har, når forsikringen bliver tegnet, er typisk ikke dækket. Mange selskaber har også en aldersgrænse for, hvornår et dyr kan forsikres første gang. Derfor kan det have betydning, om du får tilbud, mens dyret er ungt og raskt, eller først når det er blevet sygt.",
+          },
+          {
+            text: "Spørg også, om der er en periode i starten, hvor sygdom ikke er dækket, og om dækningen ændrer sig, når dyret bliver ældre.",
+          },
+        ],
+      },
+      {
+        id: "ikke-daekket",
+        title: "Hvad dækker sygeforsikringen typisk ikke?",
+        blocks: [
+          {
+            text: "Sygeforsikringen dækker typisk ikke forebyggende undersøgelser og heller ikke sygdomme, som dyret havde, før forsikringen begyndte. Der kan også være særlige forbehold for bestemte racer. Vilkårene varierer, så læs undtagelserne i hvert tilbud.",
+          },
+          {
+            checklist: [
+              "Hvilke undersøgelser og behandlinger er ikke med?",
+              "Er der forbehold for dyrets race?",
+              "Hvor meget kan du højst få dækket på et år?",
+              "Er medicin og efterbehandling med?",
+            ],
+          },
+        ],
+      },
+      {
+        id: "sammenlign",
+        title: "Sådan sammenligner du tilbud på dyreforsikring",
+        blocks: [
+          {
+            text: "Sammenlign tilbud med samme dækning og samme type selvrisiko. Selvrisikoen kan være et fast beløb, en del af regningen eller begge dele. Se derfor på, hvad du selv ville komme til at betale ved en dyrlægeregning, og ikke kun på årsprisen.",
+          },
+          {
+            table: {
+              title: "Skema til at sammenligne tilbud på dyreforsikring",
+              rowHeader: "Tjekpunkt",
+              columns: OFFER_COLUMNS,
+              rows: offerRows([
+                "Årspris inkl. gebyrer",
+                "Dækning (syge, liv, ansvar)",
+                "Årlig dækningssum",
+                "Selvrisiko (fast / variabel)",
+                "Aldersgrænser",
+                "Forbehold for racen",
+              ]),
+            },
+            note: OFFER_TABLE_NOTE,
+          },
+          { cta: true },
+        ],
+      },
+      "how-it-works",
+    ],
     faq: [
       {
         question: "Skal min hund have ansvarsforsikring?",
@@ -1563,17 +1883,39 @@ export const LANDING_PAGES = {
         question: "Kan jeg forsikre en hest?",
         answer: "Ja. Vælg hest, når du udfylder formularen.",
       },
+      {
+        question: "Hvad dækker en dyreforsikring?",
+        answer:
+          "Det afhænger af, hvad du vælger. Sygeforsikringen dækker dyrlægeregninger, livsforsikringen udbetaler et beløb, hvis dyret dør, og ansvarsforsikringen dækker skader på andre.",
+      },
+      {
+        question: "Hvad koster en dyreforsikring?",
+        answer:
+          "Prisen er forskellig fra dyr til dyr. Den afhænger af art, race, alder, dækning, selvrisiko og bopæl. Du får en konkret pris i de tilbud, du modtager.",
+      },
+      {
+        question: "Hvad er forskellen på hundeforsikring og katteforsikring?",
+        answer:
+          "Den største forskel er ansvaret. En hund skal have en lovpligtig ansvarsforsikring, og det skal en kat ikke. Begge kan få syge- og livsforsikring.",
+      },
+      {
+        question: "Hvad dækker sygeforsikringen ikke?",
+        answer:
+          "Typisk ikke forebyggende undersøgelser og sygdomme, dyret havde, før forsikringen begyndte. Læs undtagelserne i hvert tilbud, for vilkårene varierer.",
+      },
+      WHO_CONTACTS_ME,
     ],
   },
   life: {
     insuranceType: "life",
     path: "/livsforsikring",
-    metaTitle: "Livsforsikring: få op til 3 tilbud",
+    metaTitle: "Livsforsikring: få tilbud og se, hvad prisen afhænger af",
+    brandInTitle: false,
     metaDescription:
-      "Få tilbud på livsforsikring, der sikrer din familie eller dit boliglån, hvis du dør. Sammenlign dækning og pris. Gratis og uforpligtende.",
+      "Hvad koster en livsforsikring? Se, hvad der påvirker prisen, og få tilbud på livsforsikring, der sikrer din familie eller dit boliglån. Gratis.",
     heading: "Få tilbud på livsforsikring",
     intro:
-      "En livsforsikring udbetaler et beløb til dine efterladte, hvis du dør. Vælg beløbet, og hvad forsikringen skal sikre. Vi spørger aldrig om dit helbred.",
+      "En livsforsikring udbetaler et beløb til dine efterladte, hvis du dør. Det kan fx hjælpe familien med at betale boliglånet og de faste udgifter. Vælg beløbet, og hvad forsikringen skal sikre, og få tilbud. Vi spørger aldrig om dit helbred. Det gør selskabet selv, når det giver dig et tilbud.",
     coverage: {
       title: "Hvad dækker en livsforsikring?",
       answer:
@@ -1593,10 +1935,12 @@ export const LANDING_PAGES = {
         },
       ],
     },
-    readMore:
-      "Varigt mén efter en ulykke hører til i en [ulykkesforsikring](/ulykkesforsikring). Har du lige købt bolig med lån, så læs om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
+    howItWorksTitle: "Sådan får du tilbud på livsforsikring",
+    howItWorksNote: REQUEST_NOTE,
     priceFactors: {
-      title: "Det påvirker prisen",
+      title: "Hvad koster en livsforsikring?",
+      answer:
+        "Der er ikke én fast pris. Den afhænger især af, hvor stort et beløb der skal udbetales, og hvor gammel du er. Dit arbejde kan også have betydning. Selskabet spørger selv om dit helbred, før du får den endelige pris. Vi spørger ikke om det og får ikke svaret at vide.",
       items: [
         "Hvor stort beløbet er",
         "Din alder",
@@ -1604,6 +1948,107 @@ export const LANDING_PAGES = {
         "Dit helbred, som selskabet spørger dig om selv",
       ],
     },
+    article: [
+      "coverage",
+      "price",
+      {
+        id: "beloeb",
+        title: "Hvor stort et beløb skal jeg vælge?",
+        blocks: [
+          {
+            text: "Det bestemmer du selv, og vi giver ikke råd om beløbet. Mange ser på restgælden på boliglånet, på familiens faste udgifter og på, hvad der allerede bliver udbetalt gennem pensionen. Er du i tvivl, kan du vælge \"Ved ikke\" i formularen og tale med selskabet om det.",
+          },
+          {
+            checklist: [
+              "Hvor meget skylder I på boligen og på andre lån?",
+              "Hvilke faste udgifter skal familien kunne betale?",
+              "Hvad bliver der udbetalt fra din pension, hvis du dør?",
+              "Hvor længe skal familien kunne klare sig for beløbet?",
+            ],
+          },
+          {
+            text: "Har du lige købt bolig med lån, kan du se, hvilke andre forsikringer der hører til, i guiden om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
+          },
+        ],
+      },
+      {
+        id: "pension",
+        title: "Har du allerede en livsforsikring gennem pensionen?",
+        blocks: [
+          {
+            text: "Det har mange. En pensionsordning gennem arbejdet indeholder ofte en livsforsikring. Du kan se det i din pensionsordning eller på PensionsInfo, hvor dine ordninger er samlet. Tjek, hvor meget der bliver udbetalt, og hvem pengene går til, før du beder om tilbud på en ny.",
+          },
+          {
+            text: "Skifter du job, kan din pensionsordning ændre sig. Se derfor efter igen, når du får nyt arbejde, så du ved, om dækningen stadig er der.",
+          },
+        ],
+      },
+      {
+        id: "liv-eller-ulykke",
+        title: "Livsforsikring eller ulykkesforsikring?",
+        blocks: [
+          {
+            text: "De to forsikringer dækker forskellige situationer. En livsforsikring er til dine efterladte, hvis du dør. En [ulykkesforsikring](/ulykkesforsikring) er først og fremmest til dig selv, hvis du får varigt mén efter en ulykke.",
+          },
+          {
+            table: {
+              title: "Livsforsikring og ulykkesforsikring",
+              columns: ["Livsforsikring", "Ulykkesforsikring"],
+              rows: [
+                {
+                  label: "Hvornår udbetales der",
+                  cells: [
+                    "Hvis du dør. Nogle kan udvides med kritisk sygdom",
+                    "Hvis du får varigt mén efter en ulykke",
+                  ],
+                },
+                {
+                  label: "Hvem får pengene",
+                  cells: ["Dine efterladte eller den, du har valgt", "Typisk dig selv"],
+                },
+                {
+                  label: "Typisk formål",
+                  cells: [
+                    "At familien kan betale boliglån og faste udgifter",
+                    "At give dig et beløb, når en ulykke har fået varige følger",
+                  ],
+                },
+                { label: "Lovpligtig", cells: ["Nej", "Nej"] },
+              ],
+            },
+            note: "Dækning og vilkår varierer mellem selskaberne.",
+          },
+        ],
+      },
+      {
+        id: "sammenlign",
+        title: "Sådan sammenligner du tilbud på livsforsikring",
+        blocks: [
+          {
+            text: "Sammenlign tilbud med samme beløb og samme løbetid. Se også på, om prisen er fast eller stiger med alderen, og om beløbet bliver mindre over tid. Ellers kan to tilbud se ens ud det første år og være meget forskellige senere.",
+          },
+          {
+            table: {
+              title: "Skema til at sammenligne tilbud på livsforsikring",
+              rowHeader: "Tjekpunkt",
+              columns: ["Din nuværende livsforsikring", "Tilbud 1", "Tilbud 2"],
+              rows: offerRows([
+                "Årspris inkl. gebyrer",
+                "Beløb ved død",
+                "Løbetid og udløbsalder",
+                "Fast eller stigende pris",
+                "Kritisk sygdom",
+                "Hvem der får pengene",
+                "Undtagelser",
+              ]),
+            },
+            note: OFFER_TABLE_NOTE,
+          },
+          { cta: true },
+        ],
+      },
+      "how-it-works",
+    ],
     faq: [
       {
         question: "Har jeg allerede en livsforsikring?",
@@ -1620,6 +2065,27 @@ export const LANDING_PAGES = {
         answer:
           "Det er følsomme oplysninger, som vi ikke vil gemme. Selskabet spørger dig selv, når de giver dig et tilbud.",
       },
+      {
+        question: "Hvad koster en livsforsikring?",
+        answer:
+          "Prisen er forskellig fra person til person. Den afhænger af beløbet, din alder, dit arbejde og dit helbred, som selskabet selv spørger om. Du får en konkret pris i de tilbud, du modtager.",
+      },
+      {
+        question: "Hvad dækker en livsforsikring?",
+        answer:
+          "Den udbetaler et engangsbeløb til dine efterladte, hvis du dør. Nogle livsforsikringer kan udvides med en udbetaling ved kritisk sygdom.",
+      },
+      {
+        question: "Hvad er forskellen på livsforsikring og ulykkesforsikring?",
+        answer:
+          "En livsforsikring udbetaler til dine efterladte, hvis du dør. En ulykkesforsikring udbetaler typisk til dig selv, hvis du får varigt mén efter en ulykke.",
+      },
+      {
+        question: "Er livsforsikring lovpligtig?",
+        answer:
+          "Nej. Den er frivillig. Den kan være en fast del af din pensionsordning på arbejdet.",
+      },
+      WHO_CONTACTS_ME,
     ],
   },
   change_of_ownership: {
