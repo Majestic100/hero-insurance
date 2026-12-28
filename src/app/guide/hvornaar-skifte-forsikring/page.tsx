@@ -2,8 +2,10 @@ import { ArrowRightIcon, NewspaperIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList, type FaqItem } from "@/components/marketing/faq-list";
+import { LinkedText } from "@/components/marketing/linked-text";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { KfstSourceNote } from "@/components/marketing/source-note";
 import { Button } from "@/components/ui/button";
@@ -24,17 +26,18 @@ import { pageMetadata } from "@/lib/seo/page-metadata";
  */
 export const metadata = pageMetadata({
   path: "/guide/hvornaar-skifte-forsikring",
-  title: "Hvornår skal du skifte forsikring? De typiske anledninger",
+  title: "Hvornår skal du skifte forsikring?",
   description:
     "Prisstigning, boligkøb, ny bil, sammenflytning eller nyt i familien. Her er de øjeblikke, hvor mange ser deres forsikringer efter, og hvad der ændrer sig.",
   image: { src: "/og/papirer-ved-bordet.jpg" },
 });
 
 /** Shown in the byline. Change it when the content changes. */
-const UPDATED = "8. december 2026";
+const UPDATED = "28. december 2026";
 
 type Moment = {
   title: string;
+  /** May hold [anchor](/path) links. */
   text: string;
   link?: { href: string; label: string };
 };
@@ -66,7 +69,7 @@ const GROUPS: { id: string; title: string; moments: Moment[] }[] = [
     moments: [
       {
         title: "Du har købt hus eller lejlighed",
-        text: "Husforsikring, ejerskifteforsikring og indbo på den nye adresse skal på plads, og banken vil typisk se, at huset er brandforsikret, før lånet bliver udbetalt.",
+        text: "Husforsikring, [ejerskifteforsikring](/ejerskifteforsikring) og indbo på den nye adresse skal på plads, og banken vil typisk se, at huset er brandforsikret, før lånet bliver udbetalt.",
         link: { href: BOUGHT_HOME.path, label: "Læs om forsikring ved boligkøb" },
       },
       {
@@ -111,7 +114,7 @@ const GROUPS: { id: string; title: string; moments: Moment[] }[] = [
       },
       {
         title: "Båden skal i vandet, eller campingvognen på vejen",
-        text: "Båd og campingvogn har hver deres forsikring, og foråret er, når de fleste gør dem klar.",
+        text: "Båd og campingvogn har hver deres forsikring, og foråret er, når de fleste gør dem klar. Læs om [forsikring til campingvogn og autocamper](/campingforsikring).",
         link: { href: "/baadforsikring", label: "Om bådforsikring" },
       },
     ],
@@ -127,8 +130,13 @@ const GROUPS: { id: string; title: string; moments: Moment[] }[] = [
       },
       {
         title: "Der er kommet et barn i familien",
-        text: "Når familien bliver større, ser mange på ulykkes- og livsforsikringen og på, om indboforsikringen stadig passer til husstanden.",
+        text: "Når familien bliver større, ser mange på ulykkesforsikringen og [livsforsikringen](/livsforsikring) og på, om indboforsikringen stadig passer til husstanden.",
         link: { href: "/ulykkesforsikring", label: "Om ulykkesforsikring" },
+      },
+      {
+        title: "Du har skiftet job",
+        text: "Har du haft en sundhedsforsikring gennem arbejdet, stopper den som regel, når du skifter job. Nogle arbejdsgivere tilbyder en ny, og ellers kan du tegne din egen.",
+        link: { href: "/sundhedsforsikring", label: "Om sundhedsforsikring" },
       },
       {
         title: "Børnene flytter hjemmefra",
@@ -181,6 +189,10 @@ export default function WhenToSwitchPage() {
   return (
     <main className="flex flex-1 flex-col">
       <article className="mx-auto w-full max-w-3xl px-4 py-12 sm:py-16">
+        <Breadcrumbs
+          crumbs={[{ path: "/guide/hvornaar-skifte-forsikring", label: "Hvornår skal du skifte forsikring?" }]}
+          className="mb-4"
+        />
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
           <NewspaperIcon aria-hidden className="size-4" />
           Redaktionen hos {SITE.name} · Sidst opdateret {UPDATED}
@@ -226,7 +238,7 @@ export default function WhenToSwitchPage() {
               {group.moments.map((moment) => (
                 <div key={moment.title}>
                   <h3 className="text-lg font-semibold">{moment.title}</h3>
-                  <p className="mt-2 text-muted-foreground">{moment.text}</p>
+                  <p className="mt-2 text-muted-foreground"><LinkedText text={moment.text} /></p>
                   {moment.link && (
                     <p className="mt-2">
                       <Link

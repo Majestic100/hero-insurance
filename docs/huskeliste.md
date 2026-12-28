@@ -462,6 +462,17 @@ rigtige leads.
   Forsikret" (uden os / med os og fire gode råd). Læs teksterne igennem.
   Når opfølgningen i GoHighLevel giver tal (fx hvor mange fik tilbud, og
   hvor meget de sparede), kan de komme på her.
+- [ ] **SEO og AEO (audit 2026-12-28):** strukturerede data, titler på
+  højst 60 tegn, brødkrummer, links i brødteksten, `/llms.txt`, en H1 på
+  `/tilbud` og et direkte svar på "Hvad dækker ...?" på alle 13 sider.
+  Læs svarene igennem, og bed om indeksering af `/sundhedsforsikring` i
+  Search Console. `http://www` går stadig gennem to redirects: Vercel
+  skifter altid til https først, og det kan ikke slås fra. `/ejerskifteforsikring`
+  lover ikke "op til 3" i titlen, før der er flere partnere på ejerskifte.
+  Nye sider med dit OK (2026-12-28): `/lejlighedsforsikring` (åbner
+  formularen med Indbo) og `/elbilforsikring` (nummerpladefelt som
+  `/bilforsikring`). Se efter 2 til 3 måneder i Search Console, om de
+  konkurrerer med `/indboforsikring` og `/forsikring-til-ny-bil`.
 - [ ] **Bliv partner** (`/bliv-partner`): gennemgå teksten. Henvendelser går
   til kontakt-e-mailen.
 - [ ] **Tekster** på forsiden og i formularen (overskrifter, hjælpetekster).

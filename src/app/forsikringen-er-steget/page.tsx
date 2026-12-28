@@ -2,6 +2,7 @@ import { CalendarClockIcon, LayersIcon, TrendingUpIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList } from "@/components/marketing/faq-list";
 import { HowItWorks } from "@/components/marketing/how-it-works";
@@ -51,6 +52,7 @@ export default function PriceIncreasePage() {
       <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
         <div className="page-container py-12 sm:py-16">
           <div className="max-w-2xl space-y-4 lg:max-w-3xl">
+            <Breadcrumbs crumbs={[{ path: "/forsikringen-er-steget", label: "Er din forsikring steget?" }]} />
             <h1 className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance min-[360px]:text-4xl sm:text-5xl">
               Er din forsikring blevet dyrere igen?
             </h1>

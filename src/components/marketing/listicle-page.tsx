@@ -2,6 +2,7 @@ import { ArrowRightIcon, CheckIcon, NewspaperIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { KfstSourceNote } from "@/components/marketing/source-note";
 import { Button } from "@/components/ui/button";
 import type { ListicleContent } from "@/config/listicles";
@@ -48,6 +49,11 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
           use the full 896px, running text stays at max-w-3xl and 18px, about
           75 characters a line. */}
       <article className="mx-auto w-full max-w-4xl px-4 py-12 sm:py-16">
+        {/* Only the page search engines index; the ad pages lead one way, to the form. */}
+        {content.indexed && (
+          <Breadcrumbs crumbs={[{ path: content.path, label: "Tid til nye tilbud?" }]} className="mb-4" />
+        )}
+
         {/* Byline: the site's own editors, no invented author. */}
         <div className="flex items-center gap-3 text-sm">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground">

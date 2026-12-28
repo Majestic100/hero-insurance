@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { hasPlateCheck } from "@/config/landing-pages";
 import { ANNOUNCEMENT } from "@/config/site";
 
 const storageKey = (id: string) => `announcement-closed:${id}`;
@@ -45,10 +46,10 @@ function isStoredClosed(): boolean {
  */
 export function AnnouncementBar() {
   const pathname = usePathname();
-  // Not in the form, and not on the car page (/bilforsikring), where the
+  // Not in the form, and not on the car pages (/bilforsikring, /elbilforsikring), where the
   // plate check should be the first thing a visitor from an ad sees.
   const inForm =
-    pathname === "/tilbud" || pathname.startsWith("/tilbud/") || pathname === "/bilforsikring";
+    pathname === "/tilbud" || pathname.startsWith("/tilbud/") || hasPlateCheck(pathname);
   // Closed earlier (localStorage; the server always renders it open).
   const storedClosed = useSyncExternalStore(subscribe, isStoredClosed, () => false);
   // Closed now, also when storage is blocked.

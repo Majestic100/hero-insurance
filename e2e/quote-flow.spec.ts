@@ -260,6 +260,8 @@ test("a type alias picks the type, and another type link starts a new request", 
   await page.goto("/tilbud?forsikring=hus");
   await page.getByRole("combobox", { name: "Husets adresse" }).fill("egevej 5");
   await page.getByRole("option", { name: EGEVEJ.text }).click();
+  // Wait for the BBR facts: when they arrive, the form saves its draft again.
+  await expect(page.getByText("Boligoplysninger fra BBR")).toBeVisible();
   // The name from an earlier visit is kept; the house answers are not.
   await page.evaluate(() => {
     const draft = JSON.parse(sessionStorage.getItem("hero-insurance:form-draft") ?? "{}");
@@ -484,7 +486,7 @@ test("on desktop the column next to the form adds and removes insurances", async
   await column.getByRole("button", { name: "Rejse (tilføj)" }).click();
   await expect(steps).toHaveCount(3);
   await expect(steps.nth(1)).toContainText("Rejse");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bilforsikring");
+  await expect(page.getByRole("heading", { name: "Bilforsikring", exact: true })).toBeVisible();
 
   await column.getByRole("button", { name: "Fjern Rejse" }).click();
   await expect(steps).toHaveCount(2);
@@ -509,7 +511,7 @@ test("on phones a button at the top opens the chosen insurances in a sheet", asy
   await sheet.getByRole("button", { name: "Fortsæt" }).click();
   await expect(sheet).toBeHidden();
   await expect(page.getByRole("button", { name: /1 forsikring/ })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bilforsikring");
+  await expect(page.getByRole("heading", { name: "Bilforsikring", exact: true })).toBeVisible();
 });
 
 test("the car page finds the car and opens the form with the plate filled in", async ({ page }) => {

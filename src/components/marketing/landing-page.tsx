@@ -2,17 +2,19 @@ import { ArrowRightIcon, CheckIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { INSURANCE_ICONS } from "@/components/insurance-icons";
+import { LANDING_PAGE_ICONS } from "@/components/insurance-icons";
+import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList } from "@/components/marketing/faq-list";
 import { HowItWorks } from "@/components/marketing/how-it-works";
+import { LinkedText } from "@/components/marketing/linked-text";
 import { PlateCheck } from "@/components/marketing/plate-check";
 import { SavingsHighlight } from "@/components/marketing/savings-highlight";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
 import { Button } from "@/components/ui/button";
 import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
-import type { LandingPageContent } from "@/config/landing-pages";
+import { landingPageLabel, type LandingPageContent } from "@/config/landing-pages";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 /** "Bilforsikring" -> "bilforsikring"; keeps "MC, ATV" as it is. */
@@ -24,14 +26,25 @@ export function landingPageMetadata(page: LandingPageContent): Metadata {
   return pageMetadata({
     path: page.path,
     title: page.metaTitle,
+    brandInTitle: page.brandInTitle,
     description: page.metaDescription,
   });
+}
+
+/** "Forside > Bilforsikring", in place of a label above the heading. */
+function LandingPageBreadcrumbs({ page }: { page: LandingPageContent }) {
+  const Icon = LANDING_PAGE_ICONS[page.path];
+  return (
+    <Breadcrumbs
+      crumbs={[{ path: page.path, label: landingPageLabel(page) }]}
+      icon={<Icon aria-hidden className="size-5" />}
+    />
+  );
 }
 
 /** A landing page for one insurance type. Every button opens the form with it preselected. */
 export function LandingPage({ page }: { page: LandingPageContent }) {
   const info = INSURANCE_TYPE_INFO[page.insuranceType];
-  const Icon = INSURANCE_ICONS[page.insuranceType];
   const formHref = `/tilbud?forsikring=${info.slug}`;
 
   return (
@@ -43,10 +56,7 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
         <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
           <div className="page-container py-12 sm:py-16">
             <div className="max-w-2xl space-y-4 lg:max-w-none">
-              <p className="flex items-center gap-2 text-sm font-medium">
-                <Icon aria-hidden className="size-5" />
-                {info.label}
-              </p>
+              <LandingPageBreadcrumbs page={page} />
               <h1 className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance min-[360px]:text-4xl sm:text-5xl">
                 {page.heading}
               </h1>
@@ -79,6 +89,9 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
               <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
                 {page.coverage.title}
               </h2>
+              <p className="mt-4">
+                <LinkedText text={page.coverage.answer} />
+              </p>
               <ul className="mt-6 space-y-4">
                 {page.coverage.items.map((item) => (
                   <li
@@ -92,6 +105,11 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
                   </li>
                 ))}
               </ul>
+              {page.readMore && (
+                <p className="mt-6">
+                  <LinkedText text={page.readMore} />
+                </p>
+              )}
             </div>
             <div>
               <h2 className="font-heading text-2xl leading-[1.15] font-semibold tracking-tight sm:text-3xl">
@@ -140,7 +158,7 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
         </section>
       ) : (
         <CtaBand
-          title={`Få tilbud på din ${lowerFirst(info.label)}`}
+          title={`Få tilbud på din ${lowerFirst(landingPageLabel(page))}`}
           text="Det tager få minutter, og det er gratis og uforpligtende."
           href={formHref}
         />
@@ -161,16 +179,11 @@ const HERO_POINTS = [
  * without scrolling; on computers it sits to the right.
  */
 function PlateCheckHero({ page }: { page: LandingPageContent }) {
-  const info = INSURANCE_TYPE_INFO[page.insuranceType];
-  const Icon = INSURANCE_ICONS[page.insuranceType];
   return (
     <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
       <div className="page-container grid gap-6 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:grid-cols-[1fr_26rem] lg:gap-x-12 lg:gap-y-8">
         <div className="space-y-3 lg:self-end">
-          <p className="flex items-center gap-2 text-sm font-medium">
-            <Icon aria-hidden className="size-5" />
-            {info.label}
-          </p>
+          <LandingPageBreadcrumbs page={page} />
           <h1 className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance min-[360px]:text-4xl sm:text-5xl">
             {page.heading}
           </h1>
