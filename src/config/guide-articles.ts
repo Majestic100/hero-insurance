@@ -1,6 +1,6 @@
 import type { FaqItem } from "@/components/marketing/faq-list";
 import type { ArticleSection, Source } from "@/config/article";
-import { CONTACT_FAQ } from "@/config/faq";
+import { CONTACT_FAQ, FREE_FAQ } from "@/config/faq";
 import type { InsuranceType } from "@/config/forms/insurance-types";
 import { KFST_REPORT } from "@/config/guides";
 
@@ -18,6 +18,8 @@ export type GuideArticleContent = {
   /** Last part of the breadcrumb. */
   breadcrumb: string;
   metaTitle: string;
+  /** true: the brand is added to the title. Default: without it, to stay within 60 characters. */
+  brandInTitle?: boolean;
   metaDescription: string;
   heading: string;
   /** Shown in the byline. Change it when the content changes. */
@@ -27,6 +29,10 @@ export type GuideArticleContent = {
   image: { src: string; alt: string };
   /** Preselected in the form by every button on the page. None: the form starts empty. */
   types: InsuranceType[];
+  /** The homepage's insurance picker and selling points at the top, instead of the button. */
+  insurancePicker?: boolean;
+  /** The three steps with drawings, above the questions. */
+  howItWorks?: boolean;
   sections: readonly ArticleSection[];
   faq: readonly FaqItem[];
   sources: readonly Source[];
@@ -456,4 +462,697 @@ export const SAVE_GUIDE: GuideArticleContent = {
   ctaBand: { title: "Få tilbud på dine forsikringer, gratis og uforpligtende", text: CTA_BAND_TEXT },
 };
 
-export const GUIDE_ARTICLES = [BUNDLE_GUIDE, SAVE_GUIDE] as const;
+const CANCEL_SOURCE: Source = {
+  label: "Forsikringsoplysningen: Hvis du vil opsige din forsikring",
+  href: "https://forsikringsoplysningen.dk/hvis-du-vil-opsige-din-forsikring/",
+};
+
+/** Under tables about cover and terms, not prices. */
+const COVER_NOTE = "Dækning og vilkår varierer mellem selskaber.";
+
+const HOW_TO_COMPARE =
+  "Sammenlign tilbud med samme dækning og samme selvrisiko, og se på den samlede pris for et helt år inkl. gebyrer. Tjek også undtagelser og forsikringssum. Er to priser forskellige, kan det skyldes, at dækningen er det.";
+
+const PRICE_ANSWERS = {
+  whyWithoutClaim:
+    "Fordi de fleste forsikringer bliver reguleret én gang om året, uanset om du har haft en skade. Reguleringen følger typisk lønudviklingen. Selskabet kan også hæve prisen for en hel gruppe kunder, fx fordi udgifterne til skader er steget.",
+  index:
+    "Indeksregulering betyder, at prisen bliver justeret én gang om året efter et fast tal, fx lønudviklingen. Det sker typisk ved hovedforfald, altså den dato, hvor et nyt forsikringsår begynder. Hvilket indeks dit selskab bruger, står i betingelserne. Forsikringssummen kan også blive reguleret.",
+  notice:
+    "Det afhænger af vilkårene og af, hvor stor stigningen er. Den årlige indeksregulering står i betingelserne og bliver ikke nødvendigvis varslet. Højesteret fastslog i februar 2026, at et vilkår om, at kun væsentlige ændringer skal varsles, er lovligt. Læs derfor afsnittet om prisændringer i dine egne betingelser.",
+  cancel:
+    "Ja. De fleste forsikringer kan du altid opsige gratis til hovedforfald, typisk med mindst en måneds varsel. Du kan også bruge kort opsigelse med 30 dages varsel, normalt mod et gebyr. En prisstigning giver dig ikke automatisk ret til at opsige uden gebyr. Det afhænger af vilkårene.",
+} as const;
+
+/**
+ * Problem-aware visitors (ICP doc, 2026-12-08): a household that has had its
+ * insurances with one company for years and has just seen the price go up.
+ */
+export const PRICE_GUIDE: GuideArticleContent = {
+  path: "/forsikringen-er-steget",
+  breadcrumb: "Er din forsikring steget?",
+  metaTitle: "Er din forsikring steget? Derfor stiger prisen",
+  metaDescription:
+    "Er din forsikring blevet dyrere? Læs, hvorfor prisen stiger, hvad indeksregulering betyder, hvilke varsler der gælder, og hvordan du sammenligner tilbud.",
+  heading: "Er din forsikring blevet dyrere igen?",
+  updated: "28. december 2026",
+  summary:
+    "De fleste forsikringer bliver reguleret hvert år efter et indeks, fx lønudviklingen. Det står i betingelserne og bliver ikke nødvendigvis varslet. Om en større stigning skal varsles, afhænger af vilkårene. Du kan som regel altid opsige gratis til hovedforfald, eller med 30 dages varsel mod et gebyr.",
+  image: {
+    src: "/images/guides/brev-ved-koekkenbordet.webp",
+    alt: "En kvinde ved køkkenbordet læser et brev med en kop kaffe og en stak post foran sig",
+  },
+  types: [],
+  insurancePicker: true,
+  howItWorks: true,
+  sections: [
+    {
+      id: "derfor-stiger-prisen",
+      title: "Derfor stiger prisen",
+      blocks: [
+        {
+          text: "Der er sjældent kun én forklaring. Konkurrence- og Forbrugerstyrelsen undersøgte markedet for private skadesforsikringer i april 2025. De tre første punkter bygger på den undersøgelse.",
+        },
+        {
+          subsections: [
+            {
+              title: "Prisen følger lønnen",
+              text: "De fleste selskaber hæver prisen hvert år i takt med lønudviklingen. Det står i forsikringsbetingelserne, så det bliver ikke nødvendigvis varslet. I 2023 og 2024 steg priserne mere end lønningerne.",
+            },
+            {
+              title: "Loyale kunder betaler mere",
+              text: "Selskaberne tjener mere på kunder, der har været hos dem længe. For en kunde med ti års anciennitet eller mere er den årlige merbetaling 425 kr. på bilforsikringen, 443 kr. på husforsikringen og 240 kr. på indboforsikringen. Det er gennemsnit, så din egen pris kan ligge et andet sted.",
+            },
+            {
+              title: "Alt ligger samme sted",
+              text: "Ni ud af ti kunder med to eller flere af de store forsikringer (hus, indbo, bil og ulykke) har dem alle i samme selskab. Så opdager man sjældnere, hvad andre selskaber vil tage for det samme. Læs, [om samlerabat kan betale sig](/guide/samlerabat).",
+            },
+            {
+              title: "Skaderne er blevet dyrere",
+              text: "Selskabet kan også hæve prisen for en hel gruppe kunder, fordi udgifterne til skader er steget. Det kan fx skyldes dyrere reparationer eller flere skader af en bestemt slags. Den slags stigning kan ramme dig, også selv om du aldrig har haft en skade.",
+            },
+          ],
+        },
+        {
+          text: "Kig også på, om der er sket noget hos dig selv. En ny adresse, en skade, en ændret dækning eller en rabat, der er faldet væk, kan flytte prisen lige så meget som en generel stigning.",
+        },
+      ],
+    },
+    {
+      id: "indeksregulering",
+      title: "Hvad er indeksregulering?",
+      blocks: [
+        { text: PRICE_ANSWERS.index },
+        {
+          text: "Tanken er, at prisen skal følge med udgifterne i samfundet. Når lønninger og reparationer koster mere, bliver skaderne også dyrere at erstatte. Derfor kan prisen stige hvert år, uden at du har fået en bedre dækning.",
+        },
+        {
+          text: "Bliver forsikringssummen reguleret samtidig, følger dækningen med. Det gælder fx det beløb, dit indbo er forsikret for. Tjek på den nye police, om summen har ændret sig, og om den stadig passer til det, du ejer.",
+        },
+        {
+          text: "Står der en stigning på din police, du ikke kan forklare, så bed selskabet om at dele den op. Spørg, hvor meget der er indeksregulering, og hvor meget der er en generel prisændring.",
+        },
+      ],
+    },
+    {
+      id: "varsling",
+      title: "Skal selskabet varsle en prisstigning?",
+      blocks: [
+        { text: PRICE_ANSWERS.notice },
+        {
+          text: "Dommen handlede om et bestemt vilkår og nogle konkrete stigninger. Hvad der er en væsentlig ændring, står der ikke ét fast tal for. Derfor kan to selskaber have forskellige regler for, hvornår de skriver til dig.",
+        },
+        {
+          text: "Får du et varsel, så læs det til ende. Der skal stå, hvad der ændrer sig, og hvornår det gælder fra. Se efter, om der også står noget om at opsige, og hvilken frist du har. Får du ikke et varsel, kan du finde den nye pris på policen eller opkrævningen.",
+        },
+      ],
+    },
+    {
+      id: "opsige",
+      title: "Hvornår kan du opsige din forsikring?",
+      blocks: [
+        {
+          text: "Der er typisk tre muligheder. Hvilke der gælder for dig, står i dine betingelser.",
+        },
+        {
+          table: {
+            title: "Tre måder at opsige en forsikring på",
+            rowHeader: "Mulighed",
+            columns: ["Varsel", "Pris"],
+            rows: [
+              {
+                label: "Til hovedforfald",
+                cells: ["Typisk mindst en måned før hovedforfald", "Altid gratis"],
+              },
+              {
+                label: "Kort opsigelse",
+                cells: [
+                  "30 dages varsel til den 1. i en måned. Gælder ikke livsforsikring, ejerskifteforsikring og korttidsforsikringer",
+                  "Normalt et gebyr pr. forsikring",
+                ],
+              },
+              {
+                label: "Efter en skade",
+                cells: [
+                  "14 dages varsel, typisk indtil en måned efter, at du har fået erstatning eller afslag",
+                  "Se dine vilkår",
+                ],
+              },
+            ],
+          },
+          note: `${COVER_NOTE} Det, der står i dine egne betingelser, gælder.`,
+        },
+        {
+          text: "Hovedforfald er den dato, hvor dit forsikringsår slutter, og et nyt begynder. Den står på policen. Dine forsikringer kan godt have hver sin dato.",
+        },
+        {
+          text: "Skifter du selskab, klarer det nye selskab ofte opsigelsen, når du har givet lov til det. Se [trinene i et skifte](/guide/hvornaar-skifte-forsikring), før du selv siger noget op.",
+        },
+      ],
+    },
+    {
+      id: "tjekliste",
+      title: "Tjekliste: når din forsikring er steget",
+      blocks: [
+        {
+          text: "Gå listen igennem, før du beslutter dig for noget. Det meste kan du finde i policen og opkrævningen.",
+        },
+        {
+          checklist: [
+            "Sammenlign den nye årspris med sidste års, forsikring for forsikring.",
+            "Se efter, om dækning, selvrisiko eller forsikringssum også er ændret.",
+            "Spørg selskabet, hvor meget af stigningen der er indeksregulering.",
+            "Tjek, om en rabat er faldet væk, fx fordi du har flyttet en forsikring.",
+            "Ret oplysninger, der ikke passer længere, fx kørte kilometer eller antal i husstanden.",
+            "Find datoen for hovedforfald, så du kender din frist for at opsige gratis.",
+            "Få tilbud fra andre på samme dækning, og brug dem også, hvis du vil forhandle med dit nuværende selskab.",
+          ],
+        },
+        {
+          text: "I styrelsens undersøgelse havde 27 % forhandlet prisen, efter at de havde skrevet under. Når kunderne forhandlede, fik de fleste en lavere pris. Du kan finde flere steder at se efter i guiden om at [spare penge på forsikringer](/guide/spare-paa-forsikringer).",
+        },
+      ],
+    },
+    {
+      id: "sammenlign",
+      title: "Sådan sammenligner du tilbud",
+      blocks: [
+        { text: HOW_TO_COMPARE },
+        {
+          checklist: [
+            "Samme dækning: er de samme skader og tilvalg med?",
+            "Samme selvrisiko: en højere selvrisiko giver ofte en lavere pris",
+            "Samlet årspris: er gebyrer for betaling og administration regnet med?",
+            "Hele pakken: hvad koster resten, hvis du kun flytter én forsikring?",
+          ],
+        },
+        {
+          text: "Vil du starte med bilen, kan du bruge skemaet til at [sammenligne tilbud på bilforsikring](/bilforsikring). Har du campingvogn eller autocamper, kan du få tilbud på en [campingforsikring](/campingforsikring) i samme formular. Er du i tvivl, om det er tid, kan du læse [7 tegn på, at det er tid til nye tilbud](/guide/tid-til-nye-tilbud).",
+        },
+        { cta: "Få tilbud at sammenligne med" },
+      ],
+    },
+  ],
+  faq: [
+    {
+      question: "Hvorfor er min forsikring steget, når jeg ikke har haft en skade?",
+      answer: PRICE_ANSWERS.whyWithoutClaim,
+    },
+    { question: "Hvad er indeksregulering af en forsikring?", answer: PRICE_ANSWERS.index },
+    { question: "Skal forsikringsselskabet varsle en prisstigning?", answer: PRICE_ANSWERS.notice },
+    { question: "Kan jeg opsige min forsikring, hvis prisen stiger?", answer: PRICE_ANSWERS.cancel },
+    {
+      question: "Hvad er kort opsigelse med 30 dages varsel?",
+      answer:
+        "Det er en måde at komme ud af forsikringen på, uden at du skal vente til hovedforfald. Du opsiger med 30 dages varsel til den 1. i en måned og betaler normalt et gebyr pr. forsikring. Det gælder ikke livsforsikring, ejerskifteforsikring og korttidsforsikringer.",
+    },
+    {
+      question: "Skal jeg selv opsige min gamle forsikring, hvis jeg skifter?",
+      answer:
+        "Som regel ikke. Det nye selskab klarer ofte opsigelsen, når du har givet lov til det. Vil du selv gøre det, så vent, til den nye forsikring er på plads, så du ikke står uden dækning.",
+    },
+    {
+      question: "Hvor meget kan man spare ved at skifte forsikring?",
+      answer:
+        "Det kan man ikke sige på forhånd. Det afhænger af, hvad du betaler i dag, og hvilken dækning og selvrisiko du vælger. Du finder ud af det ved at sammenligne din årspris med tilbud på samme dækning. Det er ikke sikkert, at et nyt tilbud er billigere.",
+    },
+  ],
+  sources: [
+    KFST_SOURCE,
+    CANCEL_SOURCE,
+    {
+      label: "Lovguiden: Højesteret godkender forsikringsvilkår om varsling af prisstigninger (februar 2026)",
+      href: "https://www.lovguiden.dk/det-offentlige/hoejesteret/2026-02-05-hoejesteret-godkender-forsikringsvilkaar-om-varsling-af-prisstigninger",
+    },
+    {
+      label: "Forbrugerombudsmanden: pressemeddelelse om Højesterets dom (februar 2026)",
+      href: "https://forbrugerombudsmanden.dk/pressemeddelelser/2026/20260205-hoejesteret-tryg-kunne-haeve-priser-uden-varsel",
+    },
+  ],
+  ctaBand: {
+    title: "Se, hvad andre selskaber vil tilbyde dig",
+    text: "Én formular. Gratis og uforpligtende, og du vælger selv.",
+  },
+};
+
+/** Seven moments to look at one's insurances, for problem-aware visitors (ICP doc, 2026-12-08). */
+export const SIGNS_GUIDE: GuideArticleContent = {
+  path: "/guide/tid-til-nye-tilbud",
+  breadcrumb: "Tid til nye tilbud?",
+  metaTitle: "Tid til nye forsikringstilbud? 7 tegn",
+  brandInTitle: true,
+  metaDescription:
+    "Prisen er steget, du har været kunde i mange år, eller dit liv har ændret sig? Her er 7 gode anledninger til at se, hvad andre selskaber vil tilbyde dig.",
+  heading: "7 tegn på, at det er tid til at hente nye tilbud på dine forsikringer",
+  updated: "28. december 2026",
+  summary:
+    "De fleste forsikringer stiger automatisk hvert år, og selskaberne tjener mere på loyale kunder end på nye. Kan du genkende et eller flere af de syv tegn her, kan det være en god anledning til at se dine muligheder. Du kan få tilbud med én formular, gratis og uforpligtende.",
+  image: {
+    src: "/images/guides/gamle-mapper.webp",
+    alt: "En mand i sofaen gennemgår en stak gamle ringbind og mapper",
+  },
+  types: [],
+  sections: [
+    {
+      id: "prisen-er-steget",
+      title: "1. Prisen er steget, uden at du har haft en skade",
+      blocks: [
+        {
+          text: "De fleste selskaber hæver prisen hvert år i takt med lønudviklingen. Det står i forsikringsbetingelserne og bliver ikke nødvendigvis varslet, så mange opdager det først på opkrævningen. I 2023 og 2024 steg priserne mere end lønningerne.",
+        },
+        {
+          text: "Find sidste års police frem, og sammenlign årsprisen. Læs mere om, [hvorfor forsikringer stiger, og hvilke varsler der gælder](/forsikringen-er-steget).",
+        },
+      ],
+    },
+    {
+      id: "kunde-i-mange-aar",
+      title: "2. Du har været kunde i samme selskab i mange år",
+      blocks: [
+        {
+          text: "Konkurrence- og Forbrugerstyrelsen har fundet, at selskaberne tjener mere på loyale kunder end på nye. For en kunde med ti års anciennitet eller mere er den årlige merbetaling 425 kr. på bilforsikringen, 443 kr. på husforsikringen og 240 kr. på indboforsikringen. Det er gennemsnit og ikke et løfte om, hvad du selv kan spare.",
+        },
+      ],
+    },
+    {
+      id: "aldrig-spurgt",
+      title: "3. Du har aldrig spurgt om en bedre pris",
+      blocks: [
+        {
+          image: {
+            src: "/images/guides/telefon-og-notesbog.webp",
+            alt: "En mand ved køkkenbordet taler i telefon og tager noter",
+          },
+        },
+        {
+          text: "I styrelsens undersøgelse havde 40 % forhandlet prisen, før de skrev under, og 27 % gjorde det bagefter. Når de forhandlede, fik de fleste en lavere pris. Et tilbud fra et andet selskab er et godt udgangspunkt for den samtale.",
+        },
+      ],
+    },
+    {
+      id: "alt-samme-sted",
+      title: "4. Du har alle dine forsikringer samme sted og har aldrig fået et andet tilbud",
+      blocks: [
+        {
+          text: "Ni ud af ti kunder med to eller flere af de store forsikringer har dem alle i samme selskab, ofte med samlerabat. Det gør det besværligt at flytte én ad gangen. Du kan i stedet få [tilbud på hus, indbo og bil på én gang](/tilbud?forsikring=hus,indbo,bil) og se på den samlede pris.",
+        },
+      ],
+    },
+    {
+      id: "flyttet-eller-koebt-bolig",
+      title: "5. Du er flyttet eller har købt bolig",
+      blocks: [
+        {
+          image: {
+            src: "/images/guides/flyttekasser.webp",
+            alt: "Et par bærer flyttekasser op ad trappen i en gammel opgang",
+          },
+        },
+        {
+          text: "Prisen på husforsikring og indboforsikring afhænger blandt andet af, hvor du bor, og af boligen selv. Når adressen skifter, skifter grundlaget for prisen også. Læs mere om [flytning og forsikring](/forsikring-ved-sammenflytning).",
+        },
+        {
+          text: "Har du solgt en bolig, er der også en husforsikring og måske en ejerskifteforsikring at tage stilling til. Se, hvad der sker med dem, i guiden om [forsikring ved boligsalg](/guide/forsikring-ved-boligsalg).",
+        },
+      ],
+    },
+    {
+      id: "ny-bil",
+      title: "6. Du har fået ny bil",
+      blocks: [
+        {
+          text: "Bilens mærke, model, alder og værdi påvirker prisen på bilforsikringen. En ny bil er en naturlig anledning til at se, hvad flere selskaber vil tilbyde. Skriv nummerpladen, så finder vi bilen, når du beder om [tilbud på bilforsikring](/tilbud?forsikring=bil).",
+        },
+        {
+          text: "Er den nye bil elektrisk, kan du læse, hvad der er særligt ved en [elbilforsikring](/elbilforsikring). Har du også campingvogn eller autocamper, kan du få tilbud på en [campingforsikring til vognen](/campingforsikring) i samme formular.",
+        },
+      ],
+    },
+    {
+      id: "livet-har-aendret-sig",
+      title: "7. Dit liv har ændret sig",
+      blocks: [
+        {
+          image: {
+            src: "/images/guides/tomt-vaerelse.webp",
+            alt: "Et par står i døren til et tømt værelse med en flyttekasse",
+          },
+        },
+        {
+          text: "Mange forsikringer er købt til det liv, man havde dengang. Sker der noget nyt, kan du have fået for lidt, for meget eller det samme to gange. Se især efter i disse situationer:",
+        },
+        {
+          checklist: [
+            "I er flyttet sammen eller er blevet gift: I har måske to indboforsikringer, og forsikringssummen skal passe til jer begge.",
+            "I har fået børn, eller børnene er flyttet hjemmefra: tjek, hvem der er dækket af indbo- og ulykkesforsikringen.",
+            "Du har købt eller solgt bolig: hus, indbo og ejerskifte skal passe til den nye situation.",
+            "Du har fået nyt job eller er gået på pension: en forsikring gennem arbejdet kan stoppe, og dit årlige kørselsbehov kan være et andet.",
+            "Du har fået hund, båd eller campingvogn: de er normalt ikke dækket af de forsikringer, du har i forvejen. Hunde skal have en ansvarsforsikring.",
+          ],
+        },
+        {
+          text: "En ændring i dit liv giver dig ikke automatisk ret til at opsige med det samme. Det er stadig varslerne i dine betingelser, der gælder. Men giv altid selskabet besked, når noget ændrer sig, så dækningen passer.",
+        },
+      ],
+    },
+    {
+      id: "sammenlign",
+      title: "Sådan sammenligner du dækning og selvrisiko",
+      blocks: [
+        {
+          text: "Den laveste pris siger ikke meget, hvis dækningen er en anden. Læg din nuværende police ved siden af tilbuddet, og stil de samme spørgsmål til begge.",
+        },
+        {
+          table: {
+            title: "Spørgsmål, når du sammenligner forsikringer",
+            rowHeader: "Sammenlign",
+            columns: ["Spørgsmål"],
+            rows: [
+              { label: "Dækning", cells: ["Hvilke skader er med, og hvilke er ikke?"] },
+              { label: "Undtagelser", cells: ["Er der situationer, hvor du ikke får erstatning?"] },
+              { label: "Selvrisiko", cells: ["Hvor meget betaler du selv, og gælder det for alle skader?"] },
+              { label: "Forsikringssum", cells: ["Svarer beløbet til værdien af det, du vil forsikre?"] },
+              { label: "Tilvalg", cells: ["Hvad har du valgt til i dag, og bruger du det stadig?"] },
+              { label: "Samlet pris", cells: ["Hvad koster det for et helt år inkl. gebyrer?"] },
+            ],
+          },
+          note: COVER_NOTE,
+        },
+        {
+          text: "Vælger du en højere selvrisiko, bliver prisen ofte lavere, men du betaler selv mere, når skaden sker. Se flere steder at tjekke i guiden om at [spare penge på forsikringer](/guide/spare-paa-forsikringer), og læs, [hvornår samlerabat kan betale sig](/guide/samlerabat).",
+        },
+      ],
+    },
+    {
+      id: "skift-uden-hul",
+      title: "Sådan skifter du uden hul i dækningen",
+      blocks: [
+        {
+          text: "Den nye forsikring skal begynde, når den gamle stopper. Er der dage imellem, står du uden dækning. Følg de fem trin i rækkefølge.",
+        },
+        {
+          subsections: [
+            {
+              title: "Trin 1: Find dine datoer",
+              text: "Find hovedforfald på policen for hver forsikring. Det er den dato, du skal regne dit varsel ud fra.",
+            },
+            {
+              title: "Trin 2: Få tilbud, og sammenlign",
+              text: "Bed om tilbud på samme dækning, og brug spørgsmålene i skemaet ovenfor.",
+            },
+            {
+              title: "Trin 3: Aftal startdatoen",
+              text: "Aftal med det nye selskab, at forsikringen begynder samme dag, som den gamle stopper.",
+            },
+            {
+              title: "Trin 4: Lad det nye selskab opsige",
+              text: "Det nye selskab klarer ofte opsigelsen, når du har givet lov til det. Sig ikke selv op, før den nye forsikring er på plads.",
+            },
+            {
+              title: "Trin 5: Tjek bekræftelsen",
+              text: "Se efter, at du har fået den nye police og en bekræftelse på, at den gamle er opsagt, og at datoerne passer sammen.",
+            },
+          ],
+        },
+        {
+          text: "Ifølge Forsikringsoplysningen kan du altid opsige gratis til hovedforfald, typisk med mindst en måneds varsel. Du kan også opsige med 30 dages varsel til den 1. i en måned, normalt mod et gebyr pr. forsikring. Den korte opsigelse gælder ikke livsforsikring, ejerskifteforsikring og korttidsforsikringer. Læs mere om [opsigelse og skift af selskab](/guide/hvornaar-skifte-forsikring).",
+        },
+      ],
+    },
+    {
+      id: "faa-tilbud",
+      title: "Se, hvad andre selskaber vil tilbyde dig",
+      blocks: [
+        {
+          checklist: [
+            "Én formular i stedet for at ringe rundt: vælg alle de forsikringer, du vil have tilbud på, og udfyld det hele ét sted.",
+            "Tilbud ud fra dine svar: du bliver kontaktet af de forsikringsselskaber og formidlere, du giver samtykke til. Se [vores partnere](/partnere).",
+            "Mindre at skrive: vi henter data om din bolig og din bil i de offentlige registre, når du skriver adressen eller nummerpladen.",
+            "Gratis, og du bestemmer: du vælger selv, om du vil tage imod et tilbud.",
+          ],
+        },
+        {
+          text: "Vi giver ikke råd om, hvilken forsikring du skal vælge. Tilbuddene kommer fra selskaberne, og du bestemmer selv.",
+        },
+        { cta: true },
+      ],
+    },
+  ],
+  faq: [
+    {
+      question: "Hvornår er det en god idé at hente nye tilbud på forsikringer?",
+      answer:
+        "Typiske anledninger er, at prisen er steget, at du har været kunde i mange år, eller at du er flyttet, har fået ny bil eller har fået en anden husstand. Du kan også gøre det i god tid før hovedforfald, så du kan nå at opsige gratis, hvis du vil skifte.",
+    },
+    {
+      question: "Hvorfor stiger min forsikring hvert år?",
+      answer:
+        "De fleste selskaber regulerer prisen én gang om året efter et indeks, typisk lønudviklingen. Det står i betingelserne. Prisen kan også stige, fordi selskabets udgifter til skader er steget, eller fordi dine egne oplysninger har ændret sig.",
+    },
+    {
+      question: "Betaler jeg mere, hvis jeg har været kunde længe?",
+      answer:
+        "Det gør mange. Konkurrence- og Forbrugerstyrelsen fandt i april 2025, at selskaberne tjener mere på kunder, der har været hos dem længe, end på nye kunder. Det er et gennemsnit, så det er ikke sikkert, at det gælder for dig. Du kan se det ved at sammenligne din pris med nye tilbud.",
+    },
+    { question: "Hvordan sammenligner jeg tilbud på forsikring?", answer: HOW_TO_COMPARE },
+    {
+      question: "Hvordan skifter jeg forsikring uden hul i dækningen?",
+      answer:
+        "Vent med at opsige, til den nye forsikring er på plads, og aftal, at den begynder samme dag, som den gamle stopper. Det nye selskab klarer ofte opsigelsen for dig. Tjek til sidst, at du har fået en bekræftelse, og at datoerne passer sammen.",
+    },
+    {
+      question: "Kan jeg få tilbud på flere forsikringer på én gang?",
+      answer:
+        "Ja. Du vælger de forsikringer, du vil have tilbud på, og udfylder én formular. Du kan tilføje eller fjerne forsikringer undervejs.",
+    },
+    FREE_FAQ,
+  ],
+  sources: [KFST_SOURCE, CANCEL_SOURCE],
+  ctaBand: { title: "Kunne du genkende et af tegnene?", text: CTA_BAND_TEXT },
+};
+
+const SALE_ANSWERS = {
+  house:
+    "Husforsikringen dækker som udgangspunkt, til køberen overtager boligen, typisk kl. 12 på overtagelsesdagen. Den stopper ikke automatisk, fordi du sælger. Kontakt selskabet, når handlen er på plads, oplys overtagelsesdagen, og bed om en skriftlig bekræftelse på, hvornår forsikringen ophører.",
+  refund:
+    "Måske. Ejerskifteforsikringen ophører, når du sælger boligen, og den kan ikke gå videre til den nye ejer. Nogle selskaber betaler en del af prisen tilbage, andre gør ikke. Det afhænger af vilkårene, af hvor længe forsikringen har løbet, og om den er tegnet for 5 eller 10 år.",
+  dispositionDay:
+    "Dispositionsdagen er den dag, køberen må råde over boligen, før den officielle overtagelsesdag. Det kan fx være for at male eller flytte ting ind. Risikoen for boligen kan gå over til køberen allerede den dag, så aftal skriftligt, hvem der er forsikret fra hvornår.",
+  sellersHalf:
+    "Ja, hvis sælger vil være fri for det meste af ansvaret for skjulte fejl. Så skal sælger fremlægge en tilstandsrapport og en elinstallationsrapport og tilbyde at betale halvdelen af prisen på den ejerskifteforsikring, der bliver tilbudt. Vælger køber en dyrere forsikring, betaler køber selv forskellen.",
+  contents:
+    "Giv selskabet besked om den nye adresse og flyttedatoen. Indboforsikringen kan normalt flytte med, men prisen og forsikringssummen kan ændre sig. Spørg også, om dine ting er dækket begge steder, mens du flytter, og under selve transporten.",
+} as const;
+
+/** For people selling their home: what to do with the insurances they already have. */
+export const HOME_SALE_GUIDE: GuideArticleContent = {
+  path: "/guide/forsikring-ved-boligsalg",
+  breadcrumb: "Forsikring ved boligsalg",
+  metaTitle: "Forsikring ved boligsalg: refusion af ejerskifteforsikring",
+  metaDescription:
+    "Sælger du bolig? Se, hvad der sker med husforsikringen, hvornår den stopper, om du kan få refusion af ejerskifteforsikringen, og hvad du gør med indboet.",
+  heading: "Forsikring ved boligsalg: hvad sker der med dine forsikringer, når du sælger?",
+  updated: "28. december 2026",
+  summary:
+    "Husforsikringen dækker som udgangspunkt til overtagelsesdagen, typisk kl. 12, og stopper ikke automatisk. Bed om en skriftlig bekræftelse på, hvornår den ophører. Om du kan få refusion af ejerskifteforsikringen, afhænger af vilkårene. Husk også at opdatere indboforsikringen, når du flytter til en ny adresse.",
+  image: {
+    src: "/images/guides/tomt-vaerelse.webp",
+    alt: "Et par står i døren til et tømt værelse med en flyttekasse",
+  },
+  types: ["house", "home_contents"],
+  sections: [
+    {
+      id: "husforsikring",
+      title: "Hvad sker der med husforsikringen, når du sælger?",
+      blocks: [
+        { text: SALE_ANSWERS.house },
+        {
+          text: "Opsig ikke [husforsikringen](/husforsikring), før køberen har overtaget huset. Indtil da er det som udgangspunkt dig, der har risikoen, hvis der fx sker en brand eller en vandskade. Det gælder også, selv om huset er tømt, og du selv er flyttet.",
+        },
+        {
+          text: "Køberen tegner sin egen husforsikring fra overtagelsesdagen. Efter en aftale i forsikringsbranchen kan købers nye selskab give dit selskab besked, så din police bliver slettet fra den dag. Regn ikke med, at det sker af sig selv. Har du ikke hørt noget kort efter overtagelsen, så ring til dit selskab.",
+        },
+        {
+          text: "Har du betalt for en periode efter salget, så spørg, om du får beløbet tilbage, og hvornår det bliver udbetalt.",
+        },
+      ],
+    },
+    {
+      id: "overtagelse-og-disposition",
+      title: "Overtagelsesdag og dispositionsdag",
+      blocks: [
+        {
+          text: "Overtagelsesdagen er den dag, boligen officielt skifter ejer. Datoen står i købsaftalen, og i mange købsaftaler sker det kl. 12. Tjek, hvad der står i din.",
+        },
+        { text: SALE_ANSWERS.dispositionDay },
+        {
+          text: "Får køberen nøglerne før tid, bør I have tre ting på plads:",
+        },
+        {
+          checklist: [
+            "Datoen, hvor ansvaret for boligen går over til køberen, står i købsaftalen eller i et tillæg.",
+            "Køberens husforsikring gælder fra den dato, og I har set bekræftelsen.",
+            "Dit eget selskab ved, at køberen får adgang til boligen, før den er overtaget.",
+          ],
+        },
+        {
+          text: "Er du i gang med en skadesag på huset, så afklar den, inden I skifter ejer. Aftal med køberen og selskabet, hvem der får erstatningen, og hvem der får skaden udbedret. En skade, der er sket, mens du ejede huset, skal du melde til dit eget selskab.",
+        },
+      ],
+    },
+    {
+      id: "ejerskifteforsikring",
+      title: "Ejerskifteforsikring, når du sælger",
+      blocks: [
+        {
+          text: "Som sælger kan du have ansvar for skjulte fejl og mangler i op til 10 år efter salget. Bruger du huseftersynsordningen, slipper du for det meste af det ansvar. Det kræver, at du giver køberen en gyldig tilstandsrapport, en gyldig elinstallationsrapport og et tilbud på en [ejerskifteforsikring](/ejerskifteforsikring), hvor du betaler halvdelen.",
+        },
+        {
+          text: "Ordningen gælder, selv om køberen siger nej til forsikringen. Den fritager dig ikke, hvis du har handlet svigagtigt eller groft uagtsomt, fx ved ikke at fortælle om en fejl, du kendte til.",
+        },
+        {
+          subsections: [
+            {
+              title: "Sælgers andel",
+              text: "Du skal tilbyde at betale halvdelen af prisen på den ejerskifteforsikring, du har indhentet tilbud på. Vælger køberen et andet selskab eller en dyrere forsikring, betaler du stadig kun halvdelen af prisen på den, du har tilbudt. Aftal med ejendomsmægleren, hvordan beløbet bliver afregnet.",
+            },
+            {
+              title: "Sælgeransvarsforsikring",
+              text: "Der kan være et ansvar tilbage, også når du bruger ordningen. Det gælder fx ulovlige bygningsindretninger, ulovlige kloakinstallationer eller en forurenet grund. En sælgeransvarsforsikring kan dække den slags krav, hvis du bliver dømt til at betale. Den er frivillig. Se efter i vilkårene, hvad der er med.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "refusion",
+      title: "Refusion af ejerskifteforsikring: kan du få penge tilbage?",
+      blocks: [
+        { text: SALE_ANSWERS.refund },
+        {
+          text: "Spørgsmålet handler om den ejerskifteforsikring, du selv tegnede, da du købte boligen. Den er betalt på én gang for hele perioden. Sælger du, før perioden er gået, er der altså år, du har betalt for, men ikke bruger.",
+        },
+        {
+          text: "Du kan ikke få pengene tilbage ved at bruge den korte opsigelse med 30 dages varsel. Den gælder ikke for ejerskifteforsikringer. Kontakt i stedet selskabet, når boligen er solgt, og hav disse oplysninger klar:",
+        },
+        {
+          table: {
+            title: "Det skal du tjekke, før du beder om refusion af ejerskifteforsikringen",
+            rowHeader: "Tjek",
+            columns: ["Hvorfor"],
+            rows: [
+              {
+                label: "Om tilbagebetaling står i vilkårene",
+                cells: ["Det er vilkårene, der afgør, om du har ret til noget"],
+              },
+              {
+                label: "Om forsikringen løber i 5 eller 10 år",
+                cells: ["Løbetiden har betydning for, hvor meget af perioden der er tilbage"],
+              },
+              {
+                label: "Startdato og overtagelsesdag",
+                cells: ["Selskabet skal vide, hvor længe forsikringen har været i brug"],
+              },
+              {
+                label: "Dokumentation for salget",
+                cells: ["Selskabet kan bede om fx købsaftalen eller det tinglyste skøde"],
+              },
+              {
+                label: "Hvem der har betalt præmien",
+                cells: ["Sælger betalte måske halvdelen, da du købte. Spørg, hvad det betyder for beløbet"],
+              },
+            ],
+          },
+          note: `${COVER_NOTE} Læs betingelserne for din egen ejerskifteforsikring.`,
+        },
+        {
+          text: "Har du en skade, som ejerskifteforsikringen måske dækker, så meld den, før du sælger. Spørg samtidig selskabet, om en skade har betydning for en eventuel tilbagebetaling.",
+        },
+      ],
+    },
+    {
+      id: "indbo",
+      title: "Indboforsikring, når du flytter",
+      blocks: [
+        { text: SALE_ANSWERS.contents },
+        {
+          text: "Hvad du ellers skal gøre, afhænger af, hvor du flytter hen. Læs om [indboforsikring](/indboforsikring), hvis du flytter til en lejebolig, og om [forsikring til lejligheden](/lejlighedsforsikring), hvis du køber eller lejer en lejlighed. Køber du hus, er der en tjekliste i guiden om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
+        },
+        {
+          text: "Er der en periode, hvor dine ting står på et lager eller hos familien, så spørg, om de er dækket der. Du kan læse mere om overgangen mellem to adresser i guiden om [flytning og forsikring](/forsikring-ved-sammenflytning).",
+        },
+      ],
+    },
+    {
+      id: "tjekliste",
+      title: "Tjekliste: forsikring ved boligsalg",
+      blocks: [
+        {
+          checklist: [
+            "Find policerne på hus, ejerskifte og indbo frem, når boligen bliver sat til salg.",
+            "Få lavet tilstandsrapport og elinstallationsrapport, og indhent et tilbud på ejerskifteforsikring til køberen.",
+            "Aftal overtagelsesdag og en eventuel dispositionsdag skriftligt.",
+            "Giv husforsikringsselskabet besked om datoen, og hold forsikringen i gang til overtagelsen.",
+            "Bed om en skriftlig bekræftelse på, hvornår husforsikringen ophører.",
+            "Spørg, om du kan få en del af din egen ejerskifteforsikring tilbage.",
+            "Meld den nye adresse til indboforsikringen, og ret forsikringssummen, hvis du har fået mere eller mindre plads.",
+          ],
+        },
+        {
+          text: "Skal du have forsikringer til en ny bolig, kan du få tilbud på hus og indbo i samme formular.",
+        },
+        { cta: "Få tilbud på hus og indbo" },
+      ],
+    },
+  ],
+  faq: [
+    {
+      question: "Kan jeg få refusion af min ejerskifteforsikring, hvis jeg sælger huset?",
+      answer: SALE_ANSWERS.refund,
+    },
+    { question: "Hvad sker der med husforsikringen, når man sælger?", answer: SALE_ANSWERS.house },
+    {
+      question: "Hvornår skal jeg opsige husforsikringen ved salg?",
+      answer:
+        "Først når køberen overtager boligen. Giv selskabet besked om overtagelsesdagen i god tid, så forsikringen kan stoppe på den rigtige dato. Opsiger du for tidligt, står du uden dækning, mens du stadig har ansvaret for huset.",
+    },
+    { question: "Hvad er en dispositionsdag?", answer: SALE_ANSWERS.dispositionDay },
+    {
+      question: "Skal sælger betale halvdelen af ejerskifteforsikringen?",
+      answer: SALE_ANSWERS.sellersHalf,
+    },
+    {
+      question: "Hvad sker der, hvis køber ikke vil have ejerskifteforsikring?",
+      answer:
+        "Du er stadig fri for det meste af ansvaret for skjulte fejl, hvis du har fremlagt de to rapporter og tilbudt at betale halvdelen af forsikringen. Køberen tager så selv risikoen for de fejl, forsikringen ville have dækket. Du skal stadig fortælle om fejl, du kender til.",
+    },
+    {
+      question: "Hvad skal jeg gøre med indboforsikringen, når jeg flytter?",
+      answer: SALE_ANSWERS.contents,
+    },
+  ],
+  sources: [
+    {
+      label: "Boliga: Hvad sker der med dine forsikringer, når du sælger din bolig?",
+      href: "https://www.boliga.dk/artikel/hvad-sker-der-med-dine-forsikringer-naar-du-saelger-din-bolig",
+    },
+    {
+      label: "Forsikringsoplysningen: Spørgsmål og svar om ejerskifteforsikring",
+      href: "https://forsikringsoplysningen.dk/faq/ejerskifteforsikring",
+    },
+    CANCEL_SOURCE,
+    {
+      label: "Forsikring & Pension: Aftale om overtagelse af bygningsforsikring ved ejerskifte",
+      href: "https://fogp.dk/media/cwqh3bty/bilag-aftale-om-overtagelse-af-bygningsforsikring-ved-ejerskifte.pdf",
+    },
+  ],
+  ctaBand: { title: "Få tilbud på forsikringer til din nye bolig", text: CTA_BAND_TEXT },
+};
+
+export const GUIDE_ARTICLES = [
+  BUNDLE_GUIDE,
+  SAVE_GUIDE,
+  PRICE_GUIDE,
+  SIGNS_GUIDE,
+  HOME_SALE_GUIDE,
+] as const;

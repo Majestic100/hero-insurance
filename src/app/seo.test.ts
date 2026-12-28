@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { guideArticleMetadata } from "@/components/marketing/guide-article-page";
 import { blockTexts, type ArticleBlock } from "@/config/article";
 import { GUIDE_ARTICLES } from "@/config/guide-articles";
 import { GUIDE_HUB, GUIDE_PAGES } from "@/config/guides";
@@ -149,12 +150,10 @@ describe("share metadata (Facebook)", () => {
 
   it("gives every funnel page its own share image, and the file exists", async () => {
     const { lifeEventMetadata } = await import("@/components/marketing/life-event-page");
-    const { guideArticleMetadata } = await import("@/components/marketing/guide-article-page");
-    const { listicleMetadata, PAID_LISTICLES, SIGNS_LISTICLE } = await import("@/config/listicles");
     const metas = [
       ...LIFE_EVENT_PAGES.map(lifeEventMetadata),
       ...GUIDE_ARTICLES.map(guideArticleMetadata),
-      ...[...PAID_LISTICLES, SIGNS_LISTICLE].map(listicleMetadata),
+      ...PAID_LISTICLES.map(listicleMetadata),
     ];
     for (const meta of metas) {
       const images = meta.openGraph?.images as { url: string; alt: string }[];
@@ -168,16 +167,13 @@ describe("share metadata (Facebook)", () => {
 describe("titles and descriptions in search results", () => {
   it("keeps every title within 60 characters and gives each page its own", async () => {
     const { lifeEventMetadata } = await import("@/components/marketing/life-event-page");
-    const { guideArticleMetadata } = await import("@/components/marketing/guide-article-page");
     const { landingPageMetadata } = await import("@/components/marketing/landing-page");
-    const { SIGNS_LISTICLE } = await import("@/config/listicles");
     const metas = [
       (await import("./page")).metadata,
       (await import("./guide/hvornaar-skifte-forsikring/page")).metadata,
       ...LANDING_PAGE_LIST.map(landingPageMetadata),
       ...LIFE_EVENT_PAGES.map(lifeEventMetadata),
       ...GUIDE_ARTICLES.map(guideArticleMetadata),
-      listicleMetadata(SIGNS_LISTICLE),
       (await import("./guide/page")).metadata,
       (await import("./om-os/page")).metadata,
       (await import("./partnere/page")).metadata,
@@ -234,6 +230,9 @@ describe("landing page texts", () => {
       "/forsikring-ved-sammenflytning": 8,
       "/guide/samlerabat": 6,
       "/guide/spare-paa-forsikringer": 6,
+      "/forsikringen-er-steget": 7,
+      "/guide/tid-til-nye-tilbud": 7,
+      "/guide/forsikring-ved-boligsalg": 7,
     });
     for (const page of SECTION_PAGES) {
       const opening = "intro" in page ? page.intro : page.summary;
@@ -360,7 +359,7 @@ describe("structured data", () => {
     ]);
   });
 
-  it("names the same organization as author and publisher of every guide", () => {
+  it("names the editors as author and the organization as publisher of every guide", () => {
     const [organization] = siteSchema()["@graph"];
     for (const page of GUIDE_PAGES) {
       const schema = guideSchema({
@@ -370,10 +369,17 @@ describe("structured data", () => {
         image: "/og/default.png",
         updated: "28. december 2026",
       });
-      expect(schema.author["@id"]).toBe(organization["@id"]);
+      expect(schema.author.name).toBe("Redaktionen hos Bliv Godt Forsikret");
+      expect(schema.author.parentOrganization["@id"]).toBe(organization["@id"]);
       expect(schema.publisher["@id"]).toBe(organization["@id"]);
       expect(schema.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(schema.datePublished! <= schema.dateModified).toBe(true);
+    }
+  });
+
+  it("shares the guides as articles", () => {
+    for (const guide of GUIDE_ARTICLES) {
+      expect(guideArticleMetadata(guide).openGraph).toMatchObject({ type: "article" });
     }
   });
 

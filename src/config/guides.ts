@@ -68,7 +68,7 @@ export const GUIDE_CATEGORIES: readonly {
     ],
   },
   {
-    // Life events (config/life-events.ts). Paths kept in sync by seo.test.ts.
+    // Life events (config/life-events.ts), and the guide for sellers. Paths kept in sync by seo.test.ts.
     id: "bolig-bil-og-flytning",
     title: "Når du køber bolig eller bil eller flytter",
     pages: [
@@ -78,6 +78,13 @@ export const GUIDE_CATEGORIES: readonly {
         description:
           "Se, hvilke forsikringer du skal tage stilling til, før du overtager din nye bolig.",
         published: "2026-12-08",
+      },
+      {
+        path: "/guide/forsikring-ved-boligsalg",
+        label: "Forsikring ved boligsalg",
+        description:
+          "Se, hvad der sker med hus-, ejerskifte- og indboforsikringen, når du sælger din bolig.",
+        published: "2026-12-28",
       },
       {
         path: "/forsikring-til-ny-bil",

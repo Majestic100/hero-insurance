@@ -62,7 +62,7 @@ const GROUPS: { id: string; title: string; moments: Moment[] }[] = [
     moments: [
       {
         title: "Prisen er steget",
-        text: "De fleste forsikringer stiger automatisk hvert år i takt med lønudviklingen, også selv om du ikke har haft en skade. Stigningen står i betingelserne og skal ikke varsles.",
+        text: "De fleste forsikringer stiger automatisk hvert år i takt med lønudviklingen, også selv om du ikke har haft en skade. Reguleringen står i betingelserne og bliver ikke nødvendigvis varslet.",
         link: { href: "/forsikringen-er-steget", label: "Læs, hvorfor prisen stiger" },
       },
       {
@@ -84,6 +84,11 @@ const GROUPS: { id: string; title: string; moments: Moment[] }[] = [
         title: "Du har købt hus eller lejlighed",
         text: "Husforsikring, [ejerskifteforsikring](/ejerskifteforsikring) og indbo på den nye adresse skal på plads, og banken vil typisk se, at huset er brandforsikret, før lånet bliver udbetalt.",
         link: { href: BOUGHT_HOME.path, label: "Læs om forsikring ved boligkøb" },
+      },
+      {
+        title: "Du sælger din bolig",
+        text: "Husforsikringen skal gælde, til køberen overtager, og den stopper ikke af sig selv. Har du en ejerskifteforsikring, kan nogle selskaber betale en del af den tilbage.",
+        link: { href: "/guide/forsikring-ved-boligsalg", label: "Læs om forsikring ved boligsalg" },
       },
       {
         title: "Du flytter til en lejebolig",

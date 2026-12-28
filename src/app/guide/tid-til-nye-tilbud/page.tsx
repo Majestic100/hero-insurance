@@ -1,13 +1,8 @@
-import { ListiclePage } from "@/components/marketing/listicle-page";
-import { listicleMetadata, SIGNS_LISTICLE } from "@/config/listicles";
+import { guideArticleMetadata, GuideArticlePage } from "@/components/marketing/guide-article-page";
+import { SIGNS_GUIDE } from "@/config/guide-articles";
 
-/**
- * Listicle for problem-aware visitors (ICP doc, 2026-12-08). Content in
- * config/listicles.tsx; it names moments to look at one's options, never
- * what to insure or which insurer to choose (CLAUDE.md rule 7).
- */
-export const metadata = listicleMetadata(SIGNS_LISTICLE);
+export const metadata = guideArticleMetadata(SIGNS_GUIDE);
 
 export default function SignsGuidePage() {
-  return <ListiclePage content={SIGNS_LISTICLE} />;
+  return <GuideArticlePage guide={SIGNS_GUIDE} />;
 }

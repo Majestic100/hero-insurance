@@ -93,9 +93,9 @@ export function collectionPageSchema({
 }
 
 /**
- * A guide. The brand is both author and publisher, as in the byline: no
- * invented person. The name stands next to the id, so a reader that does
- * not follow the reference still sees who it is.
+ * A guide. The author is the site's own editors, as in the byline: no
+ * invented person. The publisher is the brand, by reference to the
+ * organization that is on every page.
  */
 export function guideSchema({
   path,
@@ -113,7 +113,6 @@ export function guideSchema({
   /** The date in the byline, e.g. "28. december 2026". */
   updated: string;
 }) {
-  const brand = { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE.name, url: SITE_URL };
   const published = GUIDE_PAGES.find((page) => page.path === path)?.published;
   return {
     "@type": "Article",
@@ -125,8 +124,13 @@ export function guideSchema({
     inLanguage: "da-DK",
     ...(published ? { datePublished: published } : {}),
     dateModified: isoDate(updated),
-    author: brand,
-    publisher: brand,
+    author: {
+      "@type": "Organization",
+      name: `Redaktionen hos ${SITE.name}`,
+      url: absoluteUrl("/om-os"),
+      parentOrganization: { "@id": ORGANIZATION_ID },
+    },
+    publisher: { "@id": ORGANIZATION_ID },
     isPartOf: { "@id": WEBSITE_ID },
   };
 }

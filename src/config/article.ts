@@ -22,6 +22,8 @@ export type ArticleTable = {
 /** One piece of a longer section. Texts may hold [anchor](/path) links. */
 export type ArticleBlock =
   | { text: string }
+  /** An AI-generated photo: never present it as a customer. */
+  | { image: { src: string; alt: string } }
   | { table: ArticleTable; note?: string }
   /** Short subsections with a heading each. */
   | { subsections: readonly { title: string; text: string }[] }
