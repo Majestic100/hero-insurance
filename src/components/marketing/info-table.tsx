@@ -1,10 +1,10 @@
 import { LinkedText } from "@/components/marketing/linked-text";
 import { SectionHeading } from "@/components/marketing/section-heading";
-import type { LandingPageTable } from "@/config/landing-pages";
+import type { ArticleTable } from "@/config/article";
 import { cn } from "@/lib/utils";
 
 /** A table with its title as the section's heading. */
-export function InfoTable({ id, table }: { id: string; table: LandingPageTable }) {
+export function InfoTable({ id, table }: { id: string; table: ArticleTable }) {
   return (
     <>
       <SectionHeading id={id} title={table.title} />
@@ -14,18 +14,19 @@ export function InfoTable({ id, table }: { id: string; table: LandingPageTable }
 }
 
 /**
- * A table on a landing page. On phones each row becomes a card with the
+ * A table on a marketing page. On phones each row becomes a card with the
  * column name above every cell, so nothing has to scroll sideways. The
  * roles are written out because `display: block` makes browsers drop the
  * table semantics.
  */
 export function DataTable({
-  table: { title, rowHeader, columns, rows },
+  table: { title, rowHeader, sideBySide = false, columns, rows },
   className,
 }: {
-  table: LandingPageTable;
+  table: ArticleTable;
   className?: string;
 }) {
+  const Label = sideBySide ? "td" : "th";
   if (rows.every(({ cells }) => cells.every((cell) => !cell))) {
     return <ComparisonForm table={{ title, rowHeader, columns, rows }} className={className} />;
   }
@@ -47,9 +48,16 @@ export function DataTable({
         <tbody role="rowgroup" className="block md:table-row-group">
           {rows.map(({ label, cells }) => (
             <tr key={label} role="row" className="block border-b p-4 last:border-b-0 md:table-row md:p-0">
-              <th role="rowheader" scope="row" className="block font-semibold md:table-cell md:p-4 md:align-top">
-                {label}
-              </th>
+              <Label
+                {...(sideBySide ? { role: "cell" } : { role: "rowheader", scope: "row" })}
+                className={cn(
+                  "block md:table-cell md:p-4 md:align-top",
+                  sideBySide ? "text-muted-foreground" : "font-semibold",
+                )}
+              >
+                {sideBySide && <ColumnName>{rowHeader}</ColumnName>}
+                <LinkedText text={label} />
+              </Label>
               {cells.map((cell, index) => (
                 <td
                   key={columns[index]}
@@ -57,11 +65,7 @@ export function DataTable({
                   className="mt-2 block text-muted-foreground md:mt-0 md:table-cell md:p-4 md:align-top"
                 >
                   {/* With one column the name would only repeat itself on every card. */}
-                  {columns.length > 1 && (
-                    <span aria-hidden className="block text-sm font-medium text-foreground md:hidden">
-                      {columns[index]}
-                    </span>
-                  )}
+                  {(columns.length > 1 || sideBySide) && <ColumnName>{columns[index]}</ColumnName>}
                   <LinkedText text={cell} />
                 </td>
               ))}
@@ -73,6 +77,15 @@ export function DataTable({
   );
 }
 
+/** The column's name above a cell, on phones where the header row is hidden. */
+function ColumnName({ children }: { children: React.ReactNode }) {
+  return (
+    <span aria-hidden className="block text-sm font-medium text-foreground md:hidden">
+      {children}
+    </span>
+  );
+}
+
 /**
  * An empty form for the visitor's own offers. It stays a table on phones:
  * the cells hold no text, so the columns can be narrow.
@@ -81,7 +94,7 @@ function ComparisonForm({
   table: { title, rowHeader, columns, rows },
   className,
 }: {
-  table: LandingPageTable;
+  table: ArticleTable;
   className?: string;
 }) {
   return (

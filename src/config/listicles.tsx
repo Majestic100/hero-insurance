@@ -115,7 +115,7 @@ export const SIGNS_LISTICLE: ListicleContent = {
     "Prisen er steget, du har været kunde i mange år, eller dit liv har ændret sig? Her er 7 gode anledninger til at se, hvad andre selskaber vil tilbyde dig.",
   indexed: true,
   heading: "7 tegn på, at det er tid til at hente nye tilbud på dine forsikringer",
-  updated: "8. december 2026",
+  updated: "28. december 2026",
   readMinutes: 3,
   summary: [
     <>
@@ -168,7 +168,11 @@ export const SIGNS_LISTICLE: ListicleContent = {
         <>
           I styrelsens undersøgelse havde 40 % forhandlet prisen, før de skrev under, og 27 % gjorde
           det bagefter. Når de forhandlede, <strong>fik de fleste en lavere pris</strong>. Et
-          tilbud fra et andet selskab er et godt udgangspunkt for den samtale.
+          tilbud fra et andet selskab er et godt udgangspunkt for den samtale. Se også{" "}
+          <Link href="/guide/spare-paa-forsikringer" className="font-medium text-brand underline underline-offset-4">
+            syv steder at tjekke, hvis du vil spare penge på forsikringer
+          </Link>
+          .
         </>
       ),
       image: IMG.phone,
@@ -180,7 +184,11 @@ export const SIGNS_LISTICLE: ListicleContent = {
         <>
           Ni ud af ti kunder med to eller flere af de store forsikringer har dem alle i samme
           selskab, ofte med samlerabat. Det gør det besværligt at flytte én ad gangen. Hos os kan
-          du <strong>få tilbud på dem alle på én gang</strong>.
+          du <strong>få tilbud på dem alle på én gang</strong>. Læs, om{" "}
+          <Link href="/guide/samlerabat" className="font-medium text-brand underline underline-offset-4">
+            samlerabat kan betale sig
+          </Link>
+          .
         </>
       ),
       image: IMG.house,
@@ -195,6 +203,11 @@ export const SIGNS_LISTICLE: ListicleContent = {
         <>
           Prisen på husforsikring og indboforsikring afhænger blandt andet af, hvor du bor, og af
           boligen selv. Når adressen skifter, <strong>skifter grundlaget for prisen</strong> også.
+          Læs mere om{" "}
+          <Link href="/forsikring-ved-sammenflytning" className="font-medium text-brand underline underline-offset-4">
+            flytning og forsikring
+          </Link>
+          .
         </>
       ),
       image: IMG.moving,

@@ -1,17 +1,18 @@
-import { ArrowRightIcon, NewspaperIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
+import { Byline } from "@/components/marketing/byline";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList, type FaqItem } from "@/components/marketing/faq-list";
 import { DataTable } from "@/components/marketing/info-table";
 import { LinkedText } from "@/components/marketing/linked-text";
 import { SectionHeading } from "@/components/marketing/section-heading";
+import { SourceList } from "@/components/marketing/source-list";
 import { KfstSourceNote } from "@/components/marketing/source-note";
 import { Button } from "@/components/ui/button";
-import type { LandingPageTable } from "@/config/landing-pages";
-import { SITE } from "@/config/site";
+import type { ArticleTable } from "@/config/article";
 import { BOUGHT_HOME, MOVING_IN_TOGETHER, NEW_CAR, SOURCES } from "@/config/life-events";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
@@ -103,7 +104,7 @@ const GROUPS: { id: string; title: string; moments: Moment[] }[] = [
       {
         title: "Du har købt bil, også en elbil",
         text: "Bilen skal have en ansvarsforsikring, før den må køre, og har du lånt til den, er kasko normalt et krav. Næsten 7 ud af 10 nye biler i 2025 var elbiler.",
-        link: { href: NEW_CAR.path, label: "Læs om forsikring til ny bil" },
+        link: { href: NEW_CAR.path, label: "Læs om forsikring ved køb og salg af bil" },
       },
       {
         title: "Du afleverer firmabilen",
@@ -129,7 +130,7 @@ const GROUPS: { id: string; title: string; moments: Moment[] }[] = [
       {
         title: "I flytter sammen",
         text: "To husstande bliver til én, og I har måske to indboforsikringer, der dækker det samme hjem.",
-        link: { href: MOVING_IN_TOGETHER.path, label: "Læs om forsikring ved sammenflytning" },
+        link: { href: MOVING_IN_TOGETHER.path, label: "Læs om flytning og forsikring" },
       },
       {
         title: "Der er kommet et barn i familien",
@@ -172,7 +173,7 @@ const HOW_TO_SWITCH = {
   steps: [
     {
       title: "1. Få tilbud og sammenlign",
-      text: "Vælg de forsikringer, du vil have tilbud på, og [få tilbud med én formular](/tilbud). Sammenlign dækning, selvrisiko og pris for et helt år med din nuværende police. Et tilbud forpligter dig ikke til noget. Du kan se, [hvem der kan give dig tilbud](/partnere).",
+      text: "Vælg de forsikringer, du vil have tilbud på, og [få tilbud med én formular](/tilbud). Sammenlign dækning, selvrisiko og pris for et helt år med din nuværende police. Et tilbud forpligter dig ikke til noget. Læs også, hvor du kan [spare penge på forsikringer](/guide/spare-paa-forsikringer), og [om samlerabat kan betale sig](/guide/samlerabat). Du kan se, [hvem der kan give dig tilbud](/partnere).",
     },
     {
       title: "2. Vælg startdato for den nye forsikring",
@@ -189,7 +190,7 @@ const HOW_TO_SWITCH = {
   ],
 };
 
-const NOTICE_TABLE: LandingPageTable = {
+const NOTICE_TABLE: ArticleTable = {
   title: "To måder at opsige en forsikring på",
   columns: ["Til udløbet af forsikringsåret", "Med 30 dages varsel til udgangen af en måned"],
   rows: [
@@ -206,7 +207,7 @@ const NOTICE_TABLE: LandingPageTable = {
   ],
 };
 
-const SWITCH_SECTIONS: { id: string; title: string; texts: string[]; table?: LandingPageTable; note?: string }[] = [
+const SWITCH_SECTIONS: { id: string; title: string; texts: string[]; table?: ArticleTable; note?: string }[] = [
   {
     id: "opsigelse",
     title: "Hvornår kan du opsige din forsikring?",
@@ -280,10 +281,7 @@ export default function WhenToSwitchPage() {
           crumbs={[{ path: "/guide/hvornaar-skifte-forsikring", label: "Hvornår skal du skifte forsikring?" }]}
           className="mb-4"
         />
-        <p className="flex items-center gap-2 text-sm text-muted-foreground">
-          <NewspaperIcon aria-hidden className="size-4" />
-          Redaktionen hos {SITE.name} · Sidst opdateret {UPDATED}
-        </p>
+        <Byline updated={UPDATED} />
         <h1 className="mt-4 font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance min-[360px]:text-4xl sm:text-5xl">
           Hvornår skal du skifte forsikring?
         </h1>
@@ -379,20 +377,10 @@ export default function WhenToSwitchPage() {
           </section>
         ))}
 
-        <p className="mt-12 text-sm text-muted-foreground">
-          Kilder:{" "}
-          {[SOURCES.kfstInvestigation, SOURCES.fdmCancel, SOURCES.dstNewCars, SOURCES.boliusFire, SOURCES.lexDog].map(
-            (source, index) => (
-              <span key={source.href}>
-                {index > 0 && "; "}
-                <a href={source.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                  {source.label}
-                </a>
-              </span>
-            ),
-          )}
-          .
-        </p>
+        <SourceList
+          sources={[SOURCES.kfstInvestigation, SOURCES.fdmCancel, SOURCES.dstNewCars, SOURCES.boliusFire, SOURCES.lexDog]}
+          className="mt-12 text-sm text-muted-foreground"
+        />
         <KfstSourceNote className="mt-2 text-sm text-muted-foreground" />
       </article>
 

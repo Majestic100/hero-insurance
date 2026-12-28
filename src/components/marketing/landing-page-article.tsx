@@ -1,18 +1,14 @@
-import { ArrowRightIcon, CheckIcon } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 import Link from "next/link";
-import { Fragment } from "react";
 
+import { ArticleBlocks, CheckedList } from "@/components/marketing/article-blocks";
 import { HowItWorks } from "@/components/marketing/how-it-works";
-import { DataTable } from "@/components/marketing/info-table";
 import { LinkedText } from "@/components/marketing/linked-text";
 import { PlateCheck } from "@/components/marketing/plate-check";
+import { QuoteCta } from "@/components/marketing/quote-cta";
 import { SectionHeading } from "@/components/marketing/section-heading";
-import { Button } from "@/components/ui/button";
-import {
-  landingPageQuoteHref,
-  type LandingPageBlock,
-  type LandingPageContent,
-} from "@/config/landing-pages";
+import type { ArticleBlock } from "@/config/article";
+import { landingPageQuoteHref, type LandingPageContent } from "@/config/landing-pages";
 
 /**
  * The longer version of a landing page (`article` in config/landing-pages.ts):
@@ -21,7 +17,7 @@ import {
  */
 export function LandingPageArticle({ page }: { page: LandingPageContent }) {
   return page.article?.map((part) => {
-    if (part === "coverage") return <Coverage key={part} coverage={page.coverage} />;
+    if (part === "coverage") return <Coverage key={part} page={page} />;
     if (part === "price") return <Price key={part} page={page} />;
     if (part === "how-it-works") {
       return (
@@ -34,83 +30,30 @@ export function LandingPageArticle({ page }: { page: LandingPageContent }) {
     return (
       <section key={part.id} aria-labelledby={part.id} className="page-container pt-section">
         <SectionHeading id={part.id} title={part.title} />
-        {part.blocks.map((block, index) => (
-          <Block key={index} block={block} page={page} />
-        ))}
+        <PageBlocks blocks={part.blocks} page={page} />
       </section>
     );
   });
 }
 
-function Block({ block, page }: { block: LandingPageBlock; page: LandingPageContent }) {
-  if ("text" in block) {
-    return (
-      <p className="mt-4 max-w-3xl">
-        <LinkedText text={block.text} />
-      </p>
-    );
-  }
-  if ("table" in block) {
-    return (
-      <>
-        <DataTable table={block.table} className="mt-8" />
-        {block.note && <p className="mt-3 text-sm text-muted-foreground">{block.note}</p>}
-      </>
-    );
-  }
-  if ("subsections" in block) {
-    return block.subsections.map(({ title, text }) => (
-      <Fragment key={title}>
-        <h3 className="mt-8 font-heading text-xl font-semibold tracking-tight sm:text-2xl">{title}</h3>
-        <p className="mt-2 max-w-3xl">
-          <LinkedText text={text} />
-        </p>
-      </Fragment>
-    ));
-  }
-  if ("steps" in block) {
-    return (
-      <ol className="mt-8 grid gap-4 md:grid-cols-3">
-        {block.steps.map(({ title, text }, index) => (
-          <li key={title} className="rounded-2xl border bg-card p-6">
-            <h3 className="font-semibold">
-              {index + 1}. {title}
-            </h3>
-            <p className="mt-1 text-muted-foreground">{text}</p>
-          </li>
-        ))}
-      </ol>
-    );
-  }
-  if ("cta" in block) {
-    return page.plateCheck ? (
-      <PlateCheck className="mt-8 max-w-md" />
-    ) : (
-      <Button asChild size="lg" variant="cta" className="mt-8 w-full sm:w-auto">
-        <Link href={landingPageQuoteHref(page)}>
-          Få tilbud
-          <ArrowRightIcon aria-hidden />
-        </Link>
-      </Button>
-    );
-  }
-  return <CheckedList items={block.checklist} />;
-}
-
-function CheckedList({ items }: { items: readonly string[] }) {
+/** The blocks with the page's own action: the plate check, or a button to the form. */
+function PageBlocks({ blocks, page }: { blocks: readonly ArticleBlock[]; page: LandingPageContent }) {
   return (
-    <ul className="mt-6 max-w-3xl space-y-3">
-      {items.map((item) => (
-        <li key={item} className="flex gap-3">
-          <CheckIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-foreground" />
-          {item}
-        </li>
-      ))}
-    </ul>
+    <ArticleBlocks
+      blocks={blocks}
+      renderCta={(label) =>
+        page.plateCheck ? (
+          <PlateCheck className="mt-8 max-w-md" />
+        ) : (
+          <QuoteCta href={landingPageQuoteHref(page)} label={label} className="mt-8" />
+        )
+      }
+    />
   );
 }
 
-function Coverage({ coverage }: { coverage: LandingPageContent["coverage"] }) {
+function Coverage({ page }: { page: LandingPageContent }) {
+  const { coverage } = page;
   return (
     <section aria-labelledby="daekning" className="page-container pt-section">
       <div className="section-panel bg-secondary">
@@ -118,18 +61,21 @@ function Coverage({ coverage }: { coverage: LandingPageContent["coverage"] }) {
         <p className="mt-4 max-w-3xl">
           <LinkedText text={coverage.answer} />
         </p>
-        <ul
-          className={`mt-8 grid gap-4 ${coverage.items.length % 2 === 0 ? "md:grid-cols-2" : "lg:grid-cols-3"}`}
-        >
-          {coverage.items.map(({ title, text }) => (
-            <li key={title} className="rounded-2xl bg-card p-card">
-              <h3 className="font-semibold">{title}</h3>
-              <p className="mt-1 text-base text-muted-foreground">
-                <LinkedText text={text} />
-              </p>
-            </li>
-          ))}
-        </ul>
+        {coverage.items.length > 0 && (
+          <ul
+            className={`mt-8 grid gap-4 ${coverage.items.length % 2 === 0 ? "md:grid-cols-2" : "lg:grid-cols-3"}`}
+          >
+            {coverage.items.map(({ title, text }) => (
+              <li key={title} className="rounded-2xl bg-card p-card">
+                <h3 className="font-semibold">{title}</h3>
+                <p className="mt-1 text-base text-muted-foreground">
+                  <LinkedText text={text} />
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+        {coverage.blocks && <PageBlocks blocks={coverage.blocks} page={page} />}
       </div>
     </section>
   );
@@ -137,7 +83,8 @@ function Coverage({ coverage }: { coverage: LandingPageContent["coverage"] }) {
 
 function Price({ page }: { page: LandingPageContent }) {
   if (!page.priceFactors) return null;
-  const { title, answer, items, note } = page.priceFactors;
+  const { title, answer, items, note, blocks = [] } = page.priceFactors;
+  const hasCta = blocks.some((block) => "cta" in block);
   return (
     <section aria-labelledby="prisfaktorer" className="page-container pt-section">
       <div className="section-panel bg-secondary">
@@ -145,16 +92,20 @@ function Price({ page }: { page: LandingPageContent }) {
         {answer && <p className="mt-4 max-w-3xl">{answer}</p>}
         <CheckedList items={items} />
         {note && <p className="mt-6 max-w-3xl">{note}</p>}
-        <p className="mt-6">
-          Selskaberne vurderer prisen forskelligt.{" "}
-          <Link
-            href={landingPageQuoteHref(page)}
-            className="font-medium text-brand underline underline-offset-4"
-          >
-            Få tilbud og sammenlign
-          </Link>
-          .
-        </p>
+        <PageBlocks blocks={blocks} page={page} />
+        {/* The button in `blocks` already leads to the form. */}
+        {!hasCta && (
+          <p className="mt-6">
+            Selskaberne vurderer prisen forskelligt.{" "}
+            <Link
+              href={landingPageQuoteHref(page)}
+              className="font-medium text-brand underline underline-offset-4"
+            >
+              Få tilbud og sammenlign
+            </Link>
+            .
+          </p>
+        )}
       </div>
     </section>
   );

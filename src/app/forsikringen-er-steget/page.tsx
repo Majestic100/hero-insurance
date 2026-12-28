@@ -111,6 +111,14 @@ export default function PriceIncreasePage() {
             >
               Læs 7 tegn på, at det er tid til at hente nye tilbud
             </Link>
+            . Du kan også se, hvor du kan{" "}
+            <Link
+              href="/guide/spare-paa-forsikringer"
+              className="font-medium text-brand underline underline-offset-4"
+            >
+              spare penge på forsikringer
+            </Link>
+            .
           </p>
           <p className="mt-4">
             Vil du starte med bilen, kan du læse, hvordan du{" "}

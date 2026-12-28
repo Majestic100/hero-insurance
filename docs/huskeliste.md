@@ -497,6 +497,18 @@ rigtige leads.
 - [ ] **Længere tekst på `/campingforsikring` og `/ejerskifteforsikring`**
   (2026-12-28): læs dem igennem, gerne med en partner, især afsnittene om
   sælgers ansvar, 5 eller 10 år og stilstand.
+- [ ] **Længere tekst på `/forsikring-ved-boligkoeb`, `/forsikring-til-ny-bil`,
+  `/forsikring-ved-sammenflytning`, `/ulykkesforsikring`, `/rejseforsikring`,
+  `/mc-forsikring` og `/sundhedsforsikring`, og de nye guider
+  `/guide/samlerabat` og `/guide/spare-paa-forsikringer`** (2026-12-28): læs
+  dem igennem, gerne med en partner, især ATV uden nummerplader, det blå
+  sygesikringskort og ejerskifteforsikring ved køb af bolig. Tallene om
+  loyale kunder er fra Konkurrence- og Forbrugerstyrelsen (april 2025).
+- [ ] **Besparelsespåstande på de samme sider:** "2 ud af 3 sparer penge"
+  står på alle syv ældre sider, og "Spar op til 3.300 kr. om året" står på
+  ulykke, rejse, MC og sundhed. Skal de blive stående?
+- [ ] **Kilde på `/sundhedsforsikring`:** Din Sundhedsforsikring sælger selv
+  forsikringer. En neutral kilde er bedre, hvis vi finder en.
 - [ ] **Bliv partner** (`/bliv-partner`): gennemgå teksten. Henvendelser går
   til kontakt-e-mailen.
 - [ ] **Tekster** på forsiden og i formularen (overskrifter, hjælpetekster).

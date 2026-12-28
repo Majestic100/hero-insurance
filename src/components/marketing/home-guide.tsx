@@ -5,14 +5,15 @@ import { DataTable } from "@/components/marketing/info-table";
 import { LinkedText } from "@/components/marketing/linked-text";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { INSURANCE_TYPE_INFO, INSURANCE_TYPES } from "@/config/forms/insurance-types";
-import { LANDING_PAGES, type LandingPageTable } from "@/config/landing-pages";
+import type { ArticleTable } from "@/config/article";
+import { LANDING_PAGES } from "@/config/landing-pages";
 
 /**
  * The homepage's answers to general searches (owner, 2026-12-28): how to
  * compare, what we collect quotes for, and bundling. The visitor compares
  * the offers; we never rank, price or recommend any (CLAUDE.md rule 7).
  */
-const COMPARE_TABLE: LandingPageTable = {
+const COMPARE_TABLE: ArticleTable = {
   title: "Det tjekker du, når du sammenligner forsikringer",
   rowHeader: "Punkt",
   columns: ["Hvad du tjekker"],
@@ -90,8 +91,7 @@ export function BundleDiscount() {
           samme.
         </p>
         <p>
-          Du kan vælge flere forsikringer i den samme formular. Spørg, hvad hver forsikring koster for
-          sig, og hvad der sker med rabatten, hvis du senere opsiger en af dem.
+          <LinkedText text="Du kan vælge flere forsikringer i den samme formular. Spørg, hvad hver forsikring koster for sig, og hvad der sker med rabatten, hvis du senere opsiger en af dem. Læs mere om, [hvornår samlerabat kan betale sig](/guide/samlerabat)." />
         </p>
       </div>
     </section>
