@@ -1,8 +1,8 @@
 import { ArrowRightIcon, CheckIcon, XIcon } from "lucide-react";
-import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { SectionHeading } from "@/components/marketing/section-heading";
+import { QuoteLink } from "@/components/quote-link";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -78,10 +78,10 @@ export function BenefitsSection() {
               ))}
             </ul>
             <Button asChild size="lg" variant="cta" className="mt-8 w-full sm:w-auto">
-              <Link href="/tilbud">
+              <QuoteLink href="/tilbud">
                 Se, hvad du kan få
                 <ArrowRightIcon aria-hidden />
-              </Link>
+              </QuoteLink>
             </Button>
           </div>
         </div>

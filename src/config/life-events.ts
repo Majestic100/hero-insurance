@@ -272,7 +272,7 @@ export const BOUGHT_HOME: LifeEventContent = {
       title: "Hvad sker der med forsikringen på din gamle bolig?",
       blocks: [
         {
-          text: "Sælger du din nuværende bolig, så kontakt selskabet om, hvornår husforsikringen på den gamle bolig skal ophøre. Den skal gælde, så længe du ejer boligen, også hvis den står tom. Sørg for, at der ikke opstår et hul mellem den gamle og den nye dækning. Du kan læse mere om [opsigelse og skift af forsikring](/guide/hvornaar-skifte-forsikring).",
+          text: "Sælger du din nuværende bolig, så kontakt selskabet om, hvornår husforsikringen på den gamle bolig skal ophøre. Den skal gælde, så længe du ejer boligen, også hvis den står tom. Se, hvad du ellers skal huske, i guiden om [forsikring ved boligsalg](/guide/forsikring-ved-boligsalg). Sørg for, at der ikke opstår et hul mellem den gamle og den nye dækning. Du kan læse mere om [opsigelse og skift af forsikring](/guide/hvornaar-skifte-forsikring).",
         },
       ],
     },
@@ -561,7 +561,7 @@ export const MOVING_IN_TOGETHER: LifeEventContent = {
           text: "Prisen på en [indboforsikring](/indboforsikring) afhænger blandt andet af området, boligtypen og boligens størrelse. Derfor kan den både stige og falde, når du flytter. Gå samtidig dine ting igennem, og se, om forsikringssummen stadig svarer til det, du ejer.",
         },
         {
-          text: "I en periode har du måske ting to steder. Spørg selskabet, hvor længe både den gamle og den nye adresse er dækket, og om det gør en forskel, hvis en af boligerne står tom.",
+          text: "I en periode har du måske ting to steder. Spørg selskabet, hvor længe både den gamle og den nye adresse er dækket, og om det gør en forskel, hvis en af boligerne står tom. Har du solgt den gamle bolig, kan du læse, [hvad der sker med forsikringerne, når du sælger](/guide/forsikring-ved-boligsalg).",
         },
       ],
     },

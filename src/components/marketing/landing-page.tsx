@@ -1,6 +1,5 @@
 import { CheckIcon } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { LANDING_PAGE_ICONS } from "@/components/insurance-icons";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
@@ -17,6 +16,7 @@ import { SavingsHighlight } from "@/components/marketing/savings-highlight";
 import { hasLongWord } from "@/components/marketing/section-heading";
 import { SourceList } from "@/components/marketing/source-list";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
+import { QuoteLink } from "@/components/quote-link";
 import { landingPageLabel, landingPageQuoteHref, type LandingPageContent } from "@/config/landing-pages";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { cn } from "@/lib/utils";
@@ -177,9 +177,9 @@ function CoverageAndPrice({ page }: { page: LandingPageContent }) {
               </ul>
               <p className="mt-6">
                 Selskaberne vurderer prisen forskelligt.{" "}
-                <Link href={landingPageQuoteHref(page)} className="font-medium text-brand underline underline-offset-4">
+                <QuoteLink href={landingPageQuoteHref(page)} className="font-medium text-brand underline underline-offset-4">
                   Få tilbud og sammenlign
-                </Link>
+                </QuoteLink>
                 .
               </p>
             </div>

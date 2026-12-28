@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   path: "/tilbud",
   title: "Få tilbud på dine forsikringer",
   description:
-    "Vælg de forsikringer, du vil have tilbud på, og udfyld én formular. Op til 3 forsikringsselskaber og formidlere giver dig et tilbud. Gratis.",
+    "Vælg de forsikringer, du vil have tilbud på, og udfyld én formular. Du får tilbud fra forsikringsselskaber og formidlere. Gratis og uforpligtende.",
 });
 
 export default function QuotePage() {
@@ -26,7 +26,7 @@ export default function QuotePage() {
           Få tilbud på dine forsikringer
         </h1>
         <p className="text-muted-foreground">
-          Udfyld én formular, og få tilbud fra op til 3 forsikringsselskaber og formidlere.
+          Udfyld én formular, og få tilbud fra forsikringsselskaber og formidlere.
         </p>
         {/* Gone after the first step, not only for screen readers: a hidden
             link would still take keyboard focus. */}

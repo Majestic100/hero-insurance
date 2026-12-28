@@ -1,6 +1,6 @@
 import { ArrowRightIcon } from "lucide-react";
-import Link from "next/link";
 
+import { QuoteLink } from "@/components/quote-link";
 import { Button } from "@/components/ui/button";
 
 /** Said next to every button that opens the form with insurances already chosen. */
@@ -25,10 +25,10 @@ export function QuoteCta({
         variant="cta"
         className="h-auto min-h-12 w-full py-2.5 text-center whitespace-normal sm:w-auto"
       >
-        <Link href={href}>
+        <QuoteLink href={href}>
           {label}
           <ArrowRightIcon aria-hidden />
-        </Link>
+        </QuoteLink>
       </Button>
       <p className="mt-3 text-base text-muted-foreground">Gratis og uforpligtende. {ADJUST_IN_FORM}</p>
     </div>

@@ -57,3 +57,50 @@ test("without consent no Meta cookie is set", async ({ page, context }) => {
   expect(names).not.toContain("_fbc");
   expect(names).not.toContain("_fbp");
 });
+
+// The dialog is in the page's HTML, so it shows before React has started
+// (components/consent-boot.tsx). These hold back the scripts to see that.
+async function withoutReact(page: import("@playwright/test").Page) {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/_next/static/chunks/**", async (route) => {
+    if (route.request().resourceType() === "script") await held;
+    await route.continue();
+  });
+  return release;
+}
+
+test("a tap before React has started closes the dialog, and counts", async ({ page, context }) => {
+  const start = await withoutReact(page);
+  await page.goto("/", { waitUntil: "commit" });
+  await banner(page).getByRole("button", { name: "Kun nødvendige" }).click();
+  await expect(banner(page)).toBeHidden();
+  expect(await consentCookie(context)).toBeUndefined();
+
+  start();
+  await expect.poll(() => consentCookie(context)).toBe("v1.marketing-0");
+  await expect(banner(page)).toBeHidden();
+});
+
+test("a visitor who has chosen never sees the dialog, also before React", async ({ page, context }) => {
+  await context.addCookies([{ name: "hi_consent", value: "v1.marketing-0", url: "http://localhost:3100" }]);
+  const start = await withoutReact(page);
+  await page.goto("/", { waitUntil: "commit" });
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(banner(page)).toBeHidden();
+  start();
+});
+
+test("nothing changes on screen, and nothing fails, when React takes over the dialog", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+  page.on("pageerror", (error) => errors.push(error.message));
+  const start = await withoutReact(page);
+  await page.goto("/", { waitUntil: "commit" });
+  const before = await banner(page).boundingBox();
+  start();
+  await expect(page.locator("[data-consent-early]")).toHaveCount(0);
+  expect(await banner(page).boundingBox()).toEqual(before);
+  // React reports a page that does not match the server's HTML here.
+  expect(errors.filter((text) => /hydrat|#418|#423|#425/i.test(text))).toEqual([]);
+});

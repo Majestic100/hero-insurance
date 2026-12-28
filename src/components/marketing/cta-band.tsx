@@ -1,6 +1,6 @@
 import { ArrowRightIcon } from "lucide-react";
-import Link from "next/link";
 
+import { QuoteLink } from "@/components/quote-link";
 import { Button } from "@/components/ui/button";
 
 /** Closing call to action on marketing pages. */
@@ -29,10 +29,10 @@ export function CtaBand({
           </div>
           {/* Light button: the band is the brand blue, so the usual cta button would vanish into it. */}
           <Button asChild size="lg" variant="secondary" className="w-full font-semibold sm:w-auto">
-            <Link href={href}>
+            <QuoteLink href={href}>
               {label}
               <ArrowRightIcon aria-hidden />
-            </Link>
+            </QuoteLink>
           </Button>
         </div>
       </div>

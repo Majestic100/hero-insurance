@@ -14,7 +14,7 @@ export function GET() {
   const body = [
     `# ${SITE.name}`,
     "",
-    `> ${SITE.name} er en gratis dansk tjeneste til private. Du udfylder én formular, og op til 3 forsikringsselskaber og formidlere kontakter dig med et tilbud. Det er uforpligtende, og du vælger selv, om du vil tage imod et af dem.`,
+    `> ${SITE.name} er en gratis dansk tjeneste til private. Du udfylder én formular og får tilbud fra forsikringsselskaber og formidlere. Det er uforpligtende, og du vælger selv, om du vil tage imod et tilbud.`,
     "",
     `Tjenesten sender kun forespørgslen videre til de partnere, brugeren giver samtykke til. Den sælger ikke forsikringer, giver ikke råd om valg af forsikring og viser ikke priser. Bag tjenesten står ${COMPANY.name} i Aarhus${COMPANY.cvr ? `, CVR ${COMPANY.cvr}` : ""}.`,
     "",
@@ -30,7 +30,7 @@ export function GET() {
     link(
       "Alle guides om forsikring",
       GUIDE_HUB.path,
-      "oversigt over guides og sider om forsikring ved boligkøb, bilkøb og flytning",
+      "oversigt over guides og sider om forsikring ved køb og salg af bolig, bilkøb og flytning",
     ),
     ...GUIDE_PAGES.map((page) => link(page.label, page.path)),
     "",

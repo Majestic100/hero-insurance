@@ -64,6 +64,14 @@ export function parseConsent(
   return { marketing: match[2] === "1", statistics: match[3] === "1" };
 }
 
+/**
+ * What a cookie with a current choice looks like, for the script that runs
+ * before React (components/consent-boot.tsx). The same rule as parseConsent.
+ */
+export function consentCookiePattern(withStatistics = STATISTICS_ENABLED): string {
+  return `^v${consentVersion(withStatistics)}\\.marketing-[01]${withStatistics ? "\\.statistics-[01]" : ""}$`;
+}
+
 /** The consent cookie in this browser, or undefined on the server and before a choice. */
 export function readBrowserConsent(): TrackingConsent | undefined {
   if (typeof document === "undefined") return undefined;

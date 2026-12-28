@@ -760,7 +760,7 @@ export const LANDING_PAGES = {
             note: "Dækning og vilkår varierer mellem selskaberne.",
           },
           {
-            text: "Bor du i ejerlejlighed, er bygningen som regel forsikret gennem ejerforeningen. Læs i stedet om [lejlighedsforsikring](/lejlighedsforsikring). Et sommerhus skal have sin egen [sommerhusforsikring](/fritidshusforsikring). Skal du købe hus, kan du se, hvad der skal på plads, i guiden om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
+            text: "Bor du i ejerlejlighed, er bygningen som regel forsikret gennem ejerforeningen. Læs i stedet om [lejlighedsforsikring](/lejlighedsforsikring). Et sommerhus skal have sin egen [sommerhusforsikring](/fritidshusforsikring). Skal du købe hus, kan du se, hvad der skal på plads, i guiden om [forsikring ved boligkøb](/forsikring-ved-boligkoeb). Skal du sælge, kan du læse, [hvornår husforsikringen stopper ved boligsalg](/guide/forsikring-ved-boligsalg).",
           },
         ],
       },
@@ -2803,7 +2803,7 @@ export const LANDING_PAGES = {
               },
               {
                 title: "Hvis du er sælger",
-                text: "Du får lavet en tilstandsrapport og en elinstallationsrapport, indhenter et tilbud på en ejerskifteforsikring og tilbyder at betale halvdelen. Så er du som udgangspunkt fri for ansvaret for skjulte fejl. Du skal stadig fortælle køber om de fejl, du kender til. Ellers kan du have et ansvar alligevel.",
+                text: "Du får lavet en tilstandsrapport og en elinstallationsrapport, indhenter et tilbud på en ejerskifteforsikring og tilbyder at betale halvdelen. Så er du som udgangspunkt fri for ansvaret for skjulte fejl. Du skal stadig fortælle køber om de fejl, du kender til. Ellers kan du have et ansvar alligevel. Læs også om [refusion af din egen ejerskifteforsikring, når du sælger](/guide/forsikring-ved-boligsalg).",
               },
             ],
           },
@@ -3015,10 +3015,10 @@ export const APARTMENT_PAGE: LandingPageContent = {
   shortLabel: "Lejlighed",
   metaTitle: "Lejlighedsforsikring: få tilbud",
   metaDescription:
-    "Få op til 3 tilbud på forsikring til din lejlighed, uanset om du ejer, lejer eller bor i andel. Skriv adressen, og udfyld én formular. Gratis.",
+    "Få tilbud på forsikring til din lejlighed, uanset om du ejer, lejer eller bor i andel. Skriv adressen, og udfyld én formular. Gratis.",
   heading: "Få tilbud på forsikring til din lejlighed",
   intro:
-    "I en lejlighed er det som regel indboforsikringen, du selv skal have styr på. Skriv din adresse, og svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+    "I en lejlighed er det som regel indboforsikringen, du selv skal have styr på. Skriv din adresse, og svar på få spørgsmål, så giver forsikringsselskaber og formidlere dig et tilbud.",
   coverage: {
     title: "Hvilken forsikring skal man have i en lejlighed?",
     answer:
@@ -3039,7 +3039,7 @@ export const APARTMENT_PAGE: LandingPageContent = {
     ],
   },
   readMore:
-    "Har du lige købt lejlighed? Læs om [forsikring ved boligkøb](/forsikring-ved-boligkoeb). Skal du flytte til en leje- eller ejerlejlighed, kan du se, hvad der sker med indboforsikringen, i guiden om [flytning og forsikring](/forsikring-ved-sammenflytning).",
+    "Har du lige købt lejlighed? Læs om [forsikring ved boligkøb](/forsikring-ved-boligkoeb). Skal du sælge den, kan du læse om [forsikring ved boligsalg](/guide/forsikring-ved-boligsalg). Skal du flytte til en leje- eller ejerlejlighed, kan du se, hvad der sker med indboforsikringen, i guiden om [flytning og forsikring](/forsikring-ved-sammenflytning).",
   details: {
     table: {
       title: "Hvem forsikrer hvad i en lejlighed?",
@@ -3135,12 +3135,12 @@ export const ELECTRIC_CAR_PAGE: LandingPageContent = {
   path: "/elbilforsikring",
   label: "Elbilforsikring",
   shortLabel: "Elbil",
-  metaTitle: "Elbilforsikring: få op til 3 tilbud",
+  metaTitle: "Elbilforsikring: tilbud til din elbil",
   metaDescription:
-    "Få op til 3 tilbud på forsikring til din elbil. Skriv nummerpladen, så finder vi bilen. Se, hvad du kan spørge til om batteri og ladekabel. Gratis.",
+    "Få tilbud på forsikring til din elbil. Skriv nummerpladen, så finder vi bilen. Se, hvad du kan spørge til om batteri og ladekabel. Gratis.",
   heading: "Få tilbud på forsikring til din elbil",
   intro:
-    "Skriv din nummerplade, så henter vi bilens oplysninger i Motorregistret. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+    "Skriv din nummerplade, så henter vi bilens oplysninger i Motorregistret. Svar på få spørgsmål, så giver forsikringsselskaber og formidlere dig et tilbud.",
   plateCheck: true,
   coverage: {
     title: "Hvad dækker en elbilforsikring?",

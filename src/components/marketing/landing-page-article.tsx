@@ -1,5 +1,4 @@
 import { CheckIcon } from "lucide-react";
-import Link from "next/link";
 
 import { ArticleBlocks, CheckedList } from "@/components/marketing/article-blocks";
 import { HowItWorks } from "@/components/marketing/how-it-works";
@@ -7,6 +6,7 @@ import { LinkedText } from "@/components/marketing/linked-text";
 import { PlateCheck } from "@/components/marketing/plate-check";
 import { QuoteCta } from "@/components/marketing/quote-cta";
 import { SectionHeading } from "@/components/marketing/section-heading";
+import { QuoteLink } from "@/components/quote-link";
 import type { ArticleBlock } from "@/config/article";
 import { landingPageQuoteHref, type LandingPageContent } from "@/config/landing-pages";
 
@@ -97,12 +97,12 @@ function Price({ page }: { page: LandingPageContent }) {
         {!hasCta && (
           <p className="mt-6">
             Selskaberne vurderer prisen forskelligt.{" "}
-            <Link
+            <QuoteLink
               href={landingPageQuoteHref(page)}
               className="font-medium text-brand underline underline-offset-4"
             >
               Få tilbud og sammenlign
-            </Link>
+            </QuoteLink>
             .
           </p>
         )}

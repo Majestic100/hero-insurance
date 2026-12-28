@@ -516,6 +516,18 @@ rigtige leads.
 - [x] **`/om-os`, `/partnere` og guideoversigten `/guide`** (godkendt af dig
   2026-12-28). Teksten om partnere bygges af `src/config/partners.ts`, så
   antal og navne følger med, når der kommer flere.
+- [ ] **Nye og udvidede guider** `/forsikringen-er-steget`,
+  `/guide/tid-til-nye-tilbud`, `/guide/forsikring-ved-boligsalg` og
+  `/guide/forsikringstjek` (2026-12-28): læs dem igennem, gerne med en
+  partner, især afsnittene om varsling af prisstigninger, refusion af
+  ejerskifteforsikring og hvilke forsikringer der er lovpligtige.
+- [ ] **Forbeholdet under opsigelsesdato-beregneren** henviser til
+  "Forsikringsoplysningens regler". Forsikringsoplysningen vejleder, men
+  laver ikke reglerne. Forslag: "afhænger af dit selskabs betingelser".
+- [ ] **"op til 3" står stadig** i samtykket, på `/samtykke`,
+  `/privatlivspolitik`, i kvitteringen på e-mail og i artiklerne til
+  annoncer (`/artikel/...`). De juridiske tekster skal kun ændres sammen
+  med en ny samtykkeversion.
 - [ ] **Bliv partner** (`/bliv-partner`): gennemgå teksten. Henvendelser går
   til kontakt-e-mailen.
 - [ ] **Tekster** på forsiden og i formularen (overskrifter, hjælpetekster).

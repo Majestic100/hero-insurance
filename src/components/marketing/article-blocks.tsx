@@ -1,4 +1,5 @@
 import { CheckIcon, MinusIcon, type LucideIcon } from "lucide-react";
+import Image from "next/image";
 import { Fragment, type ReactNode } from "react";
 
 import { DataTable } from "@/components/marketing/info-table";
@@ -32,6 +33,18 @@ function Block({
       <p className="mt-4 max-w-3xl">
         <LinkedText text={block.text} />
       </p>
+    );
+  }
+  if ("image" in block) {
+    return (
+      <Image
+        src={block.image.src}
+        alt={block.image.alt}
+        width={1024}
+        height={576}
+        sizes="(min-width: 768px) 720px, 100vw"
+        className="mt-6 aspect-[16/9] w-full max-w-3xl rounded-2xl object-cover"
+      />
     );
   }
   if ("table" in block) {

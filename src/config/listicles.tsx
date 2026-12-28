@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import type { InsuranceType } from "@/config/forms/insurance-types";
 import { SOURCES } from "@/config/life-events";
@@ -7,8 +6,7 @@ import { pageMetadata } from "@/lib/seo/page-metadata";
 
 /**
  * Listicles: top-of-funnel articles that lead to the quote form, one per
- * switching trigger (trigger map, 2026-12-08). The one under /guide is
- * organic and indexed. The ones under /artikel are written for paid
+ * switching trigger (trigger map, 2026-12-08). They are written for paid
  * traffic (Meta ads, docs/ads in the project) and are kept out of search
  * engines and the sitemap, so they never compete with the indexed trigger
  * pages on the same subject (/forsikringen-er-steget, /forsikring-ved-*).
@@ -34,8 +32,6 @@ export type ListicleContent = {
   metaDescription: string;
   /** 1200x630 share image in public/og (Facebook, Messenger). */
   shareImage: string;
-  /** Paid-only pages are noindex and left out of the sitemap. */
-  indexed: boolean;
   heading: string;
   /** Shown in the byline. Change it when the content changes. */
   updated: string;
@@ -59,7 +55,7 @@ export function listicleMetadata(content: ListicleContent): Metadata {
     title: content.metaTitle,
     description: content.metaDescription,
     image: { src: content.shareImage },
-    robots: content.indexed ? undefined : { index: false, follow: true },
+    robots: { index: false, follow: true },
   });
 }
 
@@ -106,152 +102,6 @@ const IMG = {
   },
 } as const;
 
-/** Organic listicle for problem-aware visitors (ICP doc, 2026-12-08). */
-export const SIGNS_LISTICLE: ListicleContent = {
-  path: "/guide/tid-til-nye-tilbud",
-  shareImage: "/og/gamle-mapper.jpg",
-  metaTitle: "Tid til nye forsikringstilbud? 7 tegn",
-  metaDescription:
-    "Prisen er steget, du har været kunde i mange år, eller dit liv har ændret sig? Her er 7 gode anledninger til at se, hvad andre selskaber vil tilbyde dig.",
-  indexed: true,
-  heading: "7 tegn på, at det er tid til at hente nye tilbud på dine forsikringer",
-  updated: "28. december 2026",
-  readMinutes: 3,
-  summary: [
-    <>
-      De fleste forsikringer <strong>stiger automatisk hvert år</strong>.
-    </>,
-    <>
-      Selskaberne <strong>tjener mere på loyale kunder</strong> end på nye.
-    </>,
-    <>
-      Du kan få <strong>op til 3 tilbud med én formular</strong>, gratis og uforpligtende.
-    </>,
-  ],
-  intro: (
-    <>
-      Mange har de samme forsikringer i årevis uden at se, hvad andre selskaber vil tilbyde. Kan
-      du genkende <strong className="text-foreground">et eller flere</strong> af tegnene her, kan
-      det være en god anledning til at se dine muligheder.
-    </>
-  ),
-  types: [],
-  items: [
-    {
-      title: "Prisen er steget, uden at du har haft en skade",
-      text: (
-        <>
-          De fleste selskaber <strong>hæver prisen hvert år</strong> i takt med lønudviklingen. Det
-          står i forsikringsbetingelserne og skal ikke varsles, så mange opdager det først på
-          årsopgørelsen. I 2023 og 2024 steg priserne mere end lønningerne.
-        </>
-      ),
-      image: IMG.letter,
-      cta: { label: "Se, hvad andre selskaber vil tilbyde dig" },
-    },
-    {
-      title: "Du har været kunde i samme selskab i mange år",
-      text: (
-        <>
-          Konkurrence- og Forbrugerstyrelsen har fundet, at selskaberne{" "}
-          <strong>tjener mere på loyale kunder</strong> end på nye. For en kunde med ti års
-          anciennitet eller mere er den årlige merbetaling 425 kr. på bilforsikringen, 443 kr. på
-          husforsikringen og 240 kr. på indboforsikringen.
-        </>
-      ),
-      image: IMG.binders,
-      cta: { label: "Få op til 3 tilbud med én formular" },
-    },
-    {
-      title: "Du har aldrig spurgt om en bedre pris",
-      text: (
-        <>
-          I styrelsens undersøgelse havde 40 % forhandlet prisen, før de skrev under, og 27 % gjorde
-          det bagefter. Når de forhandlede, <strong>fik de fleste en lavere pris</strong>. Et
-          tilbud fra et andet selskab er et godt udgangspunkt for den samtale. Se også{" "}
-          <Link href="/guide/spare-paa-forsikringer" className="font-medium text-brand underline underline-offset-4">
-            syv steder at tjekke, hvis du vil spare penge på forsikringer
-          </Link>
-          .
-        </>
-      ),
-      image: IMG.phone,
-      cta: { label: "Hent et tilbud at holde op mod din pris" },
-    },
-    {
-      title: "Du har alle dine forsikringer samme sted og har aldrig fået et andet tilbud",
-      text: (
-        <>
-          Ni ud af ti kunder med to eller flere af de store forsikringer har dem alle i samme
-          selskab, ofte med samlerabat. Det gør det besværligt at flytte én ad gangen. Hos os kan
-          du <strong>få tilbud på dem alle på én gang</strong>. Læs, om{" "}
-          <Link href="/guide/samlerabat" className="font-medium text-brand underline underline-offset-4">
-            samlerabat kan betale sig
-          </Link>
-          .
-        </>
-      ),
-      image: IMG.house,
-      cta: {
-        label: "Få tilbud på hus, indbo og bil på én gang",
-        types: ["house", "home_contents", "car"],
-      },
-    },
-    {
-      title: "Du er flyttet eller har købt bolig",
-      text: (
-        <>
-          Prisen på husforsikring og indboforsikring afhænger blandt andet af, hvor du bor, og af
-          boligen selv. Når adressen skifter, <strong>skifter grundlaget for prisen</strong> også.
-          Læs mere om{" "}
-          <Link href="/forsikring-ved-sammenflytning" className="font-medium text-brand underline underline-offset-4">
-            flytning og forsikring
-          </Link>
-          .
-        </>
-      ),
-      image: IMG.moving,
-      cta: { label: "Få tilbud til din nye bolig", types: ["house", "home_contents"] },
-    },
-    {
-      title: "Du har fået ny bil",
-      text: (
-        <>
-          Bilens mærke, model, alder og værdi påvirker prisen på bilforsikringen. En ny bil er{" "}
-          <strong>en naturlig anledning</strong> til at se, hvad flere selskaber vil tilbyde. Skriv
-          nummerpladen, så finder vi bilen. Har du også campingvogn eller autocamper, kan du få
-          tilbud på en{" "}
-          <Link
-            href="/campingforsikring"
-            className="font-medium text-brand underline underline-offset-4"
-          >
-            campingforsikring til vognen
-          </Link>{" "}
-          i samme formular.
-        </>
-      ),
-      image: IMG.newCar,
-      cta: { label: "Få tilbud på din bilforsikring", types: ["car"] },
-    },
-    {
-      title: "Dit liv har ændret sig",
-      text: (
-        <>
-          Børn, der flytter hjemmefra, nyt job, pension eller en ny partner kan ændre, hvad du har
-          brug for. Mange forsikringer er <strong>købt til det liv, man havde dengang</strong>.
-        </>
-      ),
-      image: IMG.emptyRoom,
-      cta: { label: "Få tilbud på dine forsikringer" },
-    },
-  ],
-  offerTitle: "Se, hvad andre selskaber vil tilbyde dig",
-  offerButton: "Få op til 3 tilbud",
-  readMore: { href: "/forsikringen-er-steget", label: "hvorfor din forsikring stiger" },
-  usesKfst: true,
-  sources: [],
-};
-
 /** Paid funnel "for dyre priser": price-increase ads land here. */
 export const PRICE_LISTICLE: ListicleContent = {
   path: "/artikel/derfor-stiger-din-forsikring",
@@ -259,7 +109,6 @@ export const PRICE_LISTICLE: ListicleContent = {
   metaTitle: "6 ting, du bør vide, når din forsikring stiger igen",
   metaDescription:
     "Din forsikring stiger hvert år, også uden skader. Her er seks ting om, hvordan prisen bliver sat, og hvad du kan gøre.",
-  indexed: false,
   heading: "Din forsikring er steget igen? 6 ting, du bør vide",
   updated: "9. december 2026",
   readMinutes: 3,
@@ -381,7 +230,6 @@ export const CAR_LISTICLE: ListicleContent = {
   metaTitle: "Har du købt ny bil? Sådan får du en god pris på forsikringen",
   metaDescription:
     "Du behøver ikke tage den første forsikring, du bliver tilbudt. Fem ting, der giver dig et bedre udgangspunkt for pris og dækning på din nye bil.",
-  indexed: false,
   heading: "Har du købt ny bil? 5 ting, der giver dig en bedre forsikring til den",
   updated: "9. december 2026",
   readMinutes: 3,
@@ -484,7 +332,6 @@ export const HOME_LISTICLE: ListicleContent = {
   metaTitle: "Skal du købe bolig? 5 ting om forsikringerne",
   metaDescription:
     "Husforsikring før lånet, ejerskifteforsikring og indbo på den nye adresse. Fem ting om forsikringerne, når du køber bolig.",
-  indexed: false,
   heading: "Skal du købe bolig? 5 ting, du skal have styr på med forsikringerne",
   updated: "9. december 2026",
   readMinutes: 3,

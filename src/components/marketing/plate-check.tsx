@@ -1,11 +1,11 @@
 "use client";
 
 import { ArrowRightIcon, CheckIcon, InfoIcon, LoaderCircleIcon } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
 
 import { EuPlateBand } from "@/components/form/fields/eu-plate-band";
+import { QuoteLink } from "@/components/quote-link";
 import { Button } from "@/components/ui/button";
 import { fieldLookupUrl, runFieldLookup } from "@/lib/form/field-lookup";
 import { normalizePlateInput, rememberPlateForForm } from "@/lib/form/plate-prefill";
@@ -48,6 +48,8 @@ export function PlateCheck({ className }: { className?: string }) {
       return;
     }
     setState({ status: "loading" });
+    // The form is next: fetch it while the register answers.
+    router.prefetch(CAR_FORM_HREF);
     const url = fieldLookupUrl("dk-license-plate", plate);
     const answer = url ? await runFieldLookup("dk-license-plate", url) : undefined;
     if (answer?.status === "found") {
@@ -208,12 +210,12 @@ export function PlateCheck({ className }: { className?: string }) {
             {(state.status === "idle" || state.status === "loading" || state.status === "invalid") && (
               <p className="text-center text-muted-foreground">
                 Har du ikke nummerpladen ved hånden?{" "}
-                <Link
+                <QuoteLink
                   href={CAR_FORM_HREF}
                   className="font-medium text-brand underline underline-offset-4 hover:text-cta-hover"
                 >
                   Fortsæt uden
-                </Link>
+                </QuoteLink>
               </p>
             )}
           </div>

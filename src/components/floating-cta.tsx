@@ -3,10 +3,11 @@
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
-import { findLandingPage, landingPageQuoteHref } from "@/config/landing-pages";
 import { GuidedChat } from "@/components/guided-chat";
+import { QuoteLink } from "@/components/quote-link";
+import { findLandingPage, landingPageQuoteHref } from "@/config/landing-pages";
 
 /** How far down (px) the user must scroll before the button shows. */
 const SHOW_AFTER = 400;
@@ -21,7 +22,12 @@ const SHOW_AFTER = 400;
  * Phones get a centred pill. Computers get the guided chat in the bottom
  * right corner instead (owner, 2026-12-08, see GuidedChat).
  */
-export function FloatingCta() {
+export function FloatingCta({
+  guideHrefs,
+}: {
+  /** The form link of each guide that opens it with insurances already chosen, by path. */
+  guideHrefs: Readonly<Record<string, string>>;
+}) {
   const pathname = usePathname();
   const inForm = pathname === "/tilbud" || pathname.startsWith("/tilbud/");
   const [scrolled, setScrolled] = useState(false);
@@ -47,11 +53,14 @@ export function FloatingCta() {
 
   if (inForm) return null;
   const visible = scrolled && !footerInView;
-  // On a landing page the button does the same as the page's own: the form
-  // with the type preselected, or on the car pages back to the plate check.
+  // The button does the same as the page's own: the form with the page's
+  // types preselected, or on the car pages back to the plate check.
   const landingPage = findLandingPage(pathname);
   const onCarPage = landingPage?.plateCheck === true;
-  const quoteHref = landingPage ? landingPageQuoteHref(landingPage) : "/tilbud";
+  const quoteHref = landingPage ? landingPageQuoteHref(landingPage) : (guideHrefs[pathname] ?? "/tilbud");
+
+  // The checklist has its own button, with the visitor's answers in it.
+  const ownButton = pathname === "/guide/forsikringstjek";
 
   return (
     <>
@@ -60,22 +69,35 @@ export function FloatingCta() {
       <div
         // Hidden: out of view, not clickable and not reachable by keyboard.
         inert={!visible}
+        hidden={ownButton}
         aria-hidden={!visible}
         className={`pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-4 transition-all duration-300 ease-out motion-reduce:transition-none md:hidden ${
           visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
         }`}
       >
-        <Link
-          href={onCarPage ? "#tjek-din-bil" : quoteHref}
-          className="pointer-events-auto inline-flex h-12 items-center gap-2 rounded-full border-2 border-brand bg-white px-6 font-semibold text-brand shadow-xl shadow-primary/30 transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none"
-        >
+        <CtaLink href={onCarPage ? "#tjek-din-bil" : quoteHref}>
           {onCarPage ? "Tjek din bil" : "Få tilbud"}
           <ArrowRightIcon aria-hidden className="size-4" />
-        </Link>
+        </CtaLink>
       </div>
 
       {/* Computers: the guided chat in the bottom right corner. */}
       <GuidedChat visible={visible} />
     </>
+  );
+}
+
+/** A link to a place on the page, the form link for everything else. */
+function CtaLink({ href, children }: { href: string; children: ReactNode }) {
+  const className =
+    "pointer-events-auto inline-flex h-12 items-center gap-2 rounded-full border-2 border-brand bg-white px-6 font-semibold text-brand shadow-xl shadow-primary/30 transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:outline-none";
+  return href.startsWith("#") ? (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <QuoteLink href={href} className={className}>
+      {children}
+    </QuoteLink>
   );
 }

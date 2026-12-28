@@ -1,10 +1,10 @@
 "use client";
 
 import { XIcon } from "lucide-react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { QuoteLink } from "@/components/quote-link";
 import { hasPlateCheck } from "@/config/landing-pages";
 import { ANNOUNCEMENT } from "@/config/site";
 
@@ -106,9 +106,9 @@ export function AnnouncementBar() {
       <p className="max-w-none px-12 py-3 text-center text-sm">
         {announcement.text}{" "}
         {announcement.link && (
-          <Link href={announcement.link.href} className="font-semibold whitespace-nowrap text-brand underline underline-offset-4 hover:text-primary">
+          <QuoteLink href={announcement.link.href} className="font-semibold whitespace-nowrap text-brand underline underline-offset-4 hover:text-primary">
             {announcement.link.label}
-          </Link>
+          </QuoteLink>
         )}
       </p>
       <button

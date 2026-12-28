@@ -35,6 +35,7 @@ export function pageMetadata({
   brandInTitle = true,
   description,
   image = DEFAULT_SHARE_IMAGE,
+  type = path.startsWith("/artikel/") || path.startsWith("/guide/") ? "article" : "website",
   robots,
 }: {
   path: string;
@@ -44,6 +45,8 @@ export function pageMetadata({
   brandInTitle?: boolean;
   description?: string;
   image?: ShareImage;
+  /** og:type. Articles under /artikel and /guide get theirs from the path. */
+  type?: "article" | "website";
   robots?: Metadata["robots"];
 }): Metadata {
   // As in the browser tab: the layout's title template adds the brand.
@@ -54,7 +57,7 @@ export function pageMetadata({
     ...(description ? { description } : {}),
     alternates: { canonical: path },
     openGraph: {
-      type: path.startsWith("/artikel/") || path.startsWith("/guide/") ? "article" : "website",
+      type,
       locale: "da_DK",
       siteName: SITE.name,
       url: path,
