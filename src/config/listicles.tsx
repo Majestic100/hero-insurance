@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import type { InsuranceType } from "@/config/forms/insurance-types";
 import { SOURCES } from "@/config/life-events";
@@ -205,7 +206,15 @@ export const SIGNS_LISTICLE: ListicleContent = {
         <>
           Bilens mærke, model, alder og værdi påvirker prisen på bilforsikringen. En ny bil er{" "}
           <strong>en naturlig anledning</strong> til at se, hvad flere selskaber vil tilbyde. Skriv
-          nummerpladen, så finder vi bilen.
+          nummerpladen, så finder vi bilen. Har du også campingvogn eller autocamper, kan du få
+          tilbud på en{" "}
+          <Link
+            href="/campingforsikring"
+            className="font-medium text-brand underline underline-offset-4"
+          >
+            campingforsikring til vognen
+          </Link>{" "}
+          i samme formular.
         </>
       ),
       image: IMG.newCar,

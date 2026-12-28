@@ -54,7 +54,7 @@ const STEPS: { title: string; text: ReactNode; picture: ReactNode }[] = [
   },
 ];
 
-export function HowItWorks({ className }: { className?: string }) {
+export function HowItWorks({ title = TITLE, className }: { title?: string; className?: string }) {
   return (
     // The panel sits in the page container, so it lines up with the
     // header, hero and USP band, and the hero's light blue instead of the
@@ -66,7 +66,7 @@ export function HowItWorks({ className }: { className?: string }) {
     >
       <div className="page-container">
         <div className="section-panel bg-secondary">
-          <SectionHeading id="saadan-virker-det-titel" eyebrow="Sådan virker det" title={TITLE} />
+          <SectionHeading id="saadan-virker-det-titel" eyebrow="Sådan virker det" title={title} />
           <ol className="mt-12 grid gap-gutter sm:grid-cols-2 lg:grid-cols-3">
             {STEPS.map((step, index) => (
               <li key={step.title} className="flex flex-col overflow-hidden rounded-2xl bg-card">
