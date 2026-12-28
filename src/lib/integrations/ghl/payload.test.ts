@@ -27,7 +27,14 @@ describe("buildGhlContactPayload", () => {
       rki_status: "no",
       membership: "fdm",
       search_reason: "moving_in_together",
-      attribution: { utm_source: "facebook", utm_campaign: "listicle_bil", landing_page: "/artikel/forsikring-naar-du-koeber-bil", evil: "x" },
+      attribution: {
+        utm_source: "facebook",
+        utm_campaign: "listicle_bil",
+        utm_term: "bilforsikring",
+        utm_id: "120235496237810259",
+        landing_page: "/artikel/forsikring-naar-du-koeber-bil",
+        evil: "x",
+      },
       insurances: [
         {
           insurance_type: "car",
@@ -64,6 +71,8 @@ describe("buildGhlContactPayload", () => {
       utm_medium: "",
       utm_campaign: "listicle_bil",
       utm_content: "",
+      utm_term: "bilforsikring",
+      utm_id: "120235496237810259",
       landing_page: "/artikel/forsikring-naar-du-koeber-bil",
       marketing_consent: false,
       source: "blivgodtforsikret",
@@ -109,7 +118,35 @@ describe("buildGhlContactPayload", () => {
       marketing_consent: true,
       marketing_consent_version: "2026-12-10.1",
       marketing_consent_at: "2026-12-10T12:00:01Z",
+      utm_term: "",
+      utm_id: "",
     });
+  });
+
+  it("drops an ad id that is not digits, and a blank keyword", () => {
+    const payload = buildGhlContactPayload({
+      id: LEAD_ID,
+      created_at: "2026-12-10T12:00:00Z",
+      first_name: "Test",
+      last_name: "Testesen",
+      email: "test@example.dk",
+      phone: "12345678",
+      street_address: null,
+      postal_code: null,
+      city: null,
+      birth_year: null,
+      rki_status: null,
+      membership: null,
+      search_reason: null,
+      attribution: { utm_id: "{{ad.id}}", utm_term: "  " },
+      insurances: [],
+      marketing_consent: false,
+    });
+    expect(payload.utm_id).toBe("");
+    expect(payload.utm_term).toBe("");
+    expect(ghlCustomFields(payload).map((field) => field.key)).toEqual(
+      expect.arrayContaining(["utm_id", "utm_term"]),
+    );
   });
 
   it("joins names the Danish way", () => {

@@ -48,5 +48,6 @@ from report_ads('2027-01-01', '2027-01-31') group by 1 order by 2 desc;
   disappears; spend stays. Add a monthly snapshot before 2027-12.
 - A status a partner changes directly in GoHighLevel does not come back:
   only the e-mail buttons and the outcomes API update `partner_status`.
-- Leads from ads without `utm_id`, or from a new tab or full reload (the
-  attribution is kept in memory), count under ad id null.
+- Leads from ads without `utm_id` count under ad id null. A reload in the
+  same tab keeps the ad id when the visitor has accepted marketing cookies
+  (`sessionStorage`). A new tab does not: that storage is per tab.

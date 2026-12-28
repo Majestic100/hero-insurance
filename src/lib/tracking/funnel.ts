@@ -6,7 +6,7 @@
  * Needs no consent, so it runs for every visitor: the browser stores and
  * reads nothing for it (no cookie, no storage, no id), and the request
  * carries only the step, the event and the visit's UTM campaign and
- * landing page (attribution.ts, in memory). The server keeps no IP or user
+ * landing page (whatever attribution.ts already remembered). The server keeps no IP or user
  * agent, only the counts. Client only; the parser is shared with the route.
  */
 

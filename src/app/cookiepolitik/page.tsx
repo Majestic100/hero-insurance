@@ -58,6 +58,13 @@ const STATISTICS: CookieRow[] = [
 
 const MARKETING: CookieRow[] = [
   {
+    name: "Kampagne (sessionStorage)",
+    provider: "Os",
+    purpose:
+      "Husker, hvilken annonce du kom fra (utm-parametre, fbclid og den første side), så det stadig gælder, hvis du genindlæser siden. Kun når du har sagt ja til marketing. Slettes, hvis du afviser eller trækker samtykket tilbage.",
+    duration: "Til du lukker fanen",
+  },
+  {
     name: "_fbp",
     provider: "Meta",
     purpose: "Genkender din browser, så vi kan måle, om vores annoncer virker.",
@@ -94,9 +101,9 @@ export default function CookiePolicyPage() {
   return (
     <ContentPage
       title="Cookiepolitik"
-      // The Clarity sections (legal review 2026-12-09) show only while
-      // Clarity is on, so the date follows them.
-      updated={STATISTICS_ENABLED ? "9. december 2026" : "30. november 2026"}
+      // Campaign parameters in sessionStorage (2026-12-18). The Clarity
+      // sections still show only while Clarity is on.
+      updated="18. december 2026"
       intro={
         <p>
           Cookies er små filer, som hjemmesider gemmer i din browser. Vi

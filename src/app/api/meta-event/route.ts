@@ -6,6 +6,7 @@ import { getMetaEnv } from "@/lib/env/server";
 import { CONSENT_COOKIE, parseConsent, readCookie } from "@/lib/tracking/consent";
 import { postMetaEvents } from "@/lib/tracking/meta-capi";
 import { buildMetaPageEvent } from "@/lib/tracking/meta-event";
+import { parseFbc } from "@/lib/tracking/meta-ids";
 import { parsePageEvent } from "@/lib/tracking/meta-page-event";
 
 const MAX_BODY_BYTES = 2_000;
@@ -48,7 +49,8 @@ export async function POST(request: Request) {
     eventTime: new Date(),
     sourceUrl: event.url,
     customData: event.step && { step: event.step.id, step_number: event.step.number },
-    fbc: readCookie(cookieHeader, "_fbc"),
+    // The cookie when it was set; otherwise this visit's click id from the body.
+    fbc: readCookie(cookieHeader, "_fbc") ?? parseFbc((body as { fbc?: unknown }).fbc),
     fbp: readCookie(cookieHeader, "_fbp"),
     ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim(),
     userAgent: request.headers.get("user-agent") ?? undefined,

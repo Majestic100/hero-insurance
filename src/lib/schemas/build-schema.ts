@@ -15,6 +15,7 @@ import {
   type FormValues,
 } from "@/lib/form/step-sequence";
 import { getVisibleFields } from "@/lib/form/visibility";
+import { normalizeDanishPhone } from "@/lib/format-phone";
 
 /**
  * Generates zod schemas from the form configuration. This is the only place
@@ -124,7 +125,7 @@ const TEXT_FORMATS: Record<
     message: "Skriv en gyldig e-mailadresse.",
   },
   "phone-dk": {
-    normalize: (text) => text.replace(/[\s-]/g, "").replace(/^(\+45|0045)/, ""),
+    normalize: normalizeDanishPhone,
     pattern: /^\d{8}$/,
     message: "Skriv et dansk telefonnummer med 8 cifre.",
   },

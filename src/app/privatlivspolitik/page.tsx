@@ -22,9 +22,9 @@ export default function PrivacyPolicyPage() {
   return (
     <ContentPage
       title="Privatlivspolitik"
-      // The Clarity sections (legal review 2026-12-09) show only while
-      // Clarity is on, so the date follows them.
-      updated="9. december 2026"
+      // Campaign parameters in sessionStorage (2026-12-18) and, while
+      // Clarity is on, the Clarity sections (legal review 2026-12-09).
+      updated="18. december 2026"
       intro={
         <p>
           Her kan du læse, hvilke oplysninger vi indsamler, hvorfor, hvem vi
@@ -93,9 +93,13 @@ export default function PrivacyPolicyPage() {
         ) : null}
         <li>
           Hvilken annonce eller side du kom fra (kampagneoplysninger i
-          linket, fx <code>utm_campaign</code>), som vi gemmer sammen med din
-          forespørgsel, så vi kan se, hvilke annoncer der giver forespørgsler.
-          Det gemmes ikke i din browser.
+          linket, fx <code>utm_campaign</code> og <code>fbclid</code>).
+          Siger du ja til marketingcookies, gemmer vi dem i din browsers
+          sessionStorage, så de følger med, hvis du genindlæser siden eller
+          går videre i samme fane. De slettes, når du lukker fanen, eller
+          hvis du afviser eller trækker marketingcookies tilbage. Vi gemmer
+          dem også sammen med din forespørgsel, så vi kan se, hvilke
+          annoncer der giver forespørgsler.
         </li>
         <li>
           Dine svar og kontaktoplysninger gemmes midlertidigt i din egen

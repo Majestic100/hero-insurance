@@ -9,7 +9,8 @@
 
 import { metaValue } from "@/config/meta-values";
 
-import { CONSENT_COOKIE, parseConsent, readCookie } from "./consent";
+import { hasMarketingConsent } from "./consent";
+import { fbcFromClickId } from "./meta-ids";
 import { normalizeForMeta } from "./meta-normalize";
 import type { PageEventName } from "./meta-page-event";
 
@@ -22,10 +23,6 @@ function newEventId() {
     : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 }
 
-function hasMarketingConsent() {
-  return parseConsent(readCookie(document.cookie, CONSENT_COOKIE))?.marketing === true;
-}
-
 /** Sends the same event through our server, for when the pixel is blocked. */
 function sendServerCopy(
   eventName: PageEventName,
@@ -33,7 +30,14 @@ function sendServerCopy(
   step?: { id: string; number: number },
 ) {
   if (!process.env.NEXT_PUBLIC_META_PIXEL_ID || !hasMarketingConsent()) return;
-  const body = JSON.stringify({ eventName, eventId, url: window.location.href, step });
+  // The ad click, for when the _fbc cookie could not be set (same as /api/leads).
+  const body = JSON.stringify({
+    eventName,
+    eventId,
+    url: window.location.href,
+    step,
+    fbc: fbcFromClickId(),
+  });
   try {
     // A beacon survives a navigation right after the event.
     const sent = navigator.sendBeacon?.(

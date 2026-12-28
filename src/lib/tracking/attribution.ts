@@ -4,11 +4,16 @@
  * funnel and ad (utm_campaign=listicle_bil, utm_content={{ad.name}},
  * utm_id={{ad.id}}).
  *
- * Kept in memory only, like the Meta click id (meta-ids.ts): no cookie and
- * no storage, so it needs no consent. It survives client-side navigation
- * from a landing page to /tilbud, not a full reload or a new tab. No React,
- * no server-only code: the parser is shared with the API route.
+ * Kept in memory for the page load, so a client-side navigation from a
+ * landing page to /tilbud still has it. With marketing consent it is also
+ * written to sessionStorage (same tab, gone when the tab closes), so a
+ * reload keeps it. Without that consent it is never read from or written
+ * to storage. A fresh URL with UTM parameters replaces a stored visit.
+ * No React, no server-only code: the parser is shared with the API route.
  */
+
+import { hasMarketingConsent, readBrowserConsent } from "./consent";
+import { clearStoredClickId, persistClickId } from "./meta-ids";
 
 export const UTM_KEYS = [
   "utm_source",
@@ -61,14 +66,95 @@ export function attributionFromUrl(search: string, pathname: string): Attributio
   return cleanAttribution(raw);
 }
 
+/** sessionStorage key for the consented visit. Not a cookie. */
+export const ATTRIBUTION_STORAGE_KEY = "hero-insurance:attribution";
+
 let remembered: Attribution | undefined;
 
-/** Call once on page load. The first visit with UTMs wins. */
+/** sessionStorage, or undefined during SSR and when the browser blocks it. */
+function browserSessionStorage(): Storage | undefined {
+  try {
+    if (typeof window === "undefined") return undefined;
+    return window.sessionStorage;
+  } catch {
+    return undefined;
+  }
+}
+
+function readStoredAttribution(): Attribution | undefined {
+  if (!hasMarketingConsent()) return undefined;
+  try {
+    const raw = browserSessionStorage()?.getItem(ATTRIBUTION_STORAGE_KEY);
+    if (!raw) return undefined;
+    return cleanAttribution(JSON.parse(raw));
+  } catch {
+    return undefined;
+  }
+}
+
+function writeStoredAttribution(value: Attribution) {
+  if (!hasMarketingConsent()) return;
+  try {
+    browserSessionStorage()?.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(value));
+  } catch {
+    // Private mode or storage blocked. The visit still works from memory.
+  }
+}
+
+/** Drops the stored visit. Used when marketing consent is refused or withdrawn. */
+export function clearStoredAttribution() {
+  try {
+    browserSessionStorage()?.removeItem(ATTRIBUTION_STORAGE_KEY);
+  } catch {
+    // Nothing to clear, or storage is blocked.
+  }
+}
+
+/**
+ * Writes the in-memory visit to sessionStorage. Call when marketing consent
+ * is granted, including when the visitor accepts on the landing page itself.
+ */
+export function persistAttribution() {
+  if (!remembered) return;
+  writeStoredAttribution(remembered);
+}
+
+/**
+ * Call once on page load. A URL with UTM parameters wins over sessionStorage.
+ * Storage is only touched when the visitor has already made a marketing choice:
+ * granted reads and writes, declined deletes.
+ */
 export function rememberAttribution() {
   if (typeof window === "undefined" || remembered) return;
-  remembered = attributionFromUrl(window.location.search, window.location.pathname);
+  const fromUrl = attributionFromUrl(window.location.search, window.location.pathname);
+  const marketing = readBrowserConsent()?.marketing;
+  if (fromUrl) {
+    remembered = fromUrl;
+    if (marketing === true) writeStoredAttribution(fromUrl);
+    else if (marketing === false) clearStoredAttribution();
+    return;
+  }
+  if (marketing === true) {
+    remembered = readStoredAttribution();
+    return;
+  }
+  if (marketing === false) clearStoredAttribution();
 }
 
 export function getAttribution(): Attribution | undefined {
   return remembered;
+}
+
+/**
+ * After a marketing choice: keep the visit for this tab, or delete it.
+ * Also covers the Meta click id (meta-ids.ts), which follows the same rule.
+ */
+export function syncVisitStorage(marketing: boolean) {
+  if (marketing) {
+    persistAttribution();
+    persistClickId();
+    return;
+  }
+  clearStoredAttribution();
+  clearStoredClickId();
 }

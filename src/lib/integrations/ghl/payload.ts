@@ -83,6 +83,10 @@ export type GhlContactPayload = {
   utm_campaign: string;
   /** Meta: the ad name ({{ad.name}}). */
   utm_content: string;
+  /** Paid-search keyword, or "". */
+  utm_term: string;
+  /** Meta: the ad id ({{ad.id}}), digits only, or "". */
+  utm_id: string;
   /** First page of the visit, e.g. "/artikel/forsikring-naar-du-koeber-bil". */
   landing_page: string;
   /** Readable Danish summary of all answers, one block per insurance. */
@@ -233,6 +237,8 @@ function attributionFields(input: unknown) {
     utm_medium: clean.utm_medium ?? "",
     utm_campaign: clean.utm_campaign ?? "",
     utm_content: clean.utm_content ?? "",
+    utm_term: clean.utm_term ?? "",
+    utm_id: clean.utm_id ?? "",
     landing_page: clean.landing_page ?? "",
   };
 }

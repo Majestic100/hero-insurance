@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import type { FieldConfig } from "@/config/forms/types";
+import { buildFieldSchema } from "@/lib/schemas/build-schema";
+
 import {
   describeMetaResponse,
   buildMetaLeadEvent,
@@ -35,6 +38,20 @@ describe("normalizeForMeta", () => {
       postalCode: "2100",
       city: "københavnø",
     });
+  });
+
+  it("hashes the same phone as the form schema, including 0045 and +45", () => {
+    const phone: FieldConfig = { type: "text", name: "phone", label: "Telefon", format: "phone-dk" };
+    const schema = buildFieldSchema(phone);
+    for (const raw of ["12 34 56 78", "+45 12345678", "+4512345678", "0045 1234-5678", "004512345678", "12345678"]) {
+      const parsed = schema.safeParse(raw);
+      expect(parsed.success, raw).toBe(true);
+      if (!parsed.success) continue;
+      const fromRaw = normalizeForMeta({ ...input, phone: raw }).phone;
+      const fromStored = normalizeForMeta({ ...input, phone: String(parsed.data) }).phone;
+      expect(fromRaw, raw).toBe("4512345678");
+      expect(fromStored, raw).toBe(fromRaw);
+    }
   });
 });
 

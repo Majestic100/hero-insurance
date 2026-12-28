@@ -23,9 +23,8 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test
+      # Same fast checks as the Claude Code Stop hook.
+      - run: bash scripts/check.sh
       # Builds without secrets: env vars are validated lazily.
       - run: npm run build
 

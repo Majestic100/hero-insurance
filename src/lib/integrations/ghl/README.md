@@ -20,7 +20,8 @@ Our side is two small pieces, both off until their env var is set:
   Danish text, one block per insurance, incl. motor register data),
   `answers_json` (all answers as codes), `membership`, `search_reason`
   (readable, e.g. "Vi flytter sammen"), `utm_source`, `utm_medium`,
-  `utm_campaign`, `utm_content` (Meta ad name), `landing_page`,
+  `utm_campaign`, `utm_content` (Meta ad name), `utm_term`, `utm_id`
+  (Meta ad id, `{{ad.id}}`, digits only), `landing_page`,
   `partner_names` (who will contact the customer, e.g. "A, B og C"),
   `partner_count`, `marketing_consent`, `marketing_consent_version`,
   `marketing_consent_at`, `source`.
@@ -78,8 +79,9 @@ Our side is two small pieces, both off until their env var is set:
 1. **Custom fields** on the contact (all of them exist in "Bliv Godt
    Forsikret" since 2026-12-17; a field missing in GHL is skipped): `lead_id`, `insurance_types`,
    `birth_year`, `rki` (text), `answers_summary` (large text, shown when
-   calling), `search_reason`, `utm_campaign`, `utm_content`,
-   `landing_page` (text), `marketing_consent` (checkbox or text). Address, postal code
+   calling), `search_reason`, `utm_campaign`, `utm_content`, `utm_term`,
+   `utm_id` (text, the Meta ad id), `landing_page` (text),
+   `marketing_consent` (checkbox or text). Address, postal code
    and city map to GHL's own address fields. `answers_json` is optional.
 2. **Survey** in GHL (Sites > Surveys) with three questions: "Er du blevet
    kontaktet af et forsikringsselskab?" (Ja/Nej), "Har du fået et tilbud?"

@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { syncVisitStorage } from "./attribution";
 import {
   CONSENT_COOKIE,
   CONSENT_MAX_AGE_SECONDS,
@@ -65,6 +66,9 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
       storeFbcFromClickId();
       ensureFbp();
     }
+    // UTM parameters, landing page and fbclid: kept for this tab only with
+    // marketing consent, and deleted when that consent is refused.
+    syncVisitStorage(consent.marketing);
     setSettingsOpen(false);
     notify();
   }, []);

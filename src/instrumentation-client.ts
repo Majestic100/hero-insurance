@@ -4,15 +4,17 @@ import { rememberAttribution } from "./lib/tracking/attribution";
 import { CONSENT_COOKIE, parseConsent, readCookie } from "./lib/tracking/consent";
 import { ensureFbp, rememberClickId, storeFbcFromClickId } from "./lib/tracking/meta-ids";
 
-// Keep a Meta click id (?fbclid=) in memory; it is only stored as a cookie
-// once the user gives marketing consent (src/lib/tracking/meta-ids.ts), or
-// right away when they consented on an earlier visit (a new ad click).
+// Keep a Meta click id (?fbclid=) in memory. It is stored as a cookie, and
+// in sessionStorage for this tab, only with marketing consent
+// (src/lib/tracking/meta-ids.ts). A visitor who already consented keeps a
+// new ad click, including across a reload.
 rememberClickId();
 if (parseConsent(readCookie(document.cookie, CONSENT_COOKIE))?.marketing) {
   storeFbcFromClickId();
   ensureFbp();
 }
-// The UTM parameters of the visit, in memory only (attribution.ts).
+// UTM parameters and landing page (attribution.ts): memory always, and
+// sessionStorage only when marketing consent is already granted.
 rememberAttribution();
 
 /**

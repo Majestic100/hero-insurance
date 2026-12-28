@@ -8,8 +8,16 @@ consent. Everything is off until Meta is configured (see `.env.example`).
   banner text changes.
 - `consent-context.tsx`: the consent in React; the banner is
   `src/components/consent-banner.tsx`, reopened from the footer.
+- `attribution.ts`: UTM parameters and landing page. In memory for the
+  page load. With marketing consent, also `sessionStorage`
+  (`hero-insurance:attribution`) for this tab, so a reload keeps them.
+  A fresh URL replaces the stored visit. Declining or withdrawing
+  marketing consent deletes it. `syncVisitStorage` does the same for the
+  click id.
 - `meta-ids.ts`: keeps `?fbclid=` in memory and stores it as `_fbc` only
-  after consent.
+  after consent. With that consent it is also kept in `sessionStorage`
+  (`hero-insurance:fbclid`) for this tab. A fresh `fbclid` in the URL
+  replaces the stored one.
 - `meta-pixel.tsx`: loads the Meta Pixel only with consent and a pixel id;
   PageView on every page.
 - `track.ts`: `QuoteStepViewed` per form step and `Lead` after a saved lead.
