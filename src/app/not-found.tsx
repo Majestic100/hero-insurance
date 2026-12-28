@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { QuoteLink } from "@/components/quote-link";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export default function NotFound() {
       </p>
       <div className="flex flex-col gap-3 sm:flex-row">
         <Button asChild variant="cta" size="lg">
-          <Link href="/tilbud">Få tilbud på forsikring</Link>
+          <QuoteLink href="/tilbud">Få tilbud på forsikring</QuoteLink>
         </Button>
         <Button asChild variant="outline" size="lg">
           <Link href="/">Til forsiden</Link>

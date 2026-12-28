@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 import { AllGuidesLink } from "@/components/marketing/all-guides-link";
 import { ArticleBlocks } from "@/components/marketing/article-blocks";
@@ -35,8 +36,12 @@ export function guideArticleMetadata(guide: GuideArticleContent): Metadata {
 
 const COLUMN = "mx-auto w-full max-w-3xl px-4";
 
-/** A guide that answers one search question (config/guide-articles.ts). */
-export function GuideArticlePage({ guide }: { guide: GuideArticleContent }) {
+/**
+ * A guide that answers one search question (config/guide-articles.ts).
+ * `tool` is something to use, e.g. a checklist, in the place of the first
+ * button: it has its own.
+ */
+export function GuideArticlePage({ guide, tool }: { guide: GuideArticleContent; tool?: ReactNode }) {
   const href = quoteFormHref(guide.types);
 
   return (
@@ -58,6 +63,7 @@ export function GuideArticlePage({ guide }: { guide: GuideArticleContent }) {
             {guide.heading}
           </h1>
 
+          {guide.intro && <p className="mt-4 text-lg text-muted-foreground">{guide.intro}</p>}
           <aside aria-label="Kort fortalt" className="mt-6 rounded-2xl border-l-4 border-foreground bg-secondary p-6 md:text-lg">
             <p className="font-semibold">Kort fortalt</p>
             <p className="mt-2">{guide.summary}</p>
@@ -67,7 +73,7 @@ export function GuideArticlePage({ guide }: { guide: GuideArticleContent }) {
               <InsurancePicker />
             </div>
           ) : (
-            <QuoteCta href={href} className="mt-8" />
+            (tool ?? <QuoteCta href={href} className="mt-8" />)
           )}
         </div>
 

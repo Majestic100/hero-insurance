@@ -83,8 +83,12 @@ src/
                               /guide is the overview of every guide and
                               insurance page, built from the same list as the
                               footer, sitemap and llms.txt;
-                              guide/samlerabat and guide/spare-paa-forsikringer are
-                              built from config/guide-articles.ts
+                              every guide except guide/hvornaar-skifte-forsikring
+                              is built from config/guide-articles.ts (also
+                              forsikringen-er-steget); guide/forsikringstjek holds
+                              the checklist (rules in config/insurance-check.ts),
+                              hvornaar-skifte-forsikring the cancellation date
+                              calculator (dates in lib/guides/)
     forsikring-ved-boligkoeb/, forsikring-til-ny-bil/, forsikring-ved-sammenflytning/
                               life-event pages (config/life-events.ts); every
                               occasion is in guide/hvornaar-skifte-forsikring
@@ -112,7 +116,10 @@ src/
     marketing/                sections shared by the marketing and legal pages
     site-header.tsx           header shown on every page
     site-footer.tsx           footer with links to all pages
-    consent-banner.tsx        cookie consent banner (Meta only after "Accepter")
+    consent-banner.tsx        cookie consent banner (Meta only after "Accepter"),
+                              in the server HTML; consent-boot.tsx hides it before
+                              paint when a choice exists and keeps an early tap
+    quote-link.tsx            link to /tilbud (see Conventions)
   config/
     forms/                    form configuration: fields per insurance type, as data
     partners.ts               partners and which insurance types each gets
@@ -122,6 +129,7 @@ src/
                               footer, sitemap, llms.txt), and the KFST source
     life-events.ts            content of the life-event pages, with sources
     guide-articles.ts         content of the guides built from sections
+    insurance-check.ts        questions and rules of the checklist
     article.ts                blocks for long pages (text, table, list, steps, CTA),
                               shared by the three configs above
     retention.ts              how long leads are kept (privacy policy, cron)
@@ -453,6 +461,11 @@ identifiers it needs.
   or page that reads no runtime data is prerendered at build time. Call
   `await connection()` (from `next/server`) in handlers that must run per
   request, as `/api/health` does.
+- **Links to the quote form use `QuoteLink`**
+  (`src/components/quote-link.tsx`), not `Link`. It loads the form's code
+  when the visitor points at, taps or focuses the link, so content pages do
+  not download about 80 KB they may never use. Fonts used on one page only
+  are not preloaded (Geist Mono).
 - **Colours (owner's colour brief, 2026-12-09).** Colours come from the
   colour roles in `:root` (`src/app/globals.css`). Blue (`--brand`/`--cta`,
   #005691) only for what can be clicked; `--primary` (#004A7C) only as a

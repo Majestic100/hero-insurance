@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { KfstSourceNote } from "@/components/marketing/source-note";
+import { QuoteLink } from "@/components/quote-link";
 import { Button } from "@/components/ui/button";
 import type { ListicleContent } from "@/config/listicles";
 import { SITE } from "@/config/site";
@@ -107,13 +108,13 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
               <p className="mt-3 max-w-3xl md:text-lg">{text}</p>
               {cta && (
                 <p className="mt-3">
-                  <Link
+                  <QuoteLink
                     href={quoteFormHref(cta.types ?? content.types)}
                     className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline underline-offset-4 md:text-lg"
                   >
                     <span aria-hidden>👉</span>
                     {cta.label}
-                  </Link>
+                  </QuoteLink>
                 </p>
               )}
             </li>
@@ -151,10 +152,10 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
             variant="cta"
             className="mt-8 w-full sm:w-auto"
           >
-            <Link href={formHref}>
+            <QuoteLink href={formHref}>
               {content.offerButton}
               <ArrowRightIcon aria-hidden />
-            </Link>
+            </QuoteLink>
           </Button>
           <p className="mt-6 text-sm text-muted-foreground">
             Vi giver ikke råd om, hvilken forsikring du skal vælge. Tilbuddene

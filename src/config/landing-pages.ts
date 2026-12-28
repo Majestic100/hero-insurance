@@ -3015,10 +3015,10 @@ export const APARTMENT_PAGE: LandingPageContent = {
   shortLabel: "Lejlighed",
   metaTitle: "Lejlighedsforsikring: få tilbud",
   metaDescription:
-    "Få op til 3 tilbud på forsikring til din lejlighed, uanset om du ejer, lejer eller bor i andel. Skriv adressen, og udfyld én formular. Gratis.",
+    "Få tilbud på forsikring til din lejlighed, uanset om du ejer, lejer eller bor i andel. Skriv adressen, og udfyld én formular. Gratis.",
   heading: "Få tilbud på forsikring til din lejlighed",
   intro:
-    "I en lejlighed er det som regel indboforsikringen, du selv skal have styr på. Skriv din adresse, og svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+    "I en lejlighed er det som regel indboforsikringen, du selv skal have styr på. Skriv din adresse, og svar på få spørgsmål, så giver forsikringsselskaber og formidlere dig et tilbud.",
   coverage: {
     title: "Hvilken forsikring skal man have i en lejlighed?",
     answer:
@@ -3135,12 +3135,12 @@ export const ELECTRIC_CAR_PAGE: LandingPageContent = {
   path: "/elbilforsikring",
   label: "Elbilforsikring",
   shortLabel: "Elbil",
-  metaTitle: "Elbilforsikring: få op til 3 tilbud",
+  metaTitle: "Elbilforsikring: tilbud til din elbil",
   metaDescription:
-    "Få op til 3 tilbud på forsikring til din elbil. Skriv nummerpladen, så finder vi bilen. Se, hvad du kan spørge til om batteri og ladekabel. Gratis.",
+    "Få tilbud på forsikring til din elbil. Skriv nummerpladen, så finder vi bilen. Se, hvad du kan spørge til om batteri og ladekabel. Gratis.",
   heading: "Få tilbud på forsikring til din elbil",
   intro:
-    "Skriv din nummerplade, så henter vi bilens oplysninger i Motorregistret. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+    "Skriv din nummerplade, så henter vi bilens oplysninger i Motorregistret. Svar på få spørgsmål, så giver forsikringsselskaber og formidlere dig et tilbud.",
   plateCheck: true,
   coverage: {
     title: "Hvad dækker en elbilforsikring?",

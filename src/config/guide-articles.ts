@@ -3,6 +3,7 @@ import type { ArticleSection, Source } from "@/config/article";
 import { CONTACT_FAQ, FREE_FAQ } from "@/config/faq";
 import type { InsuranceType } from "@/config/forms/insurance-types";
 import { KFST_REPORT } from "@/config/guides";
+import { REQUIRED_SECTION_ID } from "@/config/insurance-check";
 
 /**
  * Guides that answer one search question each, rendered by
@@ -24,6 +25,8 @@ export type GuideArticleContent = {
   heading: string;
   /** Shown in the byline. Change it when the content changes. */
   updated: string;
+  /** A line or two under the heading, on a page that needs one before "Kort fortalt". */
+  intro?: string;
   /** "Kort fortalt", in 40 to 60 words. */
   summary: string;
   image: { src: string; alt: string };
@@ -1149,10 +1152,246 @@ export const HOME_SALE_GUIDE: GuideArticleContent = {
   ctaBand: { title: "Få tilbud på forsikringer til din nye bolig", text: CTA_BAND_TEXT },
 };
 
+const CHECK_ANSWERS = {
+  required:
+    "Har du bil, motorcykel eller knallert, skal køretøjet have en ansvarsforsikring. Det samme gælder en ATV med nummerplader. Har du hund, skal den også have en ansvarsforsikring, og det skal en hest, en speedbåd og en vandscooter også. Indbo-, hus-, ulykkes-, livs- og rejseforsikring er frivillige.",
+  house:
+    "Nej, loven kræver ikke, at du har en husforsikring. Men har du lån i huset, kræver banken eller realkreditinstituttet stort set altid, at det er brandforsikret. Brandforsikringen er typisk en del af husforsikringen. Uden den står du selv med udgiften, hvis huset bliver skadet.",
+  liabilityOrKasko:
+    "Ansvarsforsikringen dækker skader, du laver på andre personer og deres ting, og den er lovpligtig for biler, motorcykler og knallerter. Kaskoforsikringen dækker skader på dit eget køretøj, fx ved uheld eller tyveri. Den er frivillig, men kan være et krav, hvis du har lån i køretøjet.",
+} as const;
+
+/** The guide around the checklist (config/insurance-check.ts). */
+export const CHECK_GUIDE: GuideArticleContent = {
+  path: "/guide/forsikringstjek",
+  breadcrumb: "Forsikringstjek",
+  metaTitle: "Forsikringstjek: hvilke forsikringer er lovpligtige og relevante?",
+  metaDescription:
+    "Tjek hvilke forsikringer der er lovpligtige, og hvilke der typisk er relevante for din bolig, bil, husstand og rejser. Få tilbud med én formular.",
+  heading: "Forsikringstjek: hvilke forsikringer skal du have?",
+  intro:
+    "Kun få forsikringer er et lovkrav. Resten afhænger af, hvordan du bor, hvad du kører i, og hvem du deler hverdagen med.",
+  updated: "28. december 2026",
+  summary:
+    "Har du bil, motorcykel, knallert eller hund, skal du have en ansvarsforsikring. Andre forsikringer er frivillige, men indboforsikring er typisk relevant for alle, og har du lån i huset, kræver banken stort set altid en brandforsikring. Svar på spørgsmålene herunder, og se en liste, der passer til dine svar.",
+  image: {
+    src: "/images/guides/telefon-og-notesbog.webp",
+    alt: "En mand ved køkkenbordet taler i telefon og tager noter",
+  },
+  types: [],
+  sections: [
+    {
+      id: REQUIRED_SECTION_ID,
+      title: "Lovpligtige forsikringer i Danmark",
+      blocks: [
+        { text: CHECK_ANSWERS.required },
+        {
+          table: {
+            title: "Hvem skal have en ansvarsforsikring?",
+            rowHeader: "Har du",
+            columns: ["Lovkrav", "Læs mere"],
+            rows: [
+              { label: "Bil eller elbil", cells: ["Ansvarsforsikring", "[Bilforsikring](/bilforsikring) og [elbilforsikring](/elbilforsikring)"] },
+              { label: "Motorcykel eller knallert", cells: ["Ansvarsforsikring", "[MC- og knallertforsikring](/mc-forsikring)"] },
+              { label: "ATV med nummerplader", cells: ["Ansvarsforsikring", "[ATV-forsikring](/mc-forsikring)"] },
+              { label: "Hund", cells: ["Ansvarsforsikring", "[Hundeforsikring](/dyreforsikring)"] },
+              { label: "Hest", cells: ["Ansvarsforsikring for skader, hesten laver, når den er løs", "[Hesteforsikring](/dyreforsikring)"] },
+              { label: "Speedbåd eller vandscooter", cells: ["Ansvarsforsikring", "[Bådforsikring](/baadforsikring)"] },
+            ],
+          },
+          note: "Tabellen gælder private. Driver du virksomhed eller har du ansatte, gælder der andre krav. Dækning og vilkår varierer mellem selskaber.",
+        },
+        {
+          text: "Fælles for lovkravene er, at de beskytter andre. Forsikringen betaler, når dit køretøj eller dit dyr laver skade på andre mennesker eller deres ting. Den dækker ikke dine egne ting eller dig selv.",
+        },
+      ],
+    },
+    {
+      id: "bolig",
+      title: "Forsikringer til din bolig",
+      blocks: [
+        {
+          text: "Hvilke forsikringer der er relevante for hjemmet, afhænger mest af, hvem der ejer bygningen. Dine ting er dit eget ansvar, uanset hvordan du bor.",
+        },
+        {
+          subsections: [
+            {
+              title: "Ejerbolig",
+              text: "Ejer du et hus, er en [husforsikring](/husforsikring) typisk relevant, fordi den dækker selve bygningen. Den er ikke et lovkrav, men har du lån i huset, kræver banken eller realkreditinstituttet stort set altid en brandforsikring. Ejer du en lejlighed, er bygningen som regel forsikret gennem ejerforeningen. Læs mere om [forsikring til lejlighed](/lejlighedsforsikring).",
+            },
+            {
+              title: "Andelsbolig",
+              text: "Andelsforeningen forsikrer som regel bygningen. Spørg foreningen, hvad dens forsikring dækker, og hvad du selv skal sørge for. En [indboforsikring](/indboforsikring) dækker dine ting og typisk også dit ansvar over for andre.",
+            },
+            {
+              title: "Lejebolig",
+              text: "Udlejers forsikring dækker kun bygningen. Den dækker hverken dine møbler, dit tøj eller din elektronik, hvis der sker en brand, en vandskade eller et indbrud. Er du lige flyttet hjemmefra, kan du læse om [flytning og forsikring](/forsikring-ved-sammenflytning).",
+            },
+            {
+              title: "Sommerhus",
+              text: "Et sommerhus har sin egen forsikring. En [fritidshusforsikring](/fritidshusforsikring) dækker bygningen. Tingene i huset er ofte ikke dækket af den almindelige indboforsikring, så spørg selskabet, hvordan de er dækket. Lejer du huset ud, skal selskabet også vide det.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "bil-og-mc",
+      title: "Forsikringer til bil, elbil og MC",
+      blocks: [
+        { text: CHECK_ANSWERS.liabilityOrKasko },
+        {
+          subsections: [
+            {
+              title: "Bil og elbil",
+              text: "Kravet om ansvarsforsikring er det samme for [bil](/bilforsikring) og [elbil](/elbilforsikring). Forsikringen skal gælde, før bilen kører på offentlig vej. Læs om [forsikring ved køb og salg af bil](/forsikring-til-ny-bil), hvis du er ved at skifte bil.",
+            },
+            {
+              title: "Motorcykel, ATV og knallert",
+              text: "En motorcykel skal have en ansvarsforsikring, og det skal en knallert 30 og en knallert 45 også. En ATV skal have en, når den er indregistreret. Ansvarsforsikringen dækker ikke dig selv som fører. Læs mere om [forsikring til MC, ATV og knallert](/mc-forsikring).",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "husstand",
+      title: "Forsikringer til husstanden",
+      blocks: [
+        {
+          text: "Når andre er afhængige af dig, eller du har ansvar for et dyr, kommer der flere forsikringer i spil. Her er kun hundens og hestens ansvarsforsikring et lovkrav.",
+        },
+        {
+          subsections: [
+            {
+              title: "Børn",
+              text: "En [ulykkesforsikring](/ulykkesforsikring) udbetaler et beløb, hvis en ulykke giver varigt mén. Den følger den enkelte person, så tjek, om børnene står på policen. Nogle børn er dækket gennem en af forældrenes forsikringer. Det står i betingelserne.",
+            },
+            {
+              title: "Samlever",
+              text: "Én indboforsikring kan ofte dække hele husstanden, men ulykkesforsikringen er personlig. Har I lån sammen, ser mange også på en [livsforsikring](/livsforsikring), der udbetaler et beløb til de efterladte. Mange har allerede en gennem pensionen, og det kan du se på PensionsInfo.",
+            },
+            {
+              title: "Kæledyr",
+              text: "En hund skal have en ansvarsforsikring, men det skal en kat ikke. Hundens ansvar kan være med i indboforsikringen, og det er det ikke altid, så se efter i policen. En sygeforsikring til dyret er frivillig og kan dække en del af regningen hos dyrlægen. Læs mere om [dyreforsikring](/dyreforsikring).",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "rejser",
+      title: "Rejseforsikring og dækning gennem andre forsikringer",
+      blocks: [
+        {
+          text: "En [rejseforsikring](/rejseforsikring) er frivillig. Den dækker typisk behandling og hjemtransport, hvis du bliver akut syg eller kommer til skade på rejsen. Det blå EU-sygesikringskort dækker nødvendig behandling i det offentlige i de europæiske lande, hvor det gælder, men ikke hjemtransport.",
+        },
+        {
+          text: "Før du køber en ny forsikring, kan du se, om du allerede har dækningen et andet sted. Det gælder ikke kun rejser:",
+        },
+        {
+          checklist: [
+            "Indboforsikringen kan have rejsedækning, hundeansvar eller dækning af en lille jolle med.",
+            "Et betalingskort kan have rejsedækning. Den er forskellig fra bank til bank.",
+            "Pensionen og arbejdet kan give dig en livs-, ulykkes- eller [sundhedsforsikring](/sundhedsforsikring).",
+            "Bolig- eller ejerforeningen har som regel forsikret bygningen.",
+          ],
+        },
+        {
+          text: "Betaler du for den samme dækning to steder, er det et af de steder, du kan [spare penge på forsikringer](/guide/spare-paa-forsikringer). Tjek vilkårene, før du siger noget op.",
+        },
+      ],
+    },
+    {
+      id: "faa-tilbud",
+      title: "Sådan bruger du dit forsikringstjek til at få tilbud",
+      blocks: [
+        {
+          text: "Knappen under din liste åbner formularen med de samme forsikringer valgt. Du bestemmer selv, om du vil have tilbud på dem alle.",
+        },
+        {
+          steps: [
+            {
+              title: "Sammenlign listen med dine policer",
+              text: "Se, hvilke forsikringer du har i dag, hvad de dækker, og om noget mangler eller står to steder.",
+            },
+            {
+              title: "Vælg det, du vil have tilbud på",
+              text: "Du kan tilføje eller fjerne forsikringer i formularen. Vi spørger aldrig om dit helbred.",
+            },
+            {
+              title: "Hold tilbuddet op mod din police",
+              text: "Se på dækning, selvrisiko og samlet pris for et år. Du siger selv ja eller nej.",
+            },
+          ],
+        },
+        {
+          text: "Skifter du selskab, så vent med at opsige den gamle forsikring, til den nye er på plads. På siden om, [hvornår og hvordan du skifter](/guide/hvornaar-skifte-forsikring), kan du beregne din seneste opsigelsesdato. Du kan også se, [hvem der kan give dig tilbud](/partnere).",
+        },
+        { cta: "Få tilbud på dine forsikringer" },
+      ],
+    },
+  ],
+  faq: [
+    { question: "Hvilke forsikringer er lovpligtige i Danmark?", answer: CHECK_ANSWERS.required },
+    {
+      question: "Skal jeg have indboforsikring, når jeg bor til leje?",
+      answer:
+        "Det er ikke et lovkrav. Men udlejers forsikring dækker kun bygningen, ikke dine ting eller dit ansvar over for andre. Det gør en indboforsikring typisk, og derfor er den relevant for de fleste lejere.",
+    },
+    { question: "Er husforsikring lovpligtig?", answer: CHECK_ANSWERS.house },
+    { question: "Hvad er forskellen på ansvar og kasko?", answer: CHECK_ANSWERS.liabilityOrKasko },
+    {
+      question: "Skal min hund have en ansvarsforsikring?",
+      answer:
+        "Ja. Alle hunde i Danmark skal have en ansvarsforsikring. Den dækker skader, som hunden laver på andre. Den kan være med i din indboforsikring, men det er den ikke altid, så se efter i policen.",
+    },
+    {
+      question: "Er jeg dækket på rejsen gennem min indboforsikring?",
+      answer:
+        "Måske. Nogle indboforsikringer har rejsedækning med, og hos andre er den et tilvalg. Tjek, hvem der er dækket, hvilke lande dækningen gælder i, og hvor længe rejsen må vare.",
+    },
+    {
+      question: "Kan jeg få tilbud på flere forsikringer på én gang?",
+      answer:
+        "Ja. Du vælger de forsikringer, du vil have tilbud på, og udfylder én formular. Bruger du forsikringstjekket, er de valgt på forhånd, og du kan tilføje eller fjerne nogen undervejs.",
+    },
+  ],
+  sources: [
+    {
+      label: "Info Norden (Nordisk Ministerråd): Privatforsikring i Danmark",
+      href: "https://www.norden.org/da/info-norden/privatforsikring-i-danmark",
+    },
+    {
+      label: "borger.dk: Bilforsikringer",
+      href: "https://www.borger.dk/transport-trafik-rejser/biler-og-koerekort/biler/bilforsikringer",
+    },
+    {
+      label: "Forsikringsoplysningen: ATV-forsikring",
+      href: "https://forsikringsoplysningen.dk/bil-og-motor/atv-forsikring/",
+    },
+    {
+      label: "Mark- og vejfredsloven § 4 b om hestens ansvarsforsikring",
+      href: "https://danskelove.dk/mark-og-vejfredsloven/4b",
+    },
+    { label: "Lex: Hundeansvarsforsikring", href: "https://lex.dk/hundeansvarsforsikring" },
+    {
+      label: "Bolius: Brandforsikring af boligen",
+      href: "https://www.bolius.dk/brandforsikring-af-boligen-18406",
+    },
+    {
+      label: "Forsikringsoplysningen: Rejseforsikring",
+      href: "https://forsikringsoplysningen.dk/ferie-og-rejse/rejseforsikring/",
+    },
+  ],
+  ctaBand: { title: "Få tilbud på forsikringerne fra dit tjek", text: CTA_BAND_TEXT },
+};
+
 export const GUIDE_ARTICLES = [
   BUNDLE_GUIDE,
   SAVE_GUIDE,
   PRICE_GUIDE,
   SIGNS_GUIDE,
   HOME_SALE_GUIDE,
+  CHECK_GUIDE,
 ] as const;

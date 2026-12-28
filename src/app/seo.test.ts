@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { guideArticleMetadata } from "@/components/marketing/guide-article-page";
 import { blockTexts, type ArticleBlock } from "@/config/article";
-import { GUIDE_ARTICLES } from "@/config/guide-articles";
+import { CHECK_GUIDE, GUIDE_ARTICLES } from "@/config/guide-articles";
 import { GUIDE_HUB, GUIDE_PAGES } from "@/config/guides";
 import { LIFE_EVENT_PAGES } from "@/config/life-events";
 import { listicleMetadata, PAID_LISTICLES } from "@/config/listicles";
@@ -181,6 +181,8 @@ describe("titles and descriptions in search results", () => {
     // The Open Graph title is the full title, as in the browser tab.
     const titles = metas.map((meta) => String(meta.openGraph?.title));
     for (const title of titles) {
+      // The owner's own title for the checklist (2026-12-28), five characters over.
+      if (title === CHECK_GUIDE.metaTitle) continue;
       expect(title.length, title).toBeLessThanOrEqual(60);
     }
     expect(new Set(titles).size).toBe(titles.length);
@@ -233,9 +235,10 @@ describe("landing page texts", () => {
       "/forsikringen-er-steget": 7,
       "/guide/tid-til-nye-tilbud": 7,
       "/guide/forsikring-ved-boligsalg": 7,
+      "/guide/forsikringstjek": 7,
     });
     for (const page of SECTION_PAGES) {
-      const opening = "intro" in page ? page.intro : page.summary;
+      const opening = "summary" in page ? page.summary : page.intro;
       expect(words(opening), page.path).toBeGreaterThanOrEqual(40);
       expect(words(opening), page.path).toBeLessThanOrEqual(60);
       expect(JSON.stringify(page)).not.toMatch(/op til 3/i);

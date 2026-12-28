@@ -5,13 +5,16 @@ import Link from "next/link";
 import { AllGuidesLink } from "@/components/marketing/all-guides-link";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { Byline } from "@/components/marketing/byline";
+import { CancellationCalculator } from "@/components/marketing/cancellation-calculator";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList, type FaqItem } from "@/components/marketing/faq-list";
 import { DataTable } from "@/components/marketing/info-table";
 import { LinkedText } from "@/components/marketing/linked-text";
+import { QuoteCta } from "@/components/marketing/quote-cta";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { SourceList } from "@/components/marketing/source-list";
 import { KfstSourceNote } from "@/components/marketing/source-note";
+import { QuoteLink } from "@/components/quote-link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import type { ArticleTable } from "@/config/article";
@@ -221,6 +224,14 @@ const NOTICE_TABLE: ArticleTable = {
   ],
 };
 
+/** Below the calculator. */
+const CANCEL_CHECKLIST = [
+  "Sig ikke den gamle forsikring op, før den nye er på plads.",
+  "Tjek varsel og eventuelt gebyr i din police.",
+  "Lad det nye selskab opsige den gamle, eller gør det skriftligt selv senest på datoen.",
+  "Gem bekræftelsen, og se efter, at den nye forsikring begynder samme dag, som den gamle stopper.",
+];
+
 const SWITCH_SECTIONS: { id: string; title: string; texts: string[]; table?: ArticleTable; note?: string }[] = [
   {
     id: "opsigelse",
@@ -311,7 +322,11 @@ export default function WhenToSwitchPage() {
         <p className="mt-4 text-lg text-muted-foreground">
           Vi kan ikke sige, om du skal skifte. Men der er nogle øjeblikke, hvor mange ser deres
           forsikringer efter, fordi prisen eller behovet har ændret sig. Her er de typiske, og hvad
-          der ændrer sig.
+          der ændrer sig. Er du i tvivl om, hvad du har brug for, kan du tage vores{" "}
+          <Link href="/guide/forsikringstjek" className="font-medium text-brand underline underline-offset-4">
+            forsikringstjek
+          </Link>
+          .
         </p>
         {/* AI-generated photo of a made-up person: never a customer. */}
         <Image
@@ -381,10 +396,10 @@ export default function WhenToSwitchPage() {
               Vælg de forsikringer, du vil have tilbud på. Gratis og uforpligtende, og du vælger selv.
             </p>
             <Button asChild size="lg" variant="cta" className="mt-6 w-full sm:w-auto">
-              <Link href="/tilbud">
+              <QuoteLink href="/tilbud">
                 Få tilbud
                 <ArrowRightIcon aria-hidden />
-              </Link>
+              </QuoteLink>
             </Button>
           </div>
         </section>
@@ -397,6 +412,18 @@ export default function WhenToSwitchPage() {
             ))}
             {table && <DataTable table={table} className="mt-8" />}
             {note && <p className="mt-3 text-sm text-muted-foreground">{note}</p>}
+            {id === "opsigelse" && (
+              <>
+                <CancellationCalculator />
+                <h3 className="mt-8 text-lg font-semibold">Når du kender datoen</h3>
+                <ol className="mt-3 list-decimal space-y-2 pl-6 marker:font-semibold">
+                  {CANCEL_CHECKLIST.map((step) => (
+                    <li key={step} className="pl-1">{step}</li>
+                  ))}
+                </ol>
+                <QuoteCta href="/tilbud" className="mt-6" />
+              </>
+            )}
           </section>
         ))}
 

@@ -135,6 +135,31 @@ export function guideSchema({
   };
 }
 
+/** A free tool that runs in the page, e.g. the checklist at /guide/forsikringstjek. */
+export function webApplicationSchema({
+  path,
+  name,
+  description,
+}: {
+  path: string;
+  name: string;
+  description: string;
+}) {
+  return {
+    "@type": "WebApplication",
+    "@id": `${absoluteUrl(path)}#app`,
+    name,
+    description,
+    url: absoluteUrl(path),
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "All",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    inLanguage: "da-DK",
+    publisher: { "@id": ORGANIZATION_ID },
+  };
+}
+
 /**
  * The brand and the website, on every page (app/layout.tsx), so the other
  * markup can refer to them by id. A plain Organization, never

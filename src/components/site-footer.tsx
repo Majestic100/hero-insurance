@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { Logo } from "@/components/logo";
+import { QuoteLink } from "@/components/quote-link";
 import { GUIDE_HUB, GUIDE_PAGES } from "@/config/guides";
 import { LANDING_PAGE_FOOTER, landingPageShortLabel } from "@/config/landing-pages";
 import { COMPANY, SITE } from "@/config/site";
@@ -134,9 +135,9 @@ export function SiteFooter() {
                 </li>
               ))}
               <li>
-                <Link href="/tilbud" className={cn(linkClass, "font-semibold text-brand hover:text-primary")}>
+                <QuoteLink href="/tilbud" className={cn(linkClass, "font-semibold text-brand hover:text-primary")}>
                   Alle forsikringer
-                </Link>
+                </QuoteLink>
               </li>
             </FooterGroup>
             <FooterGroup title="Guides" index={2} className="col-span-2 md:col-span-1">

@@ -1,7 +1,7 @@
 import { ArrowRightIcon, CheckIcon } from "lucide-react";
-import Link from "next/link";
 
 import { SectionHeading } from "@/components/marketing/section-heading";
+import { QuoteLink } from "@/components/quote-link";
 import { Button } from "@/components/ui/button";
 import { PARTNER_CALL_TIMEFRAME } from "@/config/site";
 
@@ -45,10 +45,10 @@ export function OfferPreview() {
           </ol>
           <p className="mt-6 font-medium">Ingen sælgere ringer dig ned. Siger du nej tak, stopper det der.</p>
           <Button asChild size="lg" variant="cta" className="mt-6 w-full sm:w-auto">
-            <Link href="/tilbud">
+            <QuoteLink href="/tilbud">
               Få mine tilbud
               <ArrowRightIcon aria-hidden />
-            </Link>
+            </QuoteLink>
           </Button>
         </div>
 

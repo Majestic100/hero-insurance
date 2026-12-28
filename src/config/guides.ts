@@ -31,6 +31,14 @@ export const GUIDE_CATEGORIES: readonly {
     title: "Skift forsikring og hold øje med prisen",
     pages: [
       {
+        path: "/guide/forsikringstjek",
+        label: "Forsikringstjek",
+        cardLabel: "Forsikringstjek: hvilke forsikringer skal du have?",
+        description:
+          "Svar på fire spørgsmål, og se, hvilke forsikringer der er lovpligtige, og hvilke der typisk er relevante.",
+        published: "2026-12-28",
+      },
+      {
         path: "/guide/hvornaar-skifte-forsikring",
         label: "Hvornår skal du skifte forsikring?",
         description:

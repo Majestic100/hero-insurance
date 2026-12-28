@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { ANNOUNCEMENT_COLLAPSED_EVENT } from "@/components/announcement-bar";
 import { LANDING_PAGE_ICONS } from "@/components/insurance-icons";
 import { Logo } from "@/components/logo";
+import { QuoteLink } from "@/components/quote-link";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -256,10 +257,10 @@ export function SiteHeader() {
                   : "border-brand bg-transparent text-brand hover:bg-brand/10",
               )}
             >
-              <Link href="/tilbud">
+              <QuoteLink href="/tilbud">
                 Få tilbud
                 <ArrowRightIcon aria-hidden />
-              </Link>
+              </QuoteLink>
             </Button>
           )}
           <MobileNav pathname={pathname} solid={solid} inForm={inForm} />
@@ -296,13 +297,13 @@ function DesktopNav({ pathname, solid }: { pathname: string; solid: boolean }) {
                 Vil du have tilbud på flere forsikringer på én gang?
               </p>
               <NavigationMenuLink asChild>
-                <Link
+                <QuoteLink
                   href="/tilbud"
                   className="flex-row items-center gap-1 font-semibold text-brand underline-offset-4 hover:underline"
                 >
                   Vælg flere
                   <ArrowRightIcon aria-hidden className="size-4 text-brand" />
-                </Link>
+                </QuoteLink>
               </NavigationMenuLink>
             </div>
           </NavigationMenuContent>
@@ -422,10 +423,10 @@ function MobileNav({
             <div className="sticky bottom-0 -mx-4 mt-auto -mb-4 border-t bg-background px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <SheetClose asChild>
                 <Button asChild variant="cta" size="lg" className="w-full">
-                  <Link href="/tilbud">
+                  <QuoteLink href="/tilbud">
                     Få tilbud
                     <ArrowRightIcon aria-hidden />
-                  </Link>
+                  </QuoteLink>
                 </Button>
               </SheetClose>
             </div>

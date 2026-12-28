@@ -1,4 +1,4 @@
-const MONTHS = [
+export const MONTHS = [
   "januar",
   "februar",
   "marts",
@@ -23,4 +23,9 @@ export function isoDate(danish: string): string {
   const monthNumber = MONTHS.indexOf(month) + 1;
   if (!monthNumber) throw new Error(`Not a Danish date: "${danish}"`);
   return `${year}-${String(monthNumber).padStart(2, "0")}-${day.padStart(2, "0")}`;
+}
+
+/** { year: 2026, month: 12, day: 28 } to "28. december 2026". */
+export function danishDate({ year, month, day }: { year: number; month: number; day: number }): string {
+  return `${day}. ${MONTHS[month - 1]} ${year}`;
 }
