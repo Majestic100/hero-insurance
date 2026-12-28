@@ -1,3 +1,4 @@
+import { LinkedText } from "@/components/marketing/linked-text";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import type { LandingPageTable } from "@/config/landing-pages";
 import { cn } from "@/lib/utils";
@@ -25,6 +26,9 @@ export function DataTable({
   table: LandingPageTable;
   className?: string;
 }) {
+  if (rows.every(({ cells }) => cells.every((cell) => !cell))) {
+    return <ComparisonForm table={{ title, rowHeader, columns, rows }} className={className} />;
+  }
   return (
     <div className={cn("overflow-hidden rounded-2xl border bg-card", className)}>
       <table role="table" aria-label={title} className="block w-full text-left text-base md:table md:table-fixed">
@@ -58,7 +62,52 @@ export function DataTable({
                       {columns[index]}
                     </span>
                   )}
-                  {cell}
+                  <LinkedText text={cell} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/**
+ * An empty form for the visitor's own offers. It stays a table on phones:
+ * the cells hold no text, so the columns can be narrow.
+ */
+function ComparisonForm({
+  table: { title, rowHeader, columns, rows },
+  className,
+}: {
+  table: LandingPageTable;
+  className?: string;
+}) {
+  return (
+    <div className={cn("overflow-hidden rounded-2xl border bg-card", className)}>
+      <table aria-label={title} className="w-full table-fixed text-left text-sm md:text-base">
+        <thead>
+          <tr className="border-b bg-secondary align-bottom">
+            <th scope="col" className="w-2/5 p-3 font-semibold md:w-1/4 md:p-4">
+              {rowHeader ?? <span className="sr-only">Emne</span>}
+            </th>
+            {columns.map((column) => (
+              <th key={column} scope="col" className="border-l p-2 font-semibold hyphens-auto md:p-4">
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ label }) => (
+            <tr key={label} className="border-b last:border-b-0">
+              <th scope="row" className="p-3 font-semibold hyphens-auto md:p-4">
+                {label}
+              </th>
+              {columns.map((column) => (
+                <td key={column} className="border-l">
+                  <span className="sr-only">Tom</span>
                 </td>
               ))}
             </tr>

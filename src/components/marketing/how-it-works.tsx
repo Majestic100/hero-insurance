@@ -2,6 +2,7 @@ import { ArrowRightIcon, CheckIcon, MailIcon, PhoneIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { INSURANCE_ICONS } from "@/components/insurance-icons";
+import { LinkedText } from "@/components/marketing/linked-text";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { carFields } from "@/config/forms/steps/car";
 import { cn } from "@/lib/utils";
@@ -54,7 +55,16 @@ const STEPS: { title: string; text: ReactNode; picture: ReactNode }[] = [
   },
 ];
 
-export function HowItWorks({ title = TITLE, className }: { title?: string; className?: string }) {
+export function HowItWorks({
+  title = TITLE,
+  note,
+  className,
+}: {
+  title?: string;
+  /** A line below the steps. May hold [anchor](/path) links. */
+  note?: string;
+  className?: string;
+}) {
   return (
     // The panel sits in the page container, so it lines up with the
     // header, hero and USP band, and the hero's light blue instead of the
@@ -91,6 +101,11 @@ export function HowItWorks({ title = TITLE, className }: { title?: string; class
               </li>
             ))}
           </ol>
+          {note && (
+            <p className="mt-8 max-w-3xl">
+              <LinkedText text={note} />
+            </p>
+          )}
         </div>
       </div>
     </section>

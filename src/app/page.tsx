@@ -60,7 +60,10 @@ export default function HomePage() {
       <UspHighlights />
 
       {/* How it works, then why people use us (owner, 2026-12-15). */}
-      <HowItWorks className="pt-section" />
+      <HowItWorks
+        note="Vil du kun have tilbud på bilen? Så start med nummerpladen på siden om [bilforsikring](/bilforsikring)."
+        className="pt-section"
+      />
 
       <BenefitsSection />
 
