@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { GUIDE_PAGES } from "@/config/guides";
 import { LIFE_EVENT_PAGES } from "@/config/life-events";
 import { listicleMetadata, PAID_LISTICLES } from "@/config/listicles";
-import { LANDING_PAGE_LIST } from "@/config/landing-pages";
+import { findLandingPage, LANDING_PAGE_LIST, landingPageQuoteHref } from "@/config/landing-pages";
 import { breadcrumbSchema, faqPageSchema } from "@/lib/seo/structured-data";
 import { parseInlineLinks, plainText } from "@/lib/text/inline-links";
 
@@ -157,11 +157,31 @@ describe("landing page texts", () => {
     }
   });
 
+  it("fills every column in the tables", () => {
+    for (const { path: from, details } of LANDING_PAGE_LIST) {
+      for (const row of details?.table.rows ?? []) {
+        expect(row.cells.length, `${from}: ${row.label}`).toBe(details?.table.columns.length);
+      }
+    }
+  });
+
+  it("opens the form with the page's own type preselected", () => {
+    const hrefOf = (from: string) => landingPageQuoteHref(findLandingPage(from)!);
+    expect(hrefOf("/indboforsikring")).toBe("/tilbud?forsikring=indbo");
+    expect(hrefOf("/lejlighedsforsikring")).toBe("/tilbud?forsikring=indbo");
+    expect(hrefOf("/elbilforsikring")).toBe("/tilbud?forsikring=bil");
+  });
+
   it("only links to pages that exist, and never to itself", () => {
     const pages = [
       ...LANDING_PAGE_LIST.map((page) => ({
         path: page.path,
-        texts: [page.coverage.answer, page.readMore ?? "", ...page.faq.map((item) => item.answer)],
+        texts: [
+          page.coverage.answer,
+          page.readMore ?? "",
+          ...(page.details?.sections.map((item) => item.text) ?? []),
+          ...page.faq.map((item) => item.answer),
+        ],
       })),
       ...LIFE_EVENT_PAGES.map((page) => ({
         path: page.path,

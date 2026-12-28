@@ -529,6 +529,27 @@ test("the car page finds the car and opens the form with the plate filled in", a
   expect(await page.evaluate(() => sessionStorage.getItem("hero-insurance:prefill-plate"))).toBeNull();
 });
 
+test("the floating button on a landing page opens the form with its type", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile", "The button is only on phones.");
+  await page.goto("/lejlighedsforsikring");
+  await page.locator("footer").scrollIntoViewIfNeeded();
+  await page.locator("#overblik").scrollIntoViewIfNeeded();
+  const button = page.locator("div.fixed").getByRole("link", { name: "Få tilbud" });
+  await expect(button).toHaveAttribute("href", "/tilbud?forsikring=indbo");
+  await button.click();
+  await expect(page).toHaveURL(/\?trin=indbo$/);
+});
+
+test("the form says who can contact you, on the first step only", async ({ page }) => {
+  await page.goto("/tilbud");
+  const partners = page.getByRole("link", { name: "Se, hvem der kan kontakte dig" });
+  await expect(partners).toHaveAttribute("href", "/partnere");
+  await page.goto("/tilbud?forsikring=bil");
+  await expect(page).toHaveURL(/\?trin=bil$/);
+  await expect(page.getByRole("heading", { name: "Bilforsikring", exact: true })).toBeVisible();
+  await expect(partners).toBeHidden();
+});
+
 test("the old car ad address leads to the car page, and an unknown plate can continue", async ({ page }) => {
   await page.goto("/bil?utm_source=meta");
   await expect(page).toHaveURL(/\/bilforsikring\?utm_source=meta$/);

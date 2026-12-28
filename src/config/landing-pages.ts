@@ -1,5 +1,14 @@
 import { INSURANCE_TYPE_INFO, INSURANCE_TYPES, type InsuranceType } from "./forms/insurance-types";
 
+/** A table with one text per column in every row. */
+export type LandingPageTable = {
+  title: string;
+  /** The name of the first column. */
+  rowHeader: string;
+  columns: readonly string[];
+  rows: readonly { label: string; cells: readonly string[] }[];
+};
+
 /**
  * Landing pages per insurance type (/bilforsikring etc.), for ads and
  * search. Short on purpose: the goal is to get the visitor into the form
@@ -34,6 +43,8 @@ export type LandingPageContent = {
   /** Links to related pages in a sentence or two, as [anchor](/path). */
   readMore?: string;
   priceFactors: { title: string; items: readonly string[] };
+  /** A table after the coverage section, with short subsections below it. Texts may hold [anchor](/path) links. */
+  details?: { table: LandingPageTable; sections: readonly { title: string; text: string }[] };
   faq: readonly { question: string; answer: string }[];
   /**
    * The license plate check (components/marketing/plate-check.tsx) as the
@@ -249,7 +260,7 @@ export const LANDING_PAGES = {
     path: "/ulykkesforsikring",
     metaTitle: "Ulykkesforsikring: få op til 3 tilbud",
     metaDescription:
-      "Få tilbud på ulykkesforsikring til dig og din familie. Gratis og uforpligtende.",
+      "Få tilbud på ulykkesforsikring til dig og din familie. Se, hvad den dækker ved varigt mén efter en ulykke. Gratis og uforpligtende.",
     heading: "Få tilbud på ulykkesforsikring",
     intro:
       "En ulykkesforsikring giver dig et beløb, hvis du kommer til skade og får varigt mén. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud. Vi spørger aldrig om dit helbred.",
@@ -307,7 +318,7 @@ export const LANDING_PAGES = {
     path: "/sundhedsforsikring",
     metaTitle: "Sundhedsforsikring: få op til 3 tilbud",
     metaDescription:
-      "Få tilbud på sundhedsforsikring til dig og din familie fra op til 3 forsikringsselskaber. Gratis og uforpligtende.",
+      "Få tilbud på sundhedsforsikring til dig og din familie. Sammenlign dækning og pris hos forsikringsselskaber og formidlere. Gratis og uforpligtende.",
     heading: "Få tilbud på sundhedsforsikring",
     intro:
       "En sundhedsforsikring betaler for behandling, fx hos fysioterapeut, psykolog eller på privathospital, så du ikke skal vente så længe. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud. Vi spørger aldrig om dit helbred.",
@@ -364,7 +375,7 @@ export const LANDING_PAGES = {
     path: "/rejseforsikring",
     metaTitle: "Rejseforsikring: få op til 3 tilbud",
     metaDescription:
-      "Få tilbud på rejseforsikring til en enkelt rejse eller hele året, i Europa eller hele verden. Gratis og uforpligtende.",
+      "Få tilbud på rejseforsikring til en enkelt rejse eller hele året, i Europa eller hele verden. Sammenlign dækning og pris. Gratis og uforpligtende.",
     heading: "Få tilbud på din rejseforsikring",
     intro:
       "Vælg, om du rejser én gang eller flere gange om året, hvor du skal hen, og hvem der skal med. Så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
@@ -481,7 +492,7 @@ export const LANDING_PAGES = {
     metaTitle: "MC-forsikring: få tilbud på MC, ATV og knallert",
     brandInTitle: false,
     metaDescription:
-      "Få tilbud på forsikring til motorcykel, ATV eller knallert. Skriv nummerpladen, så henter vi køretøjets data.",
+      "Få tilbud på forsikring til motorcykel, ATV eller knallert. Skriv nummerpladen, så henter vi køretøjets data. Gratis og uforpligtende.",
     heading: "Få tilbud på forsikring til MC, ATV eller knallert",
     intro:
       "Skriv nummerpladen, så henter vi køretøjets oplysninger i Motorregistret. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
@@ -648,7 +659,7 @@ export const LANDING_PAGES = {
     metaTitle: "Dyreforsikring: tilbud til hund, kat og hest",
     brandInTitle: false,
     metaDescription:
-      "Få tilbud på syge-, livs- og ansvarsforsikring til din hund, kat eller hest. Gratis og uforpligtende.",
+      "Få tilbud på syge-, livs- og ansvarsforsikring til din hund, kat eller hest. Sammenlign dækning og pris. Gratis og uforpligtende.",
     heading: "Få tilbud på forsikring til dit dyr",
     intro:
       "Fortæl os om dit dyr, og hvad du vil have dækket. Så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
@@ -702,7 +713,7 @@ export const LANDING_PAGES = {
     path: "/livsforsikring",
     metaTitle: "Livsforsikring: få op til 3 tilbud",
     metaDescription:
-      "Få tilbud på livsforsikring, der sikrer din familie eller dit boliglån. Gratis og uforpligtende.",
+      "Få tilbud på livsforsikring, der sikrer din familie eller dit boliglån, hvis du dør. Sammenlign dækning og pris. Gratis og uforpligtende.",
     heading: "Få tilbud på livsforsikring",
     intro:
       "En livsforsikring udbetaler et beløb til dine efterladte, hvis du dør. Vælg beløbet, og hvad forsikringen skal sikre. Vi spørger aldrig om dit helbred.",
@@ -850,6 +861,57 @@ export const APARTMENT_PAGE: LandingPageContent = {
   },
   readMore:
     "Har du lige købt lejlighed? Læs om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
+  details: {
+    table: {
+      title: "Hvem forsikrer hvad i en lejlighed?",
+      rowHeader: "Hvad",
+      columns: ["Ejerlejlighed", "Andelsbolig", "Lejebolig"],
+      rows: [
+        {
+          label: "Bygningen",
+          cells: [
+            "Som regel ejerforeningens forsikring",
+            "Som regel andelsforeningens forsikring",
+            "Udlejerens forsikring",
+          ],
+        },
+        {
+          label: "Dine ting",
+          cells: ["Din egen indboforsikring", "Din egen indboforsikring", "Din egen indboforsikring"],
+        },
+        {
+          label: "Dit ansvar over for andre",
+          cells: [
+            "Typisk din egen indboforsikring",
+            "Typisk din egen indboforsikring",
+            "Typisk din egen indboforsikring",
+          ],
+        },
+        {
+          label: "Køkken, bad og gulve, du selv har skiftet",
+          cells: [
+            "Afhænger af foreningens vedtægter og forsikring",
+            "Afhænger af foreningens vedtægter og forsikring",
+            "Spørg din udlejer",
+          ],
+        },
+        {
+          label: "Glas og sanitet",
+          cells: [
+            "Afhænger af foreningens vedtægter og forsikring",
+            "Afhænger af foreningens vedtægter og forsikring",
+            "Spørg din udlejer",
+          ],
+        },
+      ],
+    },
+    sections: [
+      {
+        title: "Glas og sanitet",
+        text: "Glas og sanitet er fx ruder, håndvask og toilet. Det er ikke sikkert, at foreningens forsikring dækker dem. Du kan ofte vælge glas og sanitet til på din [indboforsikring](/indboforsikring).",
+      },
+    ],
+  },
   priceFactors: {
     title: "Det påvirker prisen",
     items: [
@@ -881,6 +943,11 @@ export const APARTMENT_PAGE: LandingPageContent = {
       answer:
         "Skader på dine ting hører normalt til i din egen indboforsikring, og skader på bygningen i foreningens eller udlejerens forsikring. Det står i betingelserne.",
     },
+    {
+      question: "Dækker min forsikring glas og sanitet i lejligheden?",
+      answer:
+        "Det afhænger af din aftale. Foreningens forsikring dækker ikke altid glas og sanitet, men du kan ofte vælge det til på din indboforsikring. Se efter i betingelserne, eller spørg selskabet.",
+    },
   ],
 };
 
@@ -903,7 +970,7 @@ export const ELECTRIC_CAR_PAGE: LandingPageContent = {
     items: [
       {
         title: "Batteriet",
-        text: "Batteriet er en af de dyreste dele i bilen. Spørg, hvilke skader på batteriet kaskoforsikringen dækker.",
+        text: "Batteriet er en af de dyreste dele i bilen. Spørg, hvilke skader på batteriet kaskoforsikringen dækker. At batteriet gradvist mister kapacitet, er ikke en forsikringsskade, men det kan høre under producentens batterigaranti.",
       },
       {
         title: "Ladekabel",
@@ -917,6 +984,42 @@ export const ELECTRIC_CAR_PAGE: LandingPageContent = {
   },
   readMore:
     "Har du lige købt elbilen? Læs om [forsikring til ny bil](/forsikring-til-ny-bil). Du kan også få tilbud på en [husforsikring](/husforsikring) i samme formular.",
+  details: {
+    table: {
+      title: "Det skal du spørge om, når du sammenligner elbilforsikringer",
+      rowHeader: "Emne",
+      columns: ["Spørgsmål til selskabet"],
+      rows: [
+        { label: "Batteri", cells: ["Hvilke skader på batteriet dækker kaskoforsikringen?"] },
+        {
+          label: "Ladekabel",
+          cells: ["Er kablet dækket ved skade og tyveri, og hører det til bil- eller indboforsikringen?"],
+        },
+        {
+          label: "Ladestander derhjemme",
+          cells: ["Er ladestanderen dækket af bilforsikringen, eller hører den til i husforsikringen?"],
+        },
+        {
+          label: "Vejhjælp ved tomt batteri",
+          cells: ["Er vejhjælp med, og dækker den opladning på stedet eller transport til nærmeste ladestander?"],
+        },
+        {
+          label: "Selvrisiko",
+          cells: ["Hvor stor er selvrisikoen, og er den den samme for batteri og ladeudstyr?"],
+        },
+        {
+          label: "Kasko ved leasing",
+          cells: ["Opfylder kaskoforsikringen de krav, der står i leasingaftalen?"],
+        },
+      ],
+    },
+    sections: [
+      {
+        title: "Vejhjælp ved tomt batteri",
+        text: "Hvis en elbil løber tør for strøm, kan vejhjælp være relevant. Spørg, om vejhjælpen er med i tilbuddet, og om den dækker opladning på stedet eller transport til nærmeste ladestander. Indholdet varierer fra selskab til selskab, så sammenlign vilkårene, før du vælger.",
+      },
+    ],
+  },
   priceFactors: {
     title: "Det påvirker prisen",
     items: [
@@ -945,6 +1048,11 @@ export const ELECTRIC_CAR_PAGE: LandingPageContent = {
         "Ikke altid. Det afhænger af betingelserne, og om kablet hører til bil- eller indboforsikringen.",
     },
     {
+      question: "Dækker vejhjælp, hvis elbilen løber tør for strøm?",
+      answer:
+        "Det kan den gøre, men det afhænger af selskabet. Spørg, om vejhjælp er med i tilbuddet, og om den dækker opladning på stedet eller transport til nærmeste ladestander.",
+    },
+    {
       question: "Kan jeg få tilbud, før bilen har fået nummerplader?",
       answer: "Ja. Skriv mærke, model og årgang i stedet.",
     },
@@ -959,13 +1067,27 @@ export const LANDING_PAGE_LIST: readonly LandingPageContent[] = [
 ];
 
 /**
- * The pages in the header and footer menus. The electric car page is
- * linked from the car pages instead, so the menu holds one car page.
+ * The pages in the header menu. The electric car page is only in the
+ * footer and linked from the car pages, so this menu holds one car page.
  */
 export const LANDING_PAGE_MENU: readonly LandingPageContent[] = [
   ...INSURANCE_TYPES.map((type) => LANDING_PAGES[type]),
   APARTMENT_PAGE,
 ];
+
+/** The pages in the footer: the menu, with the electric car page next to the car page. */
+export const LANDING_PAGE_FOOTER: readonly LandingPageContent[] = LANDING_PAGE_MENU.flatMap((page) =>
+  page === LANDING_PAGES.car ? [page, ELECTRIC_CAR_PAGE] : [page],
+);
+
+/** The form with the page's insurance type preselected. */
+export function landingPageQuoteHref(page: LandingPageContent): string {
+  return `/tilbud?forsikring=${INSURANCE_TYPE_INFO[page.insuranceType].slug}`;
+}
+
+export function findLandingPage(path: string): LandingPageContent | undefined {
+  return LANDING_PAGE_LIST.find((page) => page.path === path);
+}
 
 export function landingPageLabel(page: LandingPageContent): string {
   return page.label ?? INSURANCE_TYPE_INFO[page.insuranceType].label;
@@ -977,5 +1099,5 @@ export function landingPageShortLabel(page: LandingPageContent): string {
 
 /** Pages with the plate check on top: no announcement bar, own floating button. */
 export function hasPlateCheck(path: string): boolean {
-  return LANDING_PAGE_LIST.some((page) => page.path === path && page.plateCheck);
+  return findLandingPage(path)?.plateCheck === true;
 }

@@ -18,7 +18,7 @@ import { SITE } from "@/config/site";
 export type ShareImage = { src: string; alt?: string };
 
 export const DEFAULT_DESCRIPTION =
-  "Få tilbud på bil-, indbo-, hus- og andre forsikringer. Udfyld én formular, gratis og uforpligtende.";
+  "Få tilbud på bil-, indbo-, hus- og andre forsikringer. Udfyld én formular, og få tilbud fra forsikringsselskaber og formidlere. Gratis og uforpligtende.";
 
 export const DEFAULT_TITLE = `${SITE.name}: få tilbud på dine forsikringer`;
 
