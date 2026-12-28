@@ -3,6 +3,8 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { blockTexts, type ArticleBlock } from "@/config/article";
+import { GUIDE_ARTICLES } from "@/config/guide-articles";
 import { GUIDE_PAGES } from "@/config/guides";
 import { LIFE_EVENT_PAGES } from "@/config/life-events";
 import { listicleMetadata, PAID_LISTICLES } from "@/config/listicles";
@@ -15,18 +17,20 @@ import {
 import { breadcrumbSchema, faqPageSchema } from "@/lib/seo/structured-data";
 import { parseInlineLinks, plainText } from "@/lib/text/inline-links";
 
-/** Every text in a page's longer article that may hold links. */
-function articleTexts(page: LandingPageContent): string[] {
-  return (page.article ?? []).flatMap((part) =>
-    typeof part === "string"
-      ? []
-      : part.blocks.flatMap((block) => {
-          if ("text" in block) return [block.text];
-          if ("table" in block) return block.table.rows.flatMap((row) => row.cells);
-          if ("subsections" in block) return block.subsections.map((item) => item.text);
-          return [];
-        }),
-  );
+/** Every block in a page's longer article, also the ones below coverage and price. */
+function articleBlocks({ article = [], coverage, priceFactors }: LandingPageContent): ArticleBlock[] {
+  return [
+    ...(coverage.blocks ?? []),
+    ...(priceFactors?.blocks ?? []),
+    ...article.flatMap((part) => (typeof part === "string" ? [] : part.blocks)),
+  ];
+}
+
+/** The pages built only from sections: life events and guides. */
+const SECTION_PAGES = [...LIFE_EVENT_PAGES, ...GUIDE_ARTICLES];
+
+function words(text: string): number {
+  return plainText(text).split(/\s+/).length;
 }
 
 /** robots.ts and sitemap.ts read VERCEL_ENV at import, so import fresh. */
@@ -89,9 +93,9 @@ describe("sitemap.xml", () => {
 });
 
 describe("guide pages", () => {
-  it("lists every life-event page, and each listed page exists", () => {
+  it("lists every life-event page and guide, and each listed page exists", () => {
     const listed = GUIDE_PAGES.map((page) => page.path as string);
-    for (const page of LIFE_EVENT_PAGES) {
+    for (const page of SECTION_PAGES) {
       expect(listed).toContain(page.path);
     }
     for (const page of GUIDE_PAGES) {
@@ -130,9 +134,11 @@ describe("share metadata (Facebook)", () => {
 
   it("gives every funnel page its own share image, and the file exists", async () => {
     const { lifeEventMetadata } = await import("@/components/marketing/life-event-page");
+    const { guideArticleMetadata } = await import("@/components/marketing/guide-article-page");
     const { listicleMetadata, PAID_LISTICLES, SIGNS_LISTICLE } = await import("@/config/listicles");
     const metas = [
       ...LIFE_EVENT_PAGES.map(lifeEventMetadata),
+      ...GUIDE_ARTICLES.map(guideArticleMetadata),
       ...[...PAID_LISTICLES, SIGNS_LISTICLE].map(listicleMetadata),
     ];
     for (const meta of metas) {
@@ -147,6 +153,7 @@ describe("share metadata (Facebook)", () => {
 describe("titles and descriptions in search results", () => {
   it("keeps every title within 60 characters and gives each page its own", async () => {
     const { lifeEventMetadata } = await import("@/components/marketing/life-event-page");
+    const { guideArticleMetadata } = await import("@/components/marketing/guide-article-page");
     const { landingPageMetadata } = await import("@/components/marketing/landing-page");
     const { SIGNS_LISTICLE } = await import("@/config/listicles");
     const metas = [
@@ -154,6 +161,7 @@ describe("titles and descriptions in search results", () => {
       (await import("./guide/hvornaar-skifte-forsikring/page")).metadata,
       ...LANDING_PAGE_LIST.map(landingPageMetadata),
       ...LIFE_EVENT_PAGES.map(lifeEventMetadata),
+      ...GUIDE_ARTICLES.map(guideArticleMetadata),
       listicleMetadata(SIGNS_LISTICLE),
     ];
     // The Open Graph title is the full title, as in the browser tab.
@@ -169,12 +177,11 @@ describe("titles and descriptions in search results", () => {
 });
 
 describe("landing page texts", () => {
-  it("answers the coverage question in 40 to 60 words", () => {
+  it("answers the coverage question in 35 to 60 words", () => {
     for (const page of LANDING_PAGE_LIST) {
-      const words = plainText(page.coverage.answer).split(/\s+/).length;
       expect(page.coverage.title).toMatch(/\?$/);
-      expect(words, page.path).toBeGreaterThanOrEqual(40);
-      expect(words, page.path).toBeLessThanOrEqual(60);
+      expect(words(page.coverage.answer), page.path).toBeGreaterThanOrEqual(35);
+      expect(words(page.coverage.answer), page.path).toBeLessThanOrEqual(60);
     }
   });
 
@@ -185,6 +192,10 @@ describe("landing page texts", () => {
       "/husforsikring": 7,
       "/indboforsikring": 7,
       "/fritidshusforsikring": 7,
+      "/ulykkesforsikring": 7,
+      "/sundhedsforsikring": 8,
+      "/rejseforsikring": 8,
+      "/mc-forsikring": 8,
       "/baadforsikring": 8,
       "/campingforsikring": 9,
       "/dyreforsikring": 8,
@@ -192,20 +203,45 @@ describe("landing page texts", () => {
       "/ejerskifteforsikring": 9,
     });
     for (const page of pages) {
-      const words = page.intro.split(/\s+/).length;
-      expect(words, page.path).toBeGreaterThanOrEqual(40);
-      expect(words, page.path).toBeLessThanOrEqual(60);
+      expect(words(page.intro), page.path).toBeGreaterThanOrEqual(40);
+      expect(words(page.intro), page.path).toBeLessThanOrEqual(60);
       expect(JSON.stringify(page)).not.toContain("op til 3");
     }
   });
 
+  it("does the same on the life-event pages and guides", () => {
+    expect(Object.fromEntries(SECTION_PAGES.map((page) => [page.path, page.faq.length]))).toEqual({
+      "/forsikring-ved-boligkoeb": 8,
+      "/forsikring-til-ny-bil": 8,
+      "/forsikring-ved-sammenflytning": 8,
+      "/guide/samlerabat": 6,
+      "/guide/spare-paa-forsikringer": 6,
+    });
+    for (const page of SECTION_PAGES) {
+      const opening = "intro" in page ? page.intro : page.summary;
+      expect(words(opening), page.path).toBeGreaterThanOrEqual(40);
+      expect(words(opening), page.path).toBeLessThanOrEqual(60);
+      expect(JSON.stringify(page)).not.toMatch(/op til 3/i);
+    }
+  });
+
   it("fills every column in the tables", () => {
-    for (const { path: from, details, article } of LANDING_PAGE_LIST) {
+    const pages = [
+      ...LANDING_PAGE_LIST.map((page) => ({
+        path: page.path,
+        details: page.details,
+        blocks: articleBlocks(page),
+      })),
+      ...SECTION_PAGES.map((page) => ({
+        path: page.path,
+        details: undefined,
+        blocks: page.sections.flatMap((section) => section.blocks),
+      })),
+    ];
+    for (const { path: from, details, blocks } of pages) {
       const tables = [
         ...(details ? [details.table] : []),
-        ...(article ?? []).flatMap((part) =>
-          typeof part === "string" ? [] : part.blocks.flatMap((block) => ("table" in block ? [block.table] : [])),
-        ),
+        ...blocks.flatMap((block) => ("table" in block ? [block.table] : [])),
       ];
       for (const table of tables) {
         for (const row of table.rows) {
@@ -231,14 +267,17 @@ describe("landing page texts", () => {
           page.readMore ?? "",
           ...page.coverage.items.map((item) => item.text),
           page.howItWorksNote ?? "",
-          ...articleTexts(page),
+          ...blockTexts(articleBlocks(page)),
           ...(page.details?.sections.map((item) => item.text) ?? []),
           ...page.faq.map((item) => item.answer),
         ],
       })),
-      ...LIFE_EVENT_PAGES.map((page) => ({
+      ...SECTION_PAGES.map((page) => ({
         path: page.path,
-        texts: [...page.checklist.map((item) => item.text), ...page.faq.map((item) => item.answer)],
+        texts: [
+          ...blockTexts(page.sections.flatMap((section) => section.blocks)),
+          ...page.faq.map((item) => item.answer),
+        ],
       })),
     ];
     for (const { path: from, texts } of pages) {

@@ -77,7 +77,9 @@ src/
                               search pages without their own insurance type (same config)
     llms.txt/                 summary for AI assistants, built from the config
     forsikringen-er-steget/, guide/
-                              funnel pages by awareness stage (config/guides.ts)
+                              funnel pages by awareness stage (config/guides.ts);
+                              guide/samlerabat and guide/spare-paa-forsikringer are
+                              built from config/guide-articles.ts
     forsikring-ved-boligkoeb/, forsikring-til-ny-bil/, forsikring-ved-sammenflytning/
                               life-event pages (config/life-events.ts); the hub
                               is guide/hvornaar-skifte-forsikring
@@ -113,6 +115,9 @@ src/
     landing-pages.ts          content of the landing pages per type
     guides.ts                 funnel and guide pages, and their KFST source
     life-events.ts            content of the life-event pages, with sources
+    guide-articles.ts         content of the guides built from sections
+    article.ts                blocks for long pages (text, table, list, steps, CTA),
+                              shared by the three configs above
     retention.ts              how long leads are kept (privacy policy, cron)
   lib/
     db/                       Supabase server client, queries, generated DB types

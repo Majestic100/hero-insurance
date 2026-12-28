@@ -1,9 +1,10 @@
-import { ArrowRightIcon, CheckIcon } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import { LANDING_PAGE_ICONS } from "@/components/insurance-icons";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
+import { Byline } from "@/components/marketing/byline";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList } from "@/components/marketing/faq-list";
 import { HowItWorks } from "@/components/marketing/how-it-works";
@@ -11,10 +12,11 @@ import { InfoTable } from "@/components/marketing/info-table";
 import { Checklist, LandingPageArticle } from "@/components/marketing/landing-page-article";
 import { LinkedText } from "@/components/marketing/linked-text";
 import { PlateCheck } from "@/components/marketing/plate-check";
+import { ADJUST_IN_FORM, QuoteCta } from "@/components/marketing/quote-cta";
 import { SavingsHighlight } from "@/components/marketing/savings-highlight";
 import { hasLongWord } from "@/components/marketing/section-heading";
+import { SourceList } from "@/components/marketing/source-list";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
-import { Button } from "@/components/ui/button";
 import { landingPageLabel, landingPageQuoteHref, type LandingPageContent } from "@/config/landing-pages";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { cn } from "@/lib/utils";
@@ -69,14 +71,8 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
               <SavingsHighlight />
               <p className="text-lg text-muted-foreground">{page.intro}</p>
             </div>
-            <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-12">
-              <Button asChild size="lg" variant="cta" >
-                <Link href={formHref}>
-                  Få tilbud
-                  <ArrowRightIcon aria-hidden />
-                </Link>
-              </Button>
-            </div>
+            <QuoteCta href={formHref} className="mt-8" />
+            {page.updated && <Byline updated={page.updated} className="mt-6" />}
           </div>
         </section>
       )}
@@ -94,6 +90,12 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
       {page.details && <Details details={page.details} />}
 
       <FaqList items={page.faq} />
+
+      {page.sources && (
+        <section aria-label="Kilder" className="page-container pb-section">
+          <SourceList sources={page.sources} />
+        </section>
+      )}
 
       {page.plateCheck ? (
         <section aria-labelledby="tjek-din-bil-nu" className="page-container">
@@ -117,7 +119,7 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
       ) : (
         <CtaBand
           title={page.ctaTitle ?? `Få tilbud på din ${lowerFirst(landingPageLabel(page))}`}
-          text="Det tager få minutter, og det er gratis og uforpligtende."
+          text={`Det tager få minutter, og det er gratis og uforpligtende. ${ADJUST_IN_FORM}`}
           href={formHref}
         />
       )}

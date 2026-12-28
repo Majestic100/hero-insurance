@@ -1,34 +1,6 @@
+import type { ArticleBlock, ArticleSection, ArticleTable, Source } from "./article";
+import { FREE_FAQ, REQUEST_NOTE } from "./faq";
 import { INSURANCE_TYPE_INFO, INSURANCE_TYPES, type InsuranceType } from "./forms/insurance-types";
-
-/**
- * A table with one text per column in every row. Texts may hold
- * [anchor](/path) links. When every text is empty, the table is a form to
- * compare your own offers with.
- */
-export type LandingPageTable = {
-  title: string;
-  /** The name of the first column. None: only read out, not shown. */
-  rowHeader?: string;
-  columns: readonly string[];
-  rows: readonly { label: string; cells: readonly string[] }[];
-};
-
-/** One piece of a longer section. Texts may hold [anchor](/path) links. */
-export type LandingPageBlock =
-  | { text: string }
-  | { table: LandingPageTable; note?: string }
-  /** Short subsections with a heading each. */
-  | { subsections: readonly { title: string; text: string }[] }
-  | { checklist: readonly string[] }
-  | { steps: readonly { title: string; text: string }[] }
-  /** The page's own action again: the plate check, or a button to the form. */
-  | { cta: true };
-
-export type LandingPageSection = {
-  id: string;
-  title: string;
-  blocks: readonly LandingPageBlock[];
-};
 
 /**
  * Landing pages per insurance type (/bilforsikring etc.), for ads and
@@ -60,6 +32,8 @@ export type LandingPageContent = {
     /** The direct answer in 40 to 60 words, so it can be quoted on its own. May hold [anchor](/path) links. */
     answer: string;
     items: readonly { title: string; text: string }[];
+    /** Only shown in `article`: more below the cards, e.g. a table. */
+    blocks?: readonly ArticleBlock[];
   };
   /** Links to related pages in a sentence or two, as [anchor](/path). */
   readMore?: string;
@@ -70,13 +44,15 @@ export type LandingPageContent = {
     /** Only shown in `article`: text before and after the list. */
     answer?: string;
     note?: string;
+    /** Only shown in `article`: more below the list, e.g. a table and the page's action. */
+    blocks?: readonly ArticleBlock[];
   };
   /**
    * The longer version of the page, in reading order. The words stand for the
    * page's own `coverage`, `priceFactors`, three steps and `checklist`. The
    * steps and the checklist stay above the article when they are not in it.
    */
-  article?: readonly ("coverage" | "price" | "how-it-works" | "checklist" | LandingPageSection)[];
+  article?: readonly ("coverage" | "price" | "how-it-works" | "checklist" | ArticleSection)[];
   /** The heading over the three steps, when the page has its own. */
   howItWorksTitle?: string;
   /** A line below the three steps. May hold [anchor](/path) links. */
@@ -84,8 +60,11 @@ export type LandingPageContent = {
   /** The closing call to action, when "Få tilbud på din <label>" does not fit. */
   ctaTitle?: string;
   /** A table after the coverage section, with short subsections below it. Texts may hold [anchor](/path) links. */
-  details?: { table: LandingPageTable; sections: readonly { title: string; text: string }[] };
+  details?: { table: ArticleTable; sections: readonly { title: string; text: string }[] };
   faq: readonly { question: string; answer: string }[];
+  /** Shown in a byline in the hero, e.g. "28. december 2026". Change it when the content changes. */
+  updated?: string;
+  sources?: readonly Source[];
   /**
    * The license plate check (components/marketing/plate-check.tsx) as the
    * hero's action and again at the bottom, instead of a "Få tilbud" button.
@@ -103,10 +82,6 @@ const WHO_CONTACTS_ME = {
     "De forsikringsselskaber og formidlere, du giver samtykke til. De kontakter dig på telefon eller e-mail. Du kan se, hvem de er, på [siden med partnere](/partnere).",
 } as const;
 
-/** Below the three steps: who gets the request. */
-const REQUEST_NOTE =
-  "Din forespørgsel går til de forsikringsselskaber og formidlere, du giver samtykke til. Se, [hvem der kan give dig tilbud](/partnere).";
-
 /** The columns of a form for comparing the visitor's own offers. */
 const OFFER_COLUMNS = ["Dit nuværende selskab", "Tilbud 1", "Tilbud 2"] as const;
 
@@ -116,6 +91,40 @@ function offerRows(labels: readonly string[]) {
 
 const OFFER_TABLE_NOTE =
   "Brug skemaet som huskeliste, når du har din police og dine tilbud foran dig. Dækning og vilkår varierer mellem selskaberne.";
+
+const VARIES_NOTE = "Dækning og vilkår varierer mellem selskaberne.";
+
+const ACCIDENT_SOURCE: Source = {
+  label: "Forsikringsoplysningen: Ulykkesforsikring",
+  href: "https://forsikringsoplysningen.dk/ulykke/ulykkesforsikring/",
+};
+
+/** Direct answers, used both under their own heading and in the questions at the end. */
+const ACCIDENT_ANSWERS = {
+  fullOrLeisure:
+    "En heltidsulykkesforsikring dækker hele døgnet, både på arbejde og i fritiden. En fritidsulykkesforsikring dækker kun i fritiden. Hvilken du har brug for, afhænger blandt andet af, om du allerede har en ulykkesforsikring gennem arbejde, fagforening eller pension.",
+  compensation:
+    "Erstatningen ved varigt mén svarer som udgangspunkt til méngraden ganget med din forsikringssum. Det står i dine betingelser, hvor stor méngraden mindst skal være, for at du får erstatning. Nogle forsikringer giver en tillægserstatning ved en høj méngrad.",
+} as const;
+
+const HEALTH_ANSWERS = {
+  existingIllness:
+    "Mange sundhedsforsikringer undtager eller begrænser dækningen af sygdomme og skader, du havde, før forsikringen trådte i kraft. Nogle har også en periode efter start, hvor bestemte behandlinger endnu ikke er dækket. Undtagelserne står i betingelserne.",
+} as const;
+
+const TRAVEL_ANSWERS = {
+  singleOrAnnual:
+    "En enkeltrejseforsikring, også kaldet en engangsrejseforsikring, dækker én bestemt rejse. En årsrejseforsikring dækker dine rejser i et helt år, typisk med en grænse for, hvor længe hver rejse må vare.",
+  blueCard:
+    "Nej, det blå EU-sygesikringskort erstatter ikke en rejseforsikring. Kortet giver adgang til nødvendig behandling i det offentlige sundhedssystem i blandt andet EU på samme vilkår som landets egne borgere. Det dækker ikke hjemtransport eller behandling på privathospital.",
+  cancellation:
+    "En afbestillingsforsikring kan erstatte udgiften til din rejse, hvis du må aflyse den, fx på grund af akut sygdom, ulykke eller dødsfald i nærmeste familie. En rejseforsikring indeholder ikke automatisk afbestillingsdækning.",
+} as const;
+
+const MOTORCYCLE_ANSWERS = {
+  coverage:
+    "En MC-forsikring består af en lovpligtig ansvarsforsikring og kan udvides med en frivillig kaskoforsikring. Ansvarsforsikringen dækker skader, du laver på andre personer og deres ting. Kaskoforsikringen dækker skader på dit eget køretøj, fx ved uheld eller tyveri.",
+} as const;
 
 export const LANDING_PAGES = {
   car: {
@@ -178,7 +187,7 @@ export const LANDING_PAGES = {
             ],
           },
           {
-            text: "Har du lige købt bilen, så læs om [forsikring til ny bil](/forsikring-til-ny-bil). Er du i tvivl om tidspunktet, kan du se, [hvornår det er en anledning til at skifte forsikring](/guide/hvornaar-skifte-forsikring).",
+            text: "Har du lige købt bilen, eller skal du sælge den gamle, så læs om [forsikring ved køb og salg af bil](/forsikring-til-ny-bil). Kører du også motorcykel, er der en side om [MC-forsikring](/mc-forsikring). Er du i tvivl om tidspunktet, kan du se, [hvornår det er en anledning til at skifte forsikring](/guide/hvornaar-skifte-forsikring).",
           },
         ],
       },
@@ -444,7 +453,7 @@ export const LANDING_PAGES = {
             note: "Dækning og vilkår varierer mellem selskaberne.",
           },
           {
-            text: "Har du hund, kan hundens lovpligtige ansvar være med, men det er det ikke altid. Læs om [dyreforsikring til hund, kat og hest](/dyreforsikring). En lille jolle eller kajak kan også være dækket. Har du en større båd, skal den have sin egen [bådforsikring](/baadforsikring).",
+            text: "Har du hund, kan hundens lovpligtige ansvar være med, men det er det ikke altid. Læs om [dyreforsikring til hund, kat og hest](/dyreforsikring). Nogle indboforsikringer har også rejsedækning med. Se, hvad du skal tjekke, før du køber en særskilt [rejseforsikring](/rejseforsikring). En lille jolle eller kajak kan også være dækket. Har du en større båd, skal den have sin egen [bådforsikring](/baadforsikring).",
           },
         ],
       },
@@ -460,7 +469,7 @@ export const LANDING_PAGES = {
             text: "Pas på med at sætte forsikringssummen for lavt for at få en lavere pris. Er dit indbo mere værd end summen, er du underforsikret. Så kan du få en lavere erstatning, også ved en mindre skade. Gå boligen igennem rum for rum, og læg sammen, hvad det ville koste at købe tingene igen.",
           },
           {
-            text: "Mange selskaber giver samlerabat. Du kan derfor bede om tilbud på flere forsikringer i samme formular, fx både indbo og [ulykkesforsikring](/ulykkesforsikring).",
+            text: "Mange selskaber giver samlerabat, men det er [ikke altid den laveste pris](/guide/samlerabat). Du kan bede om tilbud på flere forsikringer i samme formular, fx både indbo, [ulykkesforsikring](/ulykkesforsikring) og [sundhedsforsikring](/sundhedsforsikring).",
           },
         ],
       },
@@ -510,7 +519,7 @@ export const LANDING_PAGES = {
             text: "Indboforsikringen dækker de ting, du kan tage med, når du flytter. Ejer du et hus, dækkes selve bygningen af en [husforsikring](/husforsikring). Det er to forskellige forsikringer, og du kan få tilbud på begge i samme formular.",
           },
           {
-            text: "Flytter du, skal selskabet have din nye adresse. Flytter I sammen, har I måske to indboforsikringer, hvor I kun har brug for én. Læs om [forsikring ved sammenflytning](/forsikring-ved-sammenflytning).",
+            text: "Flytter du, skal selskabet have din nye adresse. Flytter I sammen, har I måske to indboforsikringer, hvor I kun har brug for én. Læs om [flytning og forsikring](/forsikring-ved-sammenflytning).",
           },
         ],
       },
@@ -794,33 +803,116 @@ export const LANDING_PAGES = {
   accident_health: {
     insuranceType: "accident_health",
     path: "/ulykkesforsikring",
-    metaTitle: "Ulykkesforsikring: få op til 3 tilbud",
+    metaTitle: "Ulykkesforsikring: heltid, fritid og tilbud",
+    brandInTitle: false,
     metaDescription:
-      "Få tilbud på ulykkesforsikring til dig og din familie. Se, hvad den dækker ved varigt mén efter en ulykke. Gratis og uforpligtende.",
+      "Hvad dækker en ulykkesforsikring, og hvad er forskellen på heltid og fritid? Se, hvad der påvirker prisen, og få tilbud. Gratis og uforpligtende.",
     heading: "Få tilbud på ulykkesforsikring",
+    updated: "28. december 2026",
     intro:
-      "En ulykkesforsikring giver dig et beløb, hvis du kommer til skade og får varigt mén. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud. Vi spørger aldrig om dit helbred.",
+      "En ulykkesforsikring giver dig et beløb, hvis du kommer til skade og får varigt mén. Du kan typisk vælge mellem dækning hele døgnet og dækning kun i fritiden. Svar på få spørgsmål, så får du tilbud på en ulykkesforsikring til dig eller din familie. Vi spørger aldrig om dit helbred.",
     coverage: {
       title: "Hvad dækker en ulykkesforsikring?",
       answer:
-        "En ulykkesforsikring udbetaler et engangsbeløb, hvis en ulykke giver dig varigt mén. Beløbet afhænger af méngraden og den forsikringssum, du har valgt. Mange forsikringer dækker også tandskader og behandling efter en ulykke. Behandling ved sygdom hører typisk til i en [sundhedsforsikring](/sundhedsforsikring), som er en forsikring for sig.",
+        "En ulykkesforsikring udbetaler et engangsbeløb, hvis en ulykke giver dig varigt mén. Beløbet afhænger af méngraden og den forsikringssum, du har valgt. Mange forsikringer dækker også tandskader og behandling efter en ulykke. Behandling ved sygdom hører typisk til i en [sundhedsforsikring](/sundhedsforsikring).",
       items: [
         {
           title: "Varigt mén",
-          text: "Et engangsbeløb, hvis en ulykke giver dig varige følger. Beløbet afhænger af méngraden og din forsikringssum.",
+          text: "Varige følger efter en ulykke, fx nedsat bevægelighed. Følgerne bliver gjort op som en méngrad i procent.",
         },
         {
           title: "Fritid og arbejde",
-          text: "Arbejdsskader dækkes af arbejdsgiverens forsikring. En privat ulykkesforsikring dækker typisk i fritiden og ofte også i arbejdstiden.",
+          text: "En privat ulykkesforsikring dækker typisk i fritiden og kan også dække, mens du er på arbejde.",
         },
         {
           title: "Behandling",
-          text: "Mange forsikringer dækker også fx tandskader og udgifter til behandling efter en ulykke.",
+          text: "Fx tandlæge eller fysioterapeut efter en ulykke. Hvor meget der er med, står i betingelserne.",
+        },
+      ],
+      blocks: [
+        {
+          text: "En ulykke er typisk en pludselig hændelse, der skader kroppen. En udvidet ulykkesforsikring kan også dække forvridninger og forstrækninger. Forsikringen kan desuden indeholde en sum ved død efter en ulykke. Vil du sikre familien, uanset hvad du dør af, hører det til i en [livsforsikring](/livsforsikring).",
         },
       ],
     },
-    readMore:
-      "Et beløb til familien, hvis du dør, hører til i en [livsforsikring](/livsforsikring). Du kan få tilbud på ulykkes-, sundheds- og livsforsikring i samme formular.",
+    article: [
+      "coverage",
+      {
+        id: "heltid-eller-fritid",
+        title: "Heltidsulykkesforsikring eller fritidsulykkesforsikring?",
+        blocks: [
+          { text: ACCIDENT_ANSWERS.fullOrLeisure },
+          {
+            table: {
+              title: "Heltids- og fritidsulykkesforsikring",
+              rowHeader: "Dækning",
+              columns: ["Fritid", "Arbejde", "Tjek før du vælger"],
+              rows: [
+                {
+                  label: "Heltidsulykkesforsikring",
+                  cells: ["Ja", "Ja", "Om du allerede er dækket gennem arbejde, fagforening eller pension"],
+                },
+                {
+                  label: "Fritidsulykkesforsikring",
+                  cells: ["Ja", "Nej", "Hvad der dækker dig på arbejdet, især hvis du er selvstændig"],
+                },
+              ],
+            },
+            note: VARIES_NOTE,
+          },
+          {
+            text: "En fritidsulykkesforsikring kaldes nogle steder også en deltidsulykkesforsikring. Navnet siger ikke noget om, hvor mange timer du arbejder, men om, hvornår på døgnet du er dækket.",
+          },
+          {
+            subsections: [
+              {
+                title: "Arbejdsgiverens arbejdsskadeforsikring er noget andet",
+                text: "Din arbejdsgiver skal have en arbejdsskadeforsikring. Den er ikke det samme som en privat ulykkesforsikring og hjælper dig ikke, hvis du kommer til skade i fritiden. Er du selvstændig eller har et fysisk arbejde, fx som elektriker, så oplys dit arbejde korrekt til selskabet. Det kan have betydning for både pris og dækning.",
+              },
+              {
+                title: "Ansvar er heller ikke det samme",
+                text: "En ansvarsforsikring dækker skader, du forvolder på andre. En ulykkesforsikring dækker dine egne skader. Privat ansvar er typisk en del af [indboforsikringen](/indboforsikring).",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "erstatning",
+        title: "Hvordan beregnes erstatningen ved varigt mén?",
+        blocks: [
+          { text: ACCIDENT_ANSWERS.compensation },
+          {
+            text: "Et eksempel fra Forsikringsoplysningen: Er forsikringssummen 500.000 kr., og får du et varigt mén på 15 procent, er erstatningen 75.000 kr.",
+          },
+          {
+            text: "Derfor er det to tal, du skal kende, når du sammenligner: hvor høj summen er, og fra hvilken méngrad forsikringen begynder at udbetale.",
+          },
+        ],
+      },
+      {
+        id: "daekker-ikke",
+        title: "Hvad dækker en ulykkesforsikring normalt ikke?",
+        blocks: [
+          {
+            text: "Alle ulykkesforsikringer har undtagelser. De står i betingelserne, og nogle af dem kan du få med gennem et tilvalg. Det er normalt ikke omfattet:",
+          },
+          {
+            exclusions: [
+              "Sygdom",
+              "Tandskader, der sker, når du tygger",
+              "Farlige aktiviteter som boksning, bjergbestigning og faldskærmsudspring",
+            ],
+          },
+          {
+            text: "Der kan også være begrænsninger, når du kører på motorcykel, scooter eller knallert. Læs mere om [MC-forsikring og dækning af føreren](/mc-forsikring). Rejser du, så tjek, hvilke lande ulykkesforsikringen dækker i. Akut sygdom og hjemtransport hører til i en [rejseforsikring](/rejseforsikring).",
+          },
+        ],
+      },
+      "price",
+      "how-it-works",
+    ],
+    howItWorksNote: REQUEST_NOTE,
     priceFactors: {
       title: "Det påvirker prisen",
       items: [
@@ -829,6 +921,30 @@ export const LANDING_PAGES = {
         "Dit arbejde (fx kontor eller fysisk arbejde)",
         "Om forsikringen også gælder i arbejdstiden",
         "Om flere i familien skal med",
+        "Dine fritidsaktiviteter, fx sport med høj risiko",
+        "Hvilke tilvalg du vil have",
+      ],
+      blocks: [
+        {
+          table: {
+            title: "Sammenlign tilbud på ulykkesforsikring",
+            rowHeader: "Sammenlign",
+            columns: ["Spørgsmål til tilbuddet"],
+            rows: [
+              { label: "Forsikringssum", cells: ["Hvor stor er summen ved varigt mén og ved død?"] },
+              { label: "Méngrad", cells: ["Fra hvilken méngrad får du erstatning?"] },
+              { label: "Tidsrum", cells: ["Dækker forsikringen hele døgnet eller kun i fritiden?"] },
+              { label: "Behandling og tandskader", cells: ["Hvad er med, og hvad kræver tilvalg?"] },
+              { label: "Undtagelser", cells: ["Er din sport eller dine fritidsaktiviteter undtaget?"] },
+              { label: "Forsikrede personer", cells: ["Står alle, der skal dækkes, på policen?"] },
+            ],
+          },
+          note: VARIES_NOTE,
+        },
+        {
+          text: "Vil du finde en billigere ulykkesforsikring, så sammenlign tilbud med samme forsikringssum og samme dækning. Tjek også, hvad du allerede har gennem arbejde eller pension. Der er flere steder at kigge i guiden om at [spare penge på forsikringer](/guide/spare-paa-forsikringer).",
+        },
+        { cta: true },
       ],
     },
     faq: [
@@ -847,29 +963,46 @@ export const LANDING_PAGES = {
         answer:
           "En ulykkesforsikring giver penge ved varigt mén efter en ulykke. En sundhedsforsikring betaler for fx behandling hos privathospital eller fysioterapeut ved sygdom.",
       },
+      {
+        question: "Hvad er forskellen på en heltids- og en fritidsulykkesforsikring?",
+        answer: ACCIDENT_ANSWERS.fullOrLeisure,
+      },
+      {
+        question: "Hvordan beregnes erstatningen ved varigt mén?",
+        answer: ACCIDENT_ANSWERS.compensation,
+      },
+      {
+        question: "Kan jeg have mere end én ulykkesforsikring?",
+        answer:
+          "Ja. Hvis du har mere end én ulykkesforsikring, kan du have ret til erstatning fra flere forsikringer. Tjek dine betingelser, og se, hvad du allerede har gennem arbejde, fagforening eller pension.",
+      },
+      FREE_FAQ,
     ],
+    sources: [ACCIDENT_SOURCE],
   },
   health: {
     insuranceType: "health",
     path: "/sundhedsforsikring",
-    metaTitle: "Sundhedsforsikring: få op til 3 tilbud",
+    metaTitle: "Sundhedsforsikring: hvad dækker den? Få tilbud",
+    brandInTitle: false,
     metaDescription:
-      "Få tilbud på sundhedsforsikring til dig og din familie. Sammenlign dækning og pris hos forsikringsselskaber og formidlere. Gratis og uforpligtende.",
+      "Hvad dækker en privat sundhedsforsikring sammenlignet med en forsikring gennem arbejdet? Se dækning og undtagelser, og få tilbud. Gratis og uforpligtende.",
     heading: "Få tilbud på sundhedsforsikring",
+    updated: "28. december 2026",
     intro:
-      "En sundhedsforsikring betaler for behandling, fx hos fysioterapeut, psykolog eller på privathospital, så du ikke skal vente så længe. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud. Vi spørger aldrig om dit helbred.",
+      "En sundhedsforsikring kan betale for undersøgelse og behandling, fx hos fysioterapeut, psykolog eller på privathospital. Den er et supplement til det offentlige sundhedsvæsen. Svar på få spørgsmål, så får du tilbud på en sundhedsforsikring til dig eller din familie. Vi spørger aldrig om dit helbred.",
     coverage: {
       title: "Hvad dækker en sundhedsforsikring?",
       answer:
-        "En sundhedsforsikring betaler typisk for behandling hos fysioterapeut, kiropraktor og psykolog og ofte også for undersøgelse og operation på privathospital. Formålet er, at du kommer hurtigere til. Dækningen varierer fra selskab til selskab, og det står i betingelserne, hvilke behandlinger der er med, og hvor meget forsikringen betaler.",
+        "En sundhedsforsikring betaler typisk for behandling hos fysioterapeut, kiropraktor og psykolog og ofte også for undersøgelse og operation på privathospital. Dækningen varierer fra selskab til selskab, og det står i betingelserne, hvilke behandlinger der er med.",
       items: [
         {
           title: "Behandling",
-          text: "Typisk fysioterapeut, kiropraktor, psykolog og andre behandlere, ofte uden henvisning fra lægen.",
+          text: "Fx fysioterapi, psykolog og genoptræning. Nogle behandlinger kræver henvisning fra din læge, andre gør ikke. Det afhænger af forsikringen.",
         },
         {
           title: "Operation og undersøgelse",
-          text: "Mange forsikringer dækker undersøgelse og operation på privathospital, så du kommer hurtigere til.",
+          text: "Mange forsikringer dækker undersøgelse hos speciallæge og operation på privathospital.",
         },
         {
           title: "Tilvalg",
@@ -877,8 +1010,139 @@ export const LANDING_PAGES = {
         },
       ],
     },
-    readMore:
-      "Får du varigt mén efter en ulykke, er det en [ulykkesforsikring](/ulykkesforsikring), der udbetaler et beløb. Et beløb til familien, hvis du dør, hører til i en [livsforsikring](/livsforsikring).",
+    article: [
+      "coverage",
+      {
+        id: "privat-eller-arbejde",
+        title: "Privat sundhedsforsikring eller sundhedsforsikring gennem arbejde?",
+        blocks: [
+          {
+            text: "En privat sundhedsforsikring tegner og betaler du selv. En sundhedsforsikring gennem arbejdet er en del af dine vilkår hos arbejdsgiveren. Tjek, hvad du allerede har gennem arbejde, fagforening eller pension, før du tegner en ny.",
+          },
+          {
+            table: {
+              title: "Privat sundhedsforsikring og sundhedsforsikring gennem arbejde",
+              rowHeader: "Forhold",
+              columns: ["Privat sundhedsforsikring", "Sundhedsforsikring gennem arbejde"],
+              rows: [
+                { label: "Hvem tegner den?", cells: ["Du selv", "Arbejdsgiveren"] },
+                {
+                  label: "Hvem betaler?",
+                  cells: ["Du selv", "Arbejdsgiveren, efter de vilkår der gælder på arbejdspladsen"],
+                },
+                {
+                  label: "Hvem er dækket?",
+                  cells: [
+                    "Dig og eventuelt familiemedlemmer, hvis aftalen giver mulighed for det",
+                    "Dig og eventuelt andre efter arbejdspladsens aftale",
+                  ],
+                },
+                {
+                  label: "Ved jobskifte",
+                  cells: [
+                    "Fortsætter efter din egen aftale",
+                    "Kan stoppe. Spørg, om du kan fortsætte forsikringen selv",
+                  ],
+                },
+              ],
+            },
+            note: VARIES_NOTE,
+          },
+          {
+            text: "Har du allerede en sundhedsforsikring, så tjek, om den og en ny forsikring dækker det samme. Læg dem ved siden af hinanden, og se på behandlinger, grænser og hvem i familien der er med. Er der stort overlap, betaler du måske for den samme dækning to gange.",
+          },
+        ],
+      },
+      {
+        id: "daekker-ikke",
+        title: "Hvad dækker en sundhedsforsikring normalt ikke?",
+        blocks: [
+          { text: HEALTH_ANSWERS.existingIllness },
+          {
+            text: "Nogle forsikringer har også disse undtagelser og grænser:",
+          },
+          {
+            exclusions: [
+              "Kosmetiske behandlinger uden lægelig begrundelse",
+              "Almindelig tandbehandling og briller",
+              "Et loft over antallet af behandlinger eller over, hvor meget forsikringen betaler",
+              "En alder, hvor forsikringen ophører",
+            ],
+          },
+          {
+            text: "En sundhedsforsikring erstatter ikke det offentlige sundhedsvæsen. Akut behandling foregår fortsat i det offentlige.",
+          },
+        ],
+      },
+      {
+        id: "sundhed-ulykke-rejse",
+        title: "Sundhedsforsikring, ulykkesforsikring eller rejseforsikring?",
+        blocks: [
+          {
+            text: "De fire forsikringer her bliver ofte blandet sammen, fordi de alle handler om helbred og sikkerhed. De har hver deres formål.",
+          },
+          {
+            table: {
+              title: "Forskellen på sundheds-, ulykkes-, rejse- og livsforsikring",
+              rowHeader: "Forsikring",
+              columns: ["Hvad er formålet?"],
+              rows: [
+                {
+                  label: "Sundhedsforsikring",
+                  cells: ["Betaler for undersøgelse og behandling efter betingelserne"],
+                },
+                {
+                  label: "[Ulykkesforsikring](/ulykkesforsikring)",
+                  cells: [
+                    "Udbetaler et beløb, hvis du får varigt mén efter en ulykke, og kan dække behandling efter ulykken",
+                  ],
+                },
+                {
+                  label: "[Rejseforsikring](/rejseforsikring)",
+                  cells: [
+                    "Dækker typisk behandling og hjemtransport, hvis du bliver akut syg eller kommer til skade på rejsen",
+                  ],
+                },
+                {
+                  label: "[Livsforsikring](/livsforsikring)",
+                  cells: ["Udbetaler et beløb til dine efterladte, hvis du dør"],
+                },
+              ],
+            },
+            note: VARIES_NOTE,
+          },
+        ],
+      },
+      {
+        id: "saadan-bruger-du-den",
+        title: "Hvordan bruger du en sundhedsforsikring?",
+        blocks: [
+          {
+            text: "Fremgangsmåden er forskellig fra selskab til selskab, men det er som regel de samme fire ting, du skal have styr på, før du bestiller tid.",
+          },
+          {
+            steps: [
+              { title: "Læs policen", text: "Se, hvilke behandlinger der er dækket." },
+              {
+                title: "Tjek henvisningen",
+                text: "Find ud af, om behandlingen kræver henvisning fra din læge.",
+              },
+              {
+                title: "Få en godkendelse",
+                text: "Kontakt forsikringsselskabet, og få behandlingen godkendt, hvis betingelserne kræver det, før du bestiller tid.",
+              },
+              {
+                title: "Tjek behandleren",
+                text: "Spørg, om du skal bruge en bestemt behandler eller klinik.",
+              },
+            ],
+          },
+        ],
+      },
+      "price",
+      "how-it-works",
+    ],
+    howItWorksNote: REQUEST_NOTE,
     priceFactors: {
       title: "Det påvirker prisen",
       items: [
@@ -886,6 +1150,25 @@ export const LANDING_PAGES = {
         "Din alder",
         "Om flere i familien skal med",
         "Om du har sundhedsforsikring gennem dit arbejde",
+      ],
+      blocks: [
+        {
+          text: "To tilbud kan ligne hinanden og alligevel dække forskelligt. Gå dem igennem på de samme punkter, før du ser på prisen:",
+        },
+        {
+          checklist: [
+            "Hvilke behandlinger er med?",
+            "Hvilke undtagelser er der?",
+            "Er der en grænse for antallet af behandlinger?",
+            "Skal du have en henvisning eller en godkendelse først?",
+            "Hvem i familien er dækket?",
+            "Hvornår ophører forsikringen?",
+          ],
+        },
+        {
+          text: "Skifter du sundhedsforsikring, så spørg det nye selskab, hvordan tidligere sygdomme bliver vurderet, før du opsiger den gamle. Læs mere om [at skifte forsikringsselskab](/guide/hvornaar-skifte-forsikring).",
+        },
+        { cta: true },
       ],
     },
     faq: [
@@ -900,50 +1183,226 @@ export const LANDING_PAGES = {
           "Ja. Mange vælger en privat sundhedsforsikring til resten af familien, eller fordi den på arbejdet stopper, hvis de skifter job.",
       },
       {
+        question: "Dækker en sundhedsforsikring sygdomme, jeg allerede har?",
+        answer: HEALTH_ANSWERS.existingIllness,
+      },
+      {
+        question: "Skal jeg have en henvisning for at bruge min sundhedsforsikring?",
+        answer:
+          "Det afhænger af forsikringen og behandlingen. Nogle behandlinger kræver henvisning fra din læge. Mange forsikringer kræver også, at selskabet godkender behandlingen, før den går i gang.",
+      },
+      {
+        question: "Hvad er forskellen på en sundhedsforsikring og en ulykkesforsikring?",
+        answer:
+          "En sundhedsforsikring betaler for undersøgelse og behandling. En ulykkesforsikring udbetaler et beløb, hvis du får varigt mén efter en ulykke, og kan dække behandling efter ulykken.",
+      },
+      {
+        question: "Kan min familie komme med på min sundhedsforsikring?",
+        answer:
+          "Mange forsikringer giver mulighed for at tilføje partner eller børn. Tjek i tilbuddet, hvem der kan være med, og om de samme betingelser gælder for alle.",
+      },
+      {
+        question: "Dækker sundhedsforsikringen, når jeg rejser?",
+        answer:
+          "Det afhænger af betingelserne. Behandling og hjemtransport, hvis du bliver akut syg eller kommer til skade på en rejse, hører typisk til i en rejseforsikring.",
+      },
+      {
         question: "Koster det noget at få tilbud?",
         answer:
           "Nej. Det er gratis, og du bestemmer selv, om du vil tage imod et af tilbuddene.",
       },
     ],
+    // Examples of typical terms only: never copy a company's own figures or guarantees.
+    sources: [
+      {
+        label: "If: Hvad dækker sundhedsforsikringen?",
+        href: "https://www.if.dk/erhverv/kontakt-os/sundhedsportalen/brug-din-forsikring/hvad-dakker-forsikringen",
+      },
+      {
+        label: "Din Sundhedsforsikring: Hvad dækker en sundhedsforsikring?",
+        href: "https://dinsundhedsforsikring.dk/blog/hvad-daekker-en-sundhedsforsikring",
+      },
+      ACCIDENT_SOURCE,
+    ],
   },
   travel: {
     insuranceType: "travel",
     path: "/rejseforsikring",
-    metaTitle: "Rejseforsikring: få op til 3 tilbud",
+    metaTitle: "Rejseforsikring: enkeltrejse, årsrejse og tilbud",
+    brandInTitle: false,
     metaDescription:
-      "Få tilbud på rejseforsikring til en enkelt rejse eller hele året, i Europa eller hele verden. Sammenlign dækning og pris. Gratis og uforpligtende.",
+      "Hvad dækker en rejseforsikring, og skal du vælge enkeltrejse eller årsrejseforsikring? Se, hvad der påvirker prisen, og få tilbud. Gratis og uforpligtende.",
     heading: "Få tilbud på din rejseforsikring",
+    updated: "28. december 2026",
     intro:
-      "Vælg, om du rejser én gang eller flere gange om året, hvor du skal hen, og hvem der skal med. Så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+      "En rejseforsikring kan dække behandling og hjemtransport, hvis du bliver syg eller kommer til skade på rejsen. Du kan vælge en forsikring til en enkelt rejse eller til hele året. Vælg, hvor du skal hen, og hvem der skal med, så får du tilbud på en rejseforsikring.",
     coverage: {
       title: "Hvad dækker en rejseforsikring?",
       answer:
-        "En rejseforsikring dækker typisk behandling og hjemtransport, hvis du bliver syg eller kommer til skade på rejsen. Den kan også dække mistet bagage og udgifter ved forsinkelse. Afbestilling er ofte et tilvalg. Du kan vælge en forsikring til en enkelt rejse eller til hele året, og til Europa eller hele verden.",
+        "En rejseforsikring dækker typisk behandling og hjemtransport, hvis du bliver akut syg eller kommer til skade på rejsen. Den kan også dække bagage og forsinkelse. Afbestilling er ofte et tilvalg. Hvad der præcist er med, står i din forsikringsaftale.",
       items: [
         {
           title: "Sygdom og hjemtransport",
-          text: "Behandling og hjemtransport, hvis du bliver syg eller kommer til skade på rejsen. Det blå sygesikringskort dækker kun en del, fx ikke hjemtransport.",
+          text: "Hjemtransport kan omfatte transport til et egnet behandlingssted og hjem til Danmark. Mange forsikringer dækker også ekstraudgifter til en ledsager eller til en person, der bliver tilkaldt hjemmefra.",
         },
         {
           title: "Bagage og forsinkelse",
-          text: "Mistet eller beskadiget bagage, og udgifter hvis fly eller bagage bliver forsinket.",
+          text: "Er bagagen forsinket, så gem flyselskabets rapport og dine kvitteringer. Tjek i betingelserne, hvor længe du skal være forsinket, før forsikringen dækker.",
         },
+      ],
+      blocks: [
         {
-          title: "Afbestilling",
-          text: "Et tilvalg, der dækker, hvis du må aflyse rejsen, fx på grund af sygdom.",
+          text: "Bliver du syg, eller kommer du til skade, så kontakt forsikringsselskabets alarmcentral med det samme. De kan hjælpe med at finde en læge og fortælle, hvad der er dækket. Gem nummeret i telefonen, før du rejser.",
         },
       ],
     },
-    readMore:
-      "Nogle [indboforsikringer](/indboforsikring) har rejsedækning med. Behandling herhjemme, fx hos en fysioterapeut, hører til i en [sundhedsforsikring](/sundhedsforsikring).",
+    article: [
+      "coverage",
+      {
+        id: "enkeltrejse-eller-aarsrejse",
+        title: "Enkeltrejseforsikring eller årsrejseforsikring?",
+        blocks: [
+          { text: TRAVEL_ANSWERS.singleOrAnnual },
+          {
+            table: {
+              title: "Enkeltrejseforsikring og årsrejseforsikring",
+              rowHeader: "Forsikring",
+              columns: ["Dækker", "Passer typisk til", "Tjek før du vælger"],
+              rows: [
+                {
+                  label: "Enkeltrejseforsikring",
+                  cells: [
+                    "Én bestemt rejse",
+                    "Dig, der rejser sjældent, eller skal på en rejse, som din årsrejseforsikring ikke dækker",
+                    "Destination, rejsens længde og aktiviteter",
+                  ],
+                },
+                {
+                  label: "Årsrejseforsikring",
+                  cells: [
+                    "Rejser i et helt år",
+                    "Dig, der rejser flere gange om året",
+                    "Maksimal længde pr. rejse, Europa eller hele verden, og hvem der er medforsikret",
+                  ],
+                },
+              ],
+            },
+            note: VARIES_NOTE,
+          },
+          {
+            subsections: [
+              {
+                title: "Lange rejser",
+                text: "Skal du af sted i lang tid, fx flere måneder, så tjek, om årsrejseforsikringen dækker hele perioden. Gør den ikke det, kan du spørge efter en enkeltrejseforsikring.",
+              },
+              {
+                title: "Forretningsrejser og aktiv ferie",
+                text: "Private rejseforsikringer dækker primært ferierejser. Skal du på forretningsrejse, så spørg din arbejdsgiver, om du er dækket af firmaets rejseforsikring. Skal du på aktiv ferie, fx stå på ski, så tjek, om aktiviteten kræver et tilvalg.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "blaa-sygesikringskort",
+        title: "Er det blå sygesikringskort nok?",
+        blocks: [
+          { text: TRAVEL_ANSWERS.blueCard },
+          {
+            table: {
+              title: "Det blå EU-sygesikringskort og en rejseforsikring",
+              rowHeader: "Situation",
+              columns: ["Det blå EU-sygesikringskort", "Rejseforsikring"],
+              rows: [
+                {
+                  label: "Behandling i det offentlige sundhedssystem",
+                  cells: [
+                    "Dækker nødvendig behandling i de lande, hvor kortet gælder. Der kan være egenbetaling",
+                    "Dækker typisk akut sygdom og tilskadekomst efter betingelserne",
+                  ],
+                },
+                {
+                  label: "Behandling på privathospital",
+                  cells: ["Dækker ikke", "Kan dække efter betingelserne"],
+                },
+                {
+                  label: "Hjemtransport",
+                  cells: ["Dækker ikke", "Dækker typisk efter betingelserne"],
+                },
+                {
+                  label: "Hjælp fra en dansk alarmcentral",
+                  cells: ["Nej", "Kan være en del af forsikringen"],
+                },
+              ],
+            },
+            note: VARIES_NOTE,
+          },
+          {
+            text: "Det blå kort dækker behandling af eksisterende sygdom, men det gør en rejseforsikring normalt ikke. Er du syg, inden du rejser, så spørg dit forsikringsselskab, hvordan du er dækket. Kortet og forsikringen kan altså supplere hinanden, så tag kortet med, også når du har en rejseforsikring.",
+          },
+        ],
+      },
+      {
+        id: "afbestilling",
+        title: "Hvad dækker en afbestillingsforsikring?",
+        blocks: [
+          { text: TRAVEL_ANSWERS.cancellation },
+          {
+            text: "En afbestillingsforsikring kan købes som tillæg til rejseforsikringen eller som en selvstændig forsikring, fx sammen med rejsen. Tjek, hvilke årsager der er dækket, og om du allerede har dækningen et andet sted. Se også, hvornår forsikringen senest skal købes.",
+          },
+        ],
+      },
+      {
+        id: "allerede-forsikret",
+        title: "Har du allerede en rejseforsikring?",
+        blocks: [
+          {
+            text: "Måske. Nogle [indboforsikringer](/indboforsikring) og betalingskort har rejsedækning. Dækningen på et betalingskort er forskellig fra bank til bank. Tjek det her, før du køber en ny forsikring:",
+          },
+          {
+            checklist: [
+              "Hvem er dækket, fx kun kortholderen eller hele familien?",
+              "Hvilke lande er med?",
+              "Hvor længe må hver rejse vare?",
+              "Skal rejsen være betalt med kortet, før dækningen gælder?",
+            ],
+          },
+          {
+            text: "Behandling herhjemme, fx hos en fysioterapeut, hører til i en [sundhedsforsikring](/sundhedsforsikring). Får du varigt mén efter en ulykke på ferien, er det en [ulykkesforsikring](/ulykkesforsikring), der kan udbetale et beløb.",
+          },
+        ],
+      },
+      "price",
+      "how-it-works",
+    ],
+    howItWorksNote: REQUEST_NOTE,
     priceFactors: {
-      title: "Det påvirker prisen",
+      title: "Hvad koster en rejseforsikring?",
+      answer:
+        "Prisen afhænger af din rejse og den dækning, du vælger. Selskaberne vurderer prisen forskelligt.",
       items: [
         "Helårs- eller enkeltrejseforsikring",
         "Europa eller hele verden",
         "Hvor mange der skal være dækket",
         "Om du vælger afbestillingsforsikring",
         "Din alder",
+      ],
+      blocks: [
+        { text: "Priser på rejseforsikring kan kun sammenlignes, når tilbuddene bygger på det samme:" },
+        {
+          checklist: [
+            "Samme destination og periode",
+            "Samme personer",
+            "Samme maksimale rejselængde",
+            "Med eller uden afbestilling",
+            "Samme aktiviteter, fx skiløb",
+            "Samme selvrisiko",
+          ],
+        },
+        {
+          text: "Er du måske dækket to steder, kan du læse mere om dobbeltdækning i guiden om at [spare penge på forsikringer](/guide/spare-paa-forsikringer).",
+        },
+        { cta: true },
       ],
     },
     faq: [
@@ -954,13 +1413,42 @@ export const LANDING_PAGES = {
       },
       {
         question: "Hvad er forskellen på helårs- og enkeltrejseforsikring?",
-        answer:
-          "En helårsrejseforsikring dækker alle dine rejser i et år, typisk med en grænse for, hvor længe hver rejse må vare. En enkeltrejseforsikring dækker kun den ene rejse.",
+        answer: TRAVEL_ANSWERS.singleOrAnnual,
+      },
+      { question: "Hvad med det blå sygesikringskort?", answer: TRAVEL_ANSWERS.blueCard },
+      {
+        question: "Er afbestillingsforsikring med i en rejseforsikring?",
+        answer: TRAVEL_ANSWERS.cancellation,
       },
       {
-        question: "Hvad med det blå sygesikringskort?",
+        question: "Dækker en rejseforsikring hjemtransport?",
         answer:
-          "Det dækker nødvendig behandling på offentlige hospitaler i EU, men ikke fx hjemtransport. Det kan en rejseforsikring dække.",
+          "De fleste rejseforsikringer dækker hjemtransport til Danmark, hvis du bliver akut syg eller kommer til skade og har brug for at komme hjem. Kontakt forsikringsselskabets alarmcentral, hvis det sker.",
+      },
+      {
+        question: "Dækker rejseforsikringen, hvis jeg er syg, inden jeg rejser?",
+        answer:
+          "En rejseforsikring dækker normalt ikke behandling af en sygdom, du allerede havde inden afrejsen. Kontakt dit forsikringsselskab, før du rejser, og spørg, hvordan du er dækket.",
+      },
+      {
+        question: "Dækker en privat rejseforsikring forretningsrejser?",
+        answer:
+          "Som hovedregel har du brug for en erhvervsrejseforsikring til arbejdsrelaterede rejser. Spørg din arbejdsgiver, om firmaets rejseforsikring dækker dig, og tjek dine egne vilkår.",
+      },
+      FREE_FAQ,
+    ],
+    sources: [
+      {
+        label: "Forsikringsoplysningen: Rejseforsikring",
+        href: "https://forsikringsoplysningen.dk/ferie-og-rejse/rejseforsikring/",
+      },
+      {
+        label: "Forsikringsoplysningen: Hvad dækker en rejseforsikring?",
+        href: "https://forsikringsoplysningen.dk/ferie-og-rejse/hvad-daekker-en-rejseforsikring/",
+      },
+      {
+        label: "Forsikringsoplysningen: Rejseforsikring i Europa",
+        href: "https://forsikringsoplysningen.dk/ferie-og-rejse/rejseforsikring-i-europa/",
       },
     ],
   },
@@ -1056,7 +1544,7 @@ export const LANDING_PAGES = {
         title: "Husforsikring eller sommerhusforsikring?",
         blocks: [
           {
-            text: "Det afgørende er, hvordan du bruger huset. Bor du der hele året, hører det under en almindelig [husforsikring](/husforsikring). Bruger du det som fritidshus, hører det under en sommerhusforsikring. Er du i tvivl, så oplys, hvordan du bruger huset, når du beder om tilbud.",
+            text: "Det afgørende er, hvordan du bruger huset. Bor du der hele året, hører det under en almindelig [husforsikring](/husforsikring). Bruger du det som fritidshus, hører det under en sommerhusforsikring. Er du i tvivl, så oplys, hvordan du bruger huset, når du beder om tilbud. Skal du købe hus eller sommerhus, er der en tjekliste i guiden om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
           },
           {
             table: {
@@ -1183,40 +1671,160 @@ export const LANDING_PAGES = {
   motorcycle_atv_moped: {
     insuranceType: "motorcycle_atv_moped",
     path: "/mc-forsikring",
-    metaTitle: "MC-forsikring: få tilbud på MC, ATV og knallert",
+    metaTitle: "MC-forsikring: ansvar, kasko og tilbud på MC og ATV",
     brandInTitle: false,
     metaDescription:
-      "Få tilbud på forsikring til motorcykel, ATV eller knallert. Skriv nummerpladen, så henter vi køretøjets data. Gratis og uforpligtende.",
+      "Få tilbud på forsikring til motorcykel, ATV eller knallert. Se forskellen på ansvar og kasko, og hvad der påvirker prisen. Gratis og uforpligtende.",
     heading: "Få tilbud på forsikring til MC, ATV eller knallert",
+    updated: "28. december 2026",
     intro:
-      "Skriv nummerpladen, så henter vi køretøjets oplysninger i Motorregistret. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+      "En motorcykel skal have en lovpligtig ansvarsforsikring, før du kører på den. Du kan udvide med kasko, der dækker skader på dit eget køretøj. Skriv nummerpladen, så henter vi køretøjets oplysninger i Motorregistret, og svar på få spørgsmål for at få tilbud på forsikring til din motorcykel, ATV eller knallert.",
     coverage: {
       title: "Hvad dækker en MC-forsikring?",
-      answer:
-        "En MC-forsikring består af en lovpligtig ansvarsforsikring og en frivillig kaskoforsikring. Ansvarsforsikringen dækker skader, du laver på andre med din motorcykel, ATV eller knallert på offentlig vej. Kaskoforsikringen dækker skader på dit eget køretøj, fx ved uheld, brand og tyveri. Dækning af fører, hjelm og beklædning er typisk tilvalg.",
-      items: [
+      answer: MOTORCYCLE_ANSWERS.coverage,
+      items: [],
+      blocks: [
         {
-          title: "Ansvarsforsikring",
-          text: "Lovpligtig for motorcykler, ATV'er og knallerter på offentlig vej. Dækker skader, du laver på andre.",
+          table: {
+            title: "Dækninger på en MC-forsikring",
+            rowHeader: "Dækning",
+            columns: ["Hvad dækker den?", "Lovpligtig?"],
+            rows: [
+              { label: "Ansvarsforsikring", cells: ["Skader på andre personer og deres ting", "Ja"] },
+              {
+                label: "Kaskoforsikring",
+                cells: [
+                  "Skader på dit eget køretøj, fx ved færdselsuheld eller tyveri. Brand kan også være med efter betingelserne",
+                  "Nej",
+                ],
+              },
+              {
+                label: "Førerulykkesdækning eller ulykkesforsikring",
+                cells: ["Dine egne personskader efter betingelserne", "Nej"],
+              },
+              {
+                label: "Hjelm og beklædning",
+                cells: ["Udstyr, hvis det er en del af aftalen eller valgt til", "Nej"],
+              },
+            ],
+          },
+          note: VARIES_NOTE,
         },
         {
-          title: "Kaskoforsikring",
-          text: "Frivillig. Dækker skader på dit eget køretøj, fx ved uheld, brand og tyveri.",
-        },
-        {
-          title: "Tilvalg",
-          text: "Fx førerulykkesdækning og dækning af beklædning og hjelm.",
+          text: "Ansvarsforsikringen dækker ikke skader på dig selv som fører eller på din egen motorcykel. Har du en [ulykkesforsikring](/ulykkesforsikring), så tjek, om den dækker kørsel på motorcykel, scooter eller knallert. Det kan kræve en udvidelse.",
         },
       ],
     },
+    article: [
+      "coverage",
+      {
+        id: "atv",
+        title: "Forsikring til ATV med og uden nummerplader",
+        blocks: [
+          {
+            text: "En indregistreret ATV skal altid have en motoransvarsforsikring. En ATV uden nummerplader må ikke køre på områder, hvor færdselsloven gælder. Om din private ansvarsforsikring dækker en ATV uden nummerplader, afhænger af selskabets betingelser.",
+          },
+          {
+            subsections: [
+              {
+                title: "ATV på plader",
+                text: "Den private ansvarsforsikring i [indboforsikringen](/indboforsikring) dækker ikke skader med et motordrevet køretøj med nummerplader. En ATV på plader skal derfor have sin egen forsikring, ligesom en bil eller en motorcykel.",
+              },
+              {
+                title: "ATV uden plader",
+                text: "Kontakt dit forsikringsselskab, før du tager ATV'en i brug. Oplys, om den har nummerplader, og hvor og hvordan du bruger den, fx på egen grund. Nogle selskaber undtager alle motordrevne køretøjer, mens andre kan dække dem.",
+              },
+            ],
+          },
+          {
+            text: "Spørg også, om kasko kan dække tyveri og skader på selve ATV'en.",
+          },
+        ],
+      },
+      {
+        id: "knallert",
+        title: "Forsikring til knallert og scooter",
+        blocks: [
+          {
+            text: "Både knallert 30 og knallert 45 skal have en lovpligtig ansvarsforsikring. Den dækker skader, du laver på andre. Den dækker ikke skader på din egen knallert eller på dig selv. Nogle selskaber tilbyder kasko og en udvidelse, der dækker føreren ved en ulykke.",
+          },
+          {
+            text: "Oplys, hvilken type knallert eller scooter du har, når du beder om tilbud. Skal en ung i familien køre på den, så fortæl også det, så tilbuddet passer til den, der kører.",
+          },
+        ],
+      },
+      {
+        id: "snescooter",
+        title: "Hvad med forsikring til snescooter?",
+        blocks: [
+          {
+            text: "Har du en snescooter, så spørg forsikringsselskabet, om det tilbyder en forsikring til netop det køretøj. Det er ikke sikkert. Oplys, hvor snescooteren bruges og opbevares, og spørg til ansvar, kasko og dækning af føreren. Vores formular er til motorcykel, ATV og knallert.",
+          },
+        ],
+      },
+      {
+        id: "vinter-koeb-salg",
+        title: "MC-forsikring om vinteren og ved køb eller salg",
+        blocks: [
+          {
+            text: "Nogle motorcykelforsikringer dækker kun kørselsskader i en bestemt sæson, mens andre dækker hele året. Tjek på din police, i hvilken periode du er dækket, før du kører om vinteren.",
+          },
+          {
+            subsections: [
+              {
+                title: "Når motorcyklen står stille",
+                text: "Spørg, hvad der dækker motorcyklen mod brand og tyveri, mens den står opbevaret om vinteren. Det afhænger af betingelserne og kan også afhænge af, om den står i en aflåst garage eller udenfor.",
+              },
+              {
+                title: "Når du køber eller sælger",
+                text: "Sørg for, at ansvarsforsikringen er på plads, før du kører på en nykøbt motorcykel. Sælger eller afmelder du den, så kontakt dit forsikringsselskab, og aftal, hvornår forsikringen skal stoppe. Læs mere om [opsigelse og skift af forsikring](/guide/hvornaar-skifte-forsikring).",
+              },
+            ],
+          },
+          {
+            text: "Skifter du mellem bil og motorcykel, kan du også læse om [forsikring ved køb og salg af bil](/forsikring-til-ny-bil).",
+          },
+        ],
+      },
+      "price",
+      "how-it-works",
+    ],
+    howItWorksNote: REQUEST_NOTE,
     priceFactors: {
-      title: "Det påvirker prisen",
+      title: "Hvad koster en MC-forsikring?",
+      answer:
+        "Prisen afhænger af køretøjet, af dig og af den dækning, du vælger. Disse ting spiller typisk ind:",
       items: [
         "Køretøjets type, alder og værdi",
         "Din alder og erfaring",
         "Antal år uden skader",
         "Hvor du bor",
         "Hvor stor en selvrisiko du vælger",
+        "Om du vælger kun ansvar eller også kasko",
+        "Om du er dækket en sæson eller hele året",
+        "Hvor køretøjet står, når det ikke bliver brugt",
+      ],
+      blocks: [
+        {
+          table: {
+            title: "Sammenlign tilbud på MC-forsikring",
+            rowHeader: "Sammenlign",
+            columns: ["Spørgsmål til tilbuddet"],
+            rows: [
+              { label: "Dækning", cells: ["Er det kun ansvar, eller er kasko med?"] },
+              { label: "Selvrisiko", cells: ["Hvor stor er selvrisikoen ved en skade?"] },
+              { label: "Periode", cells: ["Dækker forsikringen hele året eller kun en sæson?"] },
+              { label: "Føreren", cells: ["Er du selv dækket, hvis du kommer til skade?"] },
+              { label: "Udstyr", cells: ["Er hjelm, beklædning og ekstra udstyr dækket?"] },
+              { label: "Udland", cells: ["Hvilke lande dækker forsikringen, og er vejhjælp med?"] },
+            ],
+          },
+          note: VARIES_NOTE,
+        },
+        {
+          text: "Vil du finde en billigere MC-forsikring, så sammenlign tilbud med samme dækning og samme selvrisiko. Se også, hvor du ellers kan [spare penge på forsikringer](/guide/spare-paa-forsikringer). Har du også bil, kan du få tilbud på en [bilforsikring](/bilforsikring) i samme formular.",
+        },
+        { cta: true },
       ],
     },
     faq: [
@@ -1230,9 +1838,43 @@ export const LANDING_PAGES = {
           "Ja. Nummerpladen er valgfri. Lad feltet stå tomt, hvis køretøjet ikke har en endnu.",
       },
       {
-        question: "Kører jeg kun om sommeren?",
+        question: "Hvad kan jeg gøre, hvis jeg kun kører om sommeren?",
         answer:
           "Nogle selskaber tilbyder sæsonforsikring eller rabat ved afmelding om vinteren. Spørg, når du får tilbud.",
+      },
+      {
+        question: "Hvad er forskellen på ansvar og kasko på en MC-forsikring?",
+        answer: MOTORCYCLE_ANSWERS.coverage,
+      },
+      {
+        question: "Skal en ATV på plader forsikres?",
+        answer:
+          "Ja. En indregistreret ATV skal altid have en motoransvarsforsikring. Den private ansvarsforsikring i din indboforsikring dækker ikke skader med et motordrevet køretøj med nummerplader.",
+      },
+      {
+        question: "Dækker MC-forsikringen mig selv, hvis jeg kommer til skade?",
+        answer:
+          "Ansvarsforsikringen dækker ikke skader på dig selv som fører. Til dine egne personskader har du brug for en ulykkesforsikring eller en førerdækning. Tjek, at den dækker kørsel på motorcykel.",
+      },
+      {
+        question: "Hvordan forsikrer jeg en snescooter?",
+        answer:
+          "Spørg forsikringsselskabet, om det tilbyder forsikring til din snescooter. Oplys, hvor den bruges og opbevares, og spørg til ansvar, kasko og dækning af føreren.",
+      },
+      FREE_FAQ,
+    ],
+    sources: [
+      {
+        label: "Forsikringsoplysningen: Motorcykelforsikring",
+        href: "https://forsikringsoplysningen.dk/bil-og-motor/motorcykelforsikring/",
+      },
+      {
+        label: "Forsikringsoplysningen: ATV-forsikring",
+        href: "https://forsikringsoplysningen.dk/bil-og-motor/atv-forsikring/",
+      },
+      {
+        label: "Forsikringsoplysningen: Knallertforsikring",
+        href: "https://forsikringsoplysningen.dk/bil-og-motor/knallertforsikring/",
       },
     ],
   },
@@ -1622,7 +2264,7 @@ export const LANDING_PAGES = {
               },
               {
                 title: "Vognen er med på tur",
-                text: "Oplys, at vognen bliver brugt til kørsel. Spørg, om dækningen også gælder i udlandet, og hvor længe ad gangen. Spørg også, om vejhjælp er med til både bil og campingvogn.",
+                text: "Oplys, at vognen bliver brugt til kørsel. Spørg, om dækningen også gælder i udlandet, og hvor længe ad gangen. Den dækker vognen, ikke dig selv. Bliver du syg på turen, er det en [rejseforsikring](/rejseforsikring), der kan hjælpe. Spørg også, om vejhjælp er med til både bil og campingvogn.",
               },
               {
                 title: "Hvis brugen ændrer sig",
@@ -1651,7 +2293,7 @@ export const LANDING_PAGES = {
             text: "Afleverer du nummerpladerne på en autocamper for vinteren, kan forsikringen ophøre. Spørg derfor selskabet om stilstandsdækning, før du afmelder den, så du ved, om autocamperen stadig er dækket ved fx brand og tyveri.",
           },
           {
-            text: "Har du også en båd, der skal ligge vinteren over, kan du læse om [bådforsikring](/baadforsikring).",
+            text: "Har du også en båd, der skal ligge vinteren over, kan du læse om [bådforsikring](/baadforsikring). Står der en motorcykel ved siden af, er der en side om [MC-forsikring](/mc-forsikring).",
           },
         ],
       },
@@ -1988,7 +2630,7 @@ export const LANDING_PAGES = {
         title: "Livsforsikring eller ulykkesforsikring?",
         blocks: [
           {
-            text: "De to forsikringer dækker forskellige situationer. En livsforsikring er til dine efterladte, hvis du dør. En [ulykkesforsikring](/ulykkesforsikring) er først og fremmest til dig selv, hvis du får varigt mén efter en ulykke.",
+            text: "De to forsikringer dækker forskellige situationer. En livsforsikring er til dine efterladte, hvis du dør. En [ulykkesforsikring](/ulykkesforsikring) er først og fremmest til dig selv, hvis du får varigt mén efter en ulykke. Skal forsikringen i stedet betale for undersøgelse og behandling, hører det til i en [sundhedsforsikring](/sundhedsforsikring).",
           },
           {
             table: {
@@ -2397,7 +3039,7 @@ export const APARTMENT_PAGE: LandingPageContent = {
     ],
   },
   readMore:
-    "Har du lige købt lejlighed? Læs om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
+    "Har du lige købt lejlighed? Læs om [forsikring ved boligkøb](/forsikring-ved-boligkoeb). Skal du flytte til en leje- eller ejerlejlighed, kan du se, hvad der sker med indboforsikringen, i guiden om [flytning og forsikring](/forsikring-ved-sammenflytning).",
   details: {
     table: {
       title: "Hvem forsikrer hvad i en lejlighed?",
@@ -2520,7 +3162,7 @@ export const ELECTRIC_CAR_PAGE: LandingPageContent = {
     ],
   },
   readMore:
-    "Har du lige købt elbilen? Læs om [forsikring til ny bil](/forsikring-til-ny-bil). Du kan også få tilbud på en [husforsikring](/husforsikring) i samme formular.",
+    "Har du lige købt elbilen? Læs om [forsikring ved køb og salg af bil](/forsikring-til-ny-bil). Du kan også få tilbud på en [husforsikring](/husforsikring) i samme formular.",
   details: {
     table: {
       title: "Det skal du spørge om, når du sammenligner elbilforsikringer",

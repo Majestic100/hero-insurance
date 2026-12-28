@@ -8,10 +8,13 @@ export const GUIDE_PAGES = [
   { path: "/guide/hvornaar-skifte-forsikring", label: "Hvornår skal du skifte forsikring?" },
   { path: "/forsikringen-er-steget", label: "Er din forsikring steget?" },
   { path: "/guide/tid-til-nye-tilbud", label: "Tid til nye tilbud?" },
+  // Guides built from config/guide-articles.ts.
+  { path: "/guide/samlerabat", label: "Samlerabat: kan det betale sig at samle sine forsikringer?" },
+  { path: "/guide/spare-paa-forsikringer", label: "Spare penge på forsikringer" },
   // Life events (config/life-events.ts). Paths kept in sync by seo.test.ts.
-  { path: "/forsikring-ved-boligkoeb", label: "Har du købt bolig?" },
-  { path: "/forsikring-til-ny-bil", label: "Har du købt bil?" },
-  { path: "/forsikring-ved-sammenflytning", label: "Flytter I sammen?" },
+  { path: "/forsikring-ved-boligkoeb", label: "Forsikring ved boligkøb" },
+  { path: "/forsikring-til-ny-bil", label: "Forsikring ved køb og salg af bil" },
+  { path: "/forsikring-ved-sammenflytning", label: "Flytning og forsikring" },
 ] as const;
 
 /**
@@ -23,5 +26,5 @@ export const KFST_REPORT = {
   title: "Konkurrencen på markedet for skadesforsikringer til private",
   publisher: "Konkurrence- og Forbrugerstyrelsen",
   date: "april 2025",
-  href: "https://kfst.dk/media/r1bjfolm/20250401-konkurrencen-paa-markedet-for-skadesforsikringer-til-private.pdf",
+  href: "https://kfst.dk/media/r1bjfolm/20250401-konkurrencen-paa-markedet-for-skadesforsikringer-til-private-a.pdf",
 } as const;
