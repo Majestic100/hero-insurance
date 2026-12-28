@@ -397,7 +397,7 @@ export const NEW_CAR: LifeEventContent = {
             },
             {
               title: "Kasko ved billån",
-              text: "Kasko dækker skader på din egen bil og tyveri. Den er frivillig, men har du lånt penge til bilen eller købt den på afbetaling, er den normalt et krav. Kasko dækker normalt ikke mekaniske skader eller skader, der skyldes manglende vedligeholdelse, fx rust.",
+              text: "Kasko dækker skader på din egen bil og tyveri. Den er frivillig, men har du lånt penge til bilen eller købt den på afbetaling, er den normalt et krav. Kasko dækker normalt ikke mekaniske skader eller skader, der skyldes manglende vedligeholdelse, fx rust. Se [forskellen på ansvar, delkasko og kasko](/guide/ansvar-delkasko-kasko).",
             },
             {
               title: "Ny bil, nyt grundlag for prisen",
@@ -720,7 +720,7 @@ export const MOVING_IN_TOGETHER: LifeEventContent = {
           note: "Dækning og vilkår varierer mellem selskaber. Tjek betingelserne for din egen police.",
         },
         {
-          text: "Er din første bolig en lejlighed, kan du læse mere om [lejlighedsforsikring til leje-, andels- og ejerbolig](/lejlighedsforsikring).",
+          text: "Er din første bolig en lejlighed, kan du læse mere om [lejlighedsforsikring til leje-, andels- og ejerbolig](/lejlighedsforsikring). Se også guiden om [forsikring til unge og studerende](/guide/forsikring-til-unge).",
         },
         { cta: true },
       ],

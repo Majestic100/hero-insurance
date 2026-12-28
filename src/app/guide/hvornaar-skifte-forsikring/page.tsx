@@ -49,7 +49,7 @@ export const metadata = pageMetadata({
 });
 
 /** Shown in the byline. Change it when the content changes. */
-const UPDATED = "28. december 2026";
+const UPDATED = "29. december 2026";
 
 type Moment = {
   title: string;

@@ -521,9 +521,13 @@ rigtige leads.
   `/guide/forsikringstjek` (2026-12-28): læs dem igennem, gerne med en
   partner, især afsnittene om varsling af prisstigninger, refusion af
   ejerskifteforsikring og hvilke forsikringer der er lovpligtige.
-- [ ] **Forbeholdet under opsigelsesdato-beregneren** henviser til
-  "Forsikringsoplysningens regler". Forsikringsoplysningen vejleder, men
-  laver ikke reglerne. Forslag: "afhænger af dit selskabs betingelser".
+- [x] **Forbeholdet under opsigelsesdato-beregneren** (rettet efter dit ønske
+  2026-12-28): "Det præcise varsel og et eventuelt gebyr afhænger af dit
+  selskabs betingelser. Tjek din police."
+- [ ] **Nye guider** `/guide/ansvar-delkasko-kasko`, `/guide/selvrisiko` og
+  `/guide/forsikring-til-unge` (2026-12-29): læs dem igennem, gerne med en
+  partner. Spørg især, hvad partnerens delkasko dækker, fordi ordet ikke har
+  en fast betydning, og om der er en særlig selvrisiko ved skybrud.
 - [ ] **"op til 3" står stadig** i samtykket, på `/samtykke`,
   `/privatlivspolitik`, i kvitteringen på e-mail og i artiklerne til
   annoncer (`/artikel/...`). De juridiske tekster skal kun ændres sammen

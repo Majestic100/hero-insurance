@@ -224,6 +224,9 @@ export const LANDING_PAGES = {
             note: "Indholdet i delkasko varierer mellem selskaberne. Det samme gør dækning og vilkår i øvrigt.",
           },
           {
+            text: "Vil du se flere skadetyper og undtagelser, så læs guiden om [forskellen på ansvar, delkasko og kasko](/guide/ansvar-delkasko-kasko). Er føreren ung, kan du læse om [bilforsikring til unge bilister](/guide/forsikring-til-unge).",
+          },
+          {
             text: "Kører du på el, er der flere ting at spørge til, fx batteri og ladekabel. Læs om [elbilforsikring](/elbilforsikring).",
           },
         ],
@@ -246,7 +249,7 @@ export const LANDING_PAGES = {
         title: "Hvad er friskade?",
         blocks: [
           {
-            text: "Friskade betyder, at visse typer skader er undtaget fra selvrisiko. I nogle policer påvirker de heller ikke din bonus. Det kan fx være brand, tyveri eller sammenstød med dyr. Hvilke skader der er med, og om friskade er et tilvalg, afhænger af selskabet. Tjek derfor vilkårene i hvert tilbud.",
+            text: "Friskade betyder, at visse typer skader er undtaget fra selvrisiko. I nogle policer påvirker de heller ikke din bonus. Det kan fx være brand, tyveri eller sammenstød med dyr. Hvilke skader der er med, og om friskade er et tilvalg, afhænger af selskabet. Tjek derfor vilkårene i hvert tilbud. Læs mere om, [hvordan selvrisiko virker](/guide/selvrisiko).",
           },
         ],
       },
@@ -463,7 +466,7 @@ export const LANDING_PAGES = {
         title: "Hvordan finder jeg en billig indboforsikring?",
         blocks: [
           {
-            text: "Sammenlign tilbud med samme forsikringssum, samme selvrisiko og samme tilvalg. Ellers kan en lavere pris bare betyde, at du er dækket ringere. Vælg kun de tilvalg, du har brug for, og se på prisen for et helt år med gebyrer.",
+            text: "Sammenlign tilbud med samme forsikringssum, samme selvrisiko og samme tilvalg. Ellers kan en lavere pris bare betyde, at du er dækket ringere. Vælg kun de tilvalg, du har brug for, og se på prisen for et helt år med gebyrer. Er du i tvivl om niveauet, kan du læse om [selvrisiko på indboforsikring](/guide/selvrisiko).",
           },
           {
             text: "Pas på med at sætte forsikringssummen for lavt for at få en lavere pris. Er dit indbo mere værd end summen, er du underforsikret. Så kan du få en lavere erstatning, også ved en mindre skade. Gå boligen igennem rum for rum, og læg sammen, hvad det ville koste at købe tingene igen.",
@@ -478,7 +481,7 @@ export const LANDING_PAGES = {
         title: "Indboforsikring, når du bor til leje",
         blocks: [
           {
-            text: "Bor du til leje, dækker udlejers forsikring kun bygningen. Den dækker ikke dine møbler, dit tøj og din elektronik, hvis der sker en brand, en vandskade eller et indbrud. Den dækker heller ikke dit ansvar, hvis du laver skade på andre. Det gør en indboforsikring typisk.",
+            text: "Bor du til leje, dækker udlejers forsikring kun bygningen. Den dækker ikke dine møbler, dit tøj og din elektronik, hvis der sker en brand, en vandskade eller et indbrud. Den dækker heller ikke dit ansvar, hvis du laver skade på andre. Det gør en indboforsikring typisk. Er du ung eller studerende, kan du måske stadig være dækket af dine forældres. Læs om [forsikring til unge og studerende](/guide/forsikring-til-unge).",
           },
           {
             text: "Bor I flere sammen uden at være en familie, så spørg selskabet, hvem forsikringen dækker. Du kan se, hvem der forsikrer hvad i leje-, andels- og ejerboliger, på siden om [lejlighedsforsikring](/lejlighedsforsikring).",
@@ -597,7 +600,7 @@ export const LANDING_PAGES = {
         title: "Hvordan finder jeg en billig husforsikring?",
         blocks: [
           {
-            text: "Sammenlign tilbud med samme dækning og samme selvrisiko. Det laveste beløb er kun billigst, hvis du får det samme for pengene. Tjek især, om skjulte rør og stikledninger er med i prisen eller skal vælges til. Det varierer mellem selskaberne og kan forklare en stor del af forskellen på to tilbud.",
+            text: "Sammenlign tilbud med samme dækning og samme selvrisiko. Det laveste beløb er kun billigst, hvis du får det samme for pengene. Tjek især, om skjulte rør og stikledninger er med i prisen eller skal vælges til. Det varierer mellem selskaberne og kan forklare en stor del af forskellen på to tilbud. Se også, hvad en [høj eller lav selvrisiko](/guide/selvrisiko) betyder.",
           },
           {
             checklist: [
@@ -862,6 +865,9 @@ export const LANDING_PAGES = {
           },
           {
             text: "En fritidsulykkesforsikring kaldes nogle steder også en deltidsulykkesforsikring. Navnet siger ikke noget om, hvor mange timer du arbejder, men om, hvornår på døgnet du er dækket.",
+          },
+          {
+            text: "Er du under uddannelse, dækker skolens forsikring dig normalt ikke, hvis du kommer til skade. Læs mere om [forsikring til unge og studerende](/guide/forsikring-til-unge).",
           },
           {
             subsections: [
@@ -3039,7 +3045,7 @@ export const APARTMENT_PAGE: LandingPageContent = {
     ],
   },
   readMore:
-    "Har du lige købt lejlighed? Læs om [forsikring ved boligkøb](/forsikring-ved-boligkoeb). Skal du sælge den, kan du læse om [forsikring ved boligsalg](/guide/forsikring-ved-boligsalg). Skal du flytte til en leje- eller ejerlejlighed, kan du se, hvad der sker med indboforsikringen, i guiden om [flytning og forsikring](/forsikring-ved-sammenflytning).",
+    "Har du lige købt lejlighed? Læs om [forsikring ved boligkøb](/forsikring-ved-boligkoeb). Skal du sælge den, kan du læse om [forsikring ved boligsalg](/guide/forsikring-ved-boligsalg). Skal du flytte til en leje- eller ejerlejlighed, kan du se, hvad der sker med indboforsikringen, i guiden om [flytning og forsikring](/forsikring-ved-sammenflytning). Er det din første bolig, kan du læse om [forsikring til unge og studerende](/guide/forsikring-til-unge).",
   details: {
     table: {
       title: "Hvem forsikrer hvad i en lejlighed?",
@@ -3162,7 +3168,7 @@ export const ELECTRIC_CAR_PAGE: LandingPageContent = {
     ],
   },
   readMore:
-    "Har du lige købt elbilen? Læs om [forsikring ved køb og salg af bil](/forsikring-til-ny-bil). Du kan også få tilbud på en [husforsikring](/husforsikring) i samme formular.",
+    "Har du lige købt elbilen? Læs om [forsikring ved køb og salg af bil](/forsikring-til-ny-bil). Er du i tvivl om niveauet, kan du se [forskellen på ansvar, delkasko og kasko](/guide/ansvar-delkasko-kasko). Du kan også få tilbud på en [husforsikring](/husforsikring) i samme formular.",
   details: {
     table: {
       title: "Det skal du spørge om, når du sammenligner elbilforsikringer",

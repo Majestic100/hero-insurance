@@ -73,10 +73,17 @@ export const GUIDE_CATEGORIES: readonly {
         description: "Se, hvad du kan gennemgå, hvis du vil spare penge på dine forsikringer.",
         published: "2026-12-28",
       },
+      {
+        path: "/guide/selvrisiko",
+        label: "Selvrisiko på forsikring",
+        description:
+          "Læs, hvad selvrisiko er, hvordan den påvirker prisen, og hvad du kan tjekke i din police.",
+        published: "2026-12-29",
+      },
     ],
   },
   {
-    // Life events (config/life-events.ts), and the guide for sellers. Paths kept in sync by seo.test.ts.
+    // Life events (config/life-events.ts), and the guides on selling, car cover and young people. Paths kept in sync by seo.test.ts.
     id: "bolig-bil-og-flytning",
     title: "Når du køber bolig eller bil eller flytter",
     pages: [
@@ -103,11 +110,25 @@ export const GUIDE_CATEGORIES: readonly {
         published: "2026-12-08",
       },
       {
+        path: "/guide/ansvar-delkasko-kasko",
+        label: "Ansvar, delkasko og kasko",
+        cardLabel: "Ansvar, delkasko og kasko på bil",
+        description: "Se forskellen på de tre dækninger, og hvad hver af dem typisk omfatter.",
+        published: "2026-12-29",
+      },
+      {
         path: "/forsikring-ved-sammenflytning",
         label: "Flytning og forsikring",
         description:
           "Se, hvad der sker med dine forsikringer, når du flytter eller flytter sammen.",
         published: "2026-12-08",
+      },
+      {
+        path: "/guide/forsikring-til-unge",
+        label: "Forsikring til unge og studerende",
+        description:
+          "Se, hvornår du er dækket af dine forældres forsikring, og hvornår du skal have din egen.",
+        published: "2026-12-29",
       },
     ],
   },
