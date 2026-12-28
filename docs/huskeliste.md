@@ -489,6 +489,11 @@ rigtige leads.
   især afsnittene om friskade, stråtag og tabellen med dækning og tilvalg
   på indbo. Der står ingen priser. Bil og hus sigter efter "billig ..." i
   Google, så se i Search Console, om klikkene også bliver til leads.
+- [ ] **Længere tekst på `/baadforsikring`, `/dyreforsikring`,
+  `/livsforsikring` og guiden om at skifte forsikring** (2026-12-28): læs dem
+  igennem, gerne med en partner, især lovkravene for speedbåde og heste
+  (mark- og vejfredsloven § 4 b) og afsnittene om opsigelse og skift efter en
+  skade.
 - [ ] **Længere tekst på `/campingforsikring` og `/ejerskifteforsikring`**
   (2026-12-28): læs dem igennem, gerne med en partner, især afsnittene om
   sælgers ansvar, 5 eller 10 år og stilstand.

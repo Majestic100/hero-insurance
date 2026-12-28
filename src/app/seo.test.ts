@@ -151,6 +151,7 @@ describe("titles and descriptions in search results", () => {
     const { SIGNS_LISTICLE } = await import("@/config/listicles");
     const metas = [
       (await import("./page")).metadata,
+      (await import("./guide/hvornaar-skifte-forsikring/page")).metadata,
       ...LANDING_PAGE_LIST.map(landingPageMetadata),
       ...LIFE_EVENT_PAGES.map(lifeEventMetadata),
       listicleMetadata(SIGNS_LISTICLE),
@@ -184,7 +185,10 @@ describe("landing page texts", () => {
       "/husforsikring": 7,
       "/indboforsikring": 7,
       "/fritidshusforsikring": 7,
+      "/baadforsikring": 8,
       "/campingforsikring": 9,
+      "/dyreforsikring": 8,
+      "/livsforsikring": 8,
       "/ejerskifteforsikring": 9,
     });
     for (const page of pages) {
