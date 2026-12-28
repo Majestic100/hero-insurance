@@ -39,7 +39,7 @@ export function CompareInsurances() {
       <DataTable table={COMPARE_TABLE} className="mt-8" />
       <p className="mt-3 text-sm text-muted-foreground">Dækning og vilkår varierer mellem selskaberne.</p>
       <p className="mt-4 max-w-3xl">
-        <LinkedText text="Er du i tvivl om tidspunktet, kan du læse, [hvornår det er en anledning til at skifte forsikring](/guide/hvornaar-skifte-forsikring)." />
+        <LinkedText text="Er du i tvivl om tidspunktet, kan du læse, [hvornår det er en anledning til at skifte forsikring](/guide/hvornaar-skifte-forsikring). Du kan også læse alle [vores guides om forsikring](/guide)." />
       </p>
     </section>
   );

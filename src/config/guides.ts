@@ -1,21 +1,109 @@
+/** The overview of all guides. */
+export const GUIDE_HUB = { path: "/guide", label: "Guides" } as const;
+
+export type GuidePage = {
+  path: string;
+  /** In the footer and llms.txt. */
+  label: string;
+  /** On the overview, when it differs from `label`. */
+  cardLabel?: string;
+  /** On the overview: what the page is about, in one sentence. */
+  description: string;
+  /** First day on the site (ISO date), for the Article markup. */
+  published: string;
+};
+
 /**
  * Marketing pages that are not about one insurance type: funnels by
- * awareness stage (ICP doc, 2026-12-08). Listed in the footer and the
- * sitemap. Keep the copy within CLAUDE.md rule 7: general information, no
- * advice on what to choose, no rankings or comparisons of insurers.
+ * awareness stage (ICP doc, 2026-12-08) and life events, grouped as on the
+ * overview at /guide. The one list behind the overview, the footer, the
+ * sitemap and llms.txt. Keep the copy within CLAUDE.md rule 7: general
+ * information, no advice on what to choose, no rankings or comparisons of
+ * insurers.
  */
-export const GUIDE_PAGES = [
-  { path: "/guide/hvornaar-skifte-forsikring", label: "Hvornår skal du skifte forsikring?" },
-  { path: "/forsikringen-er-steget", label: "Er din forsikring steget?" },
-  { path: "/guide/tid-til-nye-tilbud", label: "Tid til nye tilbud?" },
-  // Guides built from config/guide-articles.ts.
-  { path: "/guide/samlerabat", label: "Samlerabat: kan det betale sig at samle sine forsikringer?" },
-  { path: "/guide/spare-paa-forsikringer", label: "Spare penge på forsikringer" },
-  // Life events (config/life-events.ts). Paths kept in sync by seo.test.ts.
-  { path: "/forsikring-ved-boligkoeb", label: "Forsikring ved boligkøb" },
-  { path: "/forsikring-til-ny-bil", label: "Forsikring ved køb og salg af bil" },
-  { path: "/forsikring-ved-sammenflytning", label: "Flytning og forsikring" },
-] as const;
+export const GUIDE_CATEGORIES: readonly {
+  id: string;
+  title: string;
+  pages: readonly GuidePage[];
+}[] = [
+  {
+    id: "skift-og-pris",
+    title: "Skift forsikring og hold øje med prisen",
+    pages: [
+      {
+        path: "/guide/hvornaar-skifte-forsikring",
+        label: "Hvornår skal du skifte forsikring?",
+        description:
+          "Se de typiske anledninger til at skifte forsikringsselskab, opsigelsesvarsler og trinene i et skifte.",
+        published: "2026-12-08",
+      },
+      {
+        path: "/forsikringen-er-steget",
+        label: "Er din forsikring steget?",
+        description:
+          "Læs om, hvorfor din forsikring kan blive dyrere, og hvad du kan gøre, når prisen stiger.",
+        published: "2026-12-08",
+      },
+      {
+        path: "/guide/tid-til-nye-tilbud",
+        label: "Tid til nye tilbud?",
+        description:
+          "Se 7 tegn på, at det kan være tid til at hente nye tilbud på dine forsikringer.",
+        published: "2026-12-08",
+      },
+      // Guides built from config/guide-articles.ts.
+      {
+        path: "/guide/samlerabat",
+        label: "Samlerabat: kan det betale sig at samle sine forsikringer?",
+        description:
+          "Læs, hvad samlerabat er, og hvordan du vurderer, om det kan betale sig at samle dine forsikringer.",
+        published: "2026-12-28",
+      },
+      {
+        path: "/guide/spare-paa-forsikringer",
+        label: "Spare penge på forsikringer",
+        description: "Se, hvad du kan gennemgå, hvis du vil spare penge på dine forsikringer.",
+        published: "2026-12-28",
+      },
+    ],
+  },
+  {
+    // Life events (config/life-events.ts). Paths kept in sync by seo.test.ts.
+    id: "bolig-bil-og-flytning",
+    title: "Når du køber bolig eller bil eller flytter",
+    pages: [
+      {
+        path: "/forsikring-ved-boligkoeb",
+        label: "Forsikring ved boligkøb",
+        description:
+          "Se, hvilke forsikringer du skal tage stilling til, før du overtager din nye bolig.",
+        published: "2026-12-08",
+      },
+      {
+        path: "/forsikring-til-ny-bil",
+        label: "Forsikring ved køb og salg af bil",
+        cardLabel: "Forsikring til ny bil",
+        description:
+          "Se, hvad du skal vide om forsikring, når du køber en ny eller brugt bil.",
+        published: "2026-12-08",
+      },
+      {
+        path: "/forsikring-ved-sammenflytning",
+        label: "Flytning og forsikring",
+        description:
+          "Se, hvad der sker med dine forsikringer, når du flytter eller flytter sammen.",
+        published: "2026-12-08",
+      },
+    ],
+  },
+];
+
+export const GUIDE_PAGES: readonly GuidePage[] = GUIDE_CATEGORIES.flatMap(({ pages }) => pages);
+
+/** The name on the overview, on the card and in its ItemList markup. */
+export function guideCardLabel(page: GuidePage): string {
+  return page.cardLabel ?? page.label;
+}
 
 /**
  * The source of the market facts on the guide pages. Quote it as written

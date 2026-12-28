@@ -4,9 +4,11 @@ import { AnnouncementBar } from "@/components/announcement-bar";
 import { ConsentBanner } from "@/components/consent-banner";
 import { FloatingCta } from "@/components/floating-cta";
 import { SiteFooter } from "@/components/site-footer";
+import { JsonLd } from "@/components/seo/json-ld";
 import { SiteHeader } from "@/components/site-header";
 import { IS_INDEXABLE, SITE, SITE_URL } from "@/config/site";
 import { DEFAULT_DESCRIPTION, DEFAULT_SHARE_IMAGE, DEFAULT_TITLE } from "@/lib/seo/page-metadata";
+import { siteSchema } from "@/lib/seo/structured-data";
 import { ConsentProvider } from "@/lib/tracking/consent-context";
 import { MicrosoftClarity } from "@/lib/tracking/clarity";
 import { MetaPixel } from "@/lib/tracking/meta-pixel";
@@ -50,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plexSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <JsonLd data={siteSchema()} />
         <ConsentProvider>
           <AnnouncementBar />
           <SiteHeader />

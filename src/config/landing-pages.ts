@@ -3259,6 +3259,31 @@ export const LANDING_PAGE_FOOTER: readonly LandingPageContent[] = LANDING_PAGE_M
   page === LANDING_PAGES.car ? [page, ELECTRIC_CAR_PAGE] : [page],
 );
 
+/** Every page on the overview at /guide: vehicles, the home, then people and pets. */
+export const LANDING_PAGE_GROUPS: readonly (readonly LandingPageContent[])[] = [
+  [
+    LANDING_PAGES.car,
+    ELECTRIC_CAR_PAGE,
+    LANDING_PAGES.motorcycle_atv_moped,
+    LANDING_PAGES.boat,
+    LANDING_PAGES.caravan,
+  ],
+  [
+    LANDING_PAGES.home_contents,
+    LANDING_PAGES.house,
+    APARTMENT_PAGE,
+    LANDING_PAGES.holiday_home,
+    LANDING_PAGES.change_of_ownership,
+  ],
+  [
+    LANDING_PAGES.accident_health,
+    LANDING_PAGES.health,
+    LANDING_PAGES.life,
+    LANDING_PAGES.travel,
+    LANDING_PAGES.pet,
+  ],
+];
+
 /** The form with the page's insurance type preselected. */
 export function landingPageQuoteHref(page: LandingPageContent): string {
   return `/tilbud?forsikring=${INSURANCE_TYPE_INFO[page.insuranceType].slug}`;

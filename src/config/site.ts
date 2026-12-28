@@ -45,12 +45,15 @@ export const COMPANY: {
   name: string;
   cvr?: string;
   address?: string;
+  /** The same address in parts, for the structured data. */
+  postalAddress?: { street: string; postalCode: string; city: string };
 } = {
   // Sole proprietorship (enkeltmandsvirksomhed), from the CVR register
   // (owner, 2026-12-09: use Hero Media for now). E-handelsloven § 7.
   name: "Hero Media",
   cvr: "42472808",
   address: "Grønnegade 111, 9. th., 8000 Aarhus C",
+  postalAddress: { street: "Grønnegade 111, 9. th.", postalCode: "8000", city: "Aarhus C" },
 };
 
 /**

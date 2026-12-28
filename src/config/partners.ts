@@ -73,3 +73,26 @@ export const PARTNERS: readonly PartnerConfig[] = [
     ghlPipeline: "Leads Tryg",
   },
 ];
+
+/** "BA Agentur (formidler for Tryg)" as part of a sentence: "BA Agentur, som er formidler for Tryg". */
+function partnerInSentence(name: string): string {
+  return name.replace(/ \((.+)\)$/, ", som er $1");
+}
+
+/**
+ * The partners as text on /partnere and /om-os, built from the list above
+ * so the pages never fall behind it. `count` is "én partner" or "3
+ * partnere", and `names` lists them.
+ */
+export function describePartners(partners: readonly PartnerConfig[] = PARTNERS): {
+  count: string;
+  names: string;
+} {
+  if (partners.length === 1) {
+    return { count: "én partner", names: partnerInSentence(partners[0].name) };
+  }
+  return {
+    count: `${partners.length} partnere`,
+    names: new Intl.ListFormat("da", { type: "conjunction" }).format(partners.map(({ name }) => name)),
+  };
+}

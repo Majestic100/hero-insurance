@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { GUIDE_PAGES } from "@/config/guides";
+import { GUIDE_HUB, GUIDE_PAGES } from "@/config/guides";
 import { LANDING_PAGE_LIST } from "@/config/landing-pages";
 import { SITE_URL } from "@/config/site";
 
@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}${page.path}`,
     priority: 0.8,
   }));
-  const guides = GUIDE_PAGES.map((page) => ({
+  const guides = [GUIDE_HUB, ...GUIDE_PAGES].map((page) => ({
     url: `${SITE_URL}${page.path}`,
     priority: 0.7,
   }));

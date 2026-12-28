@@ -2,12 +2,17 @@ import { ArrowRightIcon, CheckIcon, NewspaperIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { AllGuidesLink } from "@/components/marketing/all-guides-link";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
+import { EDITORIAL_HREF } from "@/components/marketing/byline";
 import { KfstSourceNote } from "@/components/marketing/source-note";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
+import { GUIDE_HUB } from "@/config/guides";
 import type { ListicleContent } from "@/config/listicles";
 import { SITE } from "@/config/site";
 import { quoteFormHref } from "@/lib/form/url-params";
+import { guideSchema } from "@/lib/seo/structured-data";
 
 /**
  * What a visitor gets out of using the site, shown in the offer box at the
@@ -51,7 +56,18 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
       <article className="mx-auto w-full max-w-4xl px-4 py-12 sm:py-16">
         {/* Only the page search engines index; the ad pages lead one way, to the form. */}
         {content.indexed && (
-          <Breadcrumbs crumbs={[{ path: content.path, label: "Tid til nye tilbud?" }]} className="mb-4" />
+          <>
+            <JsonLd
+              data={guideSchema({
+                path: content.path,
+                headline: content.heading,
+                description: content.metaDescription,
+                image: content.shareImage,
+                updated: content.updated,
+              })}
+            />
+            <Breadcrumbs crumbs={[GUIDE_HUB, { path: content.path, label: "Tid til nye tilbud?" }]} className="mb-4" />
+          </>
         )}
 
         {/* Byline: the site's own editors, no invented author. */}
@@ -60,7 +76,16 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
             <NewspaperIcon aria-hidden className="size-5" />
           </span>
           <div>
-            <p className="font-semibold">Redaktionen hos {SITE.name}</p>
+            <p className="font-semibold">
+              {/* The ad pages lead one way, to the form: no link there. */}
+              {content.indexed ? (
+                <Link href={EDITORIAL_HREF} className="underline underline-offset-4 hover:text-brand">
+                  Redaktionen hos {SITE.name}
+                </Link>
+              ) : (
+                <>Redaktionen hos {SITE.name}</>
+              )}
+            </p>
             <p className="text-muted-foreground">
               Sidst opdateret {content.updated} · {content.readMinutes} minutters læsning
             </p>
@@ -195,6 +220,7 @@ export function ListiclePage({ content }: { content: ListicleContent }) {
             </ul>
           </div>
         )}
+        {content.indexed && <AllGuidesLink className="mt-8" />}
       </article>
     </main>
   );

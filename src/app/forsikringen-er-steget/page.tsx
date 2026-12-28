@@ -2,7 +2,9 @@ import { CalendarClockIcon, LayersIcon, TrendingUpIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { AllGuidesLink } from "@/components/marketing/all-guides-link";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
+import { Byline } from "@/components/marketing/byline";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList } from "@/components/marketing/faq-list";
 import { HowItWorks } from "@/components/marketing/how-it-works";
@@ -10,8 +12,11 @@ import { InsurancePicker } from "@/components/marketing/insurance-picker";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { KfstSourceNote } from "@/components/marketing/source-note";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
+import { JsonLd } from "@/components/seo/json-ld";
 import { HOME_FAQ } from "@/config/faq";
+import { GUIDE_HUB } from "@/config/guides";
 import { pageMetadata } from "@/lib/seo/page-metadata";
+import { guideSchema } from "@/lib/seo/structured-data";
 
 /**
  * Problem-aware funnel for the primary ICP (ICP doc, 2026-12-08): a
@@ -19,12 +24,20 @@ import { pageMetadata } from "@/lib/seo/page-metadata";
  * has just seen the price go up. Facts only from the KFST report
  * (config/guides.ts), never advice to switch (CLAUDE.md rule 7).
  */
+const PATH = "/forsikringen-er-steget";
+const HEADING = "Er din forsikring blevet dyrere igen?";
+const DESCRIPTION =
+  "Forsikringer stiger automatisk hvert år, og loyale kunder betaler ofte mere end nye. Få op til 3 tilbud på dine forsikringer med én formular.";
+const SHARE_IMAGE = "/og/brev-ved-koekkenbordet.jpg";
+
+/** Shown in the byline. Change it when the content changes. */
+const UPDATED = "28. december 2026";
+
 export const metadata = pageMetadata({
-  path: "/forsikringen-er-steget",
+  path: PATH,
   title: "Er din forsikring blevet dyrere?",
-  description:
-    "Forsikringer stiger automatisk hvert år, og loyale kunder betaler ofte mere end nye. Få op til 3 tilbud på dine forsikringer med én formular.",
-  image: { src: "/og/brev-ved-koekkenbordet.jpg" },
+  description: DESCRIPTION,
+  image: { src: SHARE_IMAGE },
 });
 
 const REASONS = [
@@ -48,13 +61,22 @@ const REASONS = [
 export default function PriceIncreasePage() {
   return (
     <main className="flex flex-1 flex-col">
+      <JsonLd
+        data={guideSchema({
+          path: PATH,
+          headline: HEADING,
+          description: DESCRIPTION,
+          image: SHARE_IMAGE,
+          updated: UPDATED,
+        })}
+      />
       {/* The hero runs up under the floating header, as on the homepage. */}
       <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
         <div className="page-container py-12 sm:py-16">
           <div className="max-w-2xl space-y-4 lg:max-w-3xl">
-            <Breadcrumbs crumbs={[{ path: "/forsikringen-er-steget", label: "Er din forsikring steget?" }]} />
+            <Breadcrumbs crumbs={[GUIDE_HUB, { path: PATH, label: "Er din forsikring steget?" }]} />
             <h1 className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance min-[360px]:text-4xl sm:text-5xl">
-              Er din forsikring blevet dyrere igen?
+              {HEADING}
             </h1>
             <p className="text-lg text-muted-foreground">
               De fleste forsikringer stiger automatisk hvert år, også selv om
@@ -63,6 +85,7 @@ export default function PriceIncreasePage() {
               tilbyde dig: vælg dine forsikringer, og udfyld én formular. Op
               til 3 forsikringsselskaber og formidlere giver dig et tilbud.
             </p>
+            <Byline updated={UPDATED} />
           </div>
           <div className="mt-8">
             <InsurancePicker />
@@ -143,6 +166,7 @@ export default function PriceIncreasePage() {
       <HowItWorks />
 
       <FaqList items={HOME_FAQ} />
+      <AllGuidesLink className="page-container pb-section" />
 
       <CtaBand
         title="Se, hvad andre selskaber vil tilbyde dig"

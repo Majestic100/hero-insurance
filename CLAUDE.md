@@ -66,7 +66,9 @@ src/
     privatlivspolitik/, samtykke/, cookiepolitik/, betingelser/
                               legal pages (written 2026-11-10, legal review)
     om-os/, kontakt/, partnere/, bliv-partner/
-                              about, contact, partner list (from
+                              about (its #redaktionelle-principper is a promise
+                              about how guides are made; every byline links to
+                              it), contact, partner list (from
                               config/partners.ts), page for new partners
     bilforsikring/, indboforsikring/, ... (one per insurance type, 13)
                               landing pages per type (config/landing-pages.ts)
@@ -78,11 +80,14 @@ src/
     llms.txt/                 summary for AI assistants, built from the config
     forsikringen-er-steget/, guide/
                               funnel pages by awareness stage (config/guides.ts);
+                              /guide is the overview of every guide and
+                              insurance page, built from the same list as the
+                              footer, sitemap and llms.txt;
                               guide/samlerabat and guide/spare-paa-forsikringer are
                               built from config/guide-articles.ts
     forsikring-ved-boligkoeb/, forsikring-til-ny-bil/, forsikring-ved-sammenflytning/
-                              life-event pages (config/life-events.ts); the hub
-                              is guide/hvornaar-skifte-forsikring
+                              life-event pages (config/life-events.ts); every
+                              occasion is in guide/hvornaar-skifte-forsikring
     artikel/                  listicles for paid traffic, noindex (config/listicles.tsx)
     partner/status/           partner confirms a status from the e-mail buttons
                               (?t=<signed token>), noindex
@@ -113,7 +118,8 @@ src/
     partners.ts               partners and which insurance types each gets
     site.ts                   brand, company details, savings claim
     landing-pages.ts          content of the landing pages per type
-    guides.ts                 funnel and guide pages, and their KFST source
+    guides.ts                 every guide and life-event page by category (overview,
+                              footer, sitemap, llms.txt), and the KFST source
     life-events.ts            content of the life-event pages, with sources
     guide-articles.ts         content of the guides built from sections
     article.ts                blocks for long pages (text, table, list, steps, CTA),

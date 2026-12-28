@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { INSURANCE_ICONS } from "@/components/insurance-icons";
+import { AllGuidesLink } from "@/components/marketing/all-guides-link";
 import { ArticleBlocks } from "@/components/marketing/article-blocks";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { Byline } from "@/components/marketing/byline";
@@ -13,11 +14,14 @@ import { QuoteCta } from "@/components/marketing/quote-cta";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { SourceList } from "@/components/marketing/source-list";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
+import { JsonLd } from "@/components/seo/json-ld";
 import { REQUEST_NOTE } from "@/config/faq";
 import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
+import { GUIDE_HUB } from "@/config/guides";
 import type { LifeEventContent } from "@/config/life-events";
 import { quoteFormHref } from "@/lib/form/url-params";
-import { pageMetadata } from "@/lib/seo/page-metadata";
+import { pageMetadata, shareImageOf } from "@/lib/seo/page-metadata";
+import { guideSchema } from "@/lib/seo/structured-data";
 import { cn } from "@/lib/utils";
 
 export function lifeEventMetadata(page: LifeEventContent): Metadata {
@@ -27,12 +31,12 @@ export function lifeEventMetadata(page: LifeEventContent): Metadata {
     brandInTitle: page.brandInTitle,
     description: page.metaDescription,
     // public/og has a 1200x630 crop of each page's photo.
-    image: { src: page.image.src.replace("/images/guides/", "/og/").replace(".webp", ".jpg") },
+    image: { src: shareImageOf(page.image.src) },
   });
 }
 
-/** Links to the hub page, so the life-event pages link to each other through it. */
-const HUB_PATH = "/guide/hvornaar-skifte-forsikring";
+/** The guide that lists every occasion to look at one's insurances. */
+const OCCASIONS_PATH = "/guide/hvornaar-skifte-forsikring";
 
 /**
  * A page for one life event (config/life-events.ts): hero with the
@@ -44,15 +48,21 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
 
   return (
     <main className="flex flex-1 flex-col">
+      <JsonLd
+        data={guideSchema({
+          path: page.path,
+          headline: page.heading,
+          description: page.metaDescription,
+          image: shareImageOf(page.image.src),
+          updated: page.updated,
+        })}
+      />
       {/* The hero runs up under the floating header, as on the homepage. */}
       <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
         <div className="page-container grid items-center gap-8 py-12 sm:py-16 md:grid-cols-[3fr_2fr] md:gap-12">
           <div className="min-w-0 space-y-4">
             <Breadcrumbs
-              crumbs={[
-                { path: HUB_PATH, label: "Hvornår skal du skifte forsikring?" },
-                { path: page.path, label: page.breadcrumb },
-              ]}
+              crumbs={[GUIDE_HUB, { path: page.path, label: page.breadcrumb }]}
             />
             <h1 className="font-heading text-3xl leading-[1.15] font-semibold tracking-tight text-balance min-[360px]:text-4xl sm:text-5xl">
               {page.heading}
@@ -111,10 +121,11 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
         <SourceList sources={page.sources} />
         <p className="mt-4">
           Er der sket noget andet?{" "}
-          <Link href={HUB_PATH} className="font-medium text-brand underline underline-offset-4">
+          <Link href={OCCASIONS_PATH} className="font-medium text-brand underline underline-offset-4">
             Se de typiske anledninger til at hente nye tilbud
           </Link>
         </p>
+        <AllGuidesLink className="mt-2" />
       </section>
 
       <CtaBand title={page.ctaBand.title} text={page.ctaBand.text} href={href} />

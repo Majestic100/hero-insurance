@@ -507,8 +507,15 @@ rigtige leads.
 - [ ] **Besparelsespåstande på de samme sider:** "2 ud af 3 sparer penge"
   står på alle syv ældre sider, og "Spar op til 3.300 kr. om året" står på
   ulykke, rejse, MC og sundhed. Skal de blive stående?
-- [ ] **Kilde på `/sundhedsforsikring`:** Din Sundhedsforsikring sælger selv
-  forsikringer. En neutral kilde er bedre, hvis vi finder en.
+- [x] **Kilde på `/sundhedsforsikring`** (2026-12-28): Din Sundhedsforsikring
+  bliver stående som kilde (dit valg), selv om de selv sælger forsikringer.
+- [x] **Redaktionel standard på `/om-os`** (bekræftet af dig 2026-12-28):
+  fakta, tal og regler tjekkes i kilderne, før en guide udgives, kilder og
+  dato står på hver guide, fejl rettes, og ingen kan købe en placering. Ret
+  datoen i bylinen, hver gang en guide ændres.
+- [x] **`/om-os`, `/partnere` og guideoversigten `/guide`** (godkendt af dig
+  2026-12-28). Teksten om partnere bygges af `src/config/partners.ts`, så
+  antal og navne følger med, når der kommer flere.
 - [ ] **Bliv partner** (`/bliv-partner`): gennemgå teksten. Henvendelser går
   til kontakt-e-mailen.
 - [ ] **Tekster** på forsiden og i formularen (overskrifter, hjælpetekster).

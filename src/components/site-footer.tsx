@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { Logo } from "@/components/logo";
-import { GUIDE_PAGES } from "@/config/guides";
+import { GUIDE_HUB, GUIDE_PAGES } from "@/config/guides";
 import { LANDING_PAGE_FOOTER, landingPageShortLabel } from "@/config/landing-pages";
 import { COMPANY, SITE } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -147,6 +147,11 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href={GUIDE_HUB.path} className={cn(linkClass, "font-semibold text-brand hover:text-primary")}>
+                  Se alle guides
+                </Link>
+              </li>
             </FooterGroup>
             <FooterGroup title="Om os" index={3}>
               {ABOUT_LINKS.map((link) => (

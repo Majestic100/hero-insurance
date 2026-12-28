@@ -10,9 +10,7 @@ import { PriceCheck } from "@/components/marketing/price-check";
 import { SavingsHeadline } from "@/components/marketing/savings-headline";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
-import { JsonLd } from "@/components/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/page-metadata";
-import { siteSchema } from "@/lib/seo/structured-data";
 
 // The visitor compares the offers, never us (CLAUDE.md rule 7).
 export const metadata = pageMetadata({
@@ -31,7 +29,6 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <main className="flex flex-1 flex-col">
-      <JsonLd data={siteSchema()} />
       {/* Hero: tick one or more types, then the form opens at the first. */}
       {/* The hero runs up under the floating header, as on saphe.com. */}
       <section className="-mt-(--header-h) bg-secondary pt-(--header-h)">
