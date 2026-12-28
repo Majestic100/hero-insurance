@@ -5,8 +5,7 @@ import { usePathname } from "next/navigation";
 
 import { Logo } from "@/components/logo";
 import { GUIDE_PAGES } from "@/config/guides";
-import { LANDING_PAGE_LIST } from "@/config/landing-pages";
-import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
+import { LANDING_PAGE_MENU, landingPageShortLabel } from "@/config/landing-pages";
 import { COMPANY, SITE } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { ConsentSettingsButton } from "./consent-banner";
@@ -127,10 +126,10 @@ export function SiteFooter() {
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4 lg:gap-x-12 xl:grid-cols-[2.2fr_1.6fr_1fr_1.2fr]">
             <FooterGroup title="Forsikringer" index={1} className="col-span-2 md:col-span-1" listClassName="grid grid-cols-2 gap-x-6 sm:space-y-0 sm:gap-y-1 md:grid-cols-1 lg:space-y-0 lg:gap-y-2 xl:grid-cols-2 xl:gap-x-12">
-              {LANDING_PAGE_LIST.map((page) => (
+              {LANDING_PAGE_MENU.map((page) => (
                 <li key={page.path}>
                   <Link href={page.path} className={linkClass}>
-                    {INSURANCE_TYPE_INFO[page.insuranceType].shortLabel}
+                    {landingPageShortLabel(page)}
                   </Link>
                 </li>
               ))}

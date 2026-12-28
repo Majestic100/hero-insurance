@@ -128,7 +128,9 @@ export function LifeEventPage({ page }: { page: LifeEventContent }) {
               {page.extra.paragraphs.map((text) => (
                 <li key={text} className="flex gap-3">
                   <CheckIcon aria-hidden className="mt-1 size-5 shrink-0 text-foreground" />
-                  <span>{text}</span>
+                  <span>
+                    <LinkedText text={text} />
+                  </span>
                 </li>
               ))}
             </ul>

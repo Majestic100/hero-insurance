@@ -73,6 +73,9 @@ src/
                               bilforsikring also serves Meta ads: license plate check
                               first, then the form with the plate filled in (/bil
                               redirects here)
+    lejlighedsforsikring/, elbilforsikring/
+                              search pages without their own insurance type (same config)
+    llms.txt/                 summary for AI assistants, built from the config
     forsikringen-er-steget/, guide/
                               funnel pages by awareness stage (config/guides.ts)
     forsikring-ved-boligkoeb/, forsikring-til-ny-bil/, forsikring-ved-sammenflytning/

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { hasPlateCheck } from "@/config/landing-pages";
 import { GuidedChat } from "@/components/guided-chat";
 
 /** How far down (px) the user must scroll before the button shows. */
@@ -48,7 +49,7 @@ export function FloatingCta() {
   const visible = scrolled && !footerInView;
   // On the car landing page the button takes the visitor back to the
   // plate check instead of the empty form.
-  const onCarPage = pathname === "/bilforsikring";
+  const onCarPage = hasPlateCheck(pathname);
 
   return (
     <>

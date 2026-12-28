@@ -2,7 +2,7 @@ import { ArrowRightIcon, CheckIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { INSURANCE_ICONS } from "@/components/insurance-icons";
+import { LANDING_PAGE_ICONS } from "@/components/insurance-icons";
 import { Breadcrumbs } from "@/components/marketing/breadcrumbs";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList } from "@/components/marketing/faq-list";
@@ -14,7 +14,7 @@ import { SectionHeading } from "@/components/marketing/section-heading";
 import { UspHighlights } from "@/components/marketing/usp-highlights";
 import { Button } from "@/components/ui/button";
 import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
-import type { LandingPageContent } from "@/config/landing-pages";
+import { landingPageLabel, type LandingPageContent } from "@/config/landing-pages";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 /** "Bilforsikring" -> "bilforsikring"; keeps "MC, ATV" as it is. */
@@ -33,10 +33,10 @@ export function landingPageMetadata(page: LandingPageContent): Metadata {
 
 /** "Forside > Bilforsikring", in place of a label above the heading. */
 function LandingPageBreadcrumbs({ page }: { page: LandingPageContent }) {
-  const Icon = INSURANCE_ICONS[page.insuranceType];
+  const Icon = LANDING_PAGE_ICONS[page.path];
   return (
     <Breadcrumbs
-      crumbs={[{ path: page.path, label: INSURANCE_TYPE_INFO[page.insuranceType].label }]}
+      crumbs={[{ path: page.path, label: landingPageLabel(page) }]}
       icon={<Icon aria-hidden className="size-5" />}
     />
   );
@@ -158,7 +158,7 @@ export function LandingPage({ page }: { page: LandingPageContent }) {
         </section>
       ) : (
         <CtaBand
-          title={`Få tilbud på din ${lowerFirst(info.label)}`}
+          title={`Få tilbud på din ${lowerFirst(landingPageLabel(page))}`}
           text="Det tager få minutter, og det er gratis og uforpligtende."
           href={formHref}
         />

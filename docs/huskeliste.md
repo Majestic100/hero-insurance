@@ -469,6 +469,10 @@ rigtige leads.
   Search Console. `http://www` går stadig gennem to redirects: Vercel
   skifter altid til https først, og det kan ikke slås fra. `/ejerskifteforsikring`
   lover ikke "op til 3" i titlen, før der er flere partnere på ejerskifte.
+  Nye sider med dit OK (2026-12-28): `/lejlighedsforsikring` (åbner
+  formularen med Indbo) og `/elbilforsikring` (nummerpladefelt som
+  `/bilforsikring`). Se efter 2 til 3 måneder i Search Console, om de
+  konkurrerer med `/indboforsikring` og `/forsikring-til-ny-bil`.
 - [ ] **Bliv partner** (`/bliv-partner`): gennemgå teksten. Henvendelser går
   til kontakt-e-mailen.
 - [ ] **Tekster** på forsiden og i formularen (overskrifter, hjælpetekster).

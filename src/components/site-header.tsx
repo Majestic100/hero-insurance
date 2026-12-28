@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { ANNOUNCEMENT_COLLAPSED_EVENT } from "@/components/announcement-bar";
-import { INSURANCE_ICONS } from "@/components/insurance-icons";
+import { LANDING_PAGE_ICONS } from "@/components/insurance-icons";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,8 +27,12 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
-import { LANDING_PAGE_LIST } from "@/config/landing-pages";
+import {
+  LANDING_PAGE_LIST,
+  LANDING_PAGE_MENU,
+  landingPageLabel,
+  landingPageShortLabel,
+} from "@/config/landing-pages";
 import { SITE } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -39,11 +43,11 @@ const NAV_LINKS = [
   { href: "/kontakt", label: "Kontakt" },
 ] as const;
 
-const INSURANCES = LANDING_PAGE_LIST.map((page) => ({
+const INSURANCES = LANDING_PAGE_MENU.map((page) => ({
   href: page.path,
-  label: INSURANCE_TYPE_INFO[page.insuranceType].label,
-  shortLabel: INSURANCE_TYPE_INFO[page.insuranceType].shortLabel,
-  Icon: INSURANCE_ICONS[page.insuranceType],
+  label: landingPageLabel(page),
+  shortLabel: landingPageShortLabel(page),
+  Icon: LANDING_PAGE_ICONS[page.path],
 }));
 
 function Wordmark({ solid }: { solid: boolean }) {

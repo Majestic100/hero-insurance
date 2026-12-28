@@ -34,7 +34,7 @@ export type LifeEventContent = {
   /** The texts may hold [anchor](/path) links. */
   checklist: { title: string; text: string }[];
   /** An optional extra section, e.g. electric cars on the car page. */
-  extra?: { id: string; title: string; paragraphs: string[] };
+  extra?: { id: string; title: string; /** May hold [anchor](/path) links. */ paragraphs: string[] };
   faq: FaqItem[];
   sources: { label: string; href: string }[];
   ctaBand: { title: string; text: string };
@@ -112,7 +112,7 @@ export const BOUGHT_HOME: LifeEventContent = {
   checklist: [
     {
       title: "Husforsikring",
-      text: "Banker og realkreditinstitutter kræver stort set altid, at huset er brandforsikret, før de vil låne penge i det. Her kan du se, [hvad en husforsikring dækker](/husforsikring). Køber du en ejerlejlighed, er selve bygningen som regel forsikret gennem ejerforeningen.",
+      text: "Banker og realkreditinstitutter kræver stort set altid, at huset er brandforsikret, før de vil låne penge i det. Her kan du se, [hvad en husforsikring dækker](/husforsikring). Køber du en ejerlejlighed, er selve bygningen som regel forsikret gennem ejerforeningen. Læs mere om [lejlighedsforsikring](/lejlighedsforsikring).",
     },
     {
       title: "Ejerskifteforsikring",
@@ -195,7 +195,7 @@ export const NEW_CAR: LifeEventContent = {
     paragraphs: [
       "I 2025 var 68,2 % af alle nye personbiler i Danmark elbiler.",
       "FDM har fulgt prisen på bilforsikring for de samme biler siden 2023. På to år steg forsikringen til elbilerne med 13 % og til benzinbilerne med 19 %.",
-      "Ladekablet og ladeboksen på huset er ikke nødvendigvis dækket af bilforsikringen. Det står i betingelserne, og du kan spørge til det, når du får tilbuddene.",
+      "Ladekablet og ladeboksen på huset er ikke nødvendigvis dækket af bilforsikringen. Det står i betingelserne, og du kan spørge til det, når du får tilbuddene. Se, [hvad en elbilforsikring dækker](/elbilforsikring).",
     ],
   },
   faq: [

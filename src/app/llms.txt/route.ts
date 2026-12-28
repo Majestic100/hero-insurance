@@ -1,6 +1,5 @@
-import { INSURANCE_TYPE_INFO } from "@/config/forms/insurance-types";
 import { GUIDE_PAGES } from "@/config/guides";
-import { LANDING_PAGE_LIST } from "@/config/landing-pages";
+import { LANDING_PAGE_LIST, landingPageLabel } from "@/config/landing-pages";
 import { COMPANY, SITE, SITE_URL } from "@/config/site";
 
 /**
@@ -24,7 +23,7 @@ export function GET() {
     "",
     "## Forsikringer",
     ...LANDING_PAGE_LIST.map((page) =>
-      link(INSURANCE_TYPE_INFO[page.insuranceType].label, page.path, page.metaDescription),
+      link(landingPageLabel(page), page.path, page.metaDescription),
     ),
     "",
     "## Guides",

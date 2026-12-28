@@ -1,4 +1,4 @@
-import { INSURANCE_TYPES, type InsuranceType } from "./forms/insurance-types";
+import { INSURANCE_TYPE_INFO, INSURANCE_TYPES, type InsuranceType } from "./forms/insurance-types";
 
 /**
  * Landing pages per insurance type (/bilforsikring etc.), for ads and
@@ -13,6 +13,9 @@ import { INSURANCE_TYPES, type InsuranceType } from "./forms/insurance-types";
 
 export type LandingPageContent = {
   insuranceType: InsuranceType;
+  /** Only for a page that is not simply its insurance type, e.g. the apartment page. */
+  label?: string;
+  shortLabel?: string;
   /** Route path, also the canonical URL. */
   path: string;
   metaTitle: string;
@@ -72,7 +75,7 @@ export const LANDING_PAGES = {
       ],
     },
     readMore:
-      "Har du lige købt bil? Læs om [forsikring til ny bil](/forsikring-til-ny-bil), også hvis det er en elbil. Har du campingvogn eller autocamper, kan du få tilbud på en [campingforsikring](/campingforsikring) i samme formular.",
+      "Har du lige købt bil? Læs om [forsikring til ny bil](/forsikring-til-ny-bil), eller se, [hvad en elbilforsikring dækker](/elbilforsikring). Har du campingvogn eller autocamper, kan du få tilbud på en [campingforsikring](/campingforsikring) i samme formular.",
     priceFactors: {
       title: "Det påvirker prisen",
       items: [
@@ -154,7 +157,7 @@ export const LANDING_PAGES = {
       ],
     },
     readMore:
-      "Ejer du et hus, dækkes selve bygningen af en [husforsikring](/husforsikring). Er I lige flyttet sammen, så læs om [forsikring ved sammenflytning](/forsikring-ved-sammenflytning).",
+      "Bor du i lejlighed, så læs om [lejlighedsforsikring](/lejlighedsforsikring). Ejer du et hus, dækkes selve bygningen af en [husforsikring](/husforsikring). Er I lige flyttet sammen, så læs om [forsikring ved sammenflytning](/forsikring-ved-sammenflytning).",
     priceFactors: {
       title: "Det påvirker prisen",
       items: [
@@ -810,7 +813,169 @@ export const LANDING_PAGES = {
   },
 } as const satisfies Record<InsuranceType, LandingPageContent>;
 
-/** The landing pages, in the order shown in the footer. */
-export const LANDING_PAGE_LIST: readonly LandingPageContent[] = INSURANCE_TYPES.map(
-  (type) => LANDING_PAGES[type],
-);
+/**
+ * Search pages about a home or car type without its own insurance type
+ * (texts approved by the owner, 2026-12-28). They open the form on the type
+ * they belong to, and only cover what the page for that type does not.
+ */
+export const APARTMENT_PAGE: LandingPageContent = {
+  insuranceType: "home_contents",
+  path: "/lejlighedsforsikring",
+  label: "Lejlighedsforsikring",
+  shortLabel: "Lejlighed",
+  metaTitle: "Lejlighedsforsikring: få tilbud",
+  metaDescription:
+    "Få op til 3 tilbud på forsikring til din lejlighed, uanset om du ejer, lejer eller bor i andel. Skriv adressen, og udfyld én formular. Gratis.",
+  heading: "Få tilbud på forsikring til din lejlighed",
+  intro:
+    "I en lejlighed er det som regel indboforsikringen, du selv skal have styr på. Skriv din adresse, og svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+  coverage: {
+    title: "Hvilken forsikring skal man have i en lejlighed?",
+    answer:
+      "Der findes ikke én bestemt lejlighedsforsikring. Bor du i lejlighed, dækker en [indboforsikring](/indboforsikring) dine ting og typisk også dit ansvar over for andre. Selve bygningen er som regel forsikret af ejerforeningen, andelsforeningen eller udlejeren. Køber du en ejerlejlighed, kan en [ejerskifteforsikring](/ejerskifteforsikring) dække skjulte fejl, som ikke står i tilstandsrapporten.",
+    items: [
+      {
+        title: "Ejerlejlighed",
+        text: "Bygningen er som regel forsikret gennem ejerforeningen. Spørg foreningen, om forsikringen også dækker fx dit køkken og bad, hvis du selv har skiftet dem.",
+      },
+      {
+        title: "Andelsbolig",
+        text: "Andelsforeningen forsikrer som regel bygningen. Dine ting og dit ansvar dækkes af din egen indboforsikring.",
+      },
+      {
+        title: "Lejebolig",
+        text: "Udlejers forsikring dækker bygningen. Den dækker ikke dine møbler, din elektronik eller dit tøj.",
+      },
+    ],
+  },
+  readMore:
+    "Har du lige købt lejlighed? Læs om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
+  priceFactors: {
+    title: "Det påvirker prisen",
+    items: [
+      "Hvor meget dit indbo er værd (forsikringssummen)",
+      "Lejlighedens størrelse",
+      "Hvor du bor",
+      "Hvor mange I er i husstanden",
+      "Hvor stor en selvrisiko du vælger",
+    ],
+  },
+  faq: [
+    {
+      question: "Er lejligheden dækket af ejerforeningens forsikring?",
+      answer:
+        "Bygningen er det som regel. Dine egne ting er det ikke. Hvad der gælder for fx køkken, bad og gulve, står i foreningens vedtægter og forsikring.",
+    },
+    {
+      question: "Skal jeg have ejerskifteforsikring, når jeg køber lejlighed?",
+      answer:
+        "Det er frivilligt. Den kan også tegnes for en ejerlejlighed. Der er oftest brug for to tilstandsrapporter, én for lejligheden og én for hele ejendommen.",
+    },
+    {
+      question: "Skal jeg have husforsikring til en lejlighed?",
+      answer:
+        "Som regel ikke, fordi bygningen er forsikret gennem foreningen eller udlejeren.",
+    },
+    {
+      question: "Hvad sker der, hvis der kommer vand fra naboen?",
+      answer:
+        "Skader på dine ting hører normalt til i din egen indboforsikring, og skader på bygningen i foreningens eller udlejerens forsikring. Det står i betingelserne.",
+    },
+  ],
+};
+
+export const ELECTRIC_CAR_PAGE: LandingPageContent = {
+  insuranceType: "car",
+  path: "/elbilforsikring",
+  label: "Elbilforsikring",
+  shortLabel: "Elbil",
+  metaTitle: "Elbilforsikring: få op til 3 tilbud",
+  metaDescription:
+    "Få op til 3 tilbud på forsikring til din elbil. Skriv nummerpladen, så finder vi bilen. Se, hvad du kan spørge til om batteri og ladekabel. Gratis.",
+  heading: "Få tilbud på forsikring til din elbil",
+  intro:
+    "Skriv din nummerplade, så henter vi bilens oplysninger i Motorregistret. Svar på få spørgsmål, så giver op til 3 forsikringsselskaber og formidlere dig et tilbud.",
+  plateCheck: true,
+  coverage: {
+    title: "Hvad dækker en elbilforsikring?",
+    answer:
+      "En elbilforsikring er en [bilforsikring](/bilforsikring) til en elbil. Den lovpligtige ansvarsforsikring dækker skader, du laver på andre. Kaskoforsikringen er frivillig og dækker skader på din egen bil og tyveri. Mange selskaber har også dækning af batteri, ladekabel og ladestander derhjemme, men det varierer, så spørg til det, når du får tilbuddene.",
+    items: [
+      {
+        title: "Batteriet",
+        text: "Batteriet er en af de dyreste dele i bilen. Spørg, hvilke skader på batteriet kaskoforsikringen dækker.",
+      },
+      {
+        title: "Ladekabel",
+        text: "Kablet kan være dækket af bilforsikringen eller indboforsikringen. Det afhænger af selskabet.",
+      },
+      {
+        title: "Ladestander derhjemme",
+        text: "Den kan høre til i bilforsikringen eller i husforsikringen, blandt andet efter hvordan den er monteret.",
+      },
+    ],
+  },
+  readMore:
+    "Har du lige købt elbilen? Læs om [forsikring til ny bil](/forsikring-til-ny-bil). Du kan også få tilbud på en [husforsikring](/husforsikring) i samme formular.",
+  priceFactors: {
+    title: "Det påvirker prisen",
+    items: [
+      "Bilens mærke, model, alder og værdi",
+      "Hvor langt du kører om året",
+      "Alderen på den, der kører mest i bilen",
+      "Antal år uden skader",
+      "Hvor du bor",
+      "Hvor stor en selvrisiko du vælger",
+    ],
+  },
+  faq: [
+    {
+      question: "Er forsikring til en elbil dyrere end til en benzinbil?",
+      answer:
+        "Det kan den være. Ifølge FDM skyldes det blandt andet, at reparationer og reservedele kan være dyrere. Prisen afhænger af bilen og af dig.",
+    },
+    {
+      question: "Skal en elbil have en særlig forsikring?",
+      answer:
+        "Nej. Ansvarsforsikringen er lovpligtig for alle biler. Dækning af batteri og ladeudstyr er noget, selskaberne har med på forskellig måde.",
+    },
+    {
+      question: "Er ladekablet dækket, hvis det bliver stjålet?",
+      answer:
+        "Ikke altid. Det afhænger af betingelserne, og om kablet hører til bil- eller indboforsikringen.",
+    },
+    {
+      question: "Kan jeg få tilbud, før bilen har fået nummerplader?",
+      answer: "Ja. Skriv mærke, model og årgang i stedet.",
+    },
+  ],
+};
+
+/** Every landing page, for the sitemap, /llms.txt and the tests. */
+export const LANDING_PAGE_LIST: readonly LandingPageContent[] = [
+  ...INSURANCE_TYPES.map((type) => LANDING_PAGES[type]),
+  APARTMENT_PAGE,
+  ELECTRIC_CAR_PAGE,
+];
+
+/**
+ * The pages in the header and footer menus. The electric car page is
+ * linked from the car pages instead, so the menu holds one car page.
+ */
+export const LANDING_PAGE_MENU: readonly LandingPageContent[] = [
+  ...INSURANCE_TYPES.map((type) => LANDING_PAGES[type]),
+  APARTMENT_PAGE,
+];
+
+export function landingPageLabel(page: LandingPageContent): string {
+  return page.label ?? INSURANCE_TYPE_INFO[page.insuranceType].label;
+}
+
+export function landingPageShortLabel(page: LandingPageContent): string {
+  return page.shortLabel ?? INSURANCE_TYPE_INFO[page.insuranceType].shortLabel;
+}
+
+/** Pages with the plate check on top: no announcement bar, own floating button. */
+export function hasPlateCheck(path: string): boolean {
+  return LANDING_PAGE_LIST.some((page) => page.path === path && page.plateCheck);
+}
