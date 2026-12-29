@@ -132,6 +132,43 @@ export const GUIDE_CATEGORIES: readonly {
       },
     ],
   },
+  {
+    id: "familie-cykel-og-skader",
+    title: "Familie, cykel og skader",
+    pages: [
+      {
+        path: "/guide/boerneforsikring",
+        label: "Børneforsikring",
+        cardLabel: "Børneforsikring: hvilke forsikringer skal dit barn have?",
+        description:
+          "Se, hvilke forsikringer et barn typisk har brug for, og hvad dine egne allerede dækker.",
+        published: "2026-12-29",
+      },
+      {
+        path: "/guide/cykelforsikring",
+        label: "Cykelforsikring og elcykel",
+        description:
+          "Se, hvordan din cykel er dækket ved tyveri, og hvad der gælder for elcykler og speed pedelecs.",
+        published: "2026-12-29",
+      },
+      {
+        path: "/guide/forsikring-ved-skilsmisse",
+        label: "Forsikring ved skilsmisse",
+        cardLabel: "Forsikring ved skilsmisse og samlivsophør",
+        description:
+          "Se, hvad der sker med jeres forsikringer, når I flytter fra hinanden, og hvem der skal have besked.",
+        published: "2026-12-29",
+      },
+      {
+        path: "/guide/anmeld-skade",
+        label: "Anmeld en forsikringsskade",
+        cardLabel: "Sådan anmelder du en forsikringsskade",
+        description:
+          "Følg trinene fra skaden sker, til den er gjort op, og se, hvordan du klager.",
+        published: "2026-12-29",
+      },
+    ],
+  },
 ];
 
 export const GUIDE_PAGES: readonly GuidePage[] = GUIDE_CATEGORIES.flatMap(({ pages }) => pages);

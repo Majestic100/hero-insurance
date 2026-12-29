@@ -458,6 +458,9 @@ export const LANDING_PAGES = {
           {
             text: "Har du hund, kan hundens lovpligtige ansvar være med, men det er det ikke altid. Læs om [dyreforsikring til hund, kat og hest](/dyreforsikring). Nogle indboforsikringer har også rejsedækning med. Se, hvad du skal tjekke, før du køber en særskilt [rejseforsikring](/rejseforsikring). En lille jolle eller kajak kan også være dækket. Har du en større båd, skal den have sin egen [bådforsikring](/baadforsikring).",
           },
+          {
+            text: "Børns erstatningsansvar er typisk med, men ikke barnets egne skader. Det kan du læse om i guiden om [børneforsikring](/guide/boerneforsikring). Cyklen er som regel også dækket, men der er en grænse for beløbet. Se guiden om [cykelforsikring](/guide/cykelforsikring). Er uheldet sket, kan du følge trinene til at [anmelde en skade](/guide/anmeld-skade).",
+          },
         ],
       },
       "price",
@@ -484,7 +487,7 @@ export const LANDING_PAGES = {
             text: "Bor du til leje, dækker udlejers forsikring kun bygningen. Den dækker ikke dine møbler, dit tøj og din elektronik, hvis der sker en brand, en vandskade eller et indbrud. Den dækker heller ikke dit ansvar, hvis du laver skade på andre. Det gør en indboforsikring typisk. Er du ung eller studerende, kan du måske stadig være dækket af dine forældres. Læs om [forsikring til unge og studerende](/guide/forsikring-til-unge).",
           },
           {
-            text: "Bor I flere sammen uden at være en familie, så spørg selskabet, hvem forsikringen dækker. Du kan se, hvem der forsikrer hvad i leje-, andels- og ejerboliger, på siden om [lejlighedsforsikring](/lejlighedsforsikring).",
+            text: "Bor I flere sammen uden at være en familie, så spørg selskabet, hvem forsikringen dækker. Flytter I fra hinanden, skal I typisk have hver jeres. Se tjeklisten til [forsikring ved skilsmisse og samlivsophør](/guide/forsikring-ved-skilsmisse). Du kan se, hvem der forsikrer hvad i leje-, andels- og ejerboliger, på siden om [lejlighedsforsikring](/lejlighedsforsikring).",
           },
         ],
       },
@@ -610,6 +613,9 @@ export const LANDING_PAGES = {
               "Se på prisen for et helt år med gebyrer",
               "Læs undtagelserne, især hvis huset er ældre eller har stråtag",
             ],
+          },
+          {
+            text: "Er skaden allerede sket, så kontakt dit nuværende selskab. Du kan se, [hvordan du anmelder en skade på huset](/guide/anmeld-skade), trin for trin.",
           },
         ],
       },
@@ -811,7 +817,7 @@ export const LANDING_PAGES = {
     metaDescription:
       "Hvad dækker en ulykkesforsikring, og hvad er forskellen på heltid og fritid? Se, hvad der påvirker prisen, og få tilbud. Gratis og uforpligtende.",
     heading: "Få tilbud på ulykkesforsikring",
-    updated: "28. december 2026",
+    updated: "29. december 2026",
     intro:
       "En ulykkesforsikring giver dig et beløb, hvis du kommer til skade og får varigt mén. Du kan typisk vælge mellem dækning hele døgnet og dækning kun i fritiden. Svar på få spørgsmål, så får du tilbud på en ulykkesforsikring til dig eller din familie. Vi spørger aldrig om dit helbred.",
     coverage: {
@@ -867,7 +873,7 @@ export const LANDING_PAGES = {
             text: "En fritidsulykkesforsikring kaldes nogle steder også en deltidsulykkesforsikring. Navnet siger ikke noget om, hvor mange timer du arbejder, men om, hvornår på døgnet du er dækket.",
           },
           {
-            text: "Er du under uddannelse, dækker skolens forsikring dig normalt ikke, hvis du kommer til skade. Læs mere om [forsikring til unge og studerende](/guide/forsikring-til-unge).",
+            text: "Er du under uddannelse, dækker skolens forsikring dig normalt ikke, hvis du kommer til skade. Læs mere om [forsikring til unge og studerende](/guide/forsikring-til-unge). For mindre børn gælder der noget tilsvarende, og det kan du læse om i guiden om [børneforsikring](/guide/boerneforsikring).",
           },
           {
             subsections: [
@@ -1239,7 +1245,7 @@ export const LANDING_PAGES = {
     metaDescription:
       "Hvad dækker en rejseforsikring, og skal du vælge enkeltrejse eller årsrejseforsikring? Se, hvad der påvirker prisen, og få tilbud. Gratis og uforpligtende.",
     heading: "Få tilbud på din rejseforsikring",
-    updated: "28. december 2026",
+    updated: "29. december 2026",
     intro:
       "En rejseforsikring kan dække behandling og hjemtransport, hvis du bliver syg eller kommer til skade på rejsen. Du kan vælge en forsikring til en enkelt rejse eller til hele året. Vælg, hvor du skal hen, og hvem der skal med, så får du tilbud på en rejseforsikring.",
     coverage: {
@@ -1258,7 +1264,7 @@ export const LANDING_PAGES = {
       ],
       blocks: [
         {
-          text: "Bliver du syg, eller kommer du til skade, så kontakt forsikringsselskabets alarmcentral med det samme. De kan hjælpe med at finde en læge og fortælle, hvad der er dækket. Gem nummeret i telefonen, før du rejser.",
+          text: "Bliver du syg, eller kommer du til skade, så kontakt forsikringsselskabets alarmcentral med det samme. De kan hjælpe med at finde en læge og fortælle, hvad der er dækket. Gem nummeret i telefonen, før du rejser. Bliver du bestjålet, skal du have en kvittering fra det lokale politi. Se, [hvordan du anmelder tyveri på rejsen](/guide/anmeld-skade).",
         },
       ],
     },
@@ -2624,7 +2630,7 @@ export const LANDING_PAGES = {
         title: "Har du allerede en livsforsikring gennem pensionen?",
         blocks: [
           {
-            text: "Det har mange. En pensionsordning gennem arbejdet indeholder ofte en livsforsikring. Du kan se det i din pensionsordning eller på PensionsInfo, hvor dine ordninger er samlet. Tjek, hvor meget der bliver udbetalt, og hvem pengene går til, før du beder om tilbud på en ny.",
+            text: "Det har mange. En pensionsordning gennem arbejdet indeholder ofte en livsforsikring. Du kan se det i din pensionsordning eller på PensionsInfo, hvor dine ordninger er samlet. Tjek, hvor meget der bliver udbetalt, og hvem pengene går til, før du beder om tilbud på en ny. Er du blevet skilt, eller er I flyttet fra hinanden, kan du læse om [begunstigelse efter en skilsmisse](/guide/forsikring-ved-skilsmisse).",
           },
           {
             text: "Skifter du job, kan din pensionsordning ændre sig. Se derfor efter igen, når du får nyt arbejde, så du ved, om dækningen stadig er der.",

@@ -151,8 +151,8 @@ const GROUPS: { id: string; title: string; moments: Moment[] }[] = [
       },
       {
         title: "Der er kommet et barn i familien",
-        text: "Når familien bliver større, ser mange på ulykkesforsikringen og [livsforsikringen](/livsforsikring) og på, om indboforsikringen stadig passer til husstanden.",
-        link: { href: "/ulykkesforsikring", label: "Om ulykkesforsikring" },
+        text: "Når familien bliver større, ser mange på ulykkesforsikringen og [livsforsikringen](/livsforsikring) og på, om indboforsikringen stadig passer til husstanden. Barnet kan også have brug for sin egen [ulykkesforsikring](/ulykkesforsikring).",
+        link: { href: "/guide/boerneforsikring", label: "Læs om børneforsikring" },
       },
       {
         title: "Du har skiftet job",
@@ -167,6 +167,7 @@ const GROUPS: { id: string; title: string; moments: Moment[] }[] = [
       {
         title: "I går hver til sit",
         text: "Når én husstand bliver til to, skal I begge have styr på indbo og måske bil. Står forsikringerne i den enes navn, skal den anden have sine egne.",
+        link: { href: "/guide/forsikring-ved-skilsmisse", label: "Se tjeklisten ved skilsmisse" },
       },
       {
         title: "Du har fået hund eller kat",

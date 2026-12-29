@@ -550,7 +550,7 @@ export const MOVING_IN_TOGETHER: LifeEventContent = {
     src: "/images/guides/flytter-sammen.webp",
     alt: "To unge mænd bærer en sofa ind i en lys lejlighed med flyttekasser og to kaffemaskiner på køkkenbordet",
   },
-  updated: "28. december 2026",
+  updated: "29. december 2026",
   sections: [
     {
       id: "indbo",
@@ -659,7 +659,7 @@ export const MOVING_IN_TOGETHER: LifeEventContent = {
       title: "Det ændrer sig, når I flytter sammen",
       blocks: [
         {
-          text: "Når to husstande bliver til én, har I ofte to af hver forsikring. Fire ting er gode at kende, før I samler dem.",
+          text: "Når to husstande bliver til én, har I ofte to af hver forsikring. Fire ting er gode at kende, før I samler dem. Går det den anden vej, er der en tjekliste i guiden om [forsikring ved skilsmisse](/guide/forsikring-ved-skilsmisse).",
         },
         {
           cards: [

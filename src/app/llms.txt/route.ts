@@ -30,7 +30,7 @@ export function GET() {
     link(
       "Alle guides om forsikring",
       GUIDE_HUB.path,
-      "oversigt over guides og sider om forsikring ved køb og salg af bolig, bilkøb og flytning",
+      "oversigt over guides og sider om forsikring ved køb og salg af bolig, bilkøb, flytning, børn, cykel og skader",
     ),
     ...GUIDE_PAGES.map((page) => link(page.label, page.path)),
     "",

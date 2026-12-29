@@ -955,7 +955,7 @@ export const HOME_SALE_GUIDE: GuideArticleContent = {
   metaDescription:
     "Sælger du bolig? Se, hvad der sker med husforsikringen, hvornår den stopper, om du kan få refusion af ejerskifteforsikringen, og hvad du gør med indboet.",
   heading: "Forsikring ved boligsalg: hvad sker der med dine forsikringer, når du sælger?",
-  updated: "28. december 2026",
+  updated: "29. december 2026",
   summary:
     "Husforsikringen dækker som udgangspunkt til overtagelsesdagen, typisk kl. 12, og stopper ikke automatisk. Bed om en skriftlig bekræftelse på, hvornår den ophører. Om du kan få refusion af ejerskifteforsikringen, afhænger af vilkårene. Husk også at opdatere indboforsikringen, når du flytter til en ny adresse.",
   image: {
@@ -1082,7 +1082,7 @@ export const HOME_SALE_GUIDE: GuideArticleContent = {
           text: "Hvad du ellers skal gøre, afhænger af, hvor du flytter hen. Læs om [indboforsikring](/indboforsikring), hvis du flytter til en lejebolig, og om [forsikring til lejligheden](/lejlighedsforsikring), hvis du køber eller lejer en lejlighed. Køber du hus, er der en tjekliste i guiden om [forsikring ved boligkøb](/forsikring-ved-boligkoeb).",
         },
         {
-          text: "Er der en periode, hvor dine ting står på et lager eller hos familien, så spørg, om de er dækket der. Du kan læse mere om overgangen mellem to adresser i guiden om [flytning og forsikring](/forsikring-ved-sammenflytning).",
+          text: "Er der en periode, hvor dine ting står på et lager eller hos familien, så spørg, om de er dækket der. Du kan læse mere om overgangen mellem to adresser i guiden om [flytning og forsikring](/forsikring-ved-sammenflytning). Sælger I, fordi I går fra hinanden, er der en tjekliste i guiden om [forsikring ved skilsmisse](/guide/forsikring-ved-skilsmisse).",
         },
       ],
     },
@@ -1171,7 +1171,7 @@ export const CHECK_GUIDE: GuideArticleContent = {
   heading: "Forsikringstjek: hvilke forsikringer skal du have?",
   intro:
     "Kun få forsikringer er et lovkrav. Resten afhænger af, hvordan du bor, hvad du kører i, og hvem du deler hverdagen med.",
-  updated: "28. december 2026",
+  updated: "29. december 2026",
   summary:
     "Har du bil, motorcykel, knallert eller hund, skal du have en ansvarsforsikring. Andre forsikringer er frivillige, men indboforsikring er typisk relevant for alle, og har du lån i huset, kræver banken stort set altid en brandforsikring. Svar på spørgsmålene herunder, og se en liste, der passer til dine svar.",
   image: {
@@ -1225,7 +1225,7 @@ export const CHECK_GUIDE: GuideArticleContent = {
             },
             {
               title: "Lejebolig",
-              text: "Udlejers forsikring dækker kun bygningen. Den dækker hverken dine møbler, dit tøj eller din elektronik, hvis der sker en brand, en vandskade eller et indbrud. Er du lige flyttet hjemmefra, kan du læse om [flytning og forsikring](/forsikring-ved-sammenflytning).",
+              text: "Udlejers forsikring dækker kun bygningen. Den dækker hverken dine møbler, dit tøj eller din elektronik, hvis der sker en brand, en vandskade eller et indbrud. Er du lige flyttet hjemmefra, kan du læse om [flytning og forsikring](/forsikring-ved-sammenflytning). Har du en cykel, så se, [hvordan din cykel er dækket](/guide/cykelforsikring).",
             },
             {
               title: "Sommerhus",
@@ -1265,7 +1265,7 @@ export const CHECK_GUIDE: GuideArticleContent = {
           subsections: [
             {
               title: "Børn",
-              text: "En [ulykkesforsikring](/ulykkesforsikring) udbetaler et beløb, hvis en ulykke giver varigt mén. Den følger den enkelte person, så tjek, om børnene står på policen. Nogle børn er dækket gennem en af forældrenes forsikringer. Det står i betingelserne.",
+              text: "En [ulykkesforsikring](/ulykkesforsikring) udbetaler et beløb, hvis en ulykke giver varigt mén. Den følger den enkelte person, så tjek, om børnene står på policen. Nogle børn er dækket gennem en af forældrenes forsikringer. Det står i betingelserne. Se også, [hvilke forsikringer et barn typisk har brug for](/guide/boerneforsikring).",
             },
             {
               title: "Samlever",
@@ -1736,7 +1736,7 @@ export const DEDUCTIBLE_GUIDE: GuideArticleContent = {
             },
             {
               title: "Indboforsikring",
-              text: "På en [indboforsikring](/indboforsikring) betyder selvrisikoen mest ved små skader, fx når en cykel eller en enkelt ting bliver stjålet. Ved et stort indbrud eller en brand fylder den mindre, fordi resten af erstatningen er langt større.",
+              text: "På en [indboforsikring](/indboforsikring) betyder selvrisikoen mest ved små skader, fx når en cykel eller en enkelt ting bliver stjålet. Ved et stort indbrud eller en brand fylder den mindre, fordi resten af erstatningen er langt større. For cykler er der også en grænse for beløbet, og den kan du læse om i guiden om [cykelforsikring](/guide/cykelforsikring).",
             },
           ],
         },
@@ -1753,7 +1753,7 @@ export const DEDUCTIBLE_GUIDE: GuideArticleContent = {
           text: "Mange policer har også særlige regler for bestemte skader. Selvrisikoen kan være højere for nogle skader, lavere for andre eller helt væk. Friskade er et eksempel på det sidste: Her betaler du ikke selvrisiko ved de skader, der står på selskabets liste.",
         },
         {
-          text: "Derfor er det ikke nok at kende det ene tal på forsiden af tilbuddet. Se efter i policen, om der står flere beløb, og hvilke skader de gælder for.",
+          text: "Derfor er det ikke nok at kende det ene tal på forsiden af tilbuddet. Se efter i policen, om der står flere beløb, og hvilke skader de gælder for. Er skaden sket, kan du se, [hvordan du anmelder den](/guide/anmeld-skade).",
         },
       ],
     },
@@ -2012,7 +2012,7 @@ export const YOUNG_GUIDE: GuideArticleContent = {
       blocks: [
         { text: YOUNG_ANSWERS.ownContents },
         {
-          text: "Selv om du ikke synes, at du ejer så meget, løber det hurtigt op, hvis computer, telefon, tøj og møbler skal købes igen. En [indboforsikring](/indboforsikring) dækker typisk dine ting ved brand, vandskade og tyveri. Din cykel er som hovedregel også med, men der er ofte krav til låsen og en grænse for beløbet.",
+          text: "Selv om du ikke synes, at du ejer så meget, løber det hurtigt op, hvis computer, telefon, tøj og møbler skal købes igen. En [indboforsikring](/indboforsikring) dækker typisk dine ting ved brand, vandskade og tyveri. Din cykel er som hovedregel også med, men der er ofte krav til låsen og en grænse for beløbet. Læs mere om [cykelforsikring](/guide/cykelforsikring).",
         },
         {
           text: "Den vigtigste del kan være noget helt andet: ansvarsdækningen. Den betaler, hvis du er skyld i, at andre kommer til skade, eller hvis du ved et uheld ødelægger deres ting. Det kan blive langt dyrere end dine egne møbler.",
@@ -2156,6 +2156,1046 @@ export const YOUNG_GUIDE: GuideArticleContent = {
   ctaBand: { title: "Få tilbud på din første forsikring", text: CTA_BAND_TEXT },
 };
 
+/** Used by the guides on children, bikes, divorce and claims. */
+const FO_SOURCES = {
+  contents: {
+    label: "Forsikringsoplysningen: Indboforsikring",
+    href: "https://forsikringsoplysningen.dk/bolig-og-familie/indboforsikring/",
+  },
+  contentsFaq: {
+    label: "Forsikringsoplysningen: Spørgsmål og svar om indbo- og ansvarsforsikring",
+    href: "https://forsikringsoplysningen.dk/faq/indbo-og-ansvarsforsikring/",
+  },
+  childAccident: {
+    label: "Forsikringsoplysningen: Børneulykkesforsikring",
+    href: "https://forsikringsoplysningen.dk/ulykke/boerneulykkesforsikring/",
+  },
+  policeBike: {
+    label: "Politiet: Anmeld cykeltyveri",
+    href: "https://politi.dk/tyveri-og-haervaerk/anmeld-cykeltyveri",
+  },
+} as const satisfies Record<string, Source>;
+
+const CHILD_ANSWERS = {
+  overview:
+    "Et barn har typisk brug for en børneulykkesforsikring, hvis det skal have erstatning for varige skader efter en ulykke. Familiens indboforsikring dækker som regel barnets ansvar over for andre. Rejser I til udlandet, skal barnet også være med på rejseforsikringen. Ingen af dem er lovpligtige.",
+  ownPolicy:
+    "Ikke automatisk. Hos nogle selskaber kan barnet være med på forældrenes ulykkesforsikring, og hos andre skal det have sin egen. Du kan købe en børneulykkesforsikring for sig selv eller som et tillæg til din egen. Se efter på policen, om barnet står der.",
+  when: "Der er ingen fast alder. Nogle selskaber dækker nyfødte gratis i op til et eller to år, men ofte kun hvis du oplyser barnets navn og cpr-nummer. Spørg selskabet, når barnet er født, og find ud af, hvilken dag den gratis dækning stopper.",
+  school:
+    "Som hovedregel nej. Siden 2012 har folkeskoler og kommunale institutioner ikke måttet forsikre børnene mod ulykker. Skolen betaler kun erstatning, hvis ulykken skyldes en fejl eller forsømmelse fra skolens side. Enkelte privatskoler kan have en forsikring, så spørg skolen.",
+} as const;
+
+export const CHILD_GUIDE: GuideArticleContent = {
+  path: "/guide/boerneforsikring",
+  breadcrumb: "Børneforsikring",
+  metaTitle: "Børneforsikring: hvilke forsikringer skal dit barn have?",
+  metaDescription:
+    "Hvilke forsikringer skal dit barn have? Se, hvad en børneulykkesforsikring dækker, hvordan indboforsikringen dækker ansvar, og hvad der gælder på rejser.",
+  heading: "Børneforsikring: hvilke forsikringer skal dit barn have?",
+  updated: "29. december 2026",
+  summary:
+    "Dit barn er ikke automatisk dækket af din ulykkesforsikring, og folkeskoler og kommunale institutioner må ikke forsikre børnene. Indboforsikringen dækker heller ikke, hvis barnet selv kommer til skade. Den dækker til gengæld typisk, hvis barnet er skyld i en skade på andre. Vilkårene varierer, så tjek jeres egne policer.",
+  image: {
+    src: "/images/guides/papirer-ved-bordet.webp",
+    alt: "En kvinde gennemgår en mappe med papirer ved spisebordet. På væggen bag hende hænger en børnetegning",
+  },
+  types: ["accident_health"],
+  sections: [
+    {
+      id: "hvilke",
+      title: "Hvilke forsikringer skal dit barn have?",
+      blocks: [
+        { text: CHILD_ANSWERS.overview },
+        {
+          text: "De to forsikringer bliver tit blandet sammen. En [ulykkesforsikring](/ulykkesforsikring) handler om barnets egne skader. Ansvarsdækningen i en [indboforsikring](/indboforsikring) handler om de skader, barnet laver på andre. Har I kun den ene, mangler I den anden halvdel.",
+        },
+      ],
+    },
+    {
+      id: "boerneulykke",
+      title: "Børneulykkesforsikring: hvad dækker den, og hvornår skal den tegnes?",
+      blocks: [
+        {
+          text: "En børneulykkesforsikring dækker varige følger efter en ulykke, fx hvis barnet falder ned fra et klatrestativ og får et varigt mén. Den kan købes for sig selv eller som et tillæg til din egen ulykkesforsikring.",
+        },
+        {
+          subsections: [
+            { title: "Hvornår skal børneulykkesforsikringen tegnes?", text: CHILD_ANSWERS.when },
+            {
+              title: "Varigt mén, tandskade og sygdom",
+              text: "Får barnet en tandskade, så anmeld den med det samme, også selv om tandlægen er gratis. Ifølge borger.dk er tandplejen i dag gratis, indtil barnet fylder 22 år. Nogle tandskader kan først behandles helt færdigt, når barnet er udvokset. Så kan forsikringen få betydning, hvis skaden blev anmeldt dengang. Nogle selskaber har også en udvidelse, der dækker varige følger af alvorlig sygdom, visse kritiske sygdomme eller behandling gennem en sundhedsforsikring.",
+            },
+            {
+              title: "Skole og daginstitution",
+              text: "Kommer barnet til skade i skolen, i SFO’en eller i børnehaven, er det ikke dækket af en forsikring hos kommunen. Tidligere var der en fælles ulykkesforsikring, men siden 2012 har folkeskoler og kommunale institutioner ikke måttet forsikre børnene. De kan kun komme til at betale, hvis ulykken skyldes en fejl eller forsømmelse fra deres side.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "indbo",
+      title: "Hvad dækker indboforsikringen for dit barn?",
+      blocks: [
+        {
+          text: "Indboforsikringen dækker barnets ting på samme måde som resten af familiens indbo. Den dækker ikke, hvis barnet selv kommer til skade. Til gengæld hører der en ansvarsforsikring med, som også gælder for børnene.",
+        },
+        {
+          subsections: [
+            {
+              title: "Børns erstatningsansvar",
+              text: "Dækningen gælder typisk hjemmeboende børn uanset alder og ugifte børn under 21 år, som er flyttet hjemmefra og bor alene. Børn under 5 år kan normalt ikke blive erstatningsansvarlige. Forsikringen dækker alligevel, hvis et lille barn er skyld i, at andre kommer til skade, og nogle selskaber dækker også ødelagte ting med en mindre selvrisiko. Er barnet fyldt 14 år og har lavet skaden med vilje, bliver barnets del ikke betalt. Skader under leg og sport er typisk heller ikke dækket, fordi alle, der er med, løber en risiko.",
+            },
+            {
+              title: "Forældrenes ansvar",
+              text: "Siden 1. juli 2009 har forældre hæftet for skader, som et hjemmeboende barn under 18 år kan bebrejdes, op til et lovbestemt loft. Det gælder den eller de forældre, der har forældremyndigheden. Er den fælles, hæfter I solidarisk, og den skadelidte kan altså kræve hele beløbet af en af jer. Er skaden større end loftet, er det barnet selv, der skylder resten. En ansvarsforsikring kan ofte dække begge dele.",
+            },
+          ],
+        },
+        {
+          text: "Er barnet ved at flytte hjemmefra, afhænger dækningen af alder og boform. Det kan du læse om i guiden om [forsikring til unge og studerende](/guide/forsikring-til-unge).",
+        },
+      ],
+    },
+    {
+      id: "rejse",
+      title: "Rejseforsikring med børn",
+      blocks: [
+        {
+          text: "En årsrejseforsikring dækker som udgangspunkt dem, der bor på samme folkeregisteradresse. Bor barnet fast hos jer, er det derfor typisk med. Forsikringen gælder ofte rejser på op til enten 30 eller 60 dage ad gangen, uanset hvor mange gange I rejser på et år.",
+        },
+        {
+          text: "Bor barnet på en anden adresse, så spørg, før I bestiller turen. Nogle selskaber dækker udeboende børn, til de bliver 18 eller 21 år, og det kan være et krav, at en af forældrene er med på rejsen. Skal barnet rejse med bedsteforældre eller med skolen, er det også en god grund til at ringe til selskabet. Læs mere om [rejseforsikring](/rejseforsikring).",
+        },
+      ],
+    },
+    {
+      id: "liv-og-sundhed",
+      title: "Livs- og sundhedsforsikring, når I får barn",
+      blocks: [
+        {
+          text: "Når I får barn, er der flere, som lever af jeres indtægt. En [livsforsikring](/livsforsikring) udbetaler et beløb til de efterladte, hvis en af forældrene dør. Mange har allerede en gennem pensionen på arbejdet, og den kan I finde på PensionsInfo. Se også efter, hvem pengene går til.",
+        },
+        {
+          text: "En [sundhedsforsikring](/sundhedsforsikring) betaler for behandling, fx hos en fysioterapeut eller på et privathospital. Har du en gennem arbejdet, kan du spørge arbejdsgiveren, om den kan udvides med en børnedækning. Tjek, hvilke behandlinger der er med for børn, for det er ikke altid de samme som for voksne.",
+        },
+      ],
+    },
+    {
+      id: "tjekliste",
+      title: "Tjekliste: forsikringer til dit barn",
+      panel: true,
+      blocks: [
+        {
+          table: {
+            title: "Forsikringer til dit barn, og hvad du kan tjekke",
+            rowHeader: "Forsikring",
+            columns: ["Hvad handler den om?", "Det kan du tjekke"],
+            rows: [
+              {
+                label: "Børneulykkesforsikring",
+                cells: [
+                  "Varige følger, når barnet selv kommer til skade",
+                  "Om barnet står på policen, og om tandskader er med",
+                ],
+              },
+              {
+                label: "Indboforsikring (ansvar)",
+                cells: [
+                  "Skader, som barnet laver på andre eller deres ting",
+                  "Selvrisiko, og hvad der gælder for børn under 5 år",
+                ],
+              },
+              {
+                label: "Rejseforsikring",
+                cells: [
+                  "Akut sygdom, ulykke og hjemtransport på rejsen",
+                  "Om barnet er med, når det bor et andet sted eller rejser uden jer",
+                ],
+              },
+              {
+                label: "Sundhedsforsikring",
+                cells: [
+                  "Undersøgelse og behandling",
+                  "Om barnet allerede er dækket gennem en forælders arbejde",
+                ],
+              },
+              {
+                label: "Livsforsikring (forældrene)",
+                cells: [
+                  "Et beløb til familien, hvis en forælder dør",
+                  "Beløbets størrelse, og hvem der får pengene",
+                ],
+              },
+            ],
+          },
+          note: `${COVER_NOTE} Læs betingelserne for jeres egne forsikringer.`,
+        },
+        { cta: "Få tilbud på ulykkesforsikring" },
+        {
+          text: "Vi spørger aldrig om barnets eller dit eget helbred. Du finder flere emner i oversigten over [alle vores guides om forsikring](/guide).",
+        },
+      ],
+    },
+  ],
+  faq: [
+    { question: "Er mit barn dækket af min ulykkesforsikring?", answer: CHILD_ANSWERS.ownPolicy },
+    {
+      question: "Hvornår skal jeg tegne en børneulykkesforsikring?",
+      answer: CHILD_ANSWERS.when,
+    },
+    {
+      question: "Er mit barn forsikret i skolen eller daginstitutionen?",
+      answer: CHILD_ANSWERS.school,
+    },
+    {
+      question: "Dækker indboforsikringen, hvis mit barn kommer til skade?",
+      answer:
+        "Nej. Indboforsikringen dækker familiens ting og det ansvar, I har over for andre. Kommer barnet selv til skade, kræver det en børneulykkesforsikring at få erstatning. Er en anden person skyld i ulykken, kan I måske få erstatning fra den persons ansvarsforsikring.",
+    },
+    {
+      question: "Skal jeg anmelde en tandskade, selv om barnet får gratis tandpleje?",
+      answer:
+        "Ja, og gør det med det samme. Nogle tandskader kan først behandles færdigt, når barnet er udvokset, og til den tid kan den gratis tandpleje være stoppet. Er skaden anmeldt, mens børneulykkesforsikringen gjaldt, kan den dække behandlingen senere efter betingelserne.",
+    },
+    {
+      question: "Dækker min ansvarsforsikring, hvis mit barn ødelægger andres ting?",
+      answer:
+        "Som hovedregel ja, hvis barnet har været uforsigtigt og er ansvarlig for skaden. Var det et hændeligt uheld, er barnet ikke ansvarligt, og så er der ikke noget at betale. Er barnet fyldt 14 år og har gjort det med vilje, er barnets del ikke dækket.",
+    },
+    {
+      question: "Er mine børn dækket af vores rejseforsikring?",
+      answer:
+        "Typisk ja, hvis de bor på samme folkeregisteradresse som jer. Er de flyttet hjemmefra, dækker nogle selskaber, til de er 18 eller 21 år, og det kan være et krav, at I er med på rejsen. Spørg selskabet, før I rejser.",
+    },
+  ],
+  sources: [
+    FO_SOURCES.childAccident,
+    {
+      label: "Forsikringsoplysningen: Børns erstatningsansvar",
+      href: "https://forsikringsoplysningen.dk/bolig-og-familie/ansvarsforsikring/boerns-erstatningsansvar/",
+    },
+    {
+      label: "Forsikringsoplysningen: Forældres ansvar",
+      href: "https://forsikringsoplysningen.dk/bolig-og-familie/ansvarsforsikring/foraeldres-ansvar/",
+    },
+    {
+      label: "Forsikringsoplysningen: Spørgsmål og svar om ulykkesforsikring",
+      href: "https://forsikringsoplysningen.dk/faq/ulykkesforsikring/",
+    },
+    {
+      label: "Forsikringsoplysningen: Spørgsmål og svar om rejseforsikring",
+      href: "https://forsikringsoplysningen.dk/faq/rejseforsikring/",
+    },
+    {
+      label: "Forsikringsoplysningen: Rejseforsikring",
+      href: "https://forsikringsoplysningen.dk/ferie-og-rejse/rejseforsikring/",
+    },
+    FO_SOURCES.contents,
+    FO_SOURCES.contentsFaq,
+    {
+      label: "borger.dk: Tandlæger",
+      href: "https://www.borger.dk/sundhed-og-sygdom/sundhedskort--laegevalg-og-tandlaege/Tandlaeger",
+    },
+  ],
+  ctaBand: { title: "Få tilbud på forsikringer til familien", text: CTA_BAND_TEXT },
+};
+
+const BIKE_ANSWERS = {
+  covered:
+    "Som hovedregel ja. Din cykel er typisk forsikret mod brand og tyveri gennem indboforsikringen, og hærværk er dækket i nogle situationer. Hos enkelte selskaber skal du vælge cyklen til. Der er næsten altid en grænse for, hvor meget du kan få for én cykel. Den står i din police.",
+  theft:
+    "Du skal anmelde tyveriet både til politiet og til dit forsikringsselskab. Selskabet beder om cyklens stelnummer og et låsebevis, der viser, at cyklen var låst med en godkendt lås. Nogle selskaber kræver også, at cyklen har et dansk stelnummer.",
+  receipt:
+    "Du kan stadig have mulighed for at få erstatning. Du skal kunne sandsynliggøre, at cyklen var din, og det kan fx være med et foto eller et garantibevis. Du skal stadig oplyse stelnummeret og kunne vise, at cyklen var låst med en godkendt lås.",
+  value:
+    "Selskabet tager udgangspunkt i prisen på en tilsvarende ny cykel og trækker så fra efter cyklens alder. Derefter kan selvrisikoen blive trukket fra. Du kan højst få det beløb pr. cykel, som står i din police. Selskabet kan også tilbyde at levere en tilsvarende cykel.",
+  eBike:
+    "Ja, som hovedregel, hvis elcyklen er lovlig. Motoren må højst hjælpe op til 25 km/t og må højst være på 250 watt. Så regnes den som en almindelig cykel, både ved tyveri og ved ansvar. Kan den indstilles til at køre hurtigere, er den ikke dækket.",
+  speedPedelec:
+    "Ja. En speed pedelec skal have sin egen ansvarsforsikring, og det er lovpligtigt. Hverken cyklen eller de skader, du laver med den, er dækket af en almindelig indboforsikring. Spørg også til kasko, hvis du vil være dækket ved tyveri og skader på selve cyklen.",
+  extended:
+    "En udvidet dækning kan være relevant, hvis cyklen er mere værd end det beløb, din indboforsikring højst betaler for én cykel. Det samme gælder, hvis du vil være dækket, når du selv vælter. Mange ser på det, når de køber en dyr racercykel, elcykel eller ladcykel.",
+} as const;
+
+export const BIKE_GUIDE: GuideArticleContent = {
+  path: "/guide/cykelforsikring",
+  breadcrumb: "Cykelforsikring",
+  metaTitle: "Cykelforsikring og elcykel: sådan er din cykel dækket",
+  metaDescription:
+    "Hvordan er din cykel eller elcykel dækket? Se reglerne ved tyveri, hvornår du skal have udvidet cykeldækning, og hvad der gælder for speed pedelecs.",
+  heading: "Cykelforsikring og elcykel: sådan er din cykel dækket",
+  updated: "29. december 2026",
+  summary:
+    "Din cykel er som hovedregel dækket af indboforsikringen, men hos nogle selskaber er det et tilvalg. Bliver den stjålet, skal du have stelnummer, låsebevis og en anmeldelse til politiet. Der er en grænse for beløbet pr. cykel. En speed pedelec, der kan køre 45 km/t, skal have sin egen lovpligtige ansvarsforsikring.",
+  image: {
+    src: "/images/guides/parcelhus-med-bil.webp",
+    alt: "Et gult parcelhus med to børnecykler på plænen og en mørkeblå SUV i indkørslen",
+  },
+  types: ["home_contents"],
+  sections: [
+    {
+      id: "indbo",
+      title: "Er din cykel dækket af indboforsikringen?",
+      blocks: [
+        { text: BIKE_ANSWERS.covered },
+        {
+          text: "Kører du ind i en anden på cyklen, er det en anden del af [indboforsikringen](/indboforsikring), der er i spil, nemlig ansvarsforsikringen. Den dækker typisk, hvis du er skyld i, at andre kommer til skade, eller at deres ting går i stykker. Den dækker ikke, hvis du gør det med vilje eller er fuld.",
+        },
+      ],
+    },
+    {
+      id: "skader",
+      title: "Hvilke skader på cyklen er dækket?",
+      blocks: [
+        {
+          text: "Brand og tyveri er de to skader, en almindelig cykeldækning typisk omfatter. Ved andre skader kommer det an på, hvor cyklen stod, og hvordan skaden skete.",
+        },
+        {
+          subsections: [
+            {
+              title: "Hærværk på cyklen",
+              text: "Hærværk er normalt dækket, når det sker i forbindelse med et tyveri eller et forsøg på tyveri. Er der kun tale om hærværk, dækker mange forsikringer kun, hvis cyklen stod ved din helårsbolig. Er hjulet trådt skævt ved stationen, kan du altså stå uden dækning.",
+            },
+            {
+              title: "Skader, når du selv vælter",
+              text: "Vælter du, eller kører du ind i noget, dækker en almindelig indboforsikring normalt ikke skaden på cyklen. Det kræver en udvidet cykelforsikring, som nogle kalder cykelkasko. Bliver du påkørt af en bil eller en anden cyklist, der har skylden, kan du kræve erstatning af modpartens ansvarsforsikring.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "stjaalet",
+      title: "Hvis din cykel bliver stjålet",
+      blocks: [
+        { text: BIKE_ANSWERS.theft },
+        {
+          steps: [
+            {
+              title: "Find oplysningerne",
+              text: "Find stelnummeret, låsebeviset og kvitteringen. Stelnummeret står ofte på kvitteringen.",
+            },
+            {
+              title: "Anmeld til politiet",
+              text: "Det kan du gøre med MitID på politi.dk, på telefon 114 eller på en politistation. Du får en kvittering i din digitale post.",
+            },
+            {
+              title: "Anmeld til selskabet",
+              text: "Politiet giver ikke besked til dit forsikringsselskab. Du skal selv anmelde tyveriet dér også.",
+            },
+          ],
+        },
+        {
+          text: "Har du købt cyklen i udlandet, mangler den måske et dansk stelnummer. Politiet kan hjælpe med et politistelnummer, og det er en god idé at få det, før uheldet er ude. Har du ikke kvitteringen, kan et foto eller et garantibevis hjælpe.",
+        },
+        {
+          text: "Dukker cyklen op, efter at du har fået erstatning, tilhører den selskabet. Vil du hellere have din gamle cykel igen, kan du spørge, om du må købe den tilbage.",
+        },
+      ],
+    },
+    {
+      id: "erstatning",
+      title: "Erstatning, afskrivning og selvrisiko",
+      blocks: [
+        { text: BIKE_ANSWERS.value },
+        {
+          text: "Tilbyder selskabet en tilsvarende cykel, kan du godt sige nej og købe en et andet sted. Selskabet betaler så typisk kun det, cyklen ville have kostet det selv, og du betaler forskellen. Det forudsætter, at muligheden står i vilkårene, og at de ikke samtidig trækker fra for alder.",
+        },
+        {
+          text: "Er cyklen nogle år gammel, kan afskrivning og selvrisiko tilsammen betyde, at der ikke er meget tilbage. Læs mere om, [hvordan selvrisiko virker](/guide/selvrisiko), før du vælger niveau på indboforsikringen.",
+        },
+      ],
+    },
+    {
+      id: "elcykel",
+      title: "Elcykel, ladcykel og speed pedelec",
+      panel: true,
+      blocks: [
+        {
+          text: "Det afgørende er, hvor hurtigt motoren kan hjælpe dig. Går cyklen over grænsen, er den ikke længere en cykel i forsikringens øjne.",
+        },
+        {
+          table: {
+            title: "Sådan er forskellige cykler typisk dækket",
+            rowHeader: "Type",
+            columns: ["Hvad er det?", "Dækket af indboforsikringen?"],
+            rows: [
+              {
+                label: "Almindelig cykel",
+                cells: ["En cykel uden motor", "Ja, som hovedregel, op til beløbet i policen"],
+              },
+              {
+                label: "Elcykel",
+                cells: [
+                  "Én motor på højst 250 watt, der hjælper op til 25 km/t. Gå-funktionen må højst køre 6 km/t",
+                  "Ja, som en almindelig cykel",
+                ],
+              },
+              {
+                label: "Ulovlig elcykel",
+                cells: [
+                  "Kan indstilles til mere end 25 km/t med pedaler eller mere end 6 km/t uden",
+                  "Nej, hverken ved tyveri eller ansvar",
+                ],
+              },
+              {
+                label: "Ladcykel",
+                cells: [
+                  "Følger reglerne for cykel eller elcykel, alt efter motoren",
+                  "Ja, hvis den er lovlig. Tjek beløbsgrænsen, for den kan være for lav",
+                ],
+              },
+              {
+                label: "Speed pedelec",
+                cells: [
+                  "Op til 20 km/t uden pedaler og op til 45 km/t med pedaler",
+                  "Nej. Den skal have sin egen lovpligtige ansvarsforsikring",
+                ],
+              },
+            ],
+          },
+          note: `${COVER_NOTE} Spørg dit selskab, hvis du er i tvivl om din cykel.`,
+        },
+        {
+          subsections: [
+            {
+              title: "Elcykel",
+              text: "Pas på, hvis elcyklen kan låses op til en højere hastighed i en app eller på displayet. Så er den ulovlig på offentlig vej, og du risikerer at stå uden dækning, også selv om du kun kørte 25 km/t. Det kan blive dyrt, hvis du kører en anden ned. Spørg forhandleren, før du køber.",
+            },
+            {
+              title: "Speed pedelec",
+              text: "Ifølge Færdselsstyrelsen skal du være fyldt 15 år for at køre på en speed pedelec, og du skal bruge cykelhjelm og altid have lygterne tændt. Er du under 18 år, skal du have knallertkørekort eller være med i ordningen for bilkørekort til 17-årige. Cyklen skal være EU-typegodkendt i klassen L1e-A eller L1e-B. Kører du uden forsikring og er skyld i en ulykke, kan du blive mødt med et krav om at betale erstatningen tilbage.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "udvidet",
+      title: "Hvornår skal du have en udvidet cykeldækning?",
+      blocks: [
+        { text: BIKE_ANSWERS.extended },
+        {
+          text: "Find først beløbsgrænsen i din police, og hold den op mod, hvad en tilsvarende ny cykel koster. Er cyklen dyrere, kan du spørge selskabet om en udvidelse. Spørg samtidig, om den kun hæver beløbet, eller om den også dækker styrt og skader under transport. Det er ikke det samme.",
+        },
+      ],
+    },
+    {
+      id: "tjekliste",
+      title: "Tjekliste, før du køber eller anmelder en cykel",
+      blocks: [
+        {
+          checklist: [
+            "Tjek, om cyklen er med i din indboforsikring, eller om den skal vælges til.",
+            "Find beløbsgrænsen pr. cykel, og se, om den passer til cyklens pris.",
+            "Køb en godkendt lås, og gem låsebeviset.",
+            "Tag et foto af cyklen, stelnummeret og kvitteringen, og gem dem samme sted.",
+            "Få et dansk stelnummer, hvis cyklen er købt i udlandet.",
+            "Tjek, at en elcykel ikke kan hjælpe dig hurtigere end 25 km/t.",
+            "Bliver cyklen stjålet, så anmeld det både til politiet og til selskabet.",
+          ],
+        },
+        { cta: "Få tilbud på indboforsikring" },
+        {
+          text: "Er skaden allerede sket, kan du følge [trinene, når du anmelder en skade](/guide/anmeld-skade). Du finder flere emner i oversigten over [alle vores guides om forsikring](/guide).",
+        },
+      ],
+    },
+  ],
+  faq: [
+    { question: "Er min cykel dækket af min indboforsikring?", answer: BIKE_ANSWERS.covered },
+    {
+      question: "Hvad kræver forsikringen, hvis min cykel bliver stjålet?",
+      answer: BIKE_ANSWERS.theft,
+    },
+    {
+      question: "Hvad gør jeg, hvis jeg har mistet kvitteringen på cyklen?",
+      answer: BIKE_ANSWERS.receipt,
+    },
+    {
+      question: "Får jeg prisen på en ny cykel, hvis min bliver stjålet?",
+      answer: `Ikke altid. ${BIKE_ANSWERS.value}`,
+    },
+    { question: "Er min elcykel dækket af indboforsikringen?", answer: BIKE_ANSWERS.eBike },
+    {
+      question: "Skal en speed pedelec have sin egen forsikring?",
+      answer: BIKE_ANSWERS.speedPedelec,
+    },
+    {
+      question: "Hvornår har jeg brug for en udvidet cykelforsikring?",
+      answer: BIKE_ANSWERS.extended,
+    },
+  ],
+  sources: [
+    {
+      label: "Forsikringsoplysningen: Cykelforsikring via indboforsikringen",
+      href: "https://forsikringsoplysningen.dk/bolig-og-familie/indboforsikring/cykelforsikring/",
+    },
+    FO_SOURCES.contentsFaq,
+    {
+      label: "Forsikringsoplysningen: Elcykler og speed pedelecs",
+      href: "https://forsikringsoplysningen.dk/bolig-og-familie/ansvarsforsikring/elkoeretoejer/elcykler-og-speed-pedelecs/",
+    },
+    {
+      label: "Færdselsstyrelsen: Speed pedelec",
+      href: "https://www.fstyr.dk/privat/krav-til-koeretoejer/forsoegsordninger/speed-pedelec",
+    },
+    FO_SOURCES.policeBike,
+    {
+      label: "Forsikringsoplysningen: Min bil, båd eller cykel er stjålet",
+      href: "https://forsikringsoplysningen.dk/indbrudssikring/indbrud-hvad-nu/min-bil-baad-eller-cykel-er-stjaalet/",
+    },
+    COVER_SOURCES.motorFaq,
+  ],
+  ctaBand: { title: "Få tilbud på en indboforsikring, der også dækker cyklen", text: CTA_BAND_TEXT },
+};
+
+const DIVORCE_ANSWERS = {
+  overview:
+    "Når I flytter fra hinanden, bliver én husstand til to, og de fælles forsikringer passer ikke længere. Den, der flytter, har typisk brug for sin egen indboforsikring. Bilen skal være forsikret i den rette ejers eller brugers navn. Giv selskabet besked om de nye adresser, og se efter, hvem der er begunstiget i jeres livsforsikringer.",
+  contents:
+    "Indboforsikringen dækker den husstand, der står på policen. Når I bor hver for sig, har I typisk brug for hver jeres. Aftal med selskabet, hvem der beholder den nuværende, og fra hvilken dag den anden skal have sin egen. Spørg, om den, der flytter, er dækket i en overgangsperiode.",
+  notify:
+    "Selskabet skal vide, hvor du bor, og hvem der er i husstanden, for at forsikringen passer. Giv helst besked før flyttedagen, så der ikke opstår et hul i dækningen. Det gælder også, hvis det kun er den anden, der flytter ud.",
+  house:
+    "Husforsikringen følger huset, men selskabet skal vide, hvem der ejer det og skal stå som forsikringstager fremover. Står den i navnet på den, der flytter, skal den ændres. Afklar det med selskabet, før den ene siger noget op, så huset ikke står uden forsikring.",
+  car: "Den, der ejer eller bruger bilen fast, skal stå på forsikringen. Overtager du bilen, skal du registrere ejerskiftet og have en forsikring i dit eget navn. Spørg selskabet, om du kan få den anciennitet med, som I har optjent sammen.",
+  child:
+    "En børneulykkesforsikring er knyttet til barnet, uanset hvor det bor. Aftal, hvem af jer der står for policen og betaler, og giv selskabet de rigtige adresser og kontaktoplysninger. Er barnet med på en af jeres egne ulykkesforsikringer, så spørg, om det stadig er dækket.",
+  beneficiary:
+    "Pengene går til den, der er begunstiget. For forsikringer i din pensionsordning går pengene ifølge borger.dk automatisk til dine børn, når du er skilt, hvis du har nogen. Har du skrevet et navn på, eller har du en privat livsforsikring, skal du spørge selskabet, hvem der står.",
+} as const;
+
+export const DIVORCE_GUIDE: GuideArticleContent = {
+  path: "/guide/forsikring-ved-skilsmisse",
+  breadcrumb: "Forsikring ved skilsmisse",
+  metaTitle: "Forsikring ved skilsmisse og samlivsophør: tjekliste",
+  metaDescription:
+    "Skal I skilles eller flytte fra hinanden? Se, hvad der sker med indbo-, hus-, bil-, ulykkes- og livsforsikring, og hvad du skal give selskabet besked om.",
+  heading: "Forsikring ved skilsmisse og samlivsophør: tjekliste",
+  updated: "29. december 2026",
+  summary:
+    "Når I går fra hinanden, bliver én husstand til to. Den, der flytter, har typisk brug for sin egen indboforsikring på den nye adresse. Fortæl selskabet, hvem der bor hvor, og sørg for, at bilen er forsikret i den rette ejers eller brugers navn. Tjek også, hvem der får pengene fra livsforsikring og pension.",
+  image: {
+    src: "/images/guides/telefon-og-notesbog.webp",
+    alt: "En mand står ved køkkenbordet med telefonen ved øret og skriver noget ned",
+  },
+  types: ["home_contents", "accident_health"],
+  sections: [
+    {
+      id: "hvad-sker-der",
+      title: "Hvad sker der med forsikringerne ved skilsmisse?",
+      blocks: [
+        { text: DIVORCE_ANSWERS.overview },
+        {
+          text: "Forsikringerne bliver ikke delt af sig selv, når I bliver separeret eller skilt. I skal selv kontakte selskaberne. Det er på mange måder det modsatte af [at samle forsikringerne, når man flytter sammen](/forsikring-ved-sammenflytning): Dengang kunne I nøjes med én af nogle forsikringer, og nu skal I måske have to.",
+        },
+      ],
+    },
+    {
+      id: "indbo",
+      title: "Indboforsikringen, når I flytter fra hinanden",
+      blocks: [
+        { text: DIVORCE_ANSWERS.contents },
+        {
+          text: "Den, der bliver boende, skal også se på sin police. Er halvdelen af møblerne flyttet med ud ad døren, er forsikringssummen måske for høj. Har du til gengæld købt nyt til den nye bolig, skal summen passe til det. Regn ud, hvad det vil koste at købe dine ting igen.",
+        },
+        {
+          text: "Ansvarsdækningen hører med til [indboforsikringen](/indboforsikring). Står du uden, mangler du altså også dækning, hvis du er skyld i en skade på andre. Har I børn, så spørg begge selskaber, hvordan børnene er dækket, når de bor to steder.",
+        },
+      ],
+    },
+    {
+      id: "hus",
+      title: "Husforsikringen, hvis den ene bliver boende, eller huset sælges",
+      blocks: [
+        {
+          text: "Huset skal være forsikret hele vejen igennem, også mens I venter på banken og på at få papirerne på plads. Lad derfor den nuværende forsikring løbe, til I ved, hvad der skal ske.",
+        },
+        {
+          subsections: [
+            { title: "Den ene bliver boende", text: DIVORCE_ANSWERS.house },
+            {
+              title: "Huset bliver solgt",
+              text: "Bliver huset solgt, dækker jeres husforsikring som udgangspunkt til overtagelsesdagen, typisk kl. 12. Den stopper ikke automatisk. Vent med at sige den op, til handlen er på plads, og få slutdatoen bekræftet på skrift. Læs mere i guiden om [forsikring ved boligsalg](/guide/forsikring-ved-boligsalg) og på siden om [husforsikring](/husforsikring).",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "bil",
+      title: "Bilforsikringen",
+      blocks: [
+        { text: DIVORCE_ANSWERS.car },
+        {
+          text: "Det går ikke an at lade bilen køre videre på den andens forsikring, når I ikke længere bor sammen. Ifølge Forsikringsoplysningen er det ulovligt at køre på en forsikring, der kun er beregnet på én person, hvis andre bruger bilen fast. Bruger I bilen på skift i en periode, fx når børnene skal hentes, så spørg selskabet, om den anden kan stå på som ekstra bruger.",
+        },
+        {
+          text: "Får du brug for din egen bil, skal du have en ansvarsforsikring, før du kører. Læs mere om [bilforsikring](/bilforsikring).",
+        },
+      ],
+    },
+    {
+      id: "boern",
+      title: "Børnenes forsikringer",
+      blocks: [
+        { text: DIVORCE_ANSWERS.child },
+        {
+          text: "Det sker, at begge forældre bliver ved med at betale for hver sin forsikring til det samme barn, eller at begge tror, den anden har styr på det. Skriv ned, hvem der har hvad. Husk også rejseforsikringen, for den dækker som udgangspunkt dem, der bor på samme folkeregisteradresse. Skal barnet på ferie med den forælder, det ikke har adresse hos, så spørg selskabet først.",
+        },
+        {
+          text: "Du kan læse mere om [børneforsikring](/guide/boerneforsikring) og om, hvad en [ulykkesforsikring](/ulykkesforsikring) dækker for dig selv. Havde I en fælles ulykkesforsikring, kan den ene af jer have brug for en ny.",
+        },
+      ],
+    },
+    {
+      id: "liv",
+      title: "Livsforsikring og begunstigelse",
+      blocks: [
+        { text: DIVORCE_ANSWERS.beneficiary },
+        {
+          text: "Mens I er gift, går forsikringer i pensionen til din ægtefælle, medmindre du har valgt noget andet. Har du på et tidspunkt skrevet din ægtefælles navn på en [livsforsikring](/livsforsikring), skal du ikke regne med, at det ændrer sig, når I bliver skilt. Kontakt selskabet, og få at vide, hvad der står i dag.",
+        },
+        {
+          text: "Var I samlevende uden at være gift, skal du gennemgå det samme. Måske har I indsat hinanden, da I flyttede sammen eller købte bolig. Se på begunstigelse, gruppelivsforsikring og samlever- eller ægtefællepension. Du kan finde dine ordninger på PensionsInfo, og dit pensionsselskab kan fortælle, hvem der får pengene.",
+        },
+        {
+          text: "ATP har sine egne regler for efterladte. Ifølge borger.dk kan en separation og en skilsmisse stille jer forskelligt, så spørg ATP, hvis det har betydning for jer.",
+        },
+      ],
+    },
+    {
+      id: "besked",
+      title: "Hvornår skal du give forsikringsselskabet besked?",
+      blocks: [
+        { text: DIVORCE_ANSWERS.notify },
+        {
+          checklist: [
+            "Når en af jer får ny adresse",
+            "Når der bliver flere eller færre i husstanden",
+            "Når bilen får en ny ejer eller fast bruger",
+            "Når boligen bliver sat til salg eller overtaget af den ene",
+          ],
+        },
+        {
+          text: "Vil du samtidig skifte selskab, så vent med at sige den gamle forsikring op, til den nye er på plads. Reglerne for opsigelse står i guiden om, [hvornår du kan skifte forsikring](/guide/hvornaar-skifte-forsikring).",
+        },
+      ],
+    },
+    {
+      id: "tjekliste",
+      title: "Tjekliste ved skilsmisse og samlivsophør",
+      panel: true,
+      blocks: [
+        {
+          table: {
+            title: "Forsikringer, du kan gennemgå, når I går fra hinanden",
+            rowHeader: "Forsikring",
+            columns: ["Det skal I have afklaret", "Hvem kan du spørge?"],
+            rows: [
+              {
+                label: "Indbo",
+                cells: [
+                  "Hvem beholder policen, og hvornår skal den anden have sin egen?",
+                  "Dit forsikringsselskab",
+                ],
+              },
+              {
+                label: "Hus",
+                cells: [
+                  "Hvem skal stå som forsikringstager, eller hvornår bliver huset overtaget?",
+                  "Selskabet, og banken hvis lånet ændres",
+                ],
+              },
+              {
+                label: "Bil",
+                cells: [
+                  "Hvem ejer og bruger bilen fremover?",
+                  "Selskabet. Ejerskiftet registreres hos Motorstyrelsen",
+                ],
+              },
+              {
+                label: "Børneulykke",
+                cells: [
+                  "Hvem betaler, og hvilke adresser og kontaktoplysninger står på policen?",
+                  "Det selskab, hvor barnet er forsikret",
+                ],
+              },
+              {
+                label: "Liv og pension",
+                cells: [
+                  "Hvem er begunstiget, og passer det stadig?",
+                  "Pensionsselskabet, og PensionsInfo for et overblik",
+                ],
+              },
+            ],
+          },
+          note: `${COVER_NOTE} Få selskabets svar på skrift.`,
+        },
+        { cta: "Få tilbud på dine egne forsikringer" },
+        {
+          text: "Denne guide handler om forsikringer. Skal I dele bolig, formue eller pension, kan du have brug for juridisk rådgivning. Du finder flere emner i oversigten over [alle vores guides om forsikring](/guide).",
+        },
+      ],
+    },
+  ],
+  faq: [
+    {
+      question: "Hvad sker der med indboforsikringen, når vi bliver skilt?",
+      answer: DIVORCE_ANSWERS.contents,
+    },
+    {
+      question: "Skal jeg give forsikringsselskabet besked, når jeg flytter efter en skilsmisse?",
+      answer: `Ja. ${DIVORCE_ANSWERS.notify}`,
+    },
+    {
+      question: "Hvad sker der med husforsikringen, hvis den ene bliver boende?",
+      answer: DIVORCE_ANSWERS.house,
+    },
+    {
+      question: "Hvem skal have bilforsikringen efter en skilsmisse?",
+      answer: DIVORCE_ANSWERS.car,
+    },
+    {
+      question: "Hvad sker der med børnenes ulykkesforsikring?",
+      answer: DIVORCE_ANSWERS.child,
+    },
+    {
+      question: "Hvem får pengene fra min livsforsikring, hvis jeg bliver skilt?",
+      answer: DIVORCE_ANSWERS.beneficiary,
+    },
+    {
+      question: "Gælder det samme, hvis vi ikke er gift?",
+      answer:
+        "Langt hen ad vejen. Indbo, hus, bil og børnenes forsikringer skal gennemgås på samme måde, når I flytter fra hinanden. Forskellen er livsforsikring og pension, hvor reglerne for gifte og ugifte ikke er ens. Spørg selskabet, om din tidligere samlever står som begunstiget.",
+    },
+  ],
+  sources: [
+    {
+      label: "Ældre Sagen: Er dine forsikringer ajour?",
+      href: "https://www.aeldresagen.dk/viden-og-raadgivning/vaerd-at-vide/f/forsikring/er-man-ajour-med-sine-forsikringer",
+    },
+    {
+      label: "borger.dk: Når du skal flytte",
+      href: "https://www.borger.dk/bolig-og-flytning/flytning_oversigt/guide--naar-du-skal-flytte",
+    },
+    {
+      label: "borger.dk: Skilsmisse og pension",
+      href: "https://www.borger.dk/pension-og-efterloen/Dit-liv-aendrer-sig---tjek-pensionen/Familie-og-pension/Skilsmisse-og-pension",
+    },
+    {
+      label: "borger.dk: Pension, hvis I flytter fra hinanden",
+      href: "https://www.borger.dk/pension-og-efterloen/Dit-liv-aendrer-sig---tjek-pensionen/Familie-og-pension/Pension-hvis-I-flytter-fra-hinanden",
+    },
+    {
+      label: "borger.dk: Separation og skilsmisse",
+      href: "https://www.borger.dk/familie-og-boern/Skilsmisse-og-familiebrud/Separation-og-skilsmisse",
+    },
+    COVER_SOURCES.motorFaq,
+    FO_SOURCES.childAccident,
+    {
+      label: "Boliga: Hvad sker der med dine forsikringer, når du sælger din bolig?",
+      href: "https://www.boliga.dk/artikel/hvad-sker-der-med-dine-forsikringer-naar-du-saelger-din-bolig",
+    },
+  ],
+  ctaBand: { title: "Få tilbud på forsikringer til din nye hverdag", text: CTA_BAND_TEXT },
+};
+
+const CLAIM_ANSWERS = {
+  overview:
+    "Du anmelder en skade til det selskab, hvor du har forsikringen, typisk på selskabets hjemmeside eller i telefonen. Sørg først for, at skaden ikke bliver større. Er der tale om indbrud eller tyveri, skal du også anmelde det til politiet. Gem fotos og kvitteringer, og beskriv, hvad der skete og hvornår.",
+  first:
+    "Stop skaden, hvis du kan gøre det uden fare. Luk for vandet, dæk et hul i taget, eller flyt tingene i tørvejr. Er skaden dækket, betaler forsikringen også rimelige og nødvendige udgifter til at redde og beskytte dine ting. Tag fotos undervejs, og ring til selskabet, hvis du er i tvivl.",
+  police:
+    "Ja, indbrud og tyveri skal altid anmeldes til politiet, og du skal også selv anmelde det til forsikringsselskabet. Gem kvitteringen fra politiet. Sker tyveriet på en rejse, skal du anmelde det til det lokale politi, før du rejser hjem. Ved hærværk kan du spørge selskabet, hvad det kræver.",
+  time: "Så hurtigt som muligt. Loven siger, at du skal give besked uden ophold, når der er sket en skade, og der kan stå mere præcise frister i dine betingelser. Venter du for længe, kan det blive sværere at vise, hvad der er sket, og det kan påvirke erstatningen.",
+  documentation:
+    "Gem fotos af skaden, kvitteringer, garantibeviser og kontoudtog, der viser, hvad du ejede og betalte. Skriv ned, hvad der skete, og hvilken dag det var. Har du anmeldt til politiet, så gem kvitteringen. Smid ikke ødelagte ting ud, før du har aftalt det med selskabet.",
+  deductible:
+    "Selvrisikoen bliver trukket fra erstatningen, og du betaler den typisk én gang pr. anmeldt skade. Er skaden mindre end din selvrisiko, får du ikke noget udbetalt. Beløbet står i din police, og der kan gælde en særlig selvrisiko for nogle skader.",
+  complaint:
+    "Kontakt først den medarbejder, der har behandlet sagen, og bed om en forklaring. Er I stadig uenige, kan du sende en skriftlig klage til den klageansvarlige i selskabet. Hjælper det ikke, kan du klage til Ankenævnet for Forsikring. Du kan også gå til domstolene.",
+} as const;
+
+export const CLAIM_GUIDE: GuideArticleContent = {
+  path: "/guide/anmeld-skade",
+  breadcrumb: "Anmeld en skade",
+  metaTitle: "Sådan anmelder du en forsikringsskade: trin for trin",
+  metaDescription:
+    "Hvordan anmelder du en forsikringsskade? Se, hvad du gør først, hvornår du skal melde til politiet, hvad du skal dokumentere, og hvordan du klager.",
+  heading: "Sådan anmelder du en forsikringsskade: trin for trin",
+  updated: "29. december 2026",
+  summary:
+    "Sørg først for, at skaden ikke bliver større, og anmeld den så til dit forsikringsselskab hurtigst muligt. Indbrud og tyveri skal altid også anmeldes til politiet. Gem fotos, kvitteringer og andre papirer. Er du uenig i afgørelsen, klager du først til selskabet og derefter eventuelt til Ankenævnet for Forsikring.",
+  image: {
+    src: "/images/guides/brev-ved-koekkenbordet.webp",
+    alt: "En kvinde sidder ved køkkenbordet og læser et brev med brillerne i hånden",
+  },
+  types: [],
+  sections: [
+    {
+      id: "hvordan",
+      title: "Hvordan anmelder du en forsikringsskade?",
+      blocks: [
+        { text: CLAIM_ANSWERS.overview },
+        {
+          text: "Bliv Godt Forsikret er ikke et forsikringsselskab, så vi kan ikke tage imod en skadeanmeldelse eller svare på, om din skade er dækket. Det kan kun dit eget selskab.",
+        },
+      ],
+    },
+    {
+      id: "trin",
+      title: "Trin for trin: sådan anmelder du skaden",
+      panel: true,
+      blocks: [
+        {
+          steps: [
+            {
+              title: "Begræns skaden",
+              text: "Gør det, du sikkert kan, for at skaden ikke bliver værre.",
+            },
+            {
+              title: "Kontakt politiet, hvis det er nødvendigt",
+              text: "Det skal du altid ved indbrud og tyveri. Ring 112 ved akut fare.",
+            },
+            {
+              title: "Saml dokumentation",
+              text: "Tag fotos, find kvitteringer, og skriv ned, hvad der skete.",
+            },
+            {
+              title: "Anmeld til selskabet",
+              text: "Hav policenummer, dato og en kort beskrivelse klar.",
+            },
+            {
+              title: "Vent på opgørelsen",
+              text: "Selskabet vurderer skaden. I nogle sager sender det en taksator ud.",
+            },
+            {
+              title: "Tjek erstatningen",
+              text: "Se, hvad der er trukket fra, og spørg, hvis du ikke forstår det.",
+            },
+          ],
+        },
+        {
+          table: {
+            title: "Seks trin, når du anmelder en skade",
+            rowHeader: "Trin",
+            columns: ["Det gør du", "Godt at vide"],
+            rows: [
+              {
+                label: "1. Begræns skaden",
+                cells: [
+                  "Luk for vandet, dæk huller til, flyt dine ting",
+                  "Gem kvitteringer for nødvendige udgifter",
+                ],
+              },
+              {
+                label: "2. Politi",
+                cells: ["Anmeld indbrud og tyveri", "Politiet giver ikke dit selskab besked"],
+              },
+              {
+                label: "3. Dokumentation",
+                cells: [
+                  "Fotos, kvitteringer og garantibeviser",
+                  "Smid ikke noget ud, før selskabet har sagt ja",
+                ],
+              },
+              {
+                label: "4. Anmeldelse",
+                cells: [
+                  "Anmeld hos det selskab, der har forsikringen",
+                  "Gør det så hurtigt som muligt",
+                ],
+              },
+              {
+                label: "5. Opgørelse",
+                cells: [
+                  "Svar på selskabets spørgsmål",
+                  "En taksator kan komme og se på skaden",
+                ],
+              },
+              {
+                label: "6. Selvrisiko",
+                cells: [
+                  "Find beløbet i din police",
+                  "Den bliver typisk trukket fra én gang pr. skade",
+                ],
+              },
+            ],
+          },
+          note: `${COVER_NOTE} Følg altid dit eget selskabs vejledning.`,
+        },
+      ],
+    },
+    {
+      id: "hvornaar",
+      title: "Hvornår skal skaden anmeldes?",
+      blocks: [
+        { text: CLAIM_ANSWERS.time },
+        {
+          text: "Du behøver ikke have alle papirer klar, før du anmelder. Giv besked først, og send resten, når du har fundet det. Er du i tvivl, om skaden overhovedet er dækket, kan du spørge selskabet.",
+        },
+      ],
+    },
+    {
+      id: "dokumentation",
+      title: "Dokumentation, du bør gemme",
+      blocks: [
+        { text: CLAIM_ANSWERS.documentation },
+        {
+          checklist: [
+            "Fotos eller video af skaden, før du rydder op",
+            "Kvitteringer, også dem du har på mail",
+            "Garantibeviser og ældre fotos, hvor tingene kan ses",
+            "Kontoudtog, der viser købet",
+            "Kvitteringen for din anmeldelse til politiet",
+            "Din egen beskrivelse med dato og sted",
+          ],
+        },
+        {
+          text: "Kan du ikke dokumentere, hvad du havde, kan selskabet afvise kravet eller fastsætte erstatningen efter et skøn. Mangler kvitteringen, er et foto bedre end ingenting. For cykler gælder der særlige krav til stelnummer og lås, og dem kan du læse om i guiden om [cykelforsikring](/guide/cykelforsikring).",
+        },
+      ],
+    },
+    {
+      id: "selvrisiko",
+      title: "Selvrisiko og opgørelse",
+      blocks: [
+        { text: CLAIM_ANSWERS.deductible },
+        {
+          text: "Selskabet kan sende en taksator, som ser på skaden og vurderer, hvad det koster at udbedre den. Vent med større reparationer, til I har aftalt, hvad der skal laves. Er der brug for en nødreparation med det samme, så tag fotos først, og gem regningen. Se også, [hvad selvrisiko betyder for erstatningen](/guide/selvrisiko).",
+        },
+        {
+          text: "Dækker to af dine forsikringer den samme skade, får du kun erstatning én gang for tingene. Du kan selv vælge, hvor du vil anmelde.",
+        },
+      ],
+    },
+    {
+      id: "uenig",
+      title: "Hvis du er uenig i selskabets afgørelse",
+      blocks: [
+        {
+          steps: [
+            {
+              title: "Tal med medarbejderen eller afdelingen",
+              text: "Bed om at få at vide, hvilket punkt i betingelserne afgørelsen bygger på. Nogle gange mangler der bare en oplysning.",
+            },
+            {
+              title: "Klag skriftligt til selskabet",
+              text: "Skriv til den klageansvarlige. Forklar, hvad du er uenig i, og vedlæg din dokumentation.",
+            },
+            {
+              title: "Klag til Ankenævnet for Forsikring",
+              text: "Det kan du, når du har klaget til selskabet uden at få medhold. Du betaler et klagegebyr, som du får tilbage, hvis du får medhold.",
+            },
+          ],
+        },
+        {
+          text: "Ankenævnet behandler klager over dine egne, private forsikringer. Klagen skal handle om et konkret økonomisk krav, og selskabet skal være etableret i Danmark. Du skal også kunne vise, at I er uenige. Er det en andens forsikringsselskab, du er utilfreds med, kan nævnet som hovedregel ikke tage sagen.",
+        },
+        {
+          text: "Får du medhold, har selskabet 30 dage til at meddele nævnet, hvis det ikke vil følge afgørelsen. Du kan altid vælge at gå til domstolene. Læs nævnets klageguide, før du sender noget.",
+        },
+      ],
+    },
+    {
+      id: "saerlige",
+      title: "Særlige skader",
+      blocks: [
+        {
+          text: "Nogle skader kræver lidt mere end en almindelig anmeldelse. Har du haft en skade på bilen, står dækningen beskrevet på siden om [bilforsikring](/bilforsikring).",
+        },
+        {
+          subsections: [
+            {
+              title: "Vandskade og storm",
+              text: "Luk for vandet, eller dæk huller i tag og vinduer til, hvis du kan gøre det sikkert. Skader på bygningen hører til [husforsikringen](/husforsikring), og skader på dine ting hører til [indboforsikringen](/indboforsikring). Bor du til leje, skal du melde skader på bygningen til udlejeren eller administratoren og skader på dine egne ting til dit eget selskab.",
+            },
+            {
+              title: "Tyveri på rejsen",
+              text: "Anmeld tyveriet til det lokale politi, før du rejser hjem, og få en kvittering. Kan det ikke lade sig gøre, så få en skriftlig bekræftelse fra rejselederen eller hotellet. Kontakt derefter det selskab, hvor du har [rejseforsikring](/rejseforsikring) eller indboforsikring.",
+            },
+            {
+              title: "Personskade",
+              text: "Gå til læge så hurtigt som muligt, så skaden bliver beskrevet i din journal. Anmeld den til din egen ulykkesforsikring. Er en anden skyld i ulykken, kan du også have et krav mod den persons ansvarsforsikring. Kom du til skade på arbejdet, skal din arbejdsgiver have besked.",
+            },
+          ],
+        },
+        {
+          text: "Står du og mangler en forsikring, eller vil du have opdateret dem, du har, kan du bede om tilbud her. Et tilbud dækker ikke en skade, der allerede er sket.",
+        },
+        { cta: "Få tilbud på dine forsikringer" },
+        { text: "Du finder flere emner i oversigten over [alle vores guides om forsikring](/guide)." },
+      ],
+    },
+  ],
+  faq: [
+    { question: "Hvad skal jeg gøre først, når skaden er sket?", answer: CLAIM_ANSWERS.first },
+    {
+      question: "Skal jeg melde tyveri og indbrud til politiet?",
+      answer: CLAIM_ANSWERS.police,
+    },
+    { question: "Hvor hurtigt skal jeg anmelde en skade?", answer: CLAIM_ANSWERS.time },
+    { question: "Hvilken dokumentation skal jeg gemme?", answer: CLAIM_ANSWERS.documentation },
+    {
+      question: "Hvad sker der med selvrisikoen, når jeg anmelder en skade?",
+      answer: CLAIM_ANSWERS.deductible,
+    },
+    {
+      question: "Hvad gør jeg, hvis jeg er uenig i selskabets afgørelse?",
+      answer: CLAIM_ANSWERS.complaint,
+    },
+    {
+      question: "Kan jeg klage til Ankenævnet for Forsikring over alle afgørelser?",
+      answer:
+        "Nej. Sagen skal handle om din egen private forsikring og et konkret økonomisk krav, og selskabet skal være etableret i Danmark. Du skal have klaget til selskabet først. Nævnet behandler som hovedregel ikke klager over en modparts forsikringsselskab.",
+    },
+  ],
+  sources: [
+    {
+      label: "Forsikringsoplysningen: Når skaden er sket",
+      href: "https://forsikringsoplysningen.dk/bolig-og-familie/naar-skaden-er-sket/",
+    },
+    {
+      label: "Forsikringsoplysningen: Indbrud og tyveri",
+      href: "https://forsikringsoplysningen.dk/bolig-og-familie/naar-skaden-er-sket/indbrud-og-tyveri/",
+    },
+    {
+      label: "Forsikringsoplysningen: Stormskade på hus og indbo",
+      href: "https://forsikringsoplysningen.dk/bolig-og-familie/naar-skaden-er-sket/stormskade-paa-hus-og-indbo/",
+    },
+    {
+      label: "Forsikringsoplysningen: Sprængte vandrør",
+      href: "https://forsikringsoplysningen.dk/bolig-og-familie/naar-skaden-er-sket/spraengte-vandroer/",
+    },
+    {
+      label: "Forsikringsoplysningen: Tyveri på ferien",
+      href: "https://forsikringsoplysningen.dk/ferie-og-rejse/hvis-uheldet-er-ude/tyveri-paa-ferien/",
+    },
+    {
+      label: "Forsikringsoplysningen: Du er kommet til skade",
+      href: "https://forsikringsoplysningen.dk/ulykke/du-er-kommet-til-skade/",
+    },
+    {
+      label: "Forsikringsoplysningen: Hvis du vil klage",
+      href: "https://forsikringsoplysningen.dk/hvis-du-vil-klage/",
+    },
+    {
+      label: "Ankenævnet for Forsikring: Om at klage",
+      href: "https://ankeforsikring.dk/om-ankeforsikring/Sider/Om-at-klage.aspx",
+    },
+    {
+      label: "Ankenævnet for Forsikring: Klageguide",
+      href: "https://ankeforsikring.dk/klageguide",
+    },
+    FO_SOURCES.policeBike,
+  ],
+  ctaBand: { title: "Få tilbud på dine forsikringer", text: CTA_BAND_TEXT },
+};
+
 export const GUIDE_ARTICLES = [
   BUNDLE_GUIDE,
   SAVE_GUIDE,
@@ -2166,4 +3206,8 @@ export const GUIDE_ARTICLES = [
   CAR_COVER_GUIDE,
   DEDUCTIBLE_GUIDE,
   YOUNG_GUIDE,
+  CHILD_GUIDE,
+  BIKE_GUIDE,
+  DIVORCE_GUIDE,
+  CLAIM_GUIDE,
 ] as const;
