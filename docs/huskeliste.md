@@ -528,6 +528,12 @@ rigtige leads.
   `/guide/forsikring-til-unge` (2026-12-29): læs dem igennem, gerne med en
   partner. Spørg især, hvad partnerens delkasko dækker, fordi ordet ikke har
   en fast betydning, og om der er en særlig selvrisiko ved skybrud.
+- [ ] **Nye guider** `/guide/boerneforsikring`, `/guide/cykelforsikring`,
+  `/guide/forsikring-ved-skilsmisse` og `/guide/anmeld-skade` (2026-12-29):
+  læs dem igennem, gerne med en partner. Spørg især, hvor længe den, der
+  flytter efter en skilsmisse, er dækket af den gamle indboforsikring, og
+  om nyfødte er dækket gratis. De fire guider genbruger billeder fra andre
+  sider.
 - [ ] **"op til 3" står stadig** i samtykket, på `/samtykke`,
   `/privatlivspolitik`, i kvitteringen på e-mail og i artiklerne til
   annoncer (`/artikel/...`). De juridiske tekster skal kun ændres sammen

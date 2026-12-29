@@ -54,7 +54,7 @@ export default function GuidesPage() {
               Her finder du vores guides om forsikringer til private. Læs om,
               hvornår du kan skifte forsikring, hvad du kan gøre, når prisen
               stiger, og hvilke forsikringer du skal have styr på, når du køber
-              bolig eller bil eller flytter.
+              bolig eller bil, flytter eller får børn.
             </p>
             <nav aria-label="Indhold på siden">
               <ul className="flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-6">

@@ -237,6 +237,10 @@ describe("landing page texts", () => {
       "/guide/ansvar-delkasko-kasko": 7,
       "/guide/selvrisiko": 7,
       "/guide/forsikring-til-unge": 7,
+      "/guide/boerneforsikring": 7,
+      "/guide/cykelforsikring": 7,
+      "/guide/forsikring-ved-skilsmisse": 7,
+      "/guide/anmeld-skade": 7,
     });
     for (const page of SECTION_PAGES) {
       const opening = "summary" in page ? page.summary : page.intro;
