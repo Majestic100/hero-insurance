@@ -398,7 +398,7 @@ export const SAVE_GUIDE: GuideArticleContent = {
           exclusions: [
             "En for lav indbosum kan give en mindre erstatning ved en skade, også når kun en del af dine ting er ødelagt.",
             "Lovpligtige dækninger skal blive. Det gælder fx ansvarsforsikring for bilen og for hunden.",
-            "En høj selvrisiko hjælper kun, hvis du kan betale den, den dag du får brug for det.",
+            "En høj [selvrisiko](/guide/selvrisiko) hjælper kun, hvis du kan betale den, den dag du får brug for det.",
           ],
         },
       ],
@@ -1165,7 +1165,7 @@ const CHECK_ANSWERS = {
 export const CHECK_GUIDE: GuideArticleContent = {
   path: "/guide/forsikringstjek",
   breadcrumb: "Forsikringstjek",
-  metaTitle: "Forsikringstjek: hvilke forsikringer er lovpligtige og relevante?",
+  metaTitle: "Forsikringstjek: lovpligtige og relevante forsikringer",
   metaDescription:
     "Tjek hvilke forsikringer der er lovpligtige, og hvilke der typisk er relevante for din bolig, bil, husstand og rejser. Få tilbud med én formular.",
   heading: "Forsikringstjek: hvilke forsikringer skal du have?",
@@ -1387,6 +1387,775 @@ export const CHECK_GUIDE: GuideArticleContent = {
   ctaBand: { title: "Få tilbud på forsikringerne fra dit tjek", text: CTA_BAND_TEXT },
 };
 
+const COVER_SOURCES = {
+  kasko: {
+    label: "Forsikringsoplysningen: Kaskoforsikring",
+    href: "https://forsikringsoplysningen.dk/bil-og-motor/kaskoforsikring",
+  },
+  motorFaq: {
+    label: "Forsikringsoplysningen: Spørgsmål og svar om motorforsikring",
+    href: "https://forsikringsoplysningen.dk/faq/motorforsikring/",
+  },
+  houseFaq: {
+    label: "Forsikringsoplysningen: Spørgsmål og svar om hus- og fritidshusforsikring",
+    href: "https://forsikringsoplysningen.dk/faq/hus-og-fritidshusforsikring/",
+  },
+  borger: {
+    label: "borger.dk: Bilforsikringer",
+    href: "https://www.borger.dk/transport-trafik-rejser/biler-og-koerekort/biler/bilforsikringer",
+  },
+  youngDriver: {
+    label: "FDM: Ung bilist? Sådan skal du forsikres",
+    href: "https://fdm.dk/guides/rettigheder-garanti-og-forsikring/ung-bilist-saadan-skal-du-forsikres",
+  },
+} as const satisfies Record<string, Source>;
+
+const KASKO_ANSWERS = {
+  difference:
+    "Forskellen er, hvad der er dækket på din egen bil. Ansvarsforsikringen er lovpligtig og dækker kun skader, du laver på andre. Delkasko er et frivilligt tillæg, der typisk dækker brand og tyveri, men ikke uheld. Kasko er også frivillig og dækker typisk både uheld, tyveri, brand og hærværk.",
+  liability:
+    "Ansvarsforsikringen dækker skader, du laver på andre mennesker og deres ting med bilen. Den dækker også dine passagerer. Den dækker aldrig skader på din egen bil eller på dig selv som fører. Alle biler, der kører på offentlig vej, skal have den.",
+  partial:
+    "Delkasko dækker typisk brand og tyveri, men ikke skader på din egen bil efter et uheld. Der er ikke en fast standard for, hvad delkasko skal indeholde. To selskaber kan bruge det samme ord om to forskellige dækninger, så det er betingelserne, der afgør, hvad du får.",
+  full: "Kasko dækker skader på din egen bil, fx efter et uheld, også når du selv er skyld i det. Den dækker også tyveri, hærværk og brand. Du betaler normalt selv en del af skaden, som kaldes selvrisiko.",
+} as const;
+
+/** What the three levels of car cover hold. The car page has the short version. */
+export const CAR_COVER_GUIDE: GuideArticleContent = {
+  path: "/guide/ansvar-delkasko-kasko",
+  breadcrumb: "Ansvar, delkasko og kasko",
+  metaTitle: "Ansvar, delkasko og kasko: hvad er forskellen?",
+  metaDescription:
+    "Hvad er forskellen på ansvar, delkasko og kasko? Se, hvad hver dækning typisk omfatter, hvornår kasko giver mening, og hvad der gælder for elbiler.",
+  heading: "Ansvar, delkasko og kasko på bil: hvad er forskellen?",
+  updated: "29. december 2026",
+  summary:
+    "Ansvarsforsikringen er lovpligtig og dækker skader på andre, aldrig din egen bil eller dig som fører. Delkasko er et frivilligt tillæg, der typisk dækker brand og tyveri, men ikke uheld. Kasko dækker typisk også uheld og hærværk. Er bilen købt på lån eller afbetaling, er kasko normalt et krav.",
+  image: {
+    src: "/images/guides/ny-bil.webp",
+    alt: "En kvinde holder bilnøglen op ved siden af sin nye bil på en villavej",
+  },
+  types: ["car"],
+  sections: [
+    {
+      id: "forskellen",
+      title: "Hvad er forskellen på ansvar, delkasko og kasko?",
+      blocks: [
+        { text: KASKO_ANSWERS.difference },
+        {
+          text: "Du kan tænke på det som tre trin. Ansvar er bunden, som alle biler skal have. Oven på den kan du lægge enten delkasko eller kasko. Uanset hvad du vælger, er ansvarsforsikringen med. Har du brug for det korte overblik over pris og dækning, kan du læse om [bilforsikring](/bilforsikring).",
+        },
+      ],
+    },
+    {
+      id: "sammenligning",
+      title: "Sammenligning: ansvar, delkasko og kasko",
+      panel: true,
+      blocks: [
+        {
+          table: {
+            title: "Det dækker ansvar, delkasko og kasko typisk",
+            rowHeader: "Skade",
+            columns: ["Ansvar", "Delkasko", "Kasko"],
+            rows: [
+              {
+                label: "Skader på andre",
+                cells: ["Ja", "Ja, gennem ansvarsforsikringen", "Ja, gennem ansvarsforsikringen"],
+              },
+              { label: "Egne skader ved uheld", cells: ["Nej", "Typisk nej", "Ja"] },
+              { label: "Tyveri", cells: ["Nej", "Typisk ja", "Ja"] },
+              { label: "Brand", cells: ["Nej", "Typisk ja", "Ja"] },
+              { label: "Hærværk", cells: ["Nej", "Varierer", "Ja"] },
+              {
+                label: "Glasskader, fx stenslag i ruden",
+                cells: ["Nej", "Varierer, ofte et tilvalg", "Ja, normalt med selvrisiko"],
+              },
+              {
+                label: "Parkeringsskade med ukendt ansvarlig",
+                cells: ["Nej", "Typisk nej", "Ja, normalt med selvrisiko"],
+              },
+              {
+                label: "Redningshjælp i udlandet",
+                cells: ["Nej", "Varierer", "Ja, når bilens totalvægt er højst 3,5 tons"],
+              },
+              { label: "Personskade på føreren", cells: ["Nej", "Nej", "Nej"] },
+            ],
+          },
+          note: "Dækning og vilkår varierer mellem selskaber, især for delkasko. Tjek altid betingelserne for det konkrete tilbud.",
+        },
+        {
+          text: "Læg mærke til den nederste række. Kommer du selv til skade, mens du kører, hjælper hverken ansvar, delkasko eller kasko. Det kræver en førerulykkesforsikring eller en almindelig [ulykkesforsikring](/ulykkesforsikring).",
+        },
+      ],
+    },
+    {
+      id: "ansvar",
+      title: "Hvad dækker den lovpligtige ansvarsforsikring?",
+      blocks: [
+        { text: KASKO_ANSWERS.liability },
+        {
+          text: "Kører du ind i en anden bil, betaler din ansvarsforsikring altså for den anden bil og for de mennesker, der er kommet til skade. Din egen bil må du selv betale for at få repareret, hvis du kun har ansvar.",
+        },
+        {
+          text: "Betaler du ikke ansvarsforsikringen, kan politiet inddrage nummerpladerne. Sker der en skade imens, kan du selv komme til at betale den. Det kan blive meget dyrt, især hvis mennesker er kommet til skade.",
+        },
+      ],
+    },
+    {
+      id: "delkasko",
+      title: "Hvad dækker delkasko?",
+      blocks: [
+        { text: KASKO_ANSWERS.partial },
+        {
+          text: "Hos nogle selskaber dækker delkasko kun, hvis bilen bliver stjålet og ikke fundet igen, eller hvis den bliver totalskadet. Hos andre er der flere slags skader med. Vejhjælp, glasdækning, dækning af føreren og lånebil er ofte noget, du skal vælge til.",
+        },
+        {
+          text: "Får du tilbudt delkasko, kan du stille selskabet disse spørgsmål:",
+        },
+        {
+          checklist: [
+            "Hvilke skader er dækket, og er brand, tyveri og hærværk alle med?",
+            "Er glasskader med, eller er det et tilvalg?",
+            "Er der hjælp at få, hvis bilen går i stykker i udlandet?",
+            "Hvor stor er selvrisikoen, og er den den samme for alle skader?",
+          ],
+        },
+      ],
+    },
+    {
+      id: "kasko",
+      title: "Hvad dækker kasko, og hvad dækker den ikke?",
+      blocks: [
+        { text: KASKO_ANSWERS.full },
+        {
+          text: "Kasko dækker også, når en ukendt bilist har ramt din parkerede bil. I en kaskoforsikring er der desuden altid en redningsforsikring til ture i udlandet, når bilens totalvægt er højst 3,5 tons.",
+        },
+        {
+          subsections: [
+            {
+              title: "Det dækker kasko typisk ikke",
+              text: "Kasko er til pludselige skader, ikke til bilens almindelige alder og slid. Den dækker heller ikke, hvis du selv har brudt nogle helt grundlæggende regler. Listen herunder viser de typiske undtagelser.",
+            },
+          ],
+        },
+        {
+          exclusions: [
+            "Rust og almindeligt slid",
+            "Små stenslag i lakken og ridser",
+            "Fejl i motor, mekanik og elektronik, medmindre de skyldes fx brand, lynnedslag, eksplosion, tyveri, røveri, hærværk eller transport af bilen",
+            "Skader, du har lavet med vilje eller ved grov uagtsomhed",
+            "Skader, der sker, mens føreren er påvirket af alkohol eller andet",
+            "Skader, der sker, mens føreren ikke har gyldigt kørekort",
+          ],
+        },
+        {
+          subsections: [
+            {
+              title: "Tilvalg til kasko",
+              text: "Med friskade slipper du for selvrisiko ved udvalgte skader, fx på glas. Bilafsavn giver et beløb, mens du må undvære bilen. Værdiforringelse dækker, at en nyere bil kan være mindre værd efter en stor reparation, og kan normalt kun vælges til biler på højst 3 år. En lånebil er som udgangspunkt også et tilvalg.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "hvornaar",
+      title: "Hvornår giver ansvar, delkasko eller kasko typisk mening?",
+      blocks: [
+        {
+          text: "Ansvar skal du have. Resten handler om, hvor meget bilen er værd, og hvad det ville betyde for dig at miste den. Vi kan ikke sige, hvad der er rigtigt for dig, men her er det, mange ser på.",
+        },
+        {
+          subsections: [
+            {
+              title: "Ny bil",
+              text: "Jo mere bilen er værd, jo større er tabet, hvis den bliver totalskadet. Derfor er kasko almindeligt på nye og nyere biler. Læs, hvad du skal have styr på, før du henter bilen, i guiden om [forsikring til ny bil](/forsikring-til-ny-bil).",
+            },
+            {
+              title: "Lån og leasing",
+              text: "Er bilen købt på lån eller afbetaling, kræver långiveren normalt kasko. Leaser du bilen, står kravet til forsikringen i leasingaftalen. Læs aftalen, før du beder om tilbud, så du ved, hvilken dækning tilbuddet mindst skal have.",
+            },
+            {
+              title: "Ældre bil",
+              text: "Er bilen ikke så meget værd længere, kan du sammenligne prisen på kasko for et år med det, du kunne få for bilen i dag. Nogle vælger så delkasko eller kun ansvar. Til gengæld betaler du selv for skaden, når den ikke er dækket, og i værste fald mister du hele bilens værdi.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "elbil",
+      title: "Elbil: det skal du være opmærksom på",
+      blocks: [
+        {
+          text: "En elbil har de samme tre muligheder som andre biler: ansvar, delkasko og kasko. Forskellen er udstyret. Ifølge Forsikringsoplysningen er ladekablet dækket af bilens kaskoforsikring, hvis det bliver stjålet eller udsat for hærværk.",
+        },
+        {
+          text: "Ladeboksen derhjemme kan høre til i bilens forsikring eller i husets. Det er forskelligt fra selskab til selskab, så spørg, før du får brug for det. Spørg også, hvilke skader på batteriet der er dækket, for det er en af de dyreste dele i bilen. Du finder flere spørgsmål til selskabet på siden om [elbilforsikring](/elbilforsikring).",
+        },
+      ],
+    },
+    {
+      id: "sammenlign",
+      title: "Sådan sammenligner du tilbud på samme dækning",
+      blocks: [
+        {
+          text: "Et tilbud på delkasko er typisk billigere end et på kasko, men det dækker også mindre. Sammenlign derfor kun priser på den samme slags dækning.",
+        },
+        {
+          steps: [
+            {
+              title: "Vælg dækningen først",
+              text: "Bestem dig for ansvar, delkasko eller kasko, og bed om det samme i alle tilbud.",
+            },
+            {
+              title: "Hold selvrisikoen ens",
+              text: "Læs, hvad [selvrisiko på en forsikring](/guide/selvrisiko) betyder for prisen, og brug det samme beløb hver gang.",
+            },
+            {
+              title: "Tjek tilvalg og undtagelser",
+              text: "Se efter, om glas, vejhjælp og dækning af føreren er med i prisen.",
+            },
+            {
+              title: "Se på hele året",
+              text: "Sammenlign den samlede pris for et år inkl. gebyrer.",
+            },
+          ],
+        },
+        { cta: "Få tilbud på bilforsikring" },
+        {
+          text: "Du finder flere emner i oversigten over [alle vores guides om forsikring](/guide).",
+        },
+      ],
+    },
+  ],
+  faq: [
+    { question: "Hvad er forskellen på ansvar, delkasko og kasko?", answer: KASKO_ANSWERS.difference },
+    {
+      question: "Er kaskoforsikring lovpligtig?",
+      answer:
+        "Nej. Det er kun ansvarsforsikringen, der er lovpligtig. Kasko er frivillig, men er bilen købt på lån eller afbetaling, er kasko normalt et krav fra långiveren. Leaser du bilen, står kravet i leasingaftalen.",
+    },
+    {
+      question: "Dækker ansvarsforsikringen skader på min egen bil?",
+      answer:
+        "Nej. Ansvarsforsikringen dækker kun skader, du laver på andre mennesker og deres ting. Skader på din egen bil efter et uheld kræver en kaskoforsikring, medmindre en anden er skyld i skaden og skal betale.",
+    },
+    {
+      question: "Dækker delkasko skader ved uheld?",
+      answer:
+        "Typisk ikke. Delkasko dækker som regel brand og tyveri, men ikke skader på din egen bil efter et sammenstød. Indholdet varierer, og nogle selskaber dækker fx, hvis bilen bliver totalskadet. Læs betingelserne, før du vælger.",
+    },
+    {
+      question: "Skal jeg have kasko, hvis bilen er købt på lån?",
+      answer:
+        "Normalt ja. Banken eller den, der har solgt bilen på afbetaling, kræver som regel kasko, så længe du skylder penge. Det er ikke et lovkrav, men et krav i din låneaftale. Se efter i aftalen, eller spørg långiveren.",
+    },
+    {
+      question: "Dækker kasko glasskader og parkeringsskader?",
+      answer:
+        "Ja, normalt med selvrisiko. Det gælder også, når du ikke ved, hvem der har ramt din parkerede bil. Med en friskadedækning kan du hos nogle selskaber slippe for selvrisiko ved udvalgte skader, fx på glas.",
+    },
+    {
+      question: "Er ladekablet dækket på en elbil?",
+      answer:
+        "Ja, hvis bilen har kasko. Ifølge Forsikringsoplysningen dækker bilens kaskoforsikring, hvis ladekablet bliver stjålet eller udsat for hærværk. Ladeboksen kan være dækket af enten bilens eller husets forsikring, så spørg selskabet.",
+    },
+  ],
+  sources: [
+    COVER_SOURCES.kasko,
+    COVER_SOURCES.motorFaq,
+    COVER_SOURCES.houseFaq,
+    COVER_SOURCES.borger,
+    {
+      label: "FDM: Forskellen på bilforsikring og forsikring til elbil",
+      href: "https://fdm.dk/vaerd-at-vide/forsikringer/forskellen-p%C3%A5-bilforsikring-og-forsikring-til-elbil",
+    },
+    COVER_SOURCES.youngDriver,
+    {
+      label: "LB Forsikring: Ansvar, delkasko eller kasko (eksempel på et selskabs delkasko)",
+      href: "https://www.lb.dk/-/media/files/bilsiden/dkning-grafik-web-2.pdf",
+    },
+  ],
+  ctaBand: { title: "Få tilbud på din bilforsikring", text: CTA_BAND_TEXT },
+};
+
+const DEDUCTIBLE_ANSWERS = {
+  what: "Selvrisiko er det beløb, du selv betaler, når du får en skade. Forsikringen betaler resten, hvis skaden er dækket. Selvrisikoen står i din police og betales typisk én gang for hver skade, du anmelder.",
+  highOrLow:
+    "Det afhænger af, hvor stort et beløb du kan undvære, når skaden sker. En lav selvrisiko gør typisk forsikringen dyrere, men du får mere udbetalt ved små skader. En høj selvrisiko kan give en lavere pris, men så betaler du selv de små skader.",
+  onceForAll:
+    "Ja, typisk. Du betaler som regel selvrisiko én gang for hver skade, du anmelder, også når der er stjålet flere ting ved det samme indbrud. Er både dit indbo og selve huset skadet, kan det være to forsikringer og to gange selvrisiko.",
+} as const;
+
+export const DEDUCTIBLE_GUIDE: GuideArticleContent = {
+  path: "/guide/selvrisiko",
+  breadcrumb: "Selvrisiko",
+  metaTitle: "Selvrisiko på forsikring: sådan vælger du niveau",
+  metaDescription:
+    "Hvad er selvrisiko, og skal den være høj eller lav? Se, hvordan selvrisiko virker på bil, hus og indbo, og hvad du skal sammenligne, når du får tilbud.",
+  heading: "Selvrisiko på forsikring: sådan vælger du det rigtige niveau",
+  updated: "29. december 2026",
+  summary:
+    "Selvrisiko er det beløb, du selv betaler ved en skade. En lavere selvrisiko gør typisk forsikringen dyrere, mens en højere kan give en lavere pris. Du betaler den typisk én gang for hver skade, du anmelder. Sammenlign kun tilbud, der har den samme dækning og den samme selvrisiko.",
+  image: {
+    src: "/images/guides/papirer-ved-bordet.webp",
+    alt: "En kvinde ved spisebordet om aftenen gennemgår en mappe med papirer ved siden af en bærbar computer",
+  },
+  types: [],
+  sections: [
+    {
+      id: "hvad-er-selvrisiko",
+      title: "Hvad er selvrisiko?",
+      blocks: [
+        { text: DEDUCTIBLE_ANSWERS.what },
+        {
+          text: "Er skaden mindre end selvrisikoen, får du ikke noget udbetalt. Konkurrence- og Forbrugerstyrelsen nævner det i sin rapport fra april 2025 som en af grundene til, at mange anmeldte skader ender uden erstatning. En anden grund er, at skaden slet ikke er dækket.",
+        },
+        {
+          text: "Du kan ofte selv vælge, hvor høj selvrisikoen skal være, når du køber forsikringen. Nogle forsikringer kan også købes helt uden. Selskabet kan senere ændre både pris og selvrisiko, så læs de breve, du får om ændringer i forsikringen.",
+        },
+      ],
+    },
+    {
+      id: "bil-hus-og-indbo",
+      title: "Sådan virker selvrisiko på bil, hus og indbo",
+      blocks: [
+        {
+          text: "Princippet er det samme på alle tre forsikringer, men der er forskel på, hvornår du kommer til at betale.",
+        },
+        {
+          subsections: [
+            {
+              title: "Bilforsikring",
+              text: "På en [bilforsikring](/bilforsikring) er det især kaskodelen, der har selvrisiko. Du betaler den normalt også ved glasskader, og når en ukendt bilist har ramt din parkerede bil. Med en friskadedækning kan du hos nogle selskaber slippe ved udvalgte skader. Se, hvad der hører til kasko, i guiden om [ansvar, delkasko og kasko](/guide/ansvar-delkasko-kasko).",
+            },
+            {
+              title: "Husforsikring",
+              text: "På en [husforsikring](/husforsikring) står selvrisikoen i policen, og den kan være forskellig fra skade til skade. Bor du i en ejer- eller andelsforening, og er forsikringen tegnet af foreningen, er det som udgangspunkt også foreningen, der betaler selvrisikoen. Der kan stå noget andet i vedtægterne.",
+            },
+            {
+              title: "Indboforsikring",
+              text: "På en [indboforsikring](/indboforsikring) betyder selvrisikoen mest ved små skader, fx når en cykel eller en enkelt ting bliver stjålet. Ved et stort indbrud eller en brand fylder den mindre, fordi resten af erstatningen er langt større.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "fast-eller-skiftende",
+      title: "Fast selvrisiko og selvrisiko, der afhænger af skaden",
+      blocks: [
+        {
+          text: "En fast selvrisiko er et aftalt beløb, som er det samme, hver gang du anmelder en skade. Den er nem at regne med, fordi du kender beløbet på forhånd.",
+        },
+        {
+          text: "Mange policer har også særlige regler for bestemte skader. Selvrisikoen kan være højere for nogle skader, lavere for andre eller helt væk. Friskade er et eksempel på det sidste: Her betaler du ikke selvrisiko ved de skader, der står på selskabets liste.",
+        },
+        {
+          text: "Derfor er det ikke nok at kende det ene tal på forsiden af tilbuddet. Se efter i policen, om der står flere beløb, og hvilke skader de gælder for.",
+        },
+      ],
+    },
+    {
+      id: "saerlige-selvrisici",
+      title: "Særlige selvrisici, du kan møde",
+      panel: true,
+      blocks: [
+        {
+          text: "Her er fire situationer, hvor selvrisikoen kan være en anden end den, du regner med:",
+        },
+        {
+          checklist: [
+            "Glas: kasko dækker glasskader, men normalt med selvrisiko. Nogle selskaber fjerner den med en friskadedækning.",
+            "Påkørsel af dyr: du betaler normalt selvrisiko, selv om du er uden skyld, for der er ingen at sende regningen til. Hos nogle selskaber hører skaden til friskade.",
+            "Unge førere: ifølge FDM har nogle selskaber en højere selvrisiko, når føreren er under 26 år.",
+            "Skybrud og vandskade: en almindelig husforsikring dækker typisk skader efter skybrud. Der kan stå en særlig selvrisiko for bestemte skader i policen, så se efter.",
+          ],
+        },
+        {
+          table: {
+            title: "Det kan du tjekke i policen",
+            rowHeader: "Forsikring",
+            columns: ["Tjek selvrisikoen for", "Spørg selskabet om"],
+            rows: [
+              {
+                label: "Bil",
+                cells: ["Uheld, glas, parkeringsskader og dyr", "Hvilke skader er uden selvrisiko?"],
+              },
+              {
+                label: "Bil med ung fører",
+                cells: ["Førere under en bestemt alder", "Kan en højere selvrisiko fjernes eller sættes ned?"],
+              },
+              {
+                label: "Hus",
+                cells: ["Vandskade, skybrud, storm og brand", "Er selvrisikoen den samme for alle skader?"],
+              },
+              {
+                label: "Ejer- eller andelsbolig",
+                cells: ["Foreningens bygningsforsikring", "Hvem betaler selvrisikoen ifølge vedtægterne?"],
+              },
+              {
+                label: "Indbo",
+                cells: ["Tyveri, cykel og elektronik", "Betaler jeg kun én gang, hvis flere ting er med?"],
+              },
+            ],
+          },
+          note: COVER_NOTE,
+        },
+      ],
+    },
+    {
+      id: "lav-eller-hoej",
+      title: "Lav eller høj selvrisiko?",
+      blocks: [
+        { text: DEDUCTIBLE_ANSWERS.highOrLow },
+        {
+          text: "Forbrugerrådet Tænk foreslår, at du spørger dig selv, hvad du har råd til at miste. Der er fordele og ulemper ved begge dele:",
+        },
+        {
+          subsections: [
+            {
+              title: "Lav selvrisiko",
+              text: "Du kan bruge forsikringen til flere af de små skader, fx en stjålet cykel, og du ved, at du ikke får en stor regning. Til gengæld betaler du typisk mere for forsikringen hvert år, også i de år hvor der ikke sker noget.",
+            },
+            {
+              title: "Høj selvrisiko",
+              text: "Du betaler typisk mindre om året og bruger mest forsikringen til de store skader, fx brand eller indbrud. Til gengæld skal du selv kunne betale de små skader og have pengene klar, når en stor skade sker.",
+            },
+          ],
+        },
+        {
+          text: "Tænk skriver også, at mange anmeldte skader kan få prisen til at stige, eller at selskabet kan opsige kunden. Det er endnu en ting at have med, når du overvejer, om forsikringen skal bruges til små skader.",
+        },
+      ],
+    },
+    {
+      id: "sammenlign",
+      title: "Sådan sammenligner du tilbud med samme selvrisiko",
+      blocks: [
+        {
+          text: "To tilbud kan se meget forskellige ud, bare fordi selvrisikoen er forskellig. Det billigste tilbud er måske kun billigst, fordi du selv skal betale mere ved en skade.",
+        },
+        {
+          steps: [
+            {
+              title: "Find din selvrisiko i dag",
+              text: "Den står i policen. Skriv også ned, om der er særlige beløb for bestemte skader.",
+            },
+            {
+              title: "Bed om den samme i alle tilbud",
+              text: "Så viser prisen forskellen på selskaberne og ikke på selvrisikoen.",
+            },
+            {
+              title: "Spørg til et andet niveau",
+              text: "Bed om prisen med en højere og en lavere selvrisiko, så du kan se, hvad forskellen er om året.",
+            },
+            {
+              title: "Sammenlign dækningen",
+              text: "Tjek undtagelser og tilvalg, og se på den samlede pris for et år inkl. gebyrer.",
+            },
+          ],
+        },
+        {
+          text: "Selvrisikoen er kun ét af de steder, du kan kigge. Se de andre i guiden om at [spare penge på forsikringer](/guide/spare-paa-forsikringer).",
+        },
+        { cta: "Få tilbud på dine forsikringer" },
+        {
+          text: "Du finder flere emner i oversigten over [alle vores guides om forsikring](/guide).",
+        },
+      ],
+    },
+  ],
+  faq: [
+    { question: "Hvad er selvrisiko?", answer: DEDUCTIBLE_ANSWERS.what },
+    { question: "Skal selvrisikoen være høj eller lav?", answer: DEDUCTIBLE_ANSWERS.highOrLow },
+    {
+      question: "Betaler jeg selvrisiko, hvis jeg ikke selv er skyld i skaden?",
+      answer:
+        "Ofte ja, hvis ingen anden kan gøres ansvarlig. Det gælder fx ved hærværk, storm, påkørsel af et rådyr, eller når en ukendt bilist har ramt din bil. Er en anden skyld i skaden, kan selskabet vente med at betale selvrisikoen tilbage, til modparten har anerkendt sit ansvar.",
+    },
+    {
+      question: "Kan jeg undgå selvrisiko ved glasskader?",
+      answer:
+        "Hos nogle selskaber ja. Kasko dækker glasskader på bilen, men normalt med selvrisiko. Med en friskadedækning kan du slippe for den ved udvalgte skader, fx på glas. Det er ofte et tilvalg, så spørg, om det er med i tilbuddet.",
+    },
+    {
+      question: "Er selvrisikoen højere for unge bilister?",
+      answer:
+        "Typisk ja. FDM skriver, at selvrisikoen typisk er højere for unge bilister, og at nogle selskaber har en forhøjet selvrisiko, når føreren er under 26 år. Mange selskaber tilbyder en særlig dækning, som kan fjerne den eller sætte den ned.",
+    },
+    {
+      question: "Betaler jeg selvrisiko én gang, hvis flere ting bliver stjålet?",
+      answer: DEDUCTIBLE_ANSWERS.onceForAll,
+    },
+    {
+      question: "Hvorfor skal tilbud have samme selvrisiko?",
+      answer:
+        "Fordi selvrisikoen påvirker prisen. Har det ene tilbud en højere selvrisiko, ser det billigere ud, men du betaler selv mere, når skaden sker. Med samme dækning og samme selvrisiko kan du se, hvilket tilbud der reelt koster mindst.",
+    },
+  ],
+  sources: [
+    {
+      label: "Forbrugerrådet Tænk: Selvrisiko: Skal den være høj eller lav?",
+      href: "https://taenk.dk/privatoekonomi/forsikringer/selvrisiko-skal-den-vaere-hoej-eller-lav",
+    },
+    COVER_SOURCES.motorFaq,
+    COVER_SOURCES.kasko,
+    COVER_SOURCES.houseFaq,
+    {
+      label: "Bolius: Husforsikring: hvad dækker den, og hvad dækker den ikke?",
+      href: "https://www.bolius.dk/husforsikring-hvad-daekker-den-og-hvad-daekker-den-ikke-16636",
+    },
+    {
+      label: "Bolius: Sådan er du forsikret, når huset rammes af skybrud",
+      href: "https://www.bolius.dk/saadan-er-du-forsikret-naar-huset-rammes-af-skybrud-11605",
+    },
+    COVER_SOURCES.borger,
+    KFST_SOURCE,
+    COVER_SOURCES.youngDriver,
+  ],
+  ctaBand: { title: "Få tilbud med den selvrisiko, du vil have", text: CTA_BAND_TEXT },
+};
+
+const YOUNG_ANSWERS = {
+  overview:
+    "Unge og studerende har typisk brug for en indboforsikring, en ulykkesforsikring og en rejseforsikring, når turen går til udlandet. Har du bil, skal den have en ansvarsforsikring. Hvad du selv skal købe, afhænger af, om du bor hjemme, og hvad dine forældres forsikringer dækker.",
+  atHome:
+    "Ja, som udgangspunkt. Bor du hjemme, er du dækket af dine forældres indboforsikring, også når du er studerende. Det gælder fx din computer og din telefon, når du har dem med hjemmefra. Tjek policen for beløbsgrænser.",
+  movedOut:
+    "Måske. Bor du alene, kan du hos nogle selskaber stadig være dækket, når du er under 18 eller 21 år. Aldersgrænsen varierer fra selskab til selskab, og der kan være andre krav. Bed dine forældre om at spørge deres selskab, før du flytter.",
+  ownContents:
+    "Når du ikke længere er dækket af dine forældres. Det er du typisk ikke, når du er flyttet hjemmefra og er over selskabets aldersgrænse. Få svar, før du flytter, så din egen forsikring kan begynde samme dag, som den anden stopper.",
+} as const;
+
+export const YOUNG_GUIDE: GuideArticleContent = {
+  path: "/guide/forsikring-til-unge",
+  breadcrumb: "Forsikring til unge",
+  metaTitle: "Forsikring til unge og studerende: hvad skal du have?",
+  metaDescription:
+    "Hvilke forsikringer har unge og studerende brug for? Se, hvornår du er dækket af forældrenes indboforsikring, og hvad der gælder for ulykke, rejse og bil.",
+  heading: "Forsikring til unge og studerende: hvilke forsikringer har du brug for?",
+  updated: "29. december 2026",
+  summary:
+    "Bor du hjemme, er du dækket af dine forældres indboforsikring. Bor du alene, kan du være dækket under 18 eller 21 år, men grænsen varierer mellem selskaber. Indboforsikringen dækker også dit ansvar over for andre. Som studerende skal du typisk selv have en ulykkesforsikring og en rejseforsikring til studierejser i udlandet.",
+  image: {
+    src: "/images/guides/flytter-sammen.webp",
+    alt: "To unge mænd bærer en sofa ind i en lys lejlighed med flyttekasser og to kaffemaskiner på køkkenbordet",
+  },
+  types: ["home_contents"],
+  sections: [
+    {
+      id: "hvilke",
+      title: "Hvilke forsikringer har unge og studerende brug for?",
+      blocks: [
+        { text: YOUNG_ANSWERS.overview },
+        {
+          text: "Mange tror, at skolen eller uddannelsesstedet har en forsikring, der dækker dem. Det har den i de fleste tilfælde ikke. Både dine ting og du selv skal derfor være dækket et andet sted fra, enten gennem dine forældre eller af din egen forsikring.",
+        },
+      ],
+    },
+    {
+      id: "foraeldres-indbo",
+      title: "Er du dækket af dine forældres indboforsikring?",
+      panel: true,
+      blocks: [
+        {
+          text: "Det afgørende er, hvor du bor, og hvor gammel du er. Skemaet viser, hvad der typisk gælder.",
+        },
+        {
+          table: {
+            title: "Forældrenes indboforsikring eller din egen",
+            rowHeader: "Din situation",
+            columns: ["Er du dækket?", "Det kan du tjekke"],
+            rows: [
+              {
+                label: "Bor hjemme",
+                cells: [
+                  "Ja, som udgangspunkt af dine forældres indboforsikring",
+                  "Om forsikringssummen også passer til dine ting",
+                ],
+              },
+              {
+                label: "Flyttet hjemmefra og bor alene",
+                cells: [
+                  "Måske, hvis du er under selskabets aldersgrænse, fx 18 eller 21 år",
+                  "Aldersgrænsen og de andre krav i dine forældres police",
+                ],
+              },
+              {
+                label: "Bor sammen med andre",
+                cells: [
+                  "Regn ikke med det, før selskabet har bekræftet det",
+                  "Om I hver skal have jeres egen indboforsikring",
+                ],
+              },
+              {
+                label: "Egen indboforsikring",
+                cells: [
+                  "Ja, efter betingelserne i din egen police",
+                  "Adresse, forsikringssum, selvrisiko og dækning af cykel",
+                ],
+              },
+            ],
+          },
+          note: "Dækning, aldersgrænser og vilkår varierer mellem selskaber. Spørg det selskab, dine forældre har.",
+        },
+        {
+          text: "Flytter du sammen med en kæreste eller en ven, kan du læse mere om, [hvad der sker med forsikringerne, når I flytter sammen](/forsikring-ved-sammenflytning).",
+        },
+      ],
+    },
+    {
+      id: "egen-indboforsikring",
+      title: "Hvornår skal du have din egen indboforsikring?",
+      blocks: [
+        { text: YOUNG_ANSWERS.ownContents },
+        {
+          text: "Selv om du ikke synes, at du ejer så meget, løber det hurtigt op, hvis computer, telefon, tøj og møbler skal købes igen. En [indboforsikring](/indboforsikring) dækker typisk dine ting ved brand, vandskade og tyveri. Din cykel er som hovedregel også med, men der er ofte krav til låsen og en grænse for beløbet.",
+        },
+        {
+          text: "Den vigtigste del kan være noget helt andet: ansvarsdækningen. Den betaler, hvis du er skyld i, at andre kommer til skade, eller hvis du ved et uheld ødelægger deres ting. Det kan blive langt dyrere end dine egne møbler.",
+        },
+        {
+          text: "Bor du til leje på et værelse, et kollegium eller i en lejlighed, dækker udlejerens forsikring kun bygningen. Den dækker ikke dine ting. Læs mere om [forsikring, når du bor i lejlighed](/lejlighedsforsikring).",
+        },
+      ],
+    },
+    {
+      id: "ulykke",
+      title: "Ulykkesforsikring til unge og studerende",
+      blocks: [
+        {
+          text: "Kommer du til skade på dit uddannelsessted, er du normalt ikke dækket af skolens forsikring. Du kan kun kræve erstatning af skolen, hvis den har begået en fejl eller forsømt noget, så ulykken skete. Derfor skal du som hovedregel selv have en ulykkesforsikring for at få erstatning.",
+        },
+        {
+          text: "En [ulykkesforsikring](/ulykkesforsikring) kan udbetale et beløb, hvis du får varigt mén efter en ulykke. Bor du hjemme, kan dine forældre have en, som du er med på. Spørg dem, og find ud af, hvornår den stopper.",
+        },
+        {
+          text: "Dyrker du boksning, dykning, motorsport eller andet, som selskaberne kalder farlig sport, kræver det en udvidet dækning. Fortæl selskabet, hvad du dyrker, når du beder om tilbud.",
+        },
+      ],
+    },
+    {
+      id: "rejse",
+      title: "Rejseforsikring på studie- og ferierejser",
+      blocks: [
+        {
+          text: "Går studierejsen til udlandet, skal du i de fleste tilfælde selv have en rejseforsikring. Det samme gælder på ferie, på udveksling og på en lang rejse i sabbatåret. Spørg skolen, om den har købt en forsikring til turen, og hvad den dækker, før du køber din egen.",
+        },
+        {
+          text: "Det blå EU-sygesikringskort er godt at have med i Europa, men det erstatter ikke en [rejseforsikring](/rejseforsikring). Kortet giver adgang til den offentlige behandling i landet, og du kan komme til at betale en del selv. Det dækker ikke hjemtransport til Danmark.",
+        },
+        {
+          text: "Skal du afsted i lang tid, så tjek, hvor mange dage i træk forsikringen dækker. En rejseforsikring, som følger med en anden forsikring, dækker ofte kun rejser af en vis længde.",
+        },
+      ],
+    },
+    {
+      id: "bil",
+      title: "Bilforsikring til unge og nye bilister",
+      blocks: [
+        {
+          text: "Forsikring til unge bilister er ofte dyrere end til bilister med mange års erfaring. Det kan være fristende at gå uden om reglerne, men det kan koste dækningen. Det afgørende er, hvem der ejer bilen, og hvem der kører i den til daglig.",
+        },
+        {
+          subsections: [
+            {
+              title: "Din egen bil",
+              text: "Bilen skal forsikres i navnet på den, der ejer eller bruger den. Dine forældre må ikke forsikre din bil, som om den var deres. Ifølge FDM er det ulovligt, fordi det er bedrageri, og dækningen kan blive sat ned ved en skade. Er du under 18 år, kan du ikke selv tegne forsikringen.",
+            },
+            {
+              title: "Du låner dine forældres bil",
+              text: "Låner du bilen en gang imellem, behøver du ikke stå på forsikringen. Kører du i den hver dag eller flere gange om ugen, skal du registreres som fast bruger både hos Motorstyrelsen og hos forsikringsselskabet. Ellers risikerer I, at en skade ikke er dækket, som I regner med.",
+            },
+            {
+              title: "Selvrisiko og anciennitet",
+              text: "Selvrisikoen er typisk højere for unge, og nogle selskaber har en forhøjet selvrisiko under 26 år. Aftal med dine forældre, hvem der betaler den. Som fast bruger optjener du din egen anciennitet, dvs. år uden skader, som kan gøre din næste forsikring billigere. Nogle selskaber har et tillæg, ofte kaldet Ung fører, som giver anciennitet, selv om du kun låner bilen indimellem.",
+            },
+            {
+              title: "Er du 17 år",
+              text: "Som 17-årig skal du have en ledsager med, når du kører mellem kl. 20 og 05. Kører du alene i det tidsrum, svarer det til at køre uden kørekort, og så kan forsikringen lade være med at dække. Ledsageren skal også opfylde kravene i loven.",
+            },
+          ],
+        },
+        {
+          text: "Skal du have din første bil, kan du læse mere om [bilforsikring](/bilforsikring) og om, hvad [selvrisiko](/guide/selvrisiko) betyder for prisen.",
+        },
+      ],
+    },
+    {
+      id: "tjekliste",
+      title: "Tjekliste, når du flytter hjemmefra eller starter på studie",
+      blocks: [
+        {
+          checklist: [
+            "Spørg dine forældres selskab, om du stadig er dækket af deres indboforsikring, og til hvilken alder.",
+            "Læg sammen, hvad det vil koste at købe dine ting igen, så forsikringssummen passer.",
+            "Aftal, at din egen indboforsikring begynder den dag, du ikke længere er dækket af den gamle.",
+            "Tjek, om du har en ulykkesforsikring, og om den dækker den sport, du dyrker.",
+            "Få styr på rejseforsikringen, før du tager på studierejse, udveksling eller ferie.",
+            "Kører du i dine forældres bil, så find ud af, om du skal registreres som fast bruger.",
+          ],
+        },
+        { cta: "Få tilbud på indboforsikring" },
+        {
+          text: "Du finder flere emner i oversigten over [alle vores guides om forsikring](/guide).",
+        },
+      ],
+    },
+  ],
+  faq: [
+    {
+      question: "Er jeg dækket af mine forældres indboforsikring, når jeg bor hjemme?",
+      answer: YOUNG_ANSWERS.atHome,
+    },
+    {
+      question: "Er jeg dækket af mine forældres indboforsikring, når jeg er flyttet hjemmefra?",
+      answer: YOUNG_ANSWERS.movedOut,
+    },
+    { question: "Hvornår skal jeg have min egen indboforsikring?", answer: YOUNG_ANSWERS.ownContents },
+    {
+      question: "Dækker skolen, hvis jeg kommer til skade?",
+      answer:
+        "Normalt ikke. Du kan kun kræve erstatning af skolen, hvis skaden skyldes en fejl eller forsømmelse fra skolens side. I andre tilfælde kræver det din egen ulykkesforsikring, eller at du er med på dine forældres.",
+    },
+    {
+      question: "Skal jeg have rejseforsikring som studerende?",
+      answer:
+        "Det er ikke et lovkrav, men i de fleste tilfælde er du ikke dækket af skolen, når studierejsen går til udlandet. Så skal du selv have en rejseforsikring. Det blå EU-sygesikringskort erstatter den ikke, fordi det fx ikke dækker hjemtransport.",
+    },
+    {
+      question: "Må mine forældre forsikre min bil?",
+      answer:
+        "Nej, ikke hvis det er dig, der ejer og bruger den. Bilen skal forsikres i navnet på den rette ejer eller bruger. FDM kalder det ulovligt og bedrageri, og det kan betyde, at du får mindre i erstatning efter en skade.",
+    },
+    {
+      question: "Skal jeg stå på mine forældres bilforsikring, hvis jeg låner bilen?",
+      answer:
+        "Ikke hvis du kun låner den en gang imellem. Bruger du bilen dagligt eller flere gange om ugen, skal du registreres som fast bruger hos Motorstyrelsen og hos forsikringsselskabet. Spørg også, hvad selvrisikoen er, når du kører.",
+    },
+  ],
+  sources: [
+    {
+      label: "Forsikringsoplysningen: Forsikring til studerende",
+      href: "https://forsikringsoplysningen.dk/ung/forsikring-studerende/",
+    },
+    {
+      label: "Forsikringsoplysningen: Indboforsikring",
+      href: "https://forsikringsoplysningen.dk/bolig-og-familie/indboforsikring/",
+    },
+    COVER_SOURCES.motorFaq,
+    COVER_SOURCES.youngDriver,
+    COVER_SOURCES.borger,
+    {
+      label: "Forsikringsoplysningen: Rejseforsikring i Europa",
+      href: "https://forsikringsoplysningen.dk/ferie-og-rejse/rejseforsikring-i-europa/",
+    },
+  ],
+  ctaBand: { title: "Få tilbud på din første forsikring", text: CTA_BAND_TEXT },
+};
+
 export const GUIDE_ARTICLES = [
   BUNDLE_GUIDE,
   SAVE_GUIDE,
@@ -1394,4 +2163,7 @@ export const GUIDE_ARTICLES = [
   SIGNS_GUIDE,
   HOME_SALE_GUIDE,
   CHECK_GUIDE,
+  CAR_COVER_GUIDE,
+  DEDUCTIBLE_GUIDE,
+  YOUNG_GUIDE,
 ] as const;

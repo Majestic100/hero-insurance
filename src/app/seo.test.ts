@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { guideArticleMetadata } from "@/components/marketing/guide-article-page";
 import { blockTexts, type ArticleBlock } from "@/config/article";
-import { CHECK_GUIDE, GUIDE_ARTICLES } from "@/config/guide-articles";
+import { GUIDE_ARTICLES } from "@/config/guide-articles";
 import { GUIDE_HUB, GUIDE_PAGES } from "@/config/guides";
 import { LIFE_EVENT_PAGES } from "@/config/life-events";
 import { listicleMetadata, PAID_LISTICLES } from "@/config/listicles";
@@ -181,8 +181,6 @@ describe("titles and descriptions in search results", () => {
     // The Open Graph title is the full title, as in the browser tab.
     const titles = metas.map((meta) => String(meta.openGraph?.title));
     for (const title of titles) {
-      // The owner's own title for the checklist (2026-12-28), five characters over.
-      if (title === CHECK_GUIDE.metaTitle) continue;
       expect(title.length, title).toBeLessThanOrEqual(60);
     }
     expect(new Set(titles).size).toBe(titles.length);
@@ -236,6 +234,9 @@ describe("landing page texts", () => {
       "/guide/tid-til-nye-tilbud": 7,
       "/guide/forsikring-ved-boligsalg": 7,
       "/guide/forsikringstjek": 7,
+      "/guide/ansvar-delkasko-kasko": 7,
+      "/guide/selvrisiko": 7,
+      "/guide/forsikring-til-unge": 7,
     });
     for (const page of SECTION_PAGES) {
       const opening = "summary" in page ? page.summary : page.intro;
@@ -365,12 +366,14 @@ describe("structured data", () => {
   it("names the editors as author and the organization as publisher of every guide", () => {
     const [organization] = siteSchema()["@graph"];
     for (const page of GUIDE_PAGES) {
+      const content = SECTION_PAGES.find(({ path }) => path === page.path);
       const schema = guideSchema({
         path: page.path,
         headline: "x",
         description: "x",
         image: "/og/default.png",
-        updated: "28. december 2026",
+        // The date in the byline, so a guide is never updated before it is published.
+        updated: content?.updated ?? "29. december 2026",
       });
       expect(schema.author.name).toBe("Redaktionen hos Bliv Godt Forsikret");
       expect(schema.author.parentOrganization["@id"]).toBe(organization["@id"]);

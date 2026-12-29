@@ -175,8 +175,8 @@ export function CancellationCalculator() {
         )}
       </div>
       <p className="mt-4 text-sm text-muted-foreground">
-        Det præcise varsel og et eventuelt gebyr for kort opsigelse afhænger af dit selskabs
-        betingelser og Forsikringsoplysningens regler. Tjek din police.
+        Det præcise varsel og et eventuelt gebyr afhænger af dit selskabs betingelser. Tjek din
+        police.
       </p>
     </div>
   );
