@@ -4,6 +4,7 @@
  *
  * - lp_start: the visitor used the start field (plate or address)
  * - lp_step: a screen was shown
+ * - pristjek_calculated: the price check on /lp/pristjek gave a result
  * - lp_bundle_yes, lp_bundle_no: the answer to "vil du også have ..."
  * - lp_lead: the lead was saved. Meta gets it as the standard Lead event.
  *
@@ -13,19 +14,21 @@
  */
 
 import { lpSlug, type LpPage } from "@/config/lp-pages";
-import type { InsuranceType } from "@/config/forms/insurance-types";
+import { INSURANCE_TYPE_INFO, type InsuranceType } from "@/config/forms/insurance-types";
+import type { PristjekType } from "@/config/pristjek-ranges";
+import type { PriceStatus } from "@/lib/pristjek";
 import { lpChoiceId, lpCounterId } from "@/lib/lp/screens";
 import { hasMarketingConsent } from "./consent";
 import { clarityEvent } from "./clarity";
 import { countLpStep } from "./funnel";
 
-type LpEvent = "lp_start" | "lp_step" | "lp_bundle_yes" | "lp_bundle_no";
+type LpEvent = "lp_start" | "lp_step" | "lp_bundle_yes" | "lp_bundle_no" | "pristjek_calculated";
 
-function send(event: LpEvent, page: LpPage, screenId: string) {
+function send(event: LpEvent, page: LpPage, screenId: string, extra?: Record<string, string>) {
   clarityEvent(event);
   clarityEvent(`${lpSlug(page)}_${screenId}`);
   if (hasMarketingConsent()) {
-    window.fbq?.("trackCustom", event, { lp: lpSlug(page), step: screenId });
+    window.fbq?.("trackCustom", event, { lp: lpSlug(page), step: screenId, ...extra });
   }
 }
 
@@ -47,7 +50,18 @@ export function countLpCompleted(page: LpPage, screenId: string) {
 
 /** Which insurances were picked on the start screen (counts only). */
 export function countLpChoices(page: LpPage, types: readonly InsuranceType[]) {
-  for (const type of types) countLpStep(lpCounterId(page, lpChoiceId(type)), "completed");
+  for (const type of types) countLpFlow(page, INSURANCE_TYPE_INFO[type].slug);
+}
+
+/** Which flow was picked on a page with entries (counts only). */
+export function countLpFlow(page: LpPage, slug: string) {
+  countLpStep(lpCounterId(page, lpChoiceId(slug)), "completed");
+}
+
+/** The price check gave a result. The price itself is never sent. */
+export function trackPriceCheck(page: LpPage, type: PristjekType, status: PriceStatus) {
+  countLpStep(lpCounterId(page, `resultat-${status}`), "completed");
+  send("pristjek_calculated", page, "resultat", { type, result: status });
 }
 
 export function trackLpBundle(page: LpPage, screenId: string, yes: boolean) {

@@ -146,6 +146,18 @@ rigtige leads.
 
 ## Juridisk (advokat eller GDPR-rådgiver)
 
+- [ ] **Prisspænd til `/lp/pristjek` ("Betaler du for meget?")** (2026-12-30).
+  Siden er bygget, men findes ikke på det live site (404), før der står
+  dokumenterede tal i `src/config/pristjek-ranges.ts`: min og max i kr. pr.
+  år for bil, elbil, hus og indbo, med kilde. En type uden tal vises ikke.
+  Spørg advokaten først: siden siger "Du betaler sandsynligvis mere end
+  normalt", og det er tættere på rådgivning end et prisinterval (regel 7 i
+  CLAUDE.md, undtagelsen i lov om forsikringsformidling).
+- [ ] **"Få 3 tilbud" på de nye landingssider** (2026-12-30). Overskrifterne
+  på `/lp/prisstigning`, `/lp/elbil`, `/lp/huskoeb` og `/lp/pristjek` lover
+  3 tilbud, mens resten af siden siger "op til 3", og der kun er én partner
+  i `src/config/partners.ts`. Løses med flere partnere (også på ejerskifte)
+  eller med "op til 3" i overskriften, før der købes annoncer.
 - [ ] **Prisberegneren på forsiden: "Andre med bilforsikring betaler typisk
   X til Y kr. om måneden"** (2026-12-15). Linjen er skjult, til tallene er
   udfyldt. Få advokaten til at bekræfte, at et generelt prisinterval pr.
@@ -840,6 +852,11 @@ lancering]** er løst.
 
 Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
 
+- 2026-12-30: Fire landingssider mere: `/lp/prisstigning`, `/lp/elbil`,
+  `/lp/huskoeb` og `/lp/pristjek`. Huskøb sender altid både hus og
+  ejerskifte og spørger kun ekstra om salgsprisen. Kundens nuværende pris,
+  perioden og beregnerens resultat sendes til GoHighLevel som
+  `current_price`, `current_price_period` og `price_check_status`.
 - 2026-12-30: Annoncer får egne landingssider under `/lp/` med ét spørgsmål
   pr. skærm. De er noindex og har deres egen kladde. `/tilbud` er uændret.
   Fødselsår og RKI spørges på egne skærme, fordi de er krævet i dag.

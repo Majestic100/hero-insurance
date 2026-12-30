@@ -41,6 +41,7 @@ type Lead = {
   submissionId: string;
   values: Record<string, unknown> & { insuranceTypes: string[] };
   attribution: Record<string, string>;
+  priceCheck?: unknown;
 };
 
 async function mockLeads(page: Page) {
@@ -61,9 +62,9 @@ const yes = (page: Page) => page.getByRole("button", { name: "Ja", exact: true }
 const no = (page: Page) => page.getByRole("button", { name: "Nej", exact: true }).click();
 const back = (page: Page) => page.getByRole("button", { name: "Tilbage" }).click();
 
-async function plate(page: Page, value: string) {
+async function plate(page: Page, value: string, button = "Find min bil") {
   await page.getByLabel("Skriv din nummerplade").fill(value);
-  await page.getByRole("button", { name: "Find min bil" }).click();
+  await page.getByRole("button", { name: button }).click();
 }
 
 async function chooseAddress(page: Page, button: string) {
@@ -87,6 +88,12 @@ async function aboutYou(page: Page) {
   await no(page);
   await expect(page.getByText("Gør din forespørgsel klar...")).toBeVisible();
   await heading(page, "Dine oplysninger");
+}
+
+/** With only a car the address is not known yet, so the contact step asks. */
+async function homeAddress(page: Page) {
+  await page.getByRole("combobox", { name: "Din adresse" }).fill("egevej 5");
+  await page.getByRole("option", { name: EGEVEJ.text }).click();
 }
 
 async function sendContact(page: Page) {
@@ -266,6 +273,132 @@ test("/lp/saml: all three, and the address is only asked for once", async ({ pag
   await sendContact(page);
   expect(bodies[0].values.insuranceTypes).toEqual(["car", "house", "home_contents"]);
   expect(bodies[0].values).not.toHaveProperty("lp");
+});
+
+test("/lp/prisstigning: one tap leads into the picked flow", async ({ page }) => {
+  const bodies = await mockLeads(page);
+  await page.goto("/lp/prisstigning");
+  await answer(page, "Indbo");
+  await heading(page, "Hvilken bolig skal forsikres?");
+  await back(page);
+  await answer(page, "Samlet pakke");
+  await heading(page, "Hvad vil du have tilbud på?");
+  await page.getByText("Indbo", { exact: true }).click();
+  await answer(page, "Fortsæt");
+  await chooseAddress(page, "Find boligen");
+  await answer(page, "Ja, det passer");
+  await answer(page, "2 personer");
+  await answer(page, "Ved ikke");
+  await skipCurrentInsurance(page);
+  await aboutYou(page);
+  await sendContact(page);
+  expect(bodies[0].values.insuranceTypes).toEqual(["home_contents"]);
+  expect(bodies[0].attribution.lp_slug).toBe("lp_prisstigning");
+});
+
+test("/lp/elbil: plate first, help texts about electric cars, contents and house offered", async ({ page }) => {
+  const bodies = await mockLeads(page);
+  await page.goto("/lp/elbil");
+  await plate(page, "ab12345", "Find min elbil");
+  await yes(page);
+  await expect(page.getByText(/skader på batteriet/)).toBeVisible();
+  await answer(page, /^Ansvar og kasko/);
+  await skipCurrentInsurance(page);
+  await heading(page, "Vil du også have tilbud på indbo?");
+  await no(page);
+  await heading(page, "Vil du også have tilbud på hus?");
+  await no(page);
+  await aboutYou(page);
+  await homeAddress(page);
+  await sendContact(page);
+  expect(bodies[0].values.insuranceTypes).toEqual(["car"]);
+  expect(bodies[0].attribution.lp_slug).toBe("lp_elbil");
+});
+
+test("/lp/huskoeb: house and change of ownership, the home is only asked for once", async ({ page }) => {
+  const bodies = await mockLeads(page);
+  await page.goto("/lp/huskoeb");
+  await chooseAddress(page, "Find huset");
+  await answer(page, "Ja, det passer");
+  await heading(page, "Forventet salgspris");
+  await page.getByLabel("Forventet salgspris").fill("3500000");
+  await answer(page, "Næste");
+  await heading(page, "Vil du også have tilbud på indbo?");
+  await no(page);
+  await heading(page, "Vil du også have tilbud på bil?");
+  await no(page);
+  await aboutYou(page);
+  await sendContact(page);
+  expect(bodies[0].values.insuranceTypes).toEqual(["house", "change_of_ownership"]);
+  expect(bodies[0].values.change_of_ownership).toMatchObject({
+    role: "buyer",
+    address: EGEVEJ,
+    buildYear: 1964,
+    livingArea: 124,
+    salePrice: 3500000,
+  });
+});
+
+// Outside Vercel the range is the placeholder: 1.000 to 2.000 kr. a year.
+test("/lp/pristjek: the three results, and nothing is asked for twice", async ({ page }) => {
+  const bodies = await mockLeads(page);
+  await page.goto(`/lp/pristjek?${UTM}`);
+  await answer(page, "Tjek min pris");
+  await expect(page.getByText("Vælg en forsikring.")).toBeVisible();
+  await page.getByText("Bil", { exact: true }).click();
+  const price = page.getByLabel("Hvad betaler du i dag?");
+  await price.fill("50");
+  await page.getByLabel("Nummerplade").fill("ab12345");
+  await answer(page, "Tjek min pris");
+  await heading(page, "Din pris ser skarp ud.");
+  await back(page);
+  await price.fill("1.500");
+  await page.getByText("Pr. år").click();
+  await answer(page, "Tjek min pris");
+  await heading(page, /Din pris ligger i normalområdet/);
+  await back(page);
+  await price.fill("5.500");
+  await answer(page, "Tjek min pris");
+  await heading(page, "Du betaler sandsynligvis mere end normalt for bilforsikring.");
+  await expect(page.getByText(/^\[PLACEHOLDER\]/)).toBeVisible();
+  await answer(page, "Få mine 3 tilbud");
+
+  // "Nej" goes to the plate, and a found car goes on from there.
+  await heading(page, "Er det din bil?");
+  await no(page);
+  await heading(page, "Hvilken bil skal forsikres?");
+  await plate(page, "ab12345");
+  await yes(page);
+  await answer(page, /^Ansvar og kasko/);
+  await heading(page, "Nuværende selskab");
+  await answer(page, "Spring over");
+  await heading(page, /samle bil og indbo/);
+  await no(page);
+  await aboutYou(page);
+  await homeAddress(page);
+  await sendContact(page);
+  expect(bodies[0].priceCheck).toEqual({ type: "bil", price: 5500, period: "yearly" });
+  expect(bodies[0].values.car).toMatchObject({ licensePlate: "AB12345", currentMonthlyPrice: 458 });
+  expect(bodies[0].attribution).toMatchObject({
+    lp_slug: "lp_pristjek",
+    landing_page: "/lp/pristjek",
+    utm_campaign: "lp_test",
+  });
+});
+
+test("/lp/pristjek: the postal code narrows the address search", async ({ page }) => {
+  await page.goto("/lp/pristjek");
+  await page.getByText("Hus", { exact: true }).click();
+  await page.getByLabel("Hvad betaler du i dag?").fill("500");
+  await page.getByLabel("Postnummer").fill("4030");
+  await answer(page, "Tjek min pris");
+  await heading(page, /mere end normalt for husforsikring/);
+  await answer(page, "Få mine 3 tilbud");
+  await heading(page, "Hvilken bolig skal forsikres?");
+  const search = page.waitForRequest((request) => request.url().includes("4030"));
+  await chooseAddress(page, "Find boligen");
+  await search;
+  await heading(page, "Passer oplysningerne om boligen?");
 });
 
 test("the landing page draft stays out of the quote form", async ({ page }) => {

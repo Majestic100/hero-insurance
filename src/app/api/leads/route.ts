@@ -7,6 +7,7 @@ import { syncLeadsToGhl } from "@/lib/integrations/ghl/sync";
 import { receiptReference } from "@/lib/leads/receipt";
 import { canSendReceipt, sendLeadReceipt } from "@/lib/leads/send-receipt";
 import { submitLead } from "@/lib/leads/submit-lead";
+import { readPriceCheck } from "@/lib/pristjek";
 import { cleanAttribution } from "@/lib/tracking/attribution";
 import { CONSENT_COOKIE, parseConsent, readCookie } from "@/lib/tracking/consent";
 import { sendMetaLeadEvent } from "@/lib/tracking/meta-capi";
@@ -23,6 +24,8 @@ const requestSchema = z.object({
   attribution: z.unknown().optional(),
   /** This visit's ad click (meta-ids.ts), used when there is no _fbc cookie. */
   fbc: z.unknown().optional(),
+  /** What was typed on /lp/pristjek; read by readPriceCheck, never trusted. */
+  priceCheck: z.unknown().optional(),
 });
 
 function json(body: unknown, status: number) {
@@ -87,7 +90,12 @@ export async function POST(request: Request) {
 
   try {
     const { submissionId } = parsed.data;
-    const result = await submitLead(parsed.data.values, submissionId, tracking);
+    const result = await submitLead(
+      parsed.data.values,
+      submissionId,
+      tracking,
+      readPriceCheck(parsed.data.priceCheck),
+    );
     if (result.ok && !result.created) {
       // Already saved: the first request sent the receipt and the Meta
       // event, and the deliveries and GHL sync run from the cron job.

@@ -4,7 +4,8 @@ import { RECEIPT_STORAGE_KEY, type StoredReceipt } from "@/lib/form/receipt-stor
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
 import { splitFullName } from "@/lib/leads/full-name";
 import { receiptReference } from "@/lib/leads/receipt";
-import { lpLeadValues } from "@/lib/lp/screens";
+import { lpLeadValues, lpState } from "@/lib/lp/screens";
+import { parseKroner } from "@/lib/pristjek";
 import { getAttribution } from "@/lib/tracking/attribution";
 import { fbcFromClickId } from "@/lib/tracking/meta-ids";
 import { trackLead } from "@/lib/tracking/track";
@@ -20,7 +21,8 @@ export async function sendLpLead(
   allValues: FormValues,
   submissionId: string,
 ): Promise<string | undefined> {
-  const values = lpLeadValues(allValues);
+  const values = lpLeadValues(page, allValues);
+  const { flow, price } = lpState(allValues);
   let response: Response;
   try {
     response = await fetch("/api/leads", {
@@ -31,6 +33,10 @@ export async function sendLpLead(
         values,
         attribution: { landing_page: lpPath(page), ...getAttribution(), lp_slug: lpSlug(page) },
         fbc: fbcFromClickId(),
+        ...(page.start === "price" &&
+          price && {
+            priceCheck: { type: flow, price: parseKroner(price.text), period: price.period },
+          }),
       }),
     });
   } catch {

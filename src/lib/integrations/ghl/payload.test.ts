@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildGhlContactPayload,
+  currentPriceFields,
   ghlCustomFields,
   joinDanish,
   parseGhlFeedback,
@@ -10,6 +11,31 @@ import {
 } from "./payload";
 
 const LEAD_ID = "11111111-1111-4111-8111-111111111111";
+
+describe("currentPriceFields", () => {
+  it("prefers the price check, then the monthly answer", () => {
+    const answered = { insurance_type: "car", answers: { currentMonthlyPrice: 450 } };
+    const checked = {
+      insurance_type: "house",
+      answers: { priceCheck: { type: "hus", price: 5500, period: "yearly", status: "over" } },
+    };
+    expect(currentPriceFields([answered, checked])).toEqual({
+      current_price: "5500",
+      current_price_period: "yearly",
+      price_check_status: "over",
+    });
+    expect(currentPriceFields([answered])).toEqual({
+      current_price: "450",
+      current_price_period: "monthly",
+      price_check_status: "",
+    });
+    expect(currentPriceFields([])).toEqual({
+      current_price: "",
+      current_price_period: "",
+      price_check_status: "",
+    });
+  });
+});
 
 describe("buildGhlContactPayload", () => {
   it("sends the whole lead, with a readable summary", () => {
