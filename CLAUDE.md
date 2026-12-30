@@ -97,7 +97,8 @@ src/
                               ad landing pages, noindex (config/lp-pages.ts): plate
                               or address first, then one question per screen from
                               the form config, extra insurances with yes/no, own
-                              draft. Screens in lib/lp/screens.ts, UI in
+                              draft. lp/saml starts by picking bil, hus and indbo.
+                              Screens in lib/lp/screens.ts, UI in
                               components/lp/. The quote form is separate
     partner/status/           partner confirms a status from the e-mail buttons
                               (?t=<signed token>), noindex
@@ -130,6 +131,7 @@ src/
     forms/                    form configuration: fields per insurance type, as data
     partners.ts               partners and which insurance types each gets
     site.ts                   brand, company details, savings claim
+    car-make-logos.ts         car makes with a logo (public/images/car-makes)
     landing-pages.ts          content of the landing pages per type
     guides.ts                 every guide and life-event page by category (overview,
                               footer, sitemap, llms.txt), and the KFST source

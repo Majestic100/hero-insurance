@@ -1,17 +1,18 @@
 "use client";
 
-import { ChevronLeftIcon } from "lucide-react";
+import { CarIcon, ChevronLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { Progress } from "@/components/ui/progress";
+import { carMakeLogo } from "@/config/car-make-logos";
 import type { LpPage } from "@/config/lp-pages";
-import { buildScreens, currentIndex, lpState, type LpScreen } from "@/lib/lp/screens";
-import { countLpCompleted, countLpLead, trackLpBundle, trackLpStart, trackLpStep } from "@/lib/tracking/lp";
+import { buildScreens, currentIndex, lpSelectedTypes, lpState, type LpScreen } from "@/lib/lp/screens";
+import { countLpChoices, countLpCompleted, countLpLead, trackLpBundle, trackLpStart, trackLpStep } from "@/lib/tracking/lp";
 import { LpContact } from "./lp-contact";
 import { LpHome } from "./lp-home";
 import { LpQuestion } from "./lp-question";
-import { LpAddressStart, LpPlateStart, LpTrustPoints } from "./lp-start";
+import { LpAddressStart, LpChooseStart, LpPlateStart, LpTrustPoints } from "./lp-start";
 import { ChoiceButtons, ScreenHeading } from "./parts";
 import { sendLpLead } from "./send-lp-lead";
 import { goToScreen, useLpForm, useRequestedScreen, type LpForm } from "./use-lp-form";
@@ -110,10 +111,22 @@ export function LpFlow({ page }: { page: LpPage }) {
         </h1>
         <p className="mt-2 text-base text-muted-foreground sm:text-lg">{page.subtitle}</p>
         <div className="mt-4 rounded-2xl border bg-card p-4 shadow-md sm:mt-6 sm:p-6">
-          {page.start === "plate" ? (
+          {screen.kind === "choose" && (
+            <LpChooseStart
+              lp={lp}
+              choices={page.choices ?? []}
+              buttonLabel={page.startButton}
+              onDone={() => {
+                countLpChoices(page, lpSelectedTypes(page, lpState(form.getValues())));
+                start();
+              }}
+            />
+          )}
+          {screen.kind === "plate" && (
             <LpPlateStart lp={lp} buttonLabel={page.startButton} onDone={start} />
-          ) : (
-            <LpAddressStart lp={lp} type={page.primary} buttonLabel={page.startButton} onDone={start} />
+          )}
+          {screen.kind === "address" && (
+            <LpAddressStart lp={lp} type={screen.type} buttonLabel={page.startButton} onDone={start} />
           )}
         </div>
         <LpTrustPoints />
@@ -177,6 +190,9 @@ function Screen({
   const [busy, setBusy] = useState(false);
 
   switch (screen.kind) {
+    case "choose":
+      // Always the first screen, shown by LpFlow.
+      return null;
     case "plate":
       return (
         <>
@@ -190,9 +206,12 @@ function Screen({
       return (
         <>
           <ScreenHeading type={screen.type}>Er det din bil?</ScreenHeading>
-          <div className="mt-6 rounded-2xl border bg-accent p-4 sm:p-6">
-            <p className="font-heading text-xl font-semibold text-balance sm:text-2xl">{car?.vehicle}</p>
-            <p className="mt-1 text-muted-foreground">Nummerplade {car?.plate}. Data fra Motorregistret.</p>
+          <div className="mt-6 flex items-center gap-4 rounded-2xl border bg-accent p-4 sm:gap-6 sm:p-6">
+            <CarMakeLogo vehicle={car?.vehicle} />
+            <div className="min-w-0">
+              <p className="font-heading text-xl font-semibold text-balance sm:text-2xl">{car?.vehicle}</p>
+              <p className="mt-1 text-muted-foreground">Nummerplade {car?.plate}. Data fra Motorregistret.</p>
+            </div>
           </div>
           <ChoiceButtons
             label="Er det din bil?"
@@ -249,6 +268,28 @@ function Screen({
     case "contact":
       return <LpContact lp={lp} onSubmit={onSubmit} />;
   }
+}
+
+/** The make's logo in the text colour, or the car icon. The name is next to it. */
+function CarMakeLogo({ vehicle }: { vehicle?: string }) {
+  const logo = carMakeLogo(vehicle);
+  const mask = logo && `url(${logo}) center / contain no-repeat`;
+  return (
+    <span
+      aria-hidden
+      className="flex size-16 shrink-0 items-center justify-center rounded-xl border bg-card sm:size-20"
+    >
+      {mask ? (
+        <span
+          data-car-logo={logo}
+          className="size-10 bg-foreground sm:size-12"
+          style={{ mask, WebkitMask: mask }}
+        />
+      ) : (
+        <CarIcon className="size-8 text-muted-foreground" />
+      )}
+    </span>
+  );
 }
 
 const YES_NO = [

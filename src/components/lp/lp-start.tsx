@@ -3,10 +3,11 @@
 import { CheckIcon, InfoIcon } from "lucide-react";
 import { useId, useRef, useState, type FormEvent } from "react";
 
+import { INSURANCE_ICONS } from "@/components/insurance-icons";
 import { EuPlateBand } from "@/components/form/fields/eu-plate-band";
 import { FieldRenderer } from "@/components/form/field-renderer";
 import type { InsuranceType } from "@/config/forms/insurance-types";
-import { LP_TRUST_POINTS } from "@/config/lp-pages";
+import { LP_TRUST_POINTS, type LpChoice } from "@/config/lp-pages";
 import { normalizePlateInput } from "@/lib/form/plate-prefill";
 import { buildFieldSchema } from "@/lib/schemas/build-schema";
 import { lpState, typeStep } from "@/lib/lp/screens";
@@ -23,6 +24,82 @@ export function LpTrustPoints() {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Pick one or more insurances to start with. Nothing is picked in advance. */
+export function LpChooseStart({
+  lp,
+  choices,
+  buttonLabel,
+  onDone,
+}: {
+  lp: LpForm;
+  choices: readonly LpChoice[];
+  buttonLabel: string;
+  onDone: () => void;
+}) {
+  const id = useId();
+  const first = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [missing, setMissing] = useState(false);
+  const chosen = lpState(lp.values).chosen ?? [];
+
+  async function onSubmit(event: FormEvent) {
+    event.preventDefault();
+    if (chosen.length === 0) {
+      setMissing(true);
+      first.current?.focus();
+      return;
+    }
+    setBusy(true);
+    // Back here to add the other home insurance: reuse the address.
+    for (const type of chosen) await lp.copyHome(type);
+    setBusy(false);
+    onDone();
+  }
+
+  return (
+    <form onSubmit={onSubmit} noValidate className="space-y-3">
+      <fieldset aria-describedby={missing ? `${id}-error` : undefined}>
+        <legend className="mb-3 font-heading text-lg font-semibold">Hvad vil du have tilbud på?</legend>
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          {choices.map(({ type, label }, index) => {
+            const Icon = INSURANCE_ICONS[type];
+            const checked = chosen.includes(type);
+            return (
+              <label
+                key={type}
+                className="relative flex min-h-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-border-control bg-card p-2 sm:min-h-24 sm:gap-2 font-medium transition-colors hover:border-brand hover:bg-selected has-checked:border-brand has-checked:bg-selected has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2"
+              >
+                <input
+                  ref={index === 0 ? first : undefined}
+                  type="checkbox"
+                  className="sr-only"
+                  checked={checked}
+                  onChange={() => {
+                    setMissing(false);
+                    lp.setChosen(checked ? chosen.filter((item) => item !== type) : [...chosen, type]);
+                  }}
+                />
+                <Icon aria-hidden className="size-7" />
+                {label}
+                {checked && <CheckIcon aria-hidden className="absolute top-1.5 right-1.5 size-5 text-brand" />}
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+      {missing && (
+        <p id={`${id}-error`} role="alert" className="flex items-start gap-2 font-medium text-destructive">
+          <InfoIcon aria-hidden className="mt-1 size-4 shrink-0" />
+          Vælg mindst én forsikring.
+        </p>
+      )}
+      <NextButton busy={busy} busyLabel="Henter boligens data">
+        {buttonLabel}
+      </NextButton>
+    </form>
   );
 }
 

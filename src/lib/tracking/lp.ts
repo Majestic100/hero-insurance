@@ -13,7 +13,8 @@
  */
 
 import { lpSlug, type LpPage } from "@/config/lp-pages";
-import { lpCounterId } from "@/lib/lp/screens";
+import type { InsuranceType } from "@/config/forms/insurance-types";
+import { lpChoiceId, lpCounterId } from "@/lib/lp/screens";
 import { hasMarketingConsent } from "./consent";
 import { clarityEvent } from "./clarity";
 import { countLpStep } from "./funnel";
@@ -42,6 +43,11 @@ export function trackLpStart(page: LpPage) {
 /** A screen was passed with valid answers. */
 export function countLpCompleted(page: LpPage, screenId: string) {
   countLpStep(lpCounterId(page, screenId), "completed");
+}
+
+/** Which insurances were picked on the start screen (counts only). */
+export function countLpChoices(page: LpPage, types: readonly InsuranceType[]) {
+  for (const type of types) countLpStep(lpCounterId(page, lpChoiceId(type)), "completed");
 }
 
 export function trackLpBundle(page: LpPage, screenId: string, yes: boolean) {
