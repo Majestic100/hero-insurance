@@ -6,7 +6,12 @@
  * needs a licence (CLAUDE.md rule 7). Only the paths are here, so the shared
  * browser code does not download the pages' texts.
  */
-export const QUOTE_FREE_PATHS = ["/guide/tryg-eller-alka", "/guide/if-topdanmark-eller-gf"] as const;
+export const QUOTE_FREE_PATHS = [
+  "/guide/tryg-eller-alka",
+  "/guide/if-topdanmark-eller-gf",
+  // Draft, not found on the live site (config/terms-comparison.ts).
+  "/guide/forsikringsbetingelser",
+] as const;
 
 export function isQuoteFreePath(pathname: string | null): boolean {
   return (QUOTE_FREE_PATHS as readonly string[]).includes(pathname ?? "");

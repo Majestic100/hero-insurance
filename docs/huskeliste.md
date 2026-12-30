@@ -159,6 +159,21 @@ rigtige leads.
 
 ## Juridisk (advokat eller GDPR-rådgiver)
 
+- [ ] **Betingelser side om side (`/guide/forsikringsbetingelser`)**
+  (2026-12-30, udkast). Læseren vælger bil eller indbo og to eller tre af
+  Tryg, If (tidligere Topdanmark) og GF og ser, hvad der står i betingelserne.
+  Siden er bygget, men findes ikke på det live site (404). Før den tændes:
+  1. Spørg advokaten: må vi vise dækning hos navngivne selskaber side om side
+     i et interaktivt værktøj uden formular, priser og vinder, når vi får
+     betaling pr. lead og vores partner formidler for Tryg? Det er tættere på
+     forsikringsformidling end de to sider om navngivne selskaber.
+  2. Et menneske læser alle 35 punkter igennem mod selskabernes PDF'er.
+     Sidetal står ved hvert punkt.
+  3. Aftal, hvem der tjekker for nye betingelser, fx hver tredje måned.
+
+  Tændes i koden (`NEXT_PUBLIC_TERMS_COMPARISON` i `next.config.ts`), ikke i
+  Vercel, og siden skal samtidig have `noindex` fjernet og med i oversigten
+  over guides. Kode: `src/config/terms-comparison.ts`.
 - [ ] **Prisspænd til `/lp/pristjek` ("Betaler du for meget?")** (2026-12-30).
   Siden er bygget, men findes ikke på det live site (404), før der står
   dokumenterede tal i `src/config/pristjek-ranges.ts`: min og max i kr. pr.

@@ -147,6 +147,9 @@ src/
     guide-articles.ts         content of the guides built from sections
     company-pages.ts          facts about two named insurers ("Tryg eller Alka"),
                               without any link to the form (lib/quote-free-pages.ts)
+    terms-comparison.ts       DRAFT: what the terms of Tryg, If and GF say, point by
+                              point (/guide/forsikringsbetingelser). A 404 on Vercel
+                              until the owner and the lawyer approve it
     insurance-check.ts        questions and rules of the checklist
     article.ts                blocks for long pages (text, table, list, steps, CTA),
                               shared by the three configs above

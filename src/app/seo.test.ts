@@ -18,6 +18,7 @@ import {
   landingPageQuoteHref,
   type LandingPageContent,
 } from "@/config/landing-pages";
+import { TERMS_PATH } from "@/config/terms-comparison";
 import { describePartners, PARTNERS, type PartnerConfig } from "@/config/partners";
 import { QUOTE_FREE_PATHS } from "@/lib/quote-free-pages";
 import {
@@ -128,7 +129,9 @@ describe("guide pages", () => {
 describe("pages about named insurers", () => {
   it("are listed as guides and marked as pages without the form", () => {
     const listed = GUIDE_PAGES.map((page) => page.path);
-    expect(COMPANY_PAGES.map((page) => page.path)).toEqual([...QUOTE_FREE_PATHS]);
+    expect([...COMPANY_PAGES.map((page) => page.path), TERMS_PATH]).toEqual([...QUOTE_FREE_PATHS]);
+    // A draft: it must not be in the guide list, the footer or the sitemap yet.
+    expect(listed).not.toContain(TERMS_PATH);
     for (const page of COMPANY_PAGES) expect(listed).toContain(page.path);
   });
 
