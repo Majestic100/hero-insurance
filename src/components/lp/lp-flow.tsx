@@ -261,7 +261,7 @@ function Matching() {
   return (
     <div role="status" className="py-12 text-center">
       <p tabIndex={-1} data-screen-heading className="font-heading text-2xl font-semibold outline-none">
-        Matcher dine muligheder...
+        Gør din forespørgsel klar...
       </p>
       <div aria-hidden className="mx-auto mt-6 h-2 max-w-xs overflow-hidden rounded-full bg-brand/15">
         <div className="h-full origin-left rounded-full bg-brand motion-safe:animate-[lp-fill_1.5s_ease-in-out_both]" />

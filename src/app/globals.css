@@ -304,7 +304,7 @@
   }
 }
 
-/* The bar on the short "Matcher dine muligheder..." screen (/lp/...). */
+/* The bar on the short "Gør din forespørgsel klar..." screen (/lp/...). */
 @keyframes lp-fill {
   from {
     transform: scaleX(0);

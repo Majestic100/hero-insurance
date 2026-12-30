@@ -85,7 +85,7 @@ async function aboutYou(page: Page) {
   await answer(page, "Næste");
   await heading(page, "Er du registreret i RKI?");
   await no(page);
-  await expect(page.getByText("Matcher dine muligheder...")).toBeVisible();
+  await expect(page.getByText("Gør din forespørgsel klar...")).toBeVisible();
   await heading(page, "Dine oplysninger");
 }
 

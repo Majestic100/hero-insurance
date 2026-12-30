@@ -2,6 +2,7 @@ import { initBotId } from "botid/client/core";
 
 import { rememberAttribution } from "./lib/tracking/attribution";
 import { CONSENT_COOKIE, parseConsent, readCookie } from "./lib/tracking/consent";
+import { rememberGoogleClick } from "./lib/tracking/google-ads";
 import { ensureFbp, rememberClickId, storeFbcFromClickId } from "./lib/tracking/meta-ids";
 
 // Keep a Meta click id (?fbclid=) in memory. It is stored as a cookie, and
@@ -9,6 +10,7 @@ import { ensureFbp, rememberClickId, storeFbcFromClickId } from "./lib/tracking/
 // (src/lib/tracking/meta-ids.ts). A visitor who already consented keeps a
 // new ad click, including across a reload.
 rememberClickId();
+rememberGoogleClick();
 if (parseConsent(readCookie(document.cookie, CONSENT_COOKIE))?.marketing) {
   storeFbcFromClickId();
   ensureFbp();

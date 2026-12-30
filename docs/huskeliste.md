@@ -572,11 +572,18 @@ rigtige leads.
 
 ## Konti og adgang
 
+- [ ] **Google Ads-måling (2026-12-30).** Koden er klar, men slukket. Den
+  mangler to værdier fra Google Ads: tag-id (`AW-...`) og etiketten på
+  konverteringen "Lead" (Mål > Konverteringer > Ny > Website, kategori
+  "Indsend leadformular", antal "Én"). De sættes som
+  `NEXT_PUBLIC_GOOGLE_ADS_ID` og `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL`. Når de
+  er sat, nævner cookiebanneret, cookiepolitikken og privatlivspolitikken
+  Google, og alle bliver spurgt om samtykke igen. Teksterne om Google er
+  nye og ikke set af advokaten.
+
 - [ ] **Landingssider til annoncer: `/lp/bil`, `/lp/hus`, `/lp/indbo` og
   `/lp/saml` (2026-12-30).** Tre ting, før annoncerne peger på dem:
-  1. **Opret kontaktfeltet `lp_slug` i GoHighLevel** (tekst, sub-account
-     "Bliv Godt Forsikret"). Uden feltet kommer leadet stadig ind, men
-     landingssiden (fx `lp_bil`) bliver ikke gemt på kontakten.
+  1. ~~Opret kontaktfeltet `lp_slug` i GoHighLevel~~ Gjort 2026-12-30.
   2. **UTM på alle annoncelinks**, fx
      `/lp/bil?utm_source=meta&utm_medium=paid_social&utm_campaign=...&utm_content=...&utm_id={{ad.id}}`.
      På Google: `utm_source=google&utm_medium=cpc`.

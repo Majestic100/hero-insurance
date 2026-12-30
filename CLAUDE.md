@@ -286,6 +286,8 @@ belongs there.
   `META_TEST_EVENT_CODE` only for Preview, so Preview sends test events
   (Events Manager > Test events) and never pollutes live data. Server Lead
   verified end to end on 2026-11-02.
+- **Google Ads** (2026-12-30): built, off until `NEXT_PUBLIC_GOOGLE_ADS_ID` and
+  `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL` are set (see `src/lib/tracking/README.md`).
 - **Datafordeler** (registers, module 6): one API key per environment,
   `DATAFORDELER_API_KEY`, set in Vercel for Production and Preview and in
   `.env.local`. GraphQL at `https://graphql.datafordeler.dk/{DAR|BBR}/v2`

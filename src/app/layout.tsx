@@ -15,6 +15,7 @@ import { DEFAULT_DESCRIPTION, DEFAULT_SHARE_IMAGE, DEFAULT_TITLE } from "@/lib/s
 import { siteSchema } from "@/lib/seo/structured-data";
 import { ConsentProvider } from "@/lib/tracking/consent-context";
 import { MicrosoftClarity } from "@/lib/tracking/clarity";
+import { GoogleAdsTag } from "@/lib/tracking/google-ads-tag";
 import { MetaPixel } from "@/lib/tracking/meta-pixel";
 import "./globals.css";
 
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <FloatingCta guideHrefs={GUIDE_HREFS} />
           <ConsentBanner />
           <MetaPixel />
+          <GoogleAdsTag />
           <MicrosoftClarity />
         </ConsentProvider>
       </body>

@@ -10,6 +10,7 @@
 import { metaValue } from "@/config/meta-values";
 
 import { hasMarketingConsent } from "./consent";
+import { trackGoogleLead } from "./google-ads";
 import { fbcFromClickId } from "./meta-ids";
 import { normalizeForMeta } from "./meta-normalize";
 import type { PageEventName } from "./meta-page-event";
@@ -76,13 +77,14 @@ export function trackStepViewed(stepId: string, stepNumber: number) {
   sendServerCopy("QuoteStepViewed", eventId, { id: stepId, number: stepNumber });
 }
 
-/** A lead was saved. */
+/** A lead was saved: Meta's Lead and, when it is on, Google Ads' conversion. */
 export function trackLead(
   eventId: string,
   insuranceTypes: readonly string[],
   valueDkk: number,
   contact?: LeadContact,
 ) {
+  trackGoogleLead(eventId, valueDkk);
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   if (contact && pixelId) {
     // Advanced matching: the same keys as the server's Lead, normalized the

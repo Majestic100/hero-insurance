@@ -57,6 +57,17 @@ lead (`src/lib/delivery/outcome-meta.ts`: custom events such as
 **Testing with real keys:** set `META_TEST_EVENT_CODE` and watch Events
 Manager > Test events, then remove it.
 
+## Google Ads (off until `NEXT_PUBLIC_GOOGLE_ADS_ID` and `_LEAD_LABEL` are set)
+
+`google-ads.ts` + `google-ads-tag.tsx`: Google's tag, loaded only after
+marketing consent, and one conversion per saved lead (`trackLead`, so
+`/tilbud` and `/lp/*` alike) with the submission id as `transaction_id` and
+the same value as Meta. No contact details, answers or remarketing.
+`?gclid=` is kept in memory and written to `_gcl_aw` only after a yes, so a
+yes on a later page still counts for the ad. Switching it on moves the
+consent cookie to version 3 or 4: everyone is asked again, because Google is
+a new recipient. The banner and both policies name Google only while it is on.
+
 ## Microsoft Clarity (off until `NEXT_PUBLIC_CLARITY_PROJECT_ID` is set)
 
 `clarity.tsx` loads Clarity (heatmaps, session recordings) only after a yes

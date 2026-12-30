@@ -11,7 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { SITE } from "@/config/site";
 import {
   CONSENT_MODAL,
-  STATISTICS_ENABLED,
+  GOOGLE_ADS_ENABLED, STATISTICS_ENABLED,
   type TrackingConsent,
 } from "@/lib/tracking/consent";
 import { isLpPath } from "@/lib/lp/path";
@@ -108,13 +108,12 @@ export function ConsentBanner() {
             {STATISTICS_ENABLED ? (
               <>
                 Med dit samtykke bruger vi cookies til statistik (Microsoft
-                Clarity) og til at måle vores annoncer på Facebook og Instagram
-                (Meta).{" "}
+                Clarity) og til at måle vores annoncer på {AD_PLATFORMS}.{" "}
               </>
             ) : (
               <>
-                Med dit samtykke bruger vi cookies til at måle vores annoncer på
-                Facebook og Instagram (Meta).{" "}
+                Med dit samtykke bruger vi cookies til at måle vores annoncer på{" "}
+                {AD_PLATFORMS}.{" "}
               </>
             )}
             <Link href="/cookiepolitik" className="underline underline-offset-4">
@@ -139,6 +138,11 @@ export function ConsentBanner() {
     </section>
   );
 }
+
+/** Who measures our ads with marketing consent. */
+const AD_PLATFORMS = GOOGLE_ADS_ENABLED
+  ? "Facebook og Instagram (Meta) og Google"
+  : "Facebook og Instagram (Meta)";
 
 type ConsentAction = "accept" | "reject" | "choose";
 
@@ -306,7 +310,7 @@ function ChooseCategories({
         />
         <CategoryRow
           title="Marketing"
-          text="Måler og forbedrer vores annoncer på Facebook og Instagram (Meta)."
+          text={`Måler og forbedrer vores annoncer på ${AD_PLATFORMS}.`}
           checked={marketing}
           onChange={setMarketing}
         />

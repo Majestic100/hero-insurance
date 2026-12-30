@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { ContentPage } from "@/components/marketing/content-page";
-import { STATISTICS_ENABLED } from "@/lib/tracking/consent";
+import { GOOGLE_ADS_ENABLED, STATISTICS_ENABLED } from "@/lib/tracking/consent";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = pageMetadata({
@@ -78,6 +78,22 @@ const MARKETING: CookieRow[] = [
   },
 ];
 
+/** Only listed while Google Ads is on (NEXT_PUBLIC_GOOGLE_ADS_ID). */
+const GOOGLE_ADS: CookieRow[] = [
+  {
+    name: "_gcl_aw",
+    provider: "Google Ads",
+    purpose: "Husker, at du kom fra en annonce på Google.",
+    duration: "90 dage",
+  },
+  {
+    name: "_gcl_au",
+    provider: "Google Ads",
+    purpose: "Genkender din browser, så vi kan måle, om vores annoncer på Google virker.",
+    duration: "90 dage",
+  },
+];
+
 /** One card per cookie: a table is too cramped at 375px. */
 function CookieTable({ rows }: { rows: CookieRow[] }) {
   return (
@@ -103,7 +119,7 @@ export default function CookiePolicyPage() {
       title="Cookiepolitik"
       // Campaign parameters in sessionStorage (2026-12-18). The Clarity
       // sections still show only while Clarity is on.
-      updated="18. december 2026"
+      updated={GOOGLE_ADS_ENABLED ? "30. december 2026" : "18. december 2026"}
       intro={
         <p>
           Cookies er små filer, som hjemmesider gemmer i din browser. Vi
@@ -152,7 +168,17 @@ export default function CookiePolicyPage() {
         </a>
         .
       </p>
-      <CookieTable rows={MARKETING} />
+      {GOOGLE_ADS_ENABLED ? (
+        <p>
+          Det samme gælder Googles kode, som måler vores annoncer på Google.
+          Den kan også sætte cookies på Googles domæner; læs mere i{" "}
+          <a href="https://policies.google.com/technologies/cookies" rel="noopener noreferrer">
+            Googles oversigt over cookies
+          </a>
+          .
+        </p>
+      ) : null}
+      <CookieTable rows={GOOGLE_ADS_ENABLED ? [...MARKETING, ...GOOGLE_ADS] : MARKETING} />
 
       <h2>Sådan ændrer du dit valg</h2>
       <p>
