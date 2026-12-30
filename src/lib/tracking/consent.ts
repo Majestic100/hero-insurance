@@ -3,7 +3,8 @@
  * (to load the Meta Pixel) and the server (to send Conversions API events)
  * can read it. Shared by client and server; no secrets here.
  *
- * Optional categories: "marketing" (measuring and optimizing ads on Meta)
+ * Optional categories: "marketing" (measuring and optimizing ads on Meta,
+ * and on Google once Google Ads is switched on)
  * and, once Microsoft Clarity is switched on, "statistics" (how the site is
  * used: heatmaps and session recordings). Necessary storage (the form
  * draft, BotID) needs no consent.
@@ -21,6 +22,17 @@ export const CLARITY_PROJECT_ID = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || 
 export const STATISTICS_ENABLED = Boolean(CLARITY_PROJECT_ID);
 
 /**
+ * Google Ads: the tag id ("AW-123456789") and the label of the lead
+ * conversion (both public, they are in the page anyway). Unless both are
+ * set and well formed, Google Ads is off and is not mentioned anywhere.
+ */
+const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() ?? "";
+const adsLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL?.trim() ?? "";
+export const GOOGLE_ADS_ENABLED = /^AW-\d{6,15}$/.test(adsId) && /^[\w-]{5,60}$/.test(adsLabel);
+export const GOOGLE_ADS_ID = GOOGLE_ADS_ENABLED ? adsId : undefined;
+export const GOOGLE_ADS_LEAD_LABEL = GOOGLE_ADS_ENABLED ? adsLabel : undefined;
+
+/**
  * The consent dialog in the middle of the screen (owner, 2026-12-09,
  * modelled on totteland.dk, seen by the lawyer) instead of the bar at the
  * bottom. On by default; NEXT_PUBLIC_CONSENT_MODAL=0 brings the bar back.
@@ -30,9 +42,11 @@ export const CONSENT_MODAL = process.env.NEXT_PUBLIC_CONSENT_MODAL !== "0";
 /**
  * Bump when the banner text or categories change: everyone is asked again.
  * Version 2 adds statistics, so switching Clarity on asks everyone again.
+ * Versions 3 and 4 are 1 and 2 with Google Ads as a recipient of the
+ * marketing data: a yes to Meta alone does not cover Google.
  */
 export function consentVersion(withStatistics = STATISTICS_ENABLED): string {
-  return withStatistics ? "2" : "1";
+  return String((withStatistics ? 2 : 1) + (GOOGLE_ADS_ENABLED ? 2 : 0));
 }
 
 /** About six months, then the user is asked again. */

@@ -572,6 +572,24 @@ rigtige leads.
 
 ## Konti og adgang
 
+- [ ] **Google Ads-måling (2026-12-30).** Koden er klar, men slukket. Den
+  mangler to værdier fra Google Ads: tag-id (`AW-...`) og etiketten på
+  konverteringen "Lead" (Mål > Konverteringer > Ny > Website, kategori
+  "Indsend leadformular", antal "Én"). De sættes som
+  `NEXT_PUBLIC_GOOGLE_ADS_ID` og `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL`. Når de
+  er sat, nævner cookiebanneret, cookiepolitikken og privatlivspolitikken
+  Google, og alle bliver spurgt om samtykke igen. Teksterne om Google er
+  nye og ikke set af advokaten.
+
+- [ ] **Landingssider til annoncer: `/lp/bil`, `/lp/hus`, `/lp/indbo` og
+  `/lp/saml` (2026-12-30).** Tre ting, før annoncerne peger på dem:
+  1. ~~Opret kontaktfeltet `lp_slug` i GoHighLevel~~ Gjort 2026-12-30.
+  2. **UTM på alle annoncelinks**, fx
+     `/lp/bil?utm_source=meta&utm_medium=paid_social&utm_campaign=...&utm_content=...&utm_id={{ad.id}}`.
+     På Google: `utm_source=google&utm_medium=cpc`.
+  3. **Test med rigtige opslag efter lancering**: en nummerplade og en
+     adresse. Opslagene kan kun prøves med nøglerne i Vercel.
+
 - [ ] **Annonceforbrug og indtjening pr. lead (2026-12-17).** Supabase
   henter nu selv forbruget pr. annonce og dag fra Meta (ingen Windsor.ai,
   Make eller Google Sheet) og regner omkostning pr. lead, omsætning og
@@ -824,6 +842,11 @@ lancering]** er løst.
 
 Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
 
+- 2026-12-30: Annoncer får egne landingssider under `/lp/` med ét spørgsmål
+  pr. skærm. De er noindex og har deres egen kladde. `/tilbud` er uændret.
+  Fødselsår og RKI spørges på egne skærme, fordi de er krævet i dag.
+  Spørgsmålene, der er foldet sammen på `/tilbud`, er ikke med, og ved en
+  ekstra forsikring spørges kun om det krævede. Kode: `src/config/lp-pages.ts`.
 - 2026-12-18: UTM-parametre, landingsside og `fbclid` må ligge i
   sessionStorage, men kun efter ja til marketingcookies (ePrivacy). Uden
   det ja bliver de kun i hukommelsen for den sideindlæsning. Afvisning

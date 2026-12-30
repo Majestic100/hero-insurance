@@ -100,6 +100,14 @@ export function countStepCompleted(stepId: string) {
   send(stepId, "completed");
 }
 
+/**
+ * The ad landing pages (/lp/<slug>, tracking/lp.ts). `start` there means that
+ * the visitor used the start field, not just that the page was shown.
+ */
+export function countLpStep(stepId: string, event: FunnelEvent) {
+  send(stepId, event);
+}
+
 /** The form was sent and the lead saved; `stepId` is the last step. */
 export function countSubmitted(stepId: string) {
   send(stepId, "submitted");

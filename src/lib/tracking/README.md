@@ -28,6 +28,17 @@ consent. Everything is off until Meta is configured (see `.env.example`).
   No cookie, no storage, no id, no IP or user agent stored; each step is
   counted once per page visit (in memory). The owner reads it in a private
   Claude dashboard (counts only, through their own Supabase connector).
+- `lp.ts`: the ad landing pages (`/lp/*`). Step ids in the counter are
+  `lp-<slug>-<screen>`, so they never mix with the quote form's:
+
+  | Asked for | Step counter (everyone) | Meta custom event (marketing consent) and Clarity (statistics consent) |
+  | --- | --- | --- |
+  | lp_start | `start` on `lp-<slug>-start` | `lp_start` |
+  | lp_step | `view` and `completed` per screen | `lp_step` |
+  | lp_bundle_yes / lp_bundle_no | `completed` on `lp-<slug>-tilvalg-<type>-ja` / `-nej` | `lp_bundle_yes` / `lp_bundle_no` |
+  | lead | `submitted` on `lp-<slug>-kontakt` | the normal `Lead` (Pixel and server) |
+
+  `attribution.lp_slug` (e.g. `lp_bil`) follows the lead, also without UTMs.
 - `meta-event.ts` + `meta-capi.ts` (server): the same `Lead` event sent by
   the server (Conversions API) after the response, with hashed e-mail,
   phone, first and last name, postal code, city, country and an
@@ -45,6 +56,17 @@ lead (`src/lib/delivery/outcome-meta.ts`: custom events such as
 
 **Testing with real keys:** set `META_TEST_EVENT_CODE` and watch Events
 Manager > Test events, then remove it.
+
+## Google Ads (off until `NEXT_PUBLIC_GOOGLE_ADS_ID` and `_LEAD_LABEL` are set)
+
+`google-ads.ts` + `google-ads-tag.tsx`: Google's tag, loaded only after
+marketing consent, and one conversion per saved lead (`trackLead`, so
+`/tilbud` and `/lp/*` alike) with the submission id as `transaction_id` and
+the same value as Meta. No contact details, answers or remarketing.
+`?gclid=` is kept in memory and written to `_gcl_aw` only after a yes, so a
+yes on a later page still counts for the ad. Switching it on moves the
+consent cookie to version 3 or 4: everyone is asked again, because Google is
+a new recipient. The banner and both policies name Google only while it is on.
 
 ## Microsoft Clarity (off until `NEXT_PUBLIC_CLARITY_PROJECT_ID` is set)
 

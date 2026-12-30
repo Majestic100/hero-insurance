@@ -86,6 +86,8 @@ describe("sitemap.xml", () => {
   it("lists the homepage, the form, every landing page and guide, once each", async () => {
     const { sitemap } = await load("production");
     const paths = sitemap.map((entry) => new URL(entry.url).pathname);
+    // Ad landing pages compete with the SEO pages, so they stay out.
+    expect(paths.filter((path) => path.startsWith("/lp"))).toEqual([]);
     expect(paths).toContain("/");
     expect(paths).toContain("/tilbud");
     for (const page of [...LANDING_PAGE_LIST, GUIDE_HUB, ...GUIDE_PAGES]) {

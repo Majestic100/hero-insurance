@@ -26,7 +26,10 @@ export const UTM_KEYS = [
   "utm_id",
 ] as const;
 
-export type Attribution = Partial<Record<(typeof UTM_KEYS)[number] | "landing_page", string>>;
+/** `lp_slug`: the ad landing page the lead came through, e.g. "lp_bil" (/lp/bil). */
+export type Attribution = Partial<
+  Record<(typeof UTM_KEYS)[number] | "landing_page" | "lp_slug", string>
+>;
 
 /** Longest value kept per key; Meta ad names can be long, nothing more. */
 const MAX_LENGTH = 200;
@@ -39,7 +42,7 @@ export function cleanAttribution(input: unknown): Attribution | undefined {
   if (!input || typeof input !== "object") return undefined;
   const source = input as Record<string, unknown>;
   const result: Attribution = {};
-  for (const key of [...UTM_KEYS, "landing_page"] as const) {
+  for (const key of [...UTM_KEYS, "landing_page", "lp_slug"] as const) {
     const value = source[key];
     if (typeof value === "string" && value.trim()) {
       result[key] = value.trim().slice(0, MAX_LENGTH);
@@ -52,7 +55,10 @@ export function cleanAttribution(input: unknown): Attribution | undefined {
   if (result.landing_page && !result.landing_page.startsWith("/")) {
     delete result.landing_page;
   }
-  return UTM_KEYS.some((key) => result[key]) ? result : undefined;
+  if (result.lp_slug && !/^lp_[a-z]{1,30}$/.test(result.lp_slug)) {
+    delete result.lp_slug;
+  }
+  return result.lp_slug || UTM_KEYS.some((key) => result[key]) ? result : undefined;
 }
 
 /** From a page's search string and path. */

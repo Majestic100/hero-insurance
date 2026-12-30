@@ -1,12 +1,17 @@
 import { connection } from "next/server";
 
 import { formConfig } from "@/config/forms";
+import { LP_PAGE_LIST } from "@/config/lp-pages";
 import { getSupabaseServerClient } from "@/lib/db/server";
 import { parseServerEnv } from "@/lib/env/server";
+import { lpCounterIds } from "@/lib/lp/screens";
 import { parseFunnelHit } from "@/lib/tracking/funnel";
 
 const MAX_BODY_BYTES = 1_000;
-const STEP_IDS = formConfig.steps.map((step) => step.id);
+const STEP_IDS = [
+  ...formConfig.steps.map((step) => step.id),
+  ...LP_PAGE_LIST.flatMap(lpCounterIds),
+];
 
 /**
  * POST /api/funnel: adds one to today's count for a quote form step

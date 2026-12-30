@@ -45,6 +45,14 @@ describe("attribution", () => {
     });
   });
 
+  it("keeps the landing page slug without UTMs, but only in its own format", () => {
+    expect(cleanAttribution({ landing_page: "/lp/bil", lp_slug: "lp_bil" })).toEqual({
+      landing_page: "/lp/bil",
+      lp_slug: "lp_bil",
+    });
+    expect(cleanAttribution({ utm_source: "meta", lp_slug: "<b>" })).toEqual({ utm_source: "meta" });
+  });
+
   it("rejects input that is not an object", () => {
     expect(cleanAttribution("meta")).toBeUndefined();
     expect(cleanAttribution(null)).toBeUndefined();

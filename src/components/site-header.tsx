@@ -36,6 +36,7 @@ import {
   landingPageShortLabel,
 } from "@/config/landing-pages";
 import { SITE } from "@/config/site";
+import { isLpPath } from "@/lib/lp/path";
 import { cn } from "@/lib/utils";
 
 /** Top-level links next to the "Forsikringer" menu. */
@@ -216,7 +217,9 @@ export function SiteHeader() {
   // No header at all in the form itself, so nothing pulls the user out of
   // the flow, not even the logo (owner, 2026-12-16). The thank-you page
   // keeps the full header.
-  if (pathname === "/tilbud") return null;
+  // The ad landing pages (/lp/...) have only the logo, no menu (owner,
+  // 2026-12-30).
+  if (pathname === "/tilbud" || isLpPath(pathname)) return null;
 
   return (
     // On phones (below 768 px) it slides out of view while scrolling down

@@ -11,9 +11,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { SITE } from "@/config/site";
 import {
   CONSENT_MODAL,
-  STATISTICS_ENABLED,
+  GOOGLE_ADS_ENABLED, STATISTICS_ENABLED,
   type TrackingConsent,
 } from "@/lib/tracking/consent";
+import { isLpPath } from "@/lib/lp/path";
 import { useConsent } from "@/lib/tracking/consent-context";
 
 const BUTTON = "w-full sm:w-auto";
@@ -73,7 +74,10 @@ export function ConsentBanner() {
     return null;
   }
 
-  if (CONSENT_MODAL) {
+  // The ad landing pages (owner, 2026-12-30): a low bar at the bottom, so the
+  // start field is never covered.
+  const onLp = isLpPath(pathname);
+  if (CONSENT_MODAL && !onLp) {
     if (!ready) return <EarlyConsentDialog />;
     return (
       <ConsentDialog
@@ -88,7 +92,7 @@ export function ConsentBanner() {
   return (
     <section
       aria-label="Cookies"
-      className="fixed inset-x-0 bottom-0 z-50 max-h-[85svh] overflow-y-auto border-t bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg"
+      className={`fixed inset-x-0 bottom-0 z-50 max-h-[85svh] overflow-y-auto border-t bg-background px-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg ${onLp ? "pt-3 sm:pt-4" : "pt-4"}`}
     >
       {STATISTICS_ENABLED && choosing ? (
         <ChooseCategories
@@ -100,17 +104,16 @@ export function ConsentBanner() {
         />
       ) : (
         <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-          <p className="text-base">
+          <p className={onLp ? "text-sm sm:text-base" : "text-base"}>
             {STATISTICS_ENABLED ? (
               <>
                 Med dit samtykke bruger vi cookies til statistik (Microsoft
-                Clarity) og til at måle vores annoncer på Facebook og Instagram
-                (Meta).{" "}
+                Clarity) og til at måle vores annoncer på {AD_PLATFORMS}.{" "}
               </>
             ) : (
               <>
-                Med dit samtykke bruger vi cookies til at måle vores annoncer på
-                Facebook og Instagram (Meta).{" "}
+                Med dit samtykke bruger vi cookies til at måle vores annoncer på{" "}
+                {AD_PLATFORMS}.{" "}
               </>
             )}
             <Link href="/cookiepolitik" className="underline underline-offset-4">
@@ -135,6 +138,11 @@ export function ConsentBanner() {
     </section>
   );
 }
+
+/** Who measures our ads with marketing consent. */
+const AD_PLATFORMS = GOOGLE_ADS_ENABLED
+  ? "Facebook og Instagram (Meta) og Google"
+  : "Facebook og Instagram (Meta)";
 
 type ConsentAction = "accept" | "reject" | "choose";
 
@@ -302,7 +310,7 @@ function ChooseCategories({
         />
         <CategoryRow
           title="Marketing"
-          text="Måler og forbedrer vores annoncer på Facebook og Instagram (Meta)."
+          text={`Måler og forbedrer vores annoncer på ${AD_PLATFORMS}.`}
           checked={marketing}
           onChange={setMarketing}
         />

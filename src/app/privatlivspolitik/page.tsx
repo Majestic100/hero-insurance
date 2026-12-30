@@ -4,7 +4,7 @@ import { CompanyDetails } from "@/components/marketing/company-details";
 import { ContentPage } from "@/components/marketing/content-page";
 import { RETENTION } from "@/config/retention";
 import { COMPANY, SITE } from "@/config/site";
-import { STATISTICS_ENABLED } from "@/lib/tracking/consent";
+import { GOOGLE_ADS_ENABLED, STATISTICS_ENABLED } from "@/lib/tracking/consent";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = pageMetadata({
@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
       title="Privatlivspolitik"
       // Campaign parameters in sessionStorage (2026-12-18) and, while
       // Clarity is on, the Clarity sections (legal review 2026-12-09).
-      updated="18. december 2026"
+      updated={GOOGLE_ADS_ENABLED ? "30. december 2026" : "18. december 2026"}
       intro={
         <p>
           Her kan du læse, hvilke oplysninger vi indsamler, hvorfor, hvem vi
@@ -132,8 +132,12 @@ export default function PrivacyPolicyPage() {
         </li>
         <li>
           <strong>For at måle og forbedre vores annoncer på Facebook og
-          Instagram</strong>, hvis du har sagt ja til marketingcookies (artikel
-          6, stk. 1, litra a). Se afsnittet om Meta nedenfor.
+          Instagram{GOOGLE_ADS_ENABLED ? " og på Google" : ""}</strong>, hvis du
+          har sagt ja til marketingcookies (artikel 6, stk. 1, litra a). Se{" "}
+          {GOOGLE_ADS_ENABLED
+            ? "afsnittene om Meta og Google Ads"
+            : "afsnittet om Meta"}{" "}
+          nedenfor.
         </li>
         {STATISTICS_ENABLED ? (
           <li>
@@ -207,6 +211,24 @@ export default function PrivacyPolicyPage() {
         vores server, så den også kommer frem, hvis din browser blokerer
         Metas kode.
       </p>
+      {GOOGLE_ADS_ENABLED ? (
+        <>
+          <h3>Google Ads</h3>
+          <p>
+            Siger du ja til marketingcookies, bruger vi Google Ads fra Google
+            Ireland Ltd. til at måle, om vores annoncer på Google virker. Google
+            får besked, når du ser en side, og når du har sendt en forespørgsel:
+            sidens adresse, din IP-adresse, din browsertype, Googles
+            cookie-id&apos;er, et nummer for forespørgslen og en værdi, vi selv
+            har sat. Vi sender ikke dit navn, din e-mail, dit telefonnummer
+            eller dine svar til Google. Læs mere i{" "}
+            <a href="https://policies.google.com/privacy" rel="noopener noreferrer">
+              Googles privatlivspolitik
+            </a>
+            .
+          </p>
+        </>
+      ) : null}
       {STATISTICS_ENABLED ? (
         <>
           <h3>Microsoft Clarity</h3>
@@ -265,7 +287,7 @@ export default function PrivacyPolicyPage() {
 
       <h2>Overførsel til lande uden for EU</h2>
       <p>
-        Supabase, Vercel, Meta{STATISTICS_ENABLED ? ", GoHighLevel og Microsoft" : " og GoHighLevel"} er en del af koncerner med hovedsæde i USA, og
+        Supabase, Vercel, Meta{GOOGLE_ADS_ENABLED ? ", Google" : ""}{STATISTICS_ENABLED ? ", GoHighLevel og Microsoft" : " og GoHighLevel"} er en del af koncerner med hovedsæde i USA, og
         oplysninger kan derfor blive overført dertil, fx ved support og
         drift. GoHighLevel gemmer oplysningerne i USA. Overførslen sker på
         grundlag af EU-Kommissionens afgørelse om EU-US Data Privacy Framework

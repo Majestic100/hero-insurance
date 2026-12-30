@@ -8,7 +8,9 @@ import { QuoteLink } from "@/components/quote-link";
 import { GUIDE_HUB, GUIDE_PAGES } from "@/config/guides";
 import { LANDING_PAGE_FOOTER, landingPageShortLabel } from "@/config/landing-pages";
 import { COMPANY, SITE } from "@/config/site";
+import { isLpPath } from "@/lib/lp/path";
 import { cn } from "@/lib/utils";
+import { LpFooter } from "./lp/lp-footer";
 import { ConsentSettingsButton } from "./consent-banner";
 import { SocialIcon } from "./social-icons";
 
@@ -85,6 +87,7 @@ export function SiteFooter() {
   // Valino and Findforsikring do (owner, 2026-12-16). The thank-you page
   // keeps the full footer.
   if (pathname === "/tilbud") return <FormFooter />;
+  if (isLpPath(pathname)) return <LpFooter />;
   return (
     <footer className="page-container pt-section">
       <div className="relative rounded-t-[2rem] border-x border-t bg-[radial-gradient(40%_140px_at_50%_0%,color-mix(in_oklab,var(--brand)_10%,transparent),transparent)] px-6 pt-12 pb-8 sm:px-8 md:rounded-t-[3rem] lg:px-12 lg:pt-16 lg:pb-12">
