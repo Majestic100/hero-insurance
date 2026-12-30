@@ -20,16 +20,16 @@ const STAYING: ReactNode[] = [
   <>Du skal selv ringe rundt for at finde noget bedre</>,
 ];
 
+/** Short enough for one line each on a phone (owner, 2026-12-30: less clutter). */
 const STATS = [
   { value: "2 ud af 3", label: "sparer penge" },
-  { value: "90 %", label: "af dem, der skifter, sparer penge" },
+  { value: "90 %", label: "sparer, når de skifter" },
   { value: "65 %", label: "får en bedre dækning" },
 ];
 
 const WITH: ReactNode[] = [
-  <><strong className="font-semibold">Tilbud</strong>, du selv siger ja eller nej til</>,
-  <><strong className="font-semibold">Du vælger selv</strong>, hvordan du vil være forsikret</>,
-  <><strong className="font-semibold">Hurtigt, nemt, gratis</strong> og sikkert</>,
+  <>Du siger selv <strong className="font-semibold">ja eller nej</strong></>,
+  <>Hurtigt, nemt, sikkert og <strong className="font-semibold">gratis</strong></>,
 ];
 
 /** What staying put costs versus what you get with us. */
@@ -59,10 +59,12 @@ export function BenefitsSection() {
           </div>
           <div className="rounded-2xl border-2 border-primary bg-card p-6 sm:p-8">
             <h3 className="text-lg font-semibold">Med Bliv Godt Forsikret</h3>
-            <dl className="mt-6 space-y-3 border-b pb-6">
+            {/* The rows share one number column, sized by the widest number, so
+                no number wraps and every label starts at the same place. */}
+            <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 border-b sm:gap-x-6">
               {STATS.map(({ value, label }) => (
-                <div key={value} className="flex items-baseline gap-4">
-                  <dt className="w-24 shrink-0 font-heading text-2xl font-semibold tabular-nums sm:w-28">{value}</dt>
+                <div key={value} className="col-span-2 grid grid-cols-subgrid items-baseline border-t py-3 first:border-t-0">
+                  <dt className="font-heading text-2xl font-semibold whitespace-nowrap tabular-nums">{value}</dt>
                   <dd className="text-muted-foreground">{label}</dd>
                 </div>
               ))}
