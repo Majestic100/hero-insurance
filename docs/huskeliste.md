@@ -572,14 +572,12 @@ rigtige leads.
 
 ## Konti og adgang
 
-- [ ] **Google Ads-måling (2026-12-30).** Koden er klar, men slukket. Den
-  mangler to værdier fra Google Ads: tag-id (`AW-...`) og etiketten på
-  konverteringen "Lead" (Mål > Konverteringer > Ny > Website, kategori
-  "Indsend leadformular", antal "Én"). De sættes som
-  `NEXT_PUBLIC_GOOGLE_ADS_ID` og `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL`. Når de
-  er sat, nævner cookiebanneret, cookiepolitikken og privatlivspolitikken
-  Google, og alle bliver spurgt om samtykke igen. Teksterne om Google er
-  nye og ikke set af advokaten.
+- [ ] **Google Ads-måling (slået til 2026-12-30).** Tag `AW-18666435257`,
+  konverteringen "Lead". Cookiebanneret, cookiepolitikken og
+  privatlivspolitikken nævner nu Google, og alle bliver spurgt om samtykke
+  igen. Mangler: teksterne om Google er nye og ikke set af advokaten, og
+  den første rigtige konvertering skal ses i Google Ads. Slukkes med
+  `NEXT_PUBLIC_GOOGLE_ADS_ID=off` i Vercel og en ny deploy.
 
 - [ ] **Landingssider til annoncer: `/lp/bil`, `/lp/hus`, `/lp/indbo` og
   `/lp/saml` (2026-12-30).** Tre ting, før annoncerne peger på dem:
