@@ -9,6 +9,7 @@ import { GUIDE_HUB, GUIDE_PAGES } from "@/config/guides";
 import { LANDING_PAGE_FOOTER, landingPageShortLabel } from "@/config/landing-pages";
 import { COMPANY, SITE } from "@/config/site";
 import { isLpPath } from "@/lib/lp/path";
+import { isQuoteFreePath } from "@/lib/quote-free-pages";
 import { cn } from "@/lib/utils";
 import { LpFooter } from "./lp/lp-footer";
 import { ConsentSettingsButton } from "./consent-banner";
@@ -137,11 +138,13 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <QuoteLink href="/tilbud" className={cn(linkClass, "font-semibold text-brand hover:text-primary")}>
-                  Alle forsikringer
-                </QuoteLink>
-              </li>
+              {!isQuoteFreePath(pathname) && (
+                <li>
+                  <QuoteLink href="/tilbud" className={cn(linkClass, "font-semibold text-brand hover:text-primary")}>
+                    Alle forsikringer
+                  </QuoteLink>
+                </li>
+              )}
             </FooterGroup>
             <FooterGroup title="Guides" index={2} className="col-span-2 md:col-span-1">
               {GUIDE_PAGES.map((page) => (

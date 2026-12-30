@@ -18,8 +18,8 @@ export type GuidePage = {
  * awareness stage (ICP doc, 2026-12-08) and life events, grouped as on the
  * overview at /guide. The one list behind the overview, the footer, the
  * sitemap and llms.txt. Keep the copy within CLAUDE.md rule 7: general
- * information, no advice on what to choose, no rankings or comparisons of
- * insurers.
+ * information, no advice on what to choose, no rankings of insurers. The
+ * pages about named insurers have their own rules (config/company-pages.ts).
  */
 export const GUIDE_CATEGORIES: readonly {
   id: string;
@@ -166,6 +166,28 @@ export const GUIDE_CATEGORIES: readonly {
         description:
           "Følg trinene fra skaden sker, til den er gjort op, og se, hvordan du klager.",
         published: "2026-12-29",
+      },
+    ],
+  },
+  {
+    // Facts about named insurers (config/company-pages.ts), without any link to the form.
+    id: "forsikringsselskaber",
+    title: "Fakta om forsikringsselskaber",
+    pages: [
+      {
+        path: "/guide/tryg-eller-alka",
+        label: "Tryg eller Alka",
+        cardLabel: "Tryg eller Alka: hvad er forskellen?",
+        description: "Se, hvem der står bag de to brands, hvem de forsikrer, og hvordan bonus fungerer.",
+        published: "2026-12-30",
+      },
+      {
+        path: "/guide/if-topdanmark-eller-gf",
+        label: "If (Topdanmark) eller GF",
+        cardLabel: "If (tidligere Topdanmark) eller GF: hvad er forskellen?",
+        description:
+          "Topdanmark hedder nu If. Se, hvordan If og GF adskiller sig på ejerskab, samlerabat og overskudsdeling.",
+        published: "2026-12-30",
       },
     ],
   },
