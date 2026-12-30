@@ -106,6 +106,7 @@ test("/lp/bil: a found plate, contents added, one lead with slug and UTMs", asyn
   await plate(page, "ab 12 345");
   await heading(page, "Er det din bil?");
   await expect(page.getByText("Toyota Yaris 1.0 (2018)")).toBeVisible();
+  await expect(page.locator("[data-car-logo$='/toyota.svg']")).toBeVisible();
   await yes(page);
   await answer(page, /^Ansvar og kasko/);
   await skipCurrentInsurance(page);
@@ -225,27 +226,46 @@ test("/lp/indbo: the car is added with a plate", async ({ page }) => {
   expect(bodies[0].attribution).toEqual({ landing_page: "/lp/indbo", lp_slug: "lp_indbo" });
 });
 
-test("/lp/saml: contents first, then house, and the home is only looked up once", async ({ page }) => {
+test("/lp/saml: no car, only contents", async ({ page }) => {
   const bodies = await mockLeads(page);
   await page.goto("/lp/saml");
-  await plate(page, "ab12345");
-  await yes(page);
-  await answer(page, /^Ansvar og kasko/);
-  await skipCurrentInsurance(page);
-  await heading(page, "Vil du også have tilbud på indbo?");
-  await yes(page);
+  await answer(page, "Fortsæt");
+  await expect(page.getByText("Vælg mindst én forsikring.")).toBeVisible();
+  await page.getByText("Indbo", { exact: true }).click();
+  await answer(page, "Fortsæt");
+  await heading(page, "Hvilken bolig skal forsikres?");
   await chooseAddress(page, "Find boligen");
   await answer(page, "Ja, det passer");
   await answer(page, "2 personer");
   await answer(page, "Ved ikke");
-  await heading(page, "Vil du også have tilbud på hus?");
-  await yes(page);
-  await heading(page, "Passer oplysningerne om boligen?");
-  await expect(page.getByText(EGEVEJ.text)).toBeVisible();
-  await answer(page, "Ja, det passer");
+  await skipCurrentInsurance(page);
   await aboutYou(page);
   await sendContact(page);
-  expect(bodies[0].values.insuranceTypes).toEqual(["car", "home_contents", "house"]);
+  expect(bodies[0].values.insuranceTypes).toEqual(["home_contents"]);
+});
+
+test("/lp/saml: all three, and the address is only asked for once", async ({ page }) => {
+  const bodies = await mockLeads(page);
+  await page.goto("/lp/saml");
+  for (const label of ["Indbo", "Bil", "Hus"]) await page.getByText(label, { exact: true }).click();
+  await answer(page, "Fortsæt");
+  await heading(page, "Hvilken bil skal forsikres?");
+  await plate(page, "ab12345");
+  await yes(page);
+  await answer(page, /^Ansvar og kasko/);
+  await skipCurrentInsurance(page);
+  await chooseAddress(page, "Find boligen");
+  await expect(page.getByText("Husforsikring")).toBeVisible();
+  await answer(page, "Ja, det passer");
+  await expect(page.getByText("Indboforsikring")).toBeVisible();
+  await expect(page.getByText(EGEVEJ.text)).toBeVisible();
+  await answer(page, "Ja, det passer");
+  await answer(page, "2 personer");
+  await answer(page, "Ved ikke");
+  await aboutYou(page);
+  await sendContact(page);
+  expect(bodies[0].values.insuranceTypes).toEqual(["car", "house", "home_contents"]);
+  expect(bodies[0].values).not.toHaveProperty("lp");
 });
 
 test("the landing page draft stays out of the quote form", async ({ page }) => {

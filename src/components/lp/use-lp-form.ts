@@ -164,20 +164,34 @@ export function useLpForm(page: LpPage) {
         await lookupHome(other, { copied: true });
       }
     }
+    // Both homes were picked at the start: the contents are in the house.
+    if (type === "house" && lpState(form.getValues()).chosen?.includes("home_contents")) {
+      await copyHome("home_contents");
+    }
+  }
+
+  /** Uses the home we already know for the other home insurance. */
+  async function copyHome(type: InsuranceType) {
+    const { homes } = lpState(form.getValues());
+    if (!isHomeType(type) || homes?.[type]) return;
+    const other: InsuranceType = type === "house" ? "home_contents" : "house";
+    const known = (form.getValues(other) ?? {}) as FormValues;
+    // A house insurance is never for the flat the visitor lives in.
+    if (homes?.[other] && known.address && known.residenceType !== "apartment") {
+      set(`${type}.address`, known.address);
+      await lookupHome(type, { copied: true });
+    }
+  }
+
+  /** The insurances picked on the start screen of a page with choices. */
+  function setChosen(chosen: InsuranceType[]) {
+    patchState({ chosen });
+    set(INSURANCE_SELECTION_FIELD, lpSelectedTypes(page, lpState(form.getValues())));
   }
 
   /** Yes adds the insurance (with the home we already know), no takes it out. */
   async function answerBundle(type: InsuranceType, yes: boolean) {
-    const state = lpState(form.getValues());
-    if (yes && isHomeType(type) && !state.homes?.[type]) {
-      const other: InsuranceType = type === "house" ? "home_contents" : "house";
-      const known = (form.getValues(other) ?? {}) as FormValues;
-      // A house insurance is never for the flat the visitor lives in.
-      if (state.homes?.[other] && known.address && known.residenceType !== "apartment") {
-        set(`${type}.address`, known.address);
-        await lookupHome(type, { copied: true });
-      }
-    }
+    if (yes) await copyHome(type);
     const next = lpState(form.getValues());
     patchState({ bundle: { ...next.bundle, [type]: yes ? "yes" : "no" } });
     set(INSURANCE_SELECTION_FIELD, lpSelectedTypes(page, lpState(form.getValues())));
@@ -189,7 +203,7 @@ export function useLpForm(page: LpPage) {
     clearDraft(LP_STORAGE_KEY);
   }
 
-  return { form, values, set, patchCar, setPlate, lookupPlate, lookupHome, answerBundle, finish };
+  return { form, values, set, patchCar, setPlate, lookupPlate, lookupHome, copyHome, setChosen, answerBundle, finish };
 }
 
 export type LpForm = ReturnType<typeof useLpForm>;

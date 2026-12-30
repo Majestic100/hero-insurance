@@ -11,8 +11,8 @@ import type { InsuranceType } from "@/config/forms/insurance-types";
  * rule 7, and savings figures only from src/config/site.ts.
  */
 
-/** What the first field asks for. Follows from the primary type. */
-export type LpStart = "plate" | "address";
+/** The first step: a field that follows from the primary type, or choosing the insurances. */
+export type LpStart = "plate" | "address" | "choose";
 
 export type LpBundle = {
   type: InsuranceType;
@@ -20,10 +20,17 @@ export type LpBundle = {
   question: string;
 };
 
+export type LpChoice = { type: InsuranceType; label: string };
+
 export type LpPage = {
   slug: string;
-  /** The insurance the page is about; its questions come first. */
-  primary: InsuranceType;
+  /** The insurance the page is about; its questions come first. Not with start "choose". */
+  primary?: InsuranceType;
+  /**
+   * With start "choose": pick one or more, asked about in this order. House
+   * before contents, so the house's address can be reused for the contents.
+   */
+  choices?: readonly LpChoice[];
   /** Offered one at a time after the primary one. */
   bundles: readonly LpBundle[];
   start: LpStart;
@@ -74,15 +81,17 @@ export const LP_PAGES = {
   },
   saml: {
     slug: "saml",
-    primary: "car",
-    bundles: [
-      { type: "home_contents", question: "Vil du også have tilbud på indbo?" },
-      { type: "house", question: "Vil du også have tilbud på hus?" },
+    // Not everyone has a car, so the visitor picks (owner, 2026-12-30).
+    choices: [
+      { type: "car", label: "Bil" },
+      { type: "house", label: "Hus" },
+      { type: "home_contents", label: "Indbo" },
     ],
-    start: "plate",
+    bundles: [],
+    start: "choose",
     title: "Få tilbud på dine forsikringer samlet",
-    subtitle: "Start med bilen. Bagefter kan du tilføje indbo og hus.",
-    startButton: "Find min bil",
+    subtitle: "Vælg en eller flere, så tager vi dem én ad gangen.",
+    startButton: "Fortsæt",
   },
 } as const satisfies Record<string, LpPage>;
 

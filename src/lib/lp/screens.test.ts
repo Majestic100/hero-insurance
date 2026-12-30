@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { LP_PAGE_LIST, LP_PAGES, lpPath } from "@/config/lp-pages";
+import { LP_PAGE_LIST, LP_PAGES, lpPath, type LpPage } from "@/config/lp-pages";
 import type { FormValues } from "@/lib/form/step-sequence";
 import {
   buildScreens,
@@ -14,10 +14,11 @@ import {
 
 const EGEVEJ = { text: "Egevej 5, 4030 Tune", id: "0a3f5081-1b18-32b8-e044-0003ba298018" };
 
-function values(page: (typeof LP_PAGE_LIST)[number], lp: LpState, answers: FormValues = {}): FormValues {
+function values(page: LpPage, lp: LpState, answers: FormValues = {}): FormValues {
   return { ...lpDefaultValues(page), ...answers, lp };
 }
-const ids = (page: (typeof LP_PAGE_LIST)[number], v: FormValues) =>
+const chosenOn = (page: LpPage) => page.choices?.map(({ type }) => type);
+const ids = (page: LpPage, v: FormValues) =>
   buildScreens(page, v).map((screen) => screen.id);
 
 describe("landing page screens", () => {
@@ -59,16 +60,28 @@ describe("landing page screens", () => {
     expect(lpSelectedTypes(LP_PAGES.bil, { bundle: { home_contents: "no" } })).toEqual(["car"]);
   });
 
-  it("asks about contents before house on /lp/saml", () => {
-    const screens = ids(LP_PAGES.saml, values(LP_PAGES.saml, {}));
-    expect(screens.indexOf("tilvalg-indbo")).toBeGreaterThan(0);
-    expect(screens.indexOf("tilvalg-indbo")).toBeLessThan(screens.indexOf("tilvalg-hus"));
+  it("asks only about the insurances picked on /lp/saml", () => {
+    const page = LP_PAGES.saml;
+    expect(currentIndex(buildScreens(page, values(page, {})), "kontakt")).toBe(0);
+    expect(lpDefaultValues(page).insuranceTypes).toEqual([]);
+
+    const contents = ids(page, values(page, { chosen: ["home_contents"] }));
+    expect(contents.slice(0, 2)).toEqual(["start", "indbo-adresse"]);
+    expect(contents.some((id) => /^(bil|hus)-/.test(id))).toBe(false);
+    expect(contents).toContain("indbo-current-insurer");
+
+    // In the page's order, not the order of the taps.
+    expect(lpSelectedTypes(page, { chosen: ["home_contents", "house", "car"] })).toEqual([
+      "car",
+      "house",
+      "home_contents",
+    ]);
   });
 
   it("never moves the progress bar back", () => {
     for (const page of LP_PAGE_LIST) {
       const bundle = Object.fromEntries(page.bundles.map(({ type }) => [type, "yes" as const]));
-      for (const state of [{}, { bundle }]) {
+      for (const state of [{}, { bundle }, { bundle, chosen: chosenOn(page) }]) {
         const progress = buildScreens(page, values(page, state)).map((screen) => screen.progress);
         expect(progress).toEqual([...progress].sort((a, b) => a - b));
       }
@@ -90,7 +103,7 @@ describe("landing page screens", () => {
     for (const page of LP_PAGE_LIST) {
       const allowed = lpCounterIds(page);
       const bundle = Object.fromEntries(page.bundles.map(({ type }) => [type, "yes" as const]));
-      for (const id of ids(page, values(page, { bundle }))) {
+      for (const id of ids(page, values(page, { bundle, chosen: chosenOn(page) }))) {
         expect(allowed).toContain(`lp-${page.slug}-${id}`);
       }
       // Limit of step_id in funnel_step_counts.

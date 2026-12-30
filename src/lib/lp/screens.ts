@@ -59,6 +59,8 @@ export type LpState = {
   car?: LpCarState;
   homes?: Partial<Record<InsuranceType, LpHomeState>>;
   bundle?: Partial<Record<InsuranceType, "yes" | "no">>;
+  /** Picked on the start screen of a page with choices. */
+  chosen?: InsuranceType[];
 };
 
 export function lpState(values: FormValues): LpState {
@@ -80,6 +82,7 @@ type Base = {
 
 export type LpScreen = Base &
   (
+    | { kind: "choose" }
     | { kind: "plate"; type: InsuranceType }
     | { kind: "vehicle"; type: InsuranceType }
     | { kind: "address"; type: InsuranceType }
@@ -127,8 +130,15 @@ function question(step: StepConfig, field: FieldConfig, values: FormValues): Dra
 /** Handled by the start screens, so never asked as a question of its own. */
 const START_FIELDS = ["hasLicensePlate", "licensePlate", "address"];
 
-/** `isPrimary`: optional questions are only asked about the page's own insurance. */
-function typeScreens(type: InsuranceType, isPrimary: boolean, values: FormValues): Draft[] {
+/**
+ * `isStart`: the plate or address is the page's start screen. `askOptional`:
+ * optional questions are only asked about the first insurance.
+ */
+function typeScreens(
+  type: InsuranceType,
+  { isStart, askOptional }: { isStart: boolean; askOptional: boolean },
+  values: FormValues,
+): Draft[] {
   const step = typeStep(type);
   const slug = INSURANCE_TYPE_INFO[type].slug;
   const own = stepValues(step, values);
@@ -141,7 +151,7 @@ function typeScreens(type: InsuranceType, isPrimary: boolean, values: FormValues
     if (!home?.copied) {
       screens.push({
         kind: "address",
-        id: isPrimary ? "start" : `${slug}-adresse`,
+        id: isStart ? "start" : `${slug}-adresse`,
         type,
         done: () => home !== undefined && home.address === addressKey(own.address),
       });
@@ -161,7 +171,7 @@ function typeScreens(type: InsuranceType, isPrimary: boolean, values: FormValues
     const car = state.car;
     screens.push({
       kind: "plate",
-      id: isPrimary ? "start" : `${slug}-nummerplade`,
+      id: isStart ? "start" : `${slug}-nummerplade`,
       type,
       done: () =>
         car?.status === "manual" ||
@@ -174,7 +184,7 @@ function typeScreens(type: InsuranceType, isPrimary: boolean, values: FormValues
 
   for (const field of getVisibleFields(step, values)) {
     if (field.advanced || START_FIELDS.includes(field.name) || filled.includes(field.name)) continue;
-    if (field.optional && !isPrimary) continue;
+    if (field.optional && !askOptional) continue;
     screens.push(question(step, field, values));
   }
   return screens;
@@ -184,16 +194,29 @@ export function buildScreens(page: LpPage, values: FormValues): LpScreen[] {
   const state = lpState(values);
   // Each part of the flow has a fixed share of the bar, so screens added by
   // an answer never push it back.
-  const parts: { screens: Draft[]; share: number }[] = [
-    { screens: typeScreens(page.primary, true, values), share: 45 },
-  ];
+  const parts: { screens: Draft[]; share: number }[] = [];
+  if (page.primary) {
+    parts.push({
+      screens: typeScreens(page.primary, { isStart: true, askOptional: true }, values),
+      share: 45,
+    });
+  } else {
+    const chosen = lpSelectedTypes(page, state);
+    parts.push({ screens: [{ kind: "choose", id: "start", done: () => chosen.length > 0 }], share: 5 });
+    chosen.forEach((type, index) =>
+      parts.push({
+        screens: typeScreens(type, { isStart: false, askOptional: index === 0 }, values),
+        share: 70 / chosen.length,
+      }),
+    );
+  }
   for (const { type, question: text } of page.bundles) {
     const answer = state.bundle?.[type];
     const slug = INSURANCE_TYPE_INFO[type].slug;
     parts.push({
       screens: [
         { kind: "bundle", id: `tilvalg-${slug}`, type, question: text, done: () => answer !== undefined },
-        ...(answer === "yes" ? typeScreens(type, false, values) : []),
+        ...(answer === "yes" ? typeScreens(type, { isStart: false, askOptional: false }, values) : []),
       ],
       share: 30 / page.bundles.length,
     });
@@ -231,10 +254,13 @@ export function currentIndex(screens: readonly LpScreen[], requested: string): n
   return wanted === -1 ? firstOpen : Math.min(wanted, firstOpen);
 }
 
-/** The page's insurance plus the ones the visitor said yes to. */
+/** The page's insurance, or the picked ones, plus the ones the visitor said yes to. */
 export function lpSelectedTypes(page: LpPage, state: LpState): InsuranceType[] {
+  const first = page.primary
+    ? [page.primary]
+    : (page.choices ?? []).map(({ type }) => type).filter((type) => state.chosen?.includes(type));
   return [
-    page.primary,
+    ...first,
     ...page.bundles.map((bundle) => bundle.type).filter((type) => state.bundle?.[type] === "yes"),
   ];
 }
@@ -248,7 +274,7 @@ export function lpDefaultValues(page: LpPage): FormValues {
       if (field.type === "single-choice") target[field.name] = undefined;
     }
   }
-  values[INSURANCE_SELECTION_FIELD] = [page.primary];
+  values[INSURANCE_SELECTION_FIELD] = page.primary ? [page.primary] : [];
   values[LP_STATE] = {};
   return values;
 }
@@ -265,10 +291,19 @@ export function lpCounterId(page: LpPage, screenId: string): string {
   return `lp-${page.slug}-${screenId}`;
 }
 
+/** Counts how often an insurance is picked on the start screen, e.g. "valg-bil". */
+export function lpChoiceId(type: InsuranceType): string {
+  return `valg-${INSURANCE_TYPE_INFO[type].slug}`;
+}
+
 /** Every step id a page can count, so the counter accepts nothing else. */
 export function lpCounterIds(page: LpPage): string[] {
-  const types = [page.primary, ...page.bundles.map((bundle) => bundle.type)];
-  const ids = ["start", "kontakt"];
+  const choices = (page.choices ?? []).map(({ type }) => type);
+  const types = [
+    ...(page.primary ? [page.primary] : choices),
+    ...page.bundles.map((bundle) => bundle.type),
+  ];
+  const ids = ["start", "kontakt", ...choices.map(lpChoiceId)];
   for (const type of types) {
     const slug = INSURANCE_TYPE_INFO[type].slug;
     ids.push(`${slug}-nummerplade`, `${slug}-bekraeft`, `${slug}-adresse`, `${slug}-bolig`);
