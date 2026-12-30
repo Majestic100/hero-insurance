@@ -57,7 +57,12 @@ lead (`src/lib/delivery/outcome-meta.ts`: custom events such as
 **Testing with real keys:** set `META_TEST_EVENT_CODE` and watch Events
 Manager > Test events, then remove it.
 
-## Google Ads (off until `NEXT_PUBLIC_GOOGLE_ADS_ID` and `_LEAD_LABEL` are set)
+## Google Ads (on for the live site only)
+
+The tag id and lead label are defaults in `next.config.ts` when
+`VERCEL_ENV=production`; `NEXT_PUBLIC_GOOGLE_ADS_ID` and `_LEAD_LABEL` in
+Vercel win over them, and the id `off` switches it off. Everywhere else it is
+off, so tests never send conversions to the real account.
 
 `google-ads.ts` + `google-ads-tag.tsx`: Google's tag, loaded only after
 marketing consent, and one conversion per saved lead (`trackLead`, so
