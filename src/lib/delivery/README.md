@@ -92,6 +92,26 @@ update lead_deliveries set status = 'pending', next_attempt_at = now()
 where id = '<id>';
 ```
 
+## Consent proof
+
+Every lead has one row in `consent_proofs`, saved in the same transaction by
+`create_lead` and built by `src/lib/leads/consent-proof.ts`: time, IP
+address, browser, page (without query), the short and full text of each
+consent with its version, the version the browser says it showed, the
+recipients, the partner list and the deployed commit. It is saved whatever
+the visitor chose in the cookie banner, is only used to document consent,
+and is deleted with the lead. The server cannot update a proof, only delete
+it, and the partner has the fingerprint from the day of delivery.
+
+When a consent is disputed, look the proof up by the id in the partner's
+e-mail, and check the fingerprint against theirs:
+
+```sql
+select jsonb_pretty(record) as proof, sha256,
+  sha256 = encode(sha256(convert_to(record::text, 'UTF8')), 'hex') as unchanged
+from consent_proofs where id = '<proof id>';
+```
+
 ## For partners: receiving leads (schema version 1)
 
 We POST one JSON document per lead to your HTTPS endpoint:
@@ -119,9 +139,16 @@ X-Lead-Signature: t=1793633295,v1=5f0c...e9
       "answers": { "tripType": "annual", "area": "europe", "travellers": "me" } }
   ],
   "consent": { "text": "Jeg giver samtykke ...", "version": "2026-11-01.1",
-               "given_at": "2026-11-02T15:27:14.123+00:00" }
+               "given_at": "2026-11-02T15:27:14.123+00:00",
+               "page_url": "https://blivgodtforsikret.dk/lp/bil",
+               "proof": { "id": "7c0e2b1a-...", "sha256": "9f2c..." } }
 }
 ```
+
+- `consent.proof`: the id and SHA-256 fingerprint of our stored consent
+  proof (see "Consent proof"), and `consent.page_url` the page it was given
+  on. Both `null` for leads from before 2026-12-30. The IP address and
+  browser are in the stored proof and handed over if a consent is disputed.
 
 - `contact.rki_status`: whether the user says they are registered in RKI:
   `no`, `yes` or `unknown` (`null` for leads from before 2026-11-10).

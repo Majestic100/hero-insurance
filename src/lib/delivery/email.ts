@@ -76,6 +76,20 @@ export function buildLeadEmail(
   const submitted = danishTime(payload.submitted_at);
   const consentGiven = danishTime(payload.consent.given_at);
 
+  const { page_url: pageUrl, proof } = payload.consent;
+  const proofLines: [string, string][] = [
+    ...(pageUrl ? [["Givet på", pageUrl] as [string, string]] : []),
+    ...(proof
+      ? ([
+          ["Bevis-id", proof.id],
+          ["Fingeraftryk (SHA-256)", proof.sha256],
+        ] as [string, string][])
+      : []),
+  ];
+  const proofNote = proof
+    ? "Vi har også gemt IP-adresse og browser. Får I en klage, så skriv til os med bevis-id'et, og så får I dokumentationen."
+    : undefined;
+
   const text = [
     `Ny forespørgsel fra ${SITE.name}, sendt ${submitted}.`,
     `Kunden vil have tilbud på: ${types.join(", ")}.`,
@@ -89,6 +103,8 @@ export function buildLeadEmail(
     "SAMTYKKE",
     `Kunden har givet dette samtykke (version ${payload.consent.version}, givet ${consentGiven}):`,
     payload.consent.text,
+    ...proofLines.map(([label, value]) => `${label}: ${value}`),
+    ...(proofNote ? [proofNote] : []),
     "",
     ...(links.length > 0
       ? [
@@ -133,7 +149,12 @@ ${statusButtons}
 <pre style="font-family:inherit;white-space:pre-wrap;line-height:1.8;margin:0 0 32px">${escapeHtml(summary)}</pre>
 <h3 style="color:#0f2233;margin:0 0 12px">Samtykke</h3>
 <p style="color:#475a6b;margin:0 0 8px">Version ${escapeHtml(payload.consent.version)}, givet ${escapeHtml(consentGiven)}</p>
-<p style="margin:0">${escapeHtml(payload.consent.text)}</p>
+<p style="margin:0">${escapeHtml(payload.consent.text)}</p>${proofLines
+    .map(
+      ([label, value], index) =>
+        `<p style="color:#475a6b;font-size:12px;margin:${index === 0 ? "12px" : "0"} 0 0;word-break:break-all">${escapeHtml(label)}: ${escapeHtml(value)}</p>`,
+    )
+    .join("")}${proofNote ? `<p style="color:#475a6b;font-size:12px;margin:8px 0 0">${escapeHtml(proofNote)}</p>` : ""}
 <hr style="border:0;border-top:1px solid #d3e3ea;margin:32px 0 16px">
 <p style="color:#475a6b;font-size:12px;margin:0">Lead-id ${escapeHtml(payload.lead_id)} · Leverings-id ${escapeHtml(payload.delivery_id)}<br>Oplysningerne må kun bruges til at give kunden et tilbud på de valgte forsikringer.</p>
 </div>

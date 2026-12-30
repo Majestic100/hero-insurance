@@ -24,6 +24,8 @@ const requestSchema = z.object({
   attribution: z.unknown().optional(),
   /** This visit's ad click (meta-ids.ts), used when there is no _fbc cookie. */
   fbc: z.unknown().optional(),
+  /** Consent versions the page showed, for the consent proof; read safely. */
+  consentVersions: z.unknown().optional(),
   /** What was typed on /lp/pristjek; read by readPriceCheck, never trusted. */
   priceCheck: z.unknown().optional(),
 });
@@ -94,6 +96,12 @@ export async function POST(request: Request) {
       parsed.data.values,
       submissionId,
       tracking,
+      {
+        ipAddress: browser.ipAddress,
+        userAgent: browser.userAgent,
+        pageUrl: request.headers.get("referer") ?? undefined,
+        shownVersions: parsed.data.consentVersions,
+      },
       readPriceCheck(parsed.data.priceCheck),
     );
     if (result.ok && !result.created) {
