@@ -114,7 +114,19 @@ describe("buildDeliveryPayload", () => {
         recorded_at: "2026-11-02T12:00:00+00:00",
       },
     ],
+    consent_proofs: { id: "p1", sha256: "a".repeat(64), page_url: "https://example.dk/lp/bil" },
   };
+
+  it("carries the proof id and fingerprint, and works for older leads without one", () => {
+    expect(buildDeliveryPayload("d1", ["car"], lead).consent).toMatchObject({
+      page_url: "https://example.dk/lp/bil",
+      proof: { id: "p1", sha256: "a".repeat(64) },
+    });
+    expect(buildDeliveryPayload("d1", ["car"], { ...lead, consent_proofs: null }).consent).toMatchObject({
+      page_url: null,
+      proof: null,
+    });
+  });
 
   it("contains only the routed types and the partner consent", () => {
     const payload = buildDeliveryPayload("d1", ["car"], lead);

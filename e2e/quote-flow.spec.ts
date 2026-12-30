@@ -155,6 +155,8 @@ test("a car lead from the homepage to the thank-you page", async ({ page }) => {
       email: "Test@Example.dk",
       consentPartnerContact: true,
     },
+    // For the consent proof: the text version this page showed.
+    consentVersions: { consentPartnerContact: expect.stringMatching(/^\d{4}-\d{2}-\d{2}\.\d+$/) },
   });
   // The draft is cleared after sending.
   expect(await page.evaluate(() => sessionStorage.getItem("hero-insurance:form-draft"))).toBeNull();

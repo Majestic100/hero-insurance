@@ -26,6 +26,8 @@ const payload: DeliveryPayload = {
     text: "Jeg giver samtykke til ...",
     version: "2026-11-18.4",
     given_at: "2026-11-02T15:27:14.123+00:00",
+    page_url: "https://example.dk/lp/bil",
+    proof: { id: "7c0e2b1a-0000-4000-8000-000000000001", sha256: "ab".repeat(32) },
   },
 };
 
@@ -48,6 +50,19 @@ describe("buildLeadEmail", () => {
     expect(email.text).toContain("Jeg giver samtykke til ...");
     expect(email.text).not.toContain("Medlemskab");
     expect(email.text).toContain("Søger tilbud, fordi: Jeg har købt bolig");
+  });
+
+  it("shows the consent proof, and nothing about it for older leads", () => {
+    for (const version of [email.text, email.html]) {
+      expect(version).toContain("Givet på: https://example.dk/lp/bil");
+      expect(version).toContain("Bevis-id: 7c0e2b1a-0000-4000-8000-000000000001");
+      expect(version).toContain("ab".repeat(32));
+    }
+    const older = buildLeadEmail({
+      ...payload,
+      consent: { ...payload.consent, page_url: null, proof: null },
+    });
+    expect(older.text).not.toMatch(/Bevis-id|Givet på|IP-adresse/);
   });
 
   it("escapes user input in the HTML", () => {

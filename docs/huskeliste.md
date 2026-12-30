@@ -337,6 +337,14 @@ rigtige leads.
 - [x] **Bevis for samtykke:** vi gemmer tidspunkt, den præcise tekst og
   versionen. Er det nok, eller skal IP-adresse også gemmes? (Ingen af
   konkurrenterne skriver, at de gemmer IP-adresse.) Godkendt af advokaten (2026-11-18).
+- [ ] **Samtykkebevis med IP-adresse (2026-12-30, dit ønske, ikke en
+  blokering, ikke set af advokaten):** hvert lead får et bevis med tidspunkt,
+  IP-adresse, browser, side, nøjagtig tekst og modtagere, uanset cookievalg.
+  Partneren får teksten, siden, et bevis-id og et fingeraftryk, men ikke
+  IP-adressen, som først udleveres, hvis samtykket bliver anfægtet. Spørg
+  advokaten: må IP-adressen gemmes i 5 år sammen med samtykket, og skal
+  beviset slettes før, hvis kunden trækker samtykket tilbage?
+  Privatlivspolitikken er opdateret. Kode: `src/lib/leads/consent-proof.ts`.
 - [x] **[Blokerer lancering] Cookie-banner og tracking-samtykke:** teksten
   skal gennemgås, også fordi vi med samtykke sender hashede kontaktdata
   (e-mail, telefon, navn, postnummer og by) til Meta for at måle og optimere
@@ -866,6 +874,9 @@ lancering]** er løst.
 
 Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
 
+- 2026-12-30: Dokumenteret samtykkebevis på hvert lead (som TrustedForm), som
+  vi selv bygger i stedet for at købe. Sådan findes og kontrolleres et bevis:
+  `src/lib/delivery/README.md` (Consent proof).
 - 2026-12-30: Landingssiderne er et system: en ny side er ét punkt i
   `src/config/lp-pages.ts` (artikler i `src/config/lp-guides.ts`).
   `?by=Aarhus` i linket sætter byen i overskriften og sendes med som `lp_by`.

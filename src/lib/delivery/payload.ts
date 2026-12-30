@@ -37,6 +37,8 @@ export type StoredLead = {
     consent_version: string;
     recorded_at: string;
   }[];
+  /** Null for leads from before 2026-12-30. */
+  consent_proofs: { id: string; sha256: string; page_url: string | null } | null;
 };
 
 export type DeliveryPayload = {
@@ -61,7 +63,16 @@ export type DeliveryPayload = {
     search_reason: string | null;
   };
   insurances: { type: string; answers: Json; form_version: string }[];
-  consent: { text: string; version: string; given_at: string };
+  consent: {
+    text: string;
+    version: string;
+    given_at: string;
+    /** The page the consent was given on, or null (older leads). */
+    page_url: string | null;
+    /** Our stored proof (IP, browser, text shown) and its fingerprint. The
+     *  IP and browser are not sent, only handed over if needed. */
+    proof: { id: string; sha256: string } | null;
+  };
 };
 
 export function buildDeliveryPayload(
@@ -104,6 +115,10 @@ export function buildDeliveryPayload(
       text: consent.consent_text,
       version: consent.consent_version,
       given_at: consent.recorded_at,
+      page_url: lead.consent_proofs?.page_url ?? null,
+      proof: lead.consent_proofs
+        ? { id: lead.consent_proofs.id, sha256: lead.consent_proofs.sha256 }
+        : null,
     },
   };
 }
