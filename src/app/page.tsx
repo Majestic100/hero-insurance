@@ -59,7 +59,7 @@ export default function HomePage() {
             <div className="mt-8 lg:mt-6">
               <InsurancePicker />
             </div>
-            {/* One short line, the full description folded (owner, 2026-12-30:
+            {/* One short line, the full description folded (it was
                 too long on mobile). That the visitor will be contacted stays
                 visible. <details> keeps the whole text in the server HTML, so
                 search engines still read it. */}
