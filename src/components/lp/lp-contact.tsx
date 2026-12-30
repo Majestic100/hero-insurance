@@ -163,7 +163,7 @@ export function LpContact({
           </p>
         )}
         <NextButton busy={busy} busyLabel="Sender">
-          Få mine tilbud
+          Få mine 3 tilbud
         </NextButton>
       </form>
     </>

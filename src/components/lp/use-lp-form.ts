@@ -12,6 +12,7 @@ import { clearDraft, draftableValues, loadDraft, LP_STORAGE_KEY, saveDraft } fro
 import { fieldLookupUrl, runFieldLookup } from "@/lib/form/field-lookup";
 import type { FormValues } from "@/lib/form/step-sequence";
 import { STEP_PARAM } from "@/lib/form/url-params";
+import { CITY_PARAM, cleanCity } from "@/lib/lp/city";
 import {
   addressKey,
   isHomeType,
@@ -44,6 +45,15 @@ export function useRequestedScreen(): string {
   return useSyncExternalStore(
     subscribe,
     () => new URLSearchParams(window.location.search).get(STEP_PARAM) ?? "",
+    () => "",
+  );
+}
+
+/** The city in the ad's link (?by=), once the page runs in the browser. */
+export function useCity(): string {
+  return useSyncExternalStore(
+    subscribe,
+    () => cleanCity(new URLSearchParams(window.location.search).get(CITY_PARAM)),
     () => "",
   );
 }

@@ -154,8 +154,9 @@ rigtige leads.
   normalt", og det er tættere på rådgivning end et prisinterval (regel 7 i
   CLAUDE.md, undtagelsen i lov om forsikringsformidling).
 - [ ] **"Få 3 tilbud" på de nye landingssider** (2026-12-30). Overskrifterne
-  på `/lp/prisstigning`, `/lp/elbil`, `/lp/huskoeb` og `/lp/pristjek` lover
-  3 tilbud, mens resten af siden siger "op til 3", og der kun er én partner
+  på `/lp/prisstigning`, `/lp/elbil`, `/lp/huskoeb`, `/lp/unge-bilister`,
+  `/lp/55-plus`, `/lp/privatleasing` og `/lp/pristjek` og knappen "Få mine 3
+  tilbud" på alle `/lp`-sider lover 3 tilbud, mens resten af siden siger "op til 3", og der kun er én partner
   i `src/config/partners.ts`. Løses med flere partnere (også på ejerskifte)
   eller med "op til 3" i overskriften, før der købes annoncer.
 - [ ] **Prisberegneren på forsiden: "Andre med bilforsikring betaler typisk
@@ -852,11 +853,16 @@ lancering]** er løst.
 
 Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
 
+- 2026-12-30: Landingssiderne er et system: en ny side er ét punkt i
+  `src/config/lp-pages.ts` (artikler i `src/config/lp-guides.ts`).
+  `?by=Aarhus` i linket sætter byen i overskriften og sendes med som `lp_by`.
+  `/lp/55-plus` starter med indbo og spørger også om hus, når BBR ikke siger
+  lejlighed. Artiklerne er mærket "Annonce fra Bliv Godt Forsikret".
 - 2026-12-30: Fire landingssider mere: `/lp/prisstigning`, `/lp/elbil`,
   `/lp/huskoeb` og `/lp/pristjek`. Huskøb sender altid både hus og
   ejerskifte og spørger kun ekstra om salgsprisen. Kundens nuværende pris,
   perioden og beregnerens resultat sendes til GoHighLevel som
-  `current_price`, `current_price_period` og `price_check_status`.
+  `current_price`, `current_price_period` og `pristjek_status`.
 - 2026-12-30: Annoncer får egne landingssider under `/lp/` med ét spørgsmål
   pr. skærm. De er noindex og har deres egen kladde. `/tilbud` er uændret.
   Fødselsår og RKI spørges på egne skærme, fordi de er krævet i dag.

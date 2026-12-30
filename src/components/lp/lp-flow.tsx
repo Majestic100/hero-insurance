@@ -2,11 +2,12 @@
 
 import { CarIcon, ChevronLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Progress } from "@/components/ui/progress";
 import { carMakeLogo } from "@/config/car-make-logos";
 import type { LpFlowKey, LpPage } from "@/config/lp-pages";
+import { withCity } from "@/lib/lp/city";
 import { buildScreens, currentIndex, lpSelectedTypes, lpState, type LpScreen } from "@/lib/lp/screens";
 import { countLpChoices, countLpCompleted, countLpFlow, countLpLead, trackLpBundle, trackLpStart, trackLpStep } from "@/lib/tracking/lp";
 import { LpContact } from "./lp-contact";
@@ -16,17 +17,27 @@ import { LpPriceResult, LpPriceStart } from "./lp-price";
 import { LpAddressStart, LpChooseStart, LpPlateStart, LpTrustPoints } from "./lp-start";
 import { ChoiceButtons, ScreenHeading } from "./parts";
 import { sendLpLead } from "./send-lp-lead";
-import { goToScreen, useLpForm, useRequestedScreen, type LpForm } from "./use-lp-form";
+import { goToScreen, useCity, useLpForm, useRequestedScreen, type LpForm } from "./use-lp-form";
 
 const MATCHING_MS = 1500;
+
+/** An advertorial around the start field, which is then shown twice. */
+export type LpArticle = {
+  label: string;
+  beforeStart: ReactNode;
+  afterStart: ReactNode;
+  middleTitle: string;
+  endTitle: string;
+};
 
 /**
  * An ad landing page: the start field, then one question per screen on the
  * same page (owner, 2026-12-30). Which screens there are is worked out from
  * the answers in src/lib/lp/screens.ts.
  */
-export function LpFlow({ page }: { page: LpPage }) {
+export function LpFlow({ page, article }: { page: LpPage; article?: LpArticle }) {
   const router = useRouter();
+  const title = withCity(page.title, useCity());
   const lp = useLpForm(page);
   const { form, values } = lp;
   const requested = useRequestedScreen();
@@ -112,52 +123,70 @@ export function LpFlow({ page }: { page: LpPage }) {
   }
 
   if (index === 0) {
+    const startField = (heading?: string) => (
+      <div className="mt-4 rounded-2xl border bg-card p-4 shadow-md sm:mt-6 sm:p-6">
+        {heading && (
+          <h2 className="mb-4 font-heading text-xl font-semibold tracking-tight text-balance sm:text-2xl">
+            {heading}
+          </h2>
+        )}
+        {screen.kind === "choose" && (
+          <LpChooseStart
+            lp={lp}
+            choices={page.choices ?? []}
+            buttonLabel={page.startButton}
+            onDone={() => {
+              countChoices();
+              start();
+            }}
+          />
+        )}
+        {screen.kind === "pick" && (
+          <>
+            <p className="mb-3 font-heading text-lg font-semibold">Hvilken forsikring er steget?</p>
+            <ChoiceButtons
+              label="Hvilken forsikring er steget?"
+              columns
+              options={(page.entries ?? []).map(({ flow, label }) => ({ value: flow, label }))}
+              value={lpState(values).flow}
+              onChoose={(flow) => {
+                lp.setFlow(flow as LpFlowKey);
+                countLpFlow(page, flow);
+                start();
+              }}
+            />
+          </>
+        )}
+        {screen.kind === "price" && <LpPriceStart lp={lp} page={page} onDone={start} />}
+        {screen.kind === "plate" && (
+          <LpPlateStart lp={lp} buttonLabel={page.startButton} onDone={start} />
+        )}
+        {screen.kind === "address" && (
+          <LpAddressStart lp={lp} type={screen.type} buttonLabel={page.startButton} onDone={start} />
+        )}
+      </div>
+    );
     return (
       <div ref={top} data-clarity-mask="true" className="pt-5 sm:pt-12">
+        {article && <p className="mb-3 text-sm text-muted-foreground">{article.label}</p>}
         <h1
           tabIndex={-1}
           data-screen-heading
           className="font-heading text-3xl font-semibold tracking-tight text-balance outline-none sm:text-4xl"
         >
-          {page.title}
+          {title}
         </h1>
         <p className="mt-2 text-base text-muted-foreground sm:text-lg">{page.subtitle}</p>
-        <div className="mt-4 rounded-2xl border bg-card p-4 shadow-md sm:mt-6 sm:p-6">
-          {screen.kind === "choose" && (
-            <LpChooseStart
-              lp={lp}
-              choices={page.choices ?? []}
-              buttonLabel={page.startButton}
-              onDone={() => {
-                countChoices();
-                start();
-              }}
-            />
-          )}
-          {screen.kind === "pick" && (
-            <>
-              <p className="mb-3 font-heading text-lg font-semibold">Hvilken forsikring er steget?</p>
-              <ChoiceButtons
-                label="Hvilken forsikring er steget?"
-                columns
-                options={(page.entries ?? []).map(({ flow, label }) => ({ value: flow, label }))}
-                value={lpState(values).flow}
-                onChoose={(flow) => {
-                  lp.setFlow(flow as LpFlowKey);
-                  countLpFlow(page, flow);
-                  start();
-                }}
-              />
-            </>
-          )}
-          {screen.kind === "price" && <LpPriceStart lp={lp} page={page} onDone={start} />}
-          {screen.kind === "plate" && (
-            <LpPlateStart lp={lp} buttonLabel={page.startButton} onDone={start} />
-          )}
-          {screen.kind === "address" && (
-            <LpAddressStart lp={lp} type={screen.type} buttonLabel={page.startButton} onDone={start} />
-          )}
-        </div>
+        {article ? (
+          <>
+            {article.beforeStart}
+            <div className="mt-8">{startField(article.middleTitle)}</div>
+            {article.afterStart}
+            <div className="mt-8">{startField(article.endTitle)}</div>
+          </>
+        ) : (
+          startField()
+        )}
         <LpTrustPoints />
       </div>
     );
@@ -166,7 +195,7 @@ export function LpFlow({ page }: { page: LpPage }) {
   return (
     // data-clarity-mask: Clarity never records what is typed or chosen here.
     <div ref={top} data-clarity-mask="true" className="flex-1 pt-4 sm:pt-8">
-      <p className="sr-only">{page.title}</p>
+      <p className="sr-only">{title}</p>
       <div className="flex min-h-11 items-center justify-between gap-4">
         {!matching && (
           <button
@@ -286,9 +315,11 @@ function Screen({
     case "address":
       return (
         <>
-          <ScreenHeading type={screen.type}>Hvilken bolig skal forsikres?</ScreenHeading>
+          <ScreenHeading type={screen.type}>
+            {screen.type === "holiday_home" ? "Hvilket fritidshus skal forsikres?" : "Hvilken bolig skal forsikres?"}
+          </ScreenHeading>
           <div className="mt-6">
-            <LpAddressStart lp={lp} type={screen.type} buttonLabel="Find boligen" onDone={onDone} />
+            <LpAddressStart lp={lp} type={screen.type} buttonLabel={screen.type === "holiday_home" ? "Find fritidshuset" : "Find boligen"} onDone={onDone} />
           </div>
         </>
       );

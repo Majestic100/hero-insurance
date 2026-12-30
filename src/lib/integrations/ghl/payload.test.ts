@@ -22,17 +22,17 @@ describe("currentPriceFields", () => {
     expect(currentPriceFields([answered, checked])).toEqual({
       current_price: "5500",
       current_price_period: "yearly",
-      price_check_status: "over",
+      pristjek_status: "over",
     });
     expect(currentPriceFields([answered])).toEqual({
       current_price: "450",
       current_price_period: "monthly",
-      price_check_status: "",
+      pristjek_status: "",
     });
     expect(currentPriceFields([])).toEqual({
       current_price: "",
       current_price_period: "",
-      price_check_status: "",
+      pristjek_status: "",
     });
   });
 });
@@ -60,6 +60,7 @@ describe("buildGhlContactPayload", () => {
         utm_id: "120235496237810259",
         landing_page: "/artikel/forsikring-naar-du-koeber-bil",
         lp_slug: "lp_bil",
+      lp_by: "Aarhus",
         evil: "x",
       },
       insurances: [
@@ -102,6 +103,7 @@ describe("buildGhlContactPayload", () => {
       utm_id: "120235496237810259",
       landing_page: "/artikel/forsikring-naar-du-koeber-bil",
       lp_slug: "lp_bil",
+      lp_by: "Aarhus",
       marketing_consent: false,
       source: "blivgodtforsikret",
     });

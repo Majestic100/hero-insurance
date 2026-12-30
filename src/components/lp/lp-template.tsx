@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { Logo } from "@/components/logo";
 import { lpPath, type LpPage } from "@/config/lp-pages";
+import { withCity } from "@/lib/lp/city";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { LpFlow } from "./lp-flow";
 
@@ -9,7 +10,7 @@ import { LpFlow } from "./lp-flow";
 export function lpMetadata(page: LpPage): Metadata {
   return pageMetadata({
     path: lpPath(page),
-    title: page.title,
+    title: withCity(page.title, ""),
     description: page.subtitle,
     robots: { index: false, follow: true },
   });
@@ -17,7 +18,7 @@ export function lpMetadata(page: LpPage): Metadata {
 
 /**
  * The one template for the ad landing pages (/lp/<slug>). Everything that
- * differs is in src/config/lp-pages.ts. Only the logo on top, not a link,
+ * differs is in src/config/lp-pages.ts. (The advertorials: lp-guide-template.tsx.) Only the logo on top, not a link,
  * so nothing leads away from the first step.
  */
 export function LpTemplate({ page }: { page: LpPage }) {

@@ -101,7 +101,7 @@ async function sendContact(page: Page) {
   await page.getByLabel("Telefonnummer", { exact: true }).fill("12 34 56 78");
   await page.getByLabel("E-mail", { exact: true }).fill("test@example.dk");
   await page.getByRole("checkbox", { name: /blive kontaktet/ }).check();
-  await answer(page, "Få mine tilbud");
+  await answer(page, "Få mine 3 tilbud");
   await expect(page).toHaveURL(/\/tilbud\/tak$/);
 }
 
@@ -135,7 +135,7 @@ test("/lp/bil: a found plate, contents added, one lead with slug and UTMs", asyn
 
   // Nothing is ticked in advance, and the consent is required.
   for (const box of await page.getByRole("checkbox").all()) await expect(box).not.toBeChecked();
-  await answer(page, "Få mine tilbud");
+  await answer(page, "Få mine 3 tilbud");
   await expect(page.getByRole("alert").first()).toBeVisible();
   expect(bodies).toHaveLength(0);
   await sendContact(page);
@@ -399,6 +399,89 @@ test("/lp/pristjek: the postal code narrows the address search", async ({ page }
   await chooseAddress(page, "Find boligen");
   await search;
   await heading(page, "Passer oplysningerne om boligen?");
+});
+
+test("?by= puts the city in the headline and in the lead, and nothing else gets in", async ({ page }) => {
+  const bodies = await mockLeads(page);
+  await page.goto("/lp/unge-bilister?by=%3Cb%3EAarhus%3C%2Fb%3E");
+  await heading(page, "Bilforsikring under 25 år?");
+  await page.goto(`/lp/unge-bilister?by=aarhus&${UTM}`);
+  await heading(page, "Bilforsikring under 25 år i Aarhus?");
+  await plate(page, "ab12345");
+  await yes(page);
+  await answer(page, /^Ansvar og kasko/);
+  await skipCurrentInsurance(page);
+  await no(page);
+  await heading(page, "Vil du også have tilbud på ulykkesforsikring?");
+  await yes(page);
+  await heading(page, "Hvem skal være dækket?");
+  await page.getByRole("group").getByRole("button").first().click();
+  await heading(page, "Hvad laver du til daglig?");
+  await answer(page, "Studerende");
+  await aboutYou(page);
+  await homeAddress(page);
+  await sendContact(page);
+  expect(bodies[0].values.insuranceTypes).toEqual(["car", "accident_health"]);
+  expect(bodies[0].values.accident_health).toMatchObject({ coverageTypes: ["accident"], occupation: "student" });
+  expect(bodies[0].attribution).toMatchObject({
+    lp_slug: "lp_unge_bilister",
+    lp_by: "Aarhus",
+    utm_campaign: "lp_test",
+  });
+});
+
+test("/lp/55-plus: contents, house and a holiday home with its own address", async ({ page }) => {
+  const bodies = await mockLeads(page);
+  await page.goto("/lp/55-plus");
+  await chooseAddress(page, "Find min bolig");
+  await answer(page, "Ja, det passer");
+  await answer(page, "2 personer");
+  await answer(page, "Ved ikke");
+  await skipCurrentInsurance(page);
+  await heading(page, "Vil du også have tilbud på husforsikring?");
+  await no(page);
+  await heading(page, "Vil du også have tilbud på bil?");
+  await no(page);
+  await heading(page, "Vil du også have tilbud på fritidshus?");
+  await yes(page);
+  await heading(page, "Hvilket fritidshus skal forsikres?");
+  await chooseAddress(page, "Find fritidshuset");
+  await answer(page, "Ja, det passer");
+  if (await page.getByRole("heading", { name: "Hvilken type?" }).count()) await answer(page, "Sommerhus");
+  await heading(page, "Lejer du fritidshuset ud?");
+  await no(page);
+  await aboutYou(page);
+  await sendContact(page);
+  expect(bodies[0].values.insuranceTypes).toEqual(["home_contents", "holiday_home"]);
+  expect(bodies[0].values.holiday_home).toMatchObject({ address: EGEVEJ, rentedOut: "no" });
+  expect(bodies[0].attribution.lp_slug).toBe("lp_55_plus");
+});
+
+test("/lp/guide/dyr-bilforsikring: both start fields open the questions", async ({ page }) => {
+  await page.goto("/lp/guide/dyr-bilforsikring");
+  await heading(page, "3 ting, der gør din bilforsikring dyrere i år");
+  await expect(page.getByText(/^Annonce fra/)).toBeVisible();
+  const plates = page.getByLabel("Skriv din nummerplade");
+  await expect(plates).toHaveCount(2);
+  await plates.last().fill("ab12345");
+  await page.getByRole("button", { name: "Find min bil" }).last().click();
+  await heading(page, "Er det din bil?");
+  await back(page);
+  await heading(page, /^3 ting/);
+  await page.getByRole("button", { name: "Find min bil" }).first().click();
+  await heading(page, "Er det din bil?");
+  await yes(page);
+  await heading(page, "Hvilken dækning ønsker du?");
+});
+
+test("an unknown landing page is not found", async ({ page }) => {
+  for (const path of ["/lp/findes-ikke", "/lp/guide/findes-ikke", "/lp/guide"]) {
+    // Not the status: with Cache Components the first visit streams a 200.
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
+    await expect(page.getByLabel("Skriv din nummerplade")).toHaveCount(0);
+    await heading(page, "Siden findes ikke");
+  }
 });
 
 test("the landing page draft stays out of the quote form", async ({ page }) => {

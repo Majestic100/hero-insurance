@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { LP_PAGE_LIST, LP_PAGES, lpPath, type LpPage } from "@/config/lp-pages";
+import { cleanAttribution } from "@/lib/tracking/attribution";
+import { LP_GUIDES } from "@/config/lp-guides";
+import { LP_PAGE_LIST, LP_PAGES, lpPath, lpSlug, type LpPage } from "@/config/lp-pages";
 import type { FormValues } from "@/lib/form/step-sequence";
 import {
   buildScreens,
   currentIndex,
+  lpCounterId,
   lpCounterIds,
   lpDefaultValues,
   lpLeadValues,
@@ -22,7 +25,7 @@ const ids = (page: LpPage, v: FormValues) =>
   buildScreens(page, v).map((screen) => screen.id);
 
 /** Every page, and every flow an entry page can lead into, with all extras. */
-const EVERYTHING: { page: LpPage; state: LpState }[] = (LP_PAGE_LIST as readonly LpPage[]).flatMap((page) =>
+const EVERYTHING: { page: LpPage; state: LpState }[] = [...LP_PAGE_LIST, ...LP_GUIDES.map(({ page }) => page)].flatMap((page) =>
   (page.entries?.map(({ flow }) => flow) ?? [undefined]).map((flow) => {
     const asked: LpPage = flow ? LP_PAGES[flow] : page;
     const bundle = Object.fromEntries(asked.bundles.map(({ type }) => [type, "yes" as const]));
@@ -162,16 +165,49 @@ describe("landing page screens", () => {
     for (const { page, state } of EVERYTHING) {
       const allowed = lpCounterIds(page);
       for (const id of ids(page, values(page, state))) {
-        expect(allowed).toContain(`lp-${page.slug}-${id}`);
+        expect(allowed).toContain(lpCounterId(page, id));
       }
       // Limit of step_id in funnel_step_counts.
       for (const id of allowed) expect(id.length).toBeLessThanOrEqual(60);
     }
   });
 
+  it("offers someone over 55 a house only when they do not live in a flat", () => {
+    const page = LP_PAGES["55-plus"];
+    const home = (residenceType: string) => ids(page, values(page, {}, { home_contents: { residenceType } }));
+    expect(home("apartment")).not.toContain("tilvalg-hus");
+    expect(home("detached_house")).toContain("tilvalg-hus");
+    expect(home("detached_house")[0]).toBe("start");
+  });
+
+  it("asks for the holiday home's own address", () => {
+    const page = LP_PAGES["55-plus"];
+    const screens = ids(page, values(page, { bundle: { holiday_home: "yes" } }));
+    const at = screens.findIndex((id) => id.startsWith("tilvalg-frit"));
+    expect(screens[at + 1]).toMatch(/-adresse$/);
+    expect(screens.some((id) => id.endsWith("-rented-out"))).toBe(true);
+  });
+
+  it("offers young drivers accident insurance without a plate or cover question", () => {
+    const page = LP_PAGES["unge-bilister"];
+    expect((lpDefaultValues(page).accident_health as FormValues).coverageTypes).toEqual(["accident"]);
+    const screens = ids(page, values(page, { bundle: { accident_health: "yes" } }));
+    const at = screens.findIndex((id) => id.startsWith("tilvalg-ulyk"));
+    expect(screens[at + 1]).toMatch(/-insured-persons$/);
+    expect(screens.filter((id) => id.endsWith("nummerplade"))).toEqual([]);
+  });
+
+  it("gives an advertorial its own slug, path and counter ids", () => {
+    const [{ page }] = LP_GUIDES;
+    expect(lpPath(page)).toBe("/lp/guide/dyr-bilforsikring");
+    expect(lpSlug(page)).toBe("lp_guide_dyr_bilforsikring");
+    expect(lpCounterIds(page)).toContain("lp-guide-dyr-bilforsikring-start");
+    expect(cleanAttribution({ lp_slug: lpSlug(page) })).toEqual({ lp_slug: lpSlug(page) });
+  });
+
   it("lives under /lp", () => {
     expect(LP_PAGE_LIST.map(lpPath)).toEqual(
-      ["bil", "hus", "indbo", "saml", "prisstigning", "elbil", "huskoeb", "pristjek"].map((slug) => `/lp/${slug}`),
+      ["bil", "hus", "indbo", "saml", "prisstigning", "elbil", "huskoeb", "unge-bilister", "55-plus", "privatleasing", "pristjek"].map((slug) => `/lp/${slug}`),
     );
   });
 });

@@ -7,6 +7,8 @@ import type { PristjekType } from "@/config/pristjek-ranges";
  * instead of choosing between 13 types on /tilbud. The questions come from
  * the form config (src/config/forms), never from here.
  *
+ * A new page is one entry in LP_PAGES: src/app/lp/[slug] finds it here.
+ *
  * All of them are noindex and not in the sitemap, so they do not compete
  * with the search pages (/bilforsikring and so on). Copy rules: CLAUDE.md
  * rule 7, and savings figures only from src/config/site.ts.
@@ -25,6 +27,8 @@ export type LpBundle = {
   type: InsuranceType;
   /** Yes/no question shown after the previous insurance. */
   question: string;
+  /** Not offered when an earlier answer ("<type>.<field>") makes it pointless. */
+  unless?: { answer: string; equals: string };
 };
 
 export type LpChoice = { type: InsuranceType; label: string };
@@ -38,6 +42,8 @@ export type LpAlso = {
 
 export type LpPage = {
   slug: string;
+  /** An advertorial, at /lp/guide/<slug> (config/lp-guides.ts). */
+  guide?: boolean;
   /** The insurance the page is about; its questions come first. Not with start "choose". */
   primary?: InsuranceType;
   /**
@@ -52,13 +58,13 @@ export type LpPage = {
   /** With start "pick" or "price": the flows to choose between. No primary then. */
   entries?: readonly { flow: LpFlowKey; label: string }[];
   /** Answers that follow from the page itself, so never asked. */
-  presets?: Readonly<Partial<Record<InsuranceType, Readonly<Record<string, string>>>>>;
+  presets?: Readonly<Partial<Record<InsuranceType, Readonly<Record<string, string | readonly string[]>>>>>;
   /** Optional questions that make no sense here, as "<type>.<field>". */
   skip?: readonly string[];
   /** Overrides LP_WHY on this page. */
   why?: Readonly<Record<string, string>>;
   start: LpStart;
-  /** One promise, for the one insurance. */
+  /** One promise, for the one insurance. "{by}" becomes " i Aarhus" with ?by=Aarhus in the link. */
   title: string;
   subtitle: string;
   /** Button under the start field. */
@@ -76,7 +82,7 @@ export const LP_PAGES = {
       },
     ],
     start: "plate",
-    title: "Få tilbud på din bilforsikring",
+    title: "Få tilbud på din bilforsikring{by}",
     subtitle: "Skriv din nummerplade, så finder vi bilen for dig.",
     startButton: "Find min bil",
   },
@@ -85,7 +91,7 @@ export const LP_PAGES = {
     primary: "house",
     bundles: [{ type: "home_contents", question: "Vil du også have tilbud på indbo?" }],
     start: "address",
-    title: "Få tilbud på din husforsikring",
+    title: "Få tilbud på din husforsikring{by}",
     subtitle: "Skriv husets adresse, så henter vi boligens data for dig.",
     startButton: "Find mit hus",
   },
@@ -99,7 +105,7 @@ export const LP_PAGES = {
       },
     ],
     start: "address",
-    title: "Få tilbud på din indboforsikring",
+    title: "Få tilbud på din indboforsikring{by}",
     subtitle: "Skriv din adresse, så henter vi boligens data for dig.",
     startButton: "Find min bolig",
   },
@@ -113,7 +119,7 @@ export const LP_PAGES = {
     ],
     bundles: [],
     start: "choose",
-    title: "Få tilbud på dine forsikringer samlet",
+    title: "Få tilbud på dine forsikringer samlet{by}",
     subtitle: "Vælg en eller flere forsikringer.",
     startButton: "Fortsæt",
   },
@@ -127,7 +133,7 @@ export const LP_PAGES = {
     ],
     bundles: [],
     start: "pick",
-    title: "Er din forsikring steget?",
+    title: "Er din forsikring steget{by}?",
     subtitle: "Få 3 uforpligtende tilbud, og se, om du kan spare.",
     startButton: "",
   },
@@ -145,7 +151,7 @@ export const LP_PAGES = {
         "Kasko dækker skader på din egen bil. Spørg selskaberne, hvilke skader på batteriet der er med, og om vejhjælp dækker et tomt batteri.",
     },
     start: "plate",
-    title: "Betaler du for meget for din elbilforsikring?",
+    title: "Betaler du for meget for din elbilforsikring{by}?",
     subtitle: "Få 3 tilbud på din elbil.",
     startButton: "Find min elbil",
   },
@@ -165,9 +171,59 @@ export const LP_PAGES = {
         "Selskaberne bruger boligens pris, når de laver et tilbud på ejerskifteforsikring.",
     },
     start: "address",
-    title: "Skal du købe hus?",
+    title: "Skal du købe hus{by}?",
     subtitle: "Få 3 tilbud på hus og ejerskifteforsikring.",
     startButton: "Find huset",
+  },
+  "unge-bilister": {
+    slug: "unge-bilister",
+    primary: "car",
+    bundles: [
+      { type: "home_contents", question: "Vil du også have tilbud på indbo?" },
+      { type: "accident_health", question: "Vil du også have tilbud på ulykkesforsikring?" },
+    ],
+    presets: { accident_health: { coverageTypes: ["accident"] } },
+    // Facts from /guide/forsikring-til-unge, as questions to ask: terms vary.
+    why: {
+      "car.coverage":
+        "Dækningen har betydning for prisen. Selvrisikoen er typisk højere for unge, så spørg selskaberne, hvor høj den er.",
+      birthYear: "Alder har betydning for prisen, og nogle selskaber har en højere selvrisiko for unge.",
+    },
+    start: "plate",
+    title: "Bilforsikring under 25 år{by}?",
+    subtitle: "Tast nummerpladen, og få 3 tilbud.",
+    startButton: "Find min bil",
+  },
+  "55-plus": {
+    slug: "55-plus",
+    // Everyone has contents, not everyone a house: BBR says which home it is.
+    primary: "home_contents",
+    bundles: [
+      {
+        type: "house",
+        question: "Vil du også have tilbud på husforsikring?",
+        unless: { answer: "home_contents.residenceType", equals: "apartment" },
+      },
+      { type: "car", question: "Vil du også have tilbud på bil?" },
+      { type: "holiday_home", question: "Vil du også have tilbud på fritidshus?" },
+    ],
+    start: "address",
+    title: "Forsikringer til dig over 55 år{by}",
+    subtitle: "Få 3 samlede tilbud. Skriv din adresse, så henter vi boligens data.",
+    startButton: "Find min bolig",
+  },
+  privatleasing: {
+    slug: "privatleasing",
+    primary: "car",
+    bundles: [{ type: "home_contents", question: "Vil du også have tilbud på indbo?" }],
+    // From /guide/ansvar-delkasko-kasko.
+    why: {
+      "car.coverage": "Kravet til forsikringen står i din leasingaftale. Ofte er det kasko.",
+    },
+    start: "plate",
+    title: "Privatleasing{by}?",
+    subtitle: "Tjek, om du kan få 3 tilbud billigere end forhandlerens.",
+    startButton: "Find min bil",
   },
   /** Not found on the live site until the ranges are filled in (pristjek-ranges.ts). */
   pristjek: {
@@ -180,7 +236,7 @@ export const LP_PAGES = {
     ],
     bundles: [],
     start: "price",
-    title: "Betaler du for meget?",
+    title: "Betaler du for meget{by}?",
     subtitle: "Skriv, hvad du betaler i dag, og se et vejledende prisspænd.",
     startButton: "Tjek min pris",
   },
@@ -189,12 +245,12 @@ export const LP_PAGES = {
 export const LP_PAGE_LIST: readonly LpPage[] = Object.values(LP_PAGES);
 
 export function lpPath(page: LpPage): string {
-  return `/lp/${page.slug}`;
+  return `/lp/${page.guide ? "guide/" : ""}${page.slug}`;
 }
 
-/** Stored with the lead and sent to GoHighLevel, e.g. "lp_bil". */
+/** Stored with the lead and sent to GoHighLevel, e.g. "lp_bil" or "lp_guide_dyr_bilforsikring". */
 export function lpSlug(page: LpPage): string {
-  return `lp_${page.slug}`;
+  return lpPath(page).slice(1).replace(/[/-]/g, "_");
 }
 
 /** The three reassurances under the start field. */
