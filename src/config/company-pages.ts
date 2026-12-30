@@ -28,10 +28,10 @@ export type CompanyPageContent = {
   sources: readonly Source[];
 };
 
-const OWN_INTEREST =
+export const OWN_INTEREST =
   "Bliv Godt Forsikret er ikke en uvildig sammenligningstjeneste. Vi får betaling for at sende forespørgsler videre til vores partnere. Vores nuværende partner er BA Agentur, som er formidler for Tryg";
 
-const PAID_FOR = "Intet selskab har betalt for at være med på siden.";
+export const PAID_FOR = "Intet selskab har betalt for at være med på siden.";
 
 const NOT_COVERED: ArticleSection = {
   id: "ikke-med",
