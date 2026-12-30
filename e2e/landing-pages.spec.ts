@@ -42,6 +42,7 @@ type Lead = {
   values: Record<string, unknown> & { insuranceTypes: string[] };
   attribution: Record<string, string>;
   priceCheck?: unknown;
+  consentVersions: Record<string, string>;
 };
 
 async function mockLeads(page: Page) {
@@ -153,6 +154,8 @@ test("/lp/bil: a found plate, contents added, one lead with slug and UTMs", asyn
     consentPartnerContact: true,
     consentMarketing: false,
   });
+  // For the consent proof: the text version this page showed.
+  expect(bodies[0].consentVersions.consentPartnerContact).toMatch(/^\d{4}-\d{2}-\d{2}\.\d+$/);
   expect(bodies[0].values).not.toHaveProperty("lp");
   expect(bodies[0].attribution).toEqual({
     utm_source: "meta",

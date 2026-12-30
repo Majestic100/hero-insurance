@@ -6,6 +6,7 @@ import { leadValueDkk } from "@/config/meta-values";
 import { PARTNERS } from "@/config/partners";
 import { getSupabaseServerClient } from "@/lib/db/server";
 import { routeLead } from "@/lib/delivery/routing";
+import { buildConsentProof, type ConsentRequest } from "./consent-proof";
 import { splitFullName } from "./full-name";
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
 import type { PriceCheckRecord } from "@/lib/pristjek";
@@ -52,6 +53,7 @@ export async function submitLead(
   values: FormValues,
   submissionId: string,
   tracking: LeadTracking,
+  consentRequest: ConsentRequest,
   priceCheck?: PriceCheckRecord,
 ): Promise<SubmitLeadResult> {
   values = withHomeAddress(values);
@@ -88,9 +90,22 @@ export async function submitLead(
   }
 
   const enriched = addPriceCheck(await addRegistryData(formConfig, result.data), priceCheck);
+  const base = toLeadPayload(formConfig, enriched, submissionId, tracking);
+  const deliveries = routeLead(PARTNERS, getSelectedTypes(enriched));
   const payload = {
-    ...toLeadPayload(formConfig, enriched, submissionId, tracking),
-    deliveries: routeLead(PARTNERS, getSelectedTypes(enriched)),
+    ...base,
+    deliveries,
+    // Saved in the same transaction as the lead, whatever the cookie choice.
+    consent_proof: buildConsentProof({
+      payload: base,
+      request: consentRequest,
+      recipients: PARTNERS.filter((partner) =>
+        deliveries.some((delivery) => delivery.partner_id === partner.id),
+      ).map((partner) => partner.name),
+      partnerList: PARTNERS.map((partner) => partner.name),
+      siteVersion: process.env.VERCEL_GIT_COMMIT_SHA,
+      now: new Date(),
+    }),
   };
   const { data: leadId, error } = await getSupabaseServerClient().rpc(
     "create_lead",

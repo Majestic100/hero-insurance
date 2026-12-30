@@ -22,9 +22,8 @@ export default function PrivacyPolicyPage() {
   return (
     <ContentPage
       title="Privatlivspolitik"
-      // Campaign parameters in sessionStorage (2026-12-18) and, while
-      // Clarity is on, the Clarity sections (legal review 2026-12-09).
-      updated={GOOGLE_ADS_ENABLED ? "30. december 2026" : "18. december 2026"}
+      // Consent proof with IP address and browser, and Google Ads (2026-12-30).
+      updated="30. december 2026"
       intro={
         <p>
           Her kan du læse, hvilke oplysninger vi indsamler, hvorfor, hvem vi
@@ -66,7 +65,9 @@ export default function PrivacyPolicyPage() {
         </li>
         <li>
           <strong>Dine samtykker:</strong> hvilke samtykker du har givet,
-          hvornår, og den præcise tekst, du sagde ja til.
+          hvornår, og den præcise tekst, du sagde ja til. Vi gemmer også din
+          IP-adresse, din browsertype og den side, du gav samtykket på. Det
+          bruger vi kun til at dokumentere samtykket.
         </li>
       </ul>
       <p>
@@ -300,12 +301,14 @@ export default function PrivacyPolicyPage() {
         <li>
           Din forespørgsel sletter vi {RETENTION.answersMonths} måneder efter,
           at du sendte den: dine svar, din adresse, dit fødselsår, dit svar om
-          RKI, Metas cookie-id&apos;er og din IP-adresse og browsertype.
+          RKI, og det, vi har gemt til Meta (cookie-id&apos;er, IP-adresse og
+          browsertype).
         </li>
         <li>
           Dit navn, din e-mail og dit telefonnummer gemmer vi sammen med dine
           samtykker som dokumentation for, hvem der har givet samtykke til
-          hvad. Det sletter vi efter {RETENTION.consentProofYears} år.
+          hvad. Det gælder også den IP-adresse, den browsertype og den side, der
+          hører til samtykket. Det sletter vi efter {RETENTION.consentProofYears} år.
         </li>
         <li>
           Har du sagt ja til markedsføring, bruger vi din e-mail og dit

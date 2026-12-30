@@ -2,6 +2,7 @@ import { leadValueDkk } from "@/config/meta-values";
 import { lpPath, lpSlug, type LpPage } from "@/config/lp-pages";
 import { RECEIPT_STORAGE_KEY, type StoredReceipt } from "@/lib/form/receipt-storage";
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
+import { shownConsentVersions } from "@/lib/leads/consent-proof";
 import { splitFullName } from "@/lib/leads/full-name";
 import { receiptReference } from "@/lib/leads/receipt";
 import { CITY_PARAM, cleanCity } from "@/lib/lp/city";
@@ -39,6 +40,7 @@ export async function sendLpLead(
           lp_by: cleanCity(new URLSearchParams(window.location.search).get(CITY_PARAM)) || undefined,
         },
         fbc: fbcFromClickId(),
+        consentVersions: shownConsentVersions(),
         ...(page.start === "price" &&
           price && {
             priceCheck: { type: flow, price: parseKroner(price.text), period: price.period },

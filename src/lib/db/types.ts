@@ -52,6 +52,38 @@ export type Database = {
           },
         ]
       }
+      consent_proofs: {
+        Row: {
+          created_at: string
+          id: string
+          lead_id: string
+          record: Json
+          sha256: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          lead_id: string
+          record: Json
+          sha256: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          lead_id?: string
+          record?: Json
+          sha256?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consent_proofs_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: true
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       funnel_step_counts: {
         Row: {
           count: number

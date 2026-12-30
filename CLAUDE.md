@@ -358,6 +358,12 @@ belongs there.
   `utm_id={{ad.id}}`. Supabase is the system of record; GHL is the
   follow-up tool; no Windsor.ai, Make or PII Google Sheet (owner's
   decision pending confirmation, see the checklist).
+- **Consent proof** (2026-12-30): migration
+  `20261230190000_consent_proofs.sql` (`consent_proofs`, one write-once row
+  per lead with time, IP, browser, page, text shown and recipients;
+  `create_lead` saves it) is applied on dev (tested, rolled back). It must be
+  on production before the code is merged: deliveries read the table. See
+  `src/lib/delivery/README.md` (Consent proof).
 - **E-mail (SMTP)**: `SMTP_USER`, `SMTP_PASSWORD` (Simply.com), optional
   `SMTP_HOST`, `SMTP_PORT`, `MAIL_FROM`, `ALERT_EMAIL`; per e-mail partner
   `PARTNER_<ID>_EMAIL`. Not set yet. Used for partners with

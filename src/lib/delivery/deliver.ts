@@ -26,7 +26,9 @@ const LEAD_COLUMNS =
   "id, created_at, first_name, last_name, email, phone, street_address, " +
   "postal_code, city, birth_year, rki_status, membership, search_reason, " +
   "lead_insurances (insurance_type, answers, form_version), " +
-  "consents (consent_type, granted, consent_text, consent_version, recorded_at)";
+  "consents (consent_type, granted, consent_text, consent_version, recorded_at), " +
+  // Not the IP address and browser: the partner gets those on request.
+  "consent_proofs (id, sha256, page_url:record->>page_url)";
 
 export type ProcessResult = {
   claimed: number;

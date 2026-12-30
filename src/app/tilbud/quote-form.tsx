@@ -7,6 +7,7 @@ import { FormWizard } from "@/components/form/form-wizard";
 import type { FormConfig } from "@/config/forms/types";
 import { clearDraft } from "@/lib/form/draft";
 import { RECEIPT_STORAGE_KEY, type StoredReceipt } from "@/lib/form/receipt-storage";
+import { shownConsentVersions } from "@/lib/leads/consent-proof";
 import { splitFullName } from "@/lib/leads/full-name";
 import { receiptReference } from "@/lib/leads/receipt";
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
@@ -59,6 +60,7 @@ export function QuoteForm({ config }: { config: FormConfig }) {
           attribution: getAttribution(),
           // The ad click, for when the _fbc cookie could not be set.
           fbc: fbcFromClickId(),
+          consentVersions: shownConsentVersions(),
         }),
       });
     } catch {
