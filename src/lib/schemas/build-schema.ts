@@ -15,7 +15,7 @@ import {
   type FormValues,
 } from "@/lib/form/step-sequence";
 import { getVisibleFields } from "@/lib/form/visibility";
-import { normalizeDanishPhone } from "@/lib/format-phone";
+import { isPlausibleDanishPhone, normalizeDanishPhone } from "@/lib/format-phone";
 
 /**
  * Generates zod schemas from the form configuration. This is the only place
@@ -117,7 +117,13 @@ function requiredSchema(field: FieldConfig): z.ZodType {
 /** Normalization and check for each built-in text format. */
 const TEXT_FORMATS: Record<
   TextFormat,
-  { normalize: (text: string) => string; pattern: RegExp; message: string }
+  {
+    normalize: (text: string) => string;
+    pattern: RegExp;
+    message: string;
+    /** The right shape, but still not a real value. */
+    plausible?: { check: (text: string) => boolean; message: string };
+  }
 > = {
   email: {
     normalize: (text) => text.trim().toLowerCase(),
@@ -128,6 +134,10 @@ const TEXT_FORMATS: Record<
     normalize: normalizeDanishPhone,
     pattern: /^\d{8}$/,
     message: "Skriv et dansk telefonnummer med 8 cifre.",
+    plausible: {
+      check: isPlausibleDanishPhone,
+      message: "Tjek telefonnummeret. Det ligner ikke et dansk nummer.",
+    },
   },
   "postal-code-dk": {
     normalize: (text) => text.replace(/\s/g, ""),
@@ -159,6 +169,7 @@ function buildTextSchema(field: TextField): z.ZodType {
   check = check.max(maxLength, `Højst ${maxLength} tegn.`);
   if (format) {
     check = check.regex(format.pattern, format.message);
+    if (format.plausible) check = check.refine(format.plausible.check, format.plausible.message);
   }
   if (field.pattern) {
     check = check.regex(
