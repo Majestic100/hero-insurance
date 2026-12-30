@@ -3,22 +3,23 @@ BLIV GODT FORSIKRET: LOGOPAKKE
 
 Start med brandguiden: bliv-godt-forsikret-brandguide.pdf (2 sider).
 
-Logoet er kun navnet, "Bliv Godt" over "Forsikret", sat i Inter ExtraBold
-(valgt 11. december 2026). Der er ikke noget symbol.
+Logoet er et hvidt B i en mørkeblå cirkel med navnet ved siden af: "Bliv Godt"
+i Inter Regular over "Forsikret" i Inter ExtraBold (valgt 30. december 2026).
 
 Hvilken fil skal jeg bruge?
 - Hjemmeside, mail, dokument, annonce:  svg/...logo-to-linjer-farve.svg  (eller png/...logo-to-linjer-farve-800px.png)
 - På mørkeblå eller mørkt billede:  ...-hvid
 - Sort/hvid print:  ...-sort
 - Kun hvis der ikke er plads i højden (fx en smal bjælke):  ...logo-vandret-...
-- App/genvejsikon (blå firkant med B, midlertidigt):  ...app-ikon-...
+- Kun ikonet, til små flader:  ...ikon-...
+- App/genvejsikon (firkant):  ...app-ikon-...
 - Profilbillede på Facebook, Instagram og Trustpilot:  sociale-medier/profilbillede-1080x1080.png
 - Sociale medier, færdige billeder:  sociale-medier/
 
 SVG = skarp i alle størrelser (web, print, Canva). PNG = gennemsigtig baggrund,
-vælg bredden lige over det, du skal bruge (400, 800 eller 1600 px; app-ikon 180 til 1024 px).
+vælg bredden lige over det, du skal bruge (400, 800 eller 1600 px; ikon 512 og 1024 px; app-ikon 180 til 1024 px).
 
-Farver: Blå #005691 ("Bliv Godt"), Mørkeblå #0F2233 ("Forsikret" og tekst),
+Farver: Mørkeblå #0F2233 (logoet og tekst), Blå #005691 (knapper og links),
 Dybblå #004A7C, Lyseblå #E8F1F5, Baggrund #FAFAFA
-Skrift: Inter ExtraBold kun i logoet (allerede tegnet ind i filerne).
+Skrift: Inter kun i logoet (allerede tegnet ind i filerne).
 Tekst: IBM Plex Sans (gratis, Google Fonts og Canva). SemiBold til overskrifter.

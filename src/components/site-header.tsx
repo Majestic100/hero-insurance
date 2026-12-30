@@ -62,7 +62,7 @@ function Wordmark({ solid }: { solid: boolean }) {
         solid ? "focus-visible:ring-white focus-visible:ring-offset-primary" : "focus-visible:ring-ring",
       )}
     >
-      <Logo inverse={solid} className="h-9 sm:h-10" />
+      <Logo inverse={solid} className="h-10 sm:h-11" />
     </Link>
   );
 }

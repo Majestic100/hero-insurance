@@ -112,7 +112,7 @@ export function GuidedChat({ visible }: { visible: boolean }) {
       >
         <div className="flex items-center gap-3 bg-primary px-6 py-4 text-primary-foreground">
           <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white">
-            <LogoMonogram className="h-5" />
+            <LogoMonogram />
           </span>
           <div className="min-w-0 flex-1">
             <p className="font-heading font-semibold">{SITE.name}</p>
