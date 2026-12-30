@@ -1,5 +1,6 @@
 /**
- * Pages about named insurers (config/company-pages.ts). They have no form
+ * Pages about named insurers (config/company-pages.ts,
+ * config/terms-comparison.ts). They have no form
  * and no link or button to it, also not in the header, the menu, the footer,
  * the announcement bar, the floating button or the chat: facts about
  * insurers next to our own form could count as insurance distribution, which
@@ -9,7 +10,6 @@
 export const QUOTE_FREE_PATHS = [
   "/guide/tryg-eller-alka",
   "/guide/if-topdanmark-eller-gf",
-  // Draft, not found on the live site (config/terms-comparison.ts).
   "/guide/forsikringsbetingelser",
 ] as const;
 

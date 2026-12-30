@@ -189,6 +189,14 @@ export const GUIDE_CATEGORIES: readonly {
           "Topdanmark hedder nu If. Se, hvordan If og GF adskiller sig på ejerskab, samlerabat og overskudsdeling.",
         published: "2026-12-30",
       },
+      {
+        // config/terms-comparison.ts
+        path: "/guide/forsikringsbetingelser",
+        label: "Betingelser side om side",
+        cardLabel: "Tryg, If og GF: hvad står der i betingelserne?",
+        description: "Vælg indbo eller bil, og se, hvad der står i selskabernes egne betingelser, punkt for punkt.",
+        published: "2026-12-30",
+      },
     ],
   },
 ];

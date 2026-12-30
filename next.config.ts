@@ -30,9 +30,6 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BOTID_ENABLED: process.env.VERCEL === "1" ? "true" : "false",
     // The price check without real ranges yet: only outside Vercel.
     NEXT_PUBLIC_PRISTJEK_PLACEHOLDERS: process.env.VERCEL === "1" ? "false" : "true",
-    // The insurers' terms side by side: a draft, only outside Vercel until the
-    // owner and the lawyer have approved it (config/terms-comparison.ts).
-    NEXT_PUBLIC_TERMS_COMPARISON: process.env.VERCEL === "1" ? "false" : "true",
     NEXT_PUBLIC_GOOGLE_ADS_ID: googleAdsId,
     NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL: googleAdsLeadLabel,
   },

@@ -160,20 +160,18 @@ rigtige leads.
 ## Juridisk (advokat eller GDPR-rådgiver)
 
 - [ ] **Betingelser side om side (`/guide/forsikringsbetingelser`)**
-  (2026-12-30, udkast). Læseren vælger bil eller indbo og to eller tre af
-  Tryg, If (tidligere Topdanmark) og GF og ser, hvad der står i betingelserne.
-  Siden er bygget, men findes ikke på det live site (404). Før den tændes:
+  (2026-12-30, live, ikke en blokering). Læseren vælger bil eller indbo og to
+  eller tre af Tryg, If (tidligere Topdanmark) og GF og ser, hvad der står i
+  betingelserne. Tilbage:
   1. Spørg advokaten: må vi vise dækning hos navngivne selskaber side om side
      i et interaktivt værktøj uden formular, priser og vinder, når vi får
      betaling pr. lead og vores partner formidler for Tryg? Det er tættere på
-     forsikringsformidling end de to sider om navngivne selskaber.
-  2. Et menneske læser alle 35 punkter igennem mod selskabernes PDF'er.
-     Sidetal står ved hvert punkt.
-  3. Aftal, hvem der tjekker for nye betingelser, fx hver tredje måned.
-
-  Tændes i koden (`NEXT_PUBLIC_TERMS_COMPARISON` i `next.config.ts`), ikke i
-  Vercel, og siden skal samtidig have `noindex` fjernet og med i oversigten
-  over guides. Kode: `src/config/terms-comparison.ts`.
+     forsikringsformidling end de to sider om navngivne selskaber. Er svaret
+     nej, tages siden ned.
+  2. Et menneske læser de 35 punkter igennem mod selskabernes PDF'er. Claude
+     har gjort det, men ingen person endnu. Sidetal står ved hvert punkt.
+  3. Tjek for nye betingelser hver tredje måned, første gang i marts 2027.
+     Kode: `src/config/terms-comparison.ts`.
 - [ ] **Prisspænd til `/lp/pristjek` ("Betaler du for meget?")** (2026-12-30).
   Siden er bygget, men findes ikke på det live site (404), før der står
   dokumenterede tal i `src/config/pristjek-ranges.ts`: min og max i kr. pr.
@@ -895,6 +893,10 @@ lancering]** er løst.
 
 Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
 
+- 2026-12-30: Betingelser side om side (`/guide/forsikringsbetingelser`) går
+  live uden at vente på advokaten og en menneskelig gennemlæsning (ejeren).
+  Samme regler som de andre sider om navngivne selskaber: kun fakta med
+  sidetal, ingen priser på forsikringen, vinder, formular eller tilbudsknap.
 - 2026-12-30: Sider om navngivne selskaber (`/guide/tryg-eller-alka` og
   `/guide/if-topdanmark-eller-gf`) har kun fakta med kilder: ingen priser,
   rabatsatser, karakterer, vinder eller logoer, og ingen formular eller

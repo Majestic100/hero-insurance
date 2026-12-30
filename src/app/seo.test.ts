@@ -18,7 +18,7 @@ import {
   landingPageQuoteHref,
   type LandingPageContent,
 } from "@/config/landing-pages";
-import { TERMS_PATH } from "@/config/terms-comparison";
+import { TERMS_CHECKED, TERMS_PATH } from "@/config/terms-comparison";
 import { describePartners, PARTNERS, type PartnerConfig } from "@/config/partners";
 import { QUOTE_FREE_PATHS } from "@/lib/quote-free-pages";
 import {
@@ -130,9 +130,7 @@ describe("pages about named insurers", () => {
   it("are listed as guides and marked as pages without the form", () => {
     const listed = GUIDE_PAGES.map((page) => page.path);
     expect([...COMPANY_PAGES.map((page) => page.path), TERMS_PATH]).toEqual([...QUOTE_FREE_PATHS]);
-    // A draft: it must not be in the guide list, the footer or the sitemap yet.
-    expect(listed).not.toContain(TERMS_PATH);
-    for (const page of COMPANY_PAGES) expect(listed).toContain(page.path);
+    for (const page of QUOTE_FREE_PATHS) expect(listed).toContain(page);
   });
 
   it("have no prices, rates, winner or link to the form, and full tables", () => {
@@ -207,6 +205,7 @@ describe("titles and descriptions in search results", () => {
       ...LIFE_EVENT_PAGES.map(lifeEventMetadata),
       ...GUIDE_ARTICLES.map(guideArticleMetadata),
       ...COMPANY_PAGES.map(companyPageMetadata),
+      (await import("./guide/forsikringsbetingelser/page")).metadata,
       (await import("./guide/page")).metadata,
       (await import("./om-os/page")).metadata,
       (await import("./partnere/page")).metadata,
@@ -410,7 +409,7 @@ describe("structured data", () => {
         description: "x",
         image: "/og/default.png",
         // The date in the byline, so a guide is never updated before it is published.
-        updated: content?.updated ?? "29. december 2026",
+        updated: content?.updated ?? (page.path === TERMS_PATH ? TERMS_CHECKED : "29. december 2026"),
       });
       expect(schema.author.name).toBe("Redaktionen hos Bliv Godt Forsikret");
       expect(schema.author.parentOrganization["@id"]).toBe(organization["@id"]);

@@ -1,20 +1,18 @@
 /**
  * What the insurers' own terms say, point by point (/guide/forsikringsbetingelser).
  *
- * DRAFT (2026-12-30): not found on the live site until the owner and the
- * lawyer have approved it. See TERMS_COMPARISON_ENABLED and docs/huskeliste.md.
+ * Live since 2026-12-30 (the owner's decision). Open follow-ups, such as the
+ * lawyer's answer, are in docs/huskeliste.md.
  *
  * Rules (CLAUDE.md rule 7, lib/quote-free-pages.ts):
  * - Only what the terms say, in our own words, with the page number. Never a
  *   winner, score, price, advice or link to the form. Names only, no logos.
  * - "notMentioned" means that we did not find it in the document, not that it
  *   is not covered: the policy or other terms may say something else.
- * - Every text is checked against the PDF by a person before it goes live, and
- *   again when an insurer publishes new terms: then change `edition` and
- *   TERMS_CHECKED.
+ * - Check every text against the PDF before it goes live, and again when an
+ *   insurer publishes new terms: then change `edition` and TERMS_CHECKED.
+ *   (Claude checked the first version; a person has not read it through yet.)
  */
-export const TERMS_COMPARISON_ENABLED = process.env.NEXT_PUBLIC_TERMS_COMPARISON === "true";
-
 export const TERMS_PATH = "/guide/forsikringsbetingelser";
 export const TERMS_CHECKED = "30. december 2026";
 
@@ -185,7 +183,7 @@ const HOME: TermsType = {
           text: "Dækket, når nedbøren trænger helt igennem tag eller ydervæg. Skade på grund af manglende vedligeholdelse er ikke med.",
           pages: "16",
         },
-        gf: { status: "option", text: "Kun med tilvalget Udvidet vandskade.", pages: "31-32" },
+        gf: { status: "option", text: "Kun med tilvalget Udvidet vandskade. Skade på grund af manglende vedligeholdelse er ikke med, når du selv har pligten til at vedligeholde.", pages: "31-32" },
       },
     },
     {
@@ -210,7 +208,7 @@ const HOME: TermsType = {
         },
         if: {
           status: "option",
-          text: "Kun med Plusskade. Elektriske apparater, ure, lånte ting og skader, som et dyr har lavet, er ikke med.",
+          text: "Kun med Plusskade. Elektriske apparater, smykker, ure, lånte ting og skader, som et dyr har lavet, er ikke med.",
           pages: "26-27",
         },
         gf: {
@@ -270,12 +268,12 @@ const HOME: TermsType = {
         },
         if: {
           status: "base",
-          text: "Der skal være tegn på opbrud. Elektronik og andre værdifulde ting må ikke kunne ses udefra. Uden tegn på opbrud dækkes op til 7.370 kr. fra en låst bil.",
+          text: "Der skal være tegn på opbrud. Elektronik og andre værdifulde ting må ikke kunne ses udefra og dækkes op til 29.346 kr. Uden tegn på opbrud dækkes op til 7.370 kr. fra en låst bil.",
           pages: "13",
         },
         gf: {
           status: "base",
-          text: "Der skal være tegn på opbrud. Elektronik og andre særlige ting må ikke kunne ses udefra. Uden tegn på opbrud dækkes op til 6.998 kr. fra en låst bil.",
+          text: "Der skal være tegn på opbrud. Elektronik og andre særlige ting må ikke kunne ses udefra og dækkes op til 44.477 kr. Uden tegn på opbrud dækkes op til 6.998 kr. fra en låst bil.",
           pages: "11",
         },
       },
@@ -307,9 +305,9 @@ const HOME: TermsType = {
       topic: "Tyveri",
       title: "Kontanter bliver stjålet ved indbrud",
       cells: {
-        tryg: { status: "base", text: "Op til beløbet på policen.", pages: "4 og 6" },
-        if: { status: "base", text: "Op til 29.346 kr.", pages: "11-12" },
-        gf: { status: "base", text: "Op til 29.784 kr.", pages: "6 og 11" },
+        tryg: { status: "base", text: "Op til beløbet på policen. Ikke fra garage, udhus eller kælderrum i etagebyggeri.", pages: "4 og 6" },
+        if: { status: "base", text: "Op til 29.346 kr. Ikke fra garage, udhus eller kælderrum i etagebyggeri.", pages: "11-12" },
+        gf: { status: "base", text: "Op til 29.784 kr. Ikke fra garage, udhus eller kælderrum i etagebyggeri.", pages: "6 og 11" },
       },
     },
     {
@@ -363,7 +361,7 @@ const HOME: TermsType = {
         if: { status: "base", text: "Børn under 18 år er med, når de ikke bor med en kæreste eller har egne børn hos sig.", pages: "5" },
         gf: {
           status: "base",
-          text: "Ugifte børn under 18 år er med, når de ikke bor med en kæreste eller har en anden forsikring. Et tilvalg dækker, til barnet er 26 år.",
+          text: "Ugifte børn under 18 år er med, når de ikke bor med en kæreste, har egne børn hos sig eller har en anden forsikring. Et tilvalg dækker, til barnet er 26 år.",
           pages: "4 og 30-31",
         },
       },
@@ -411,12 +409,12 @@ const CAR: TermsType = {
       cells: {
         tryg: {
           status: "base",
-          text: "Du får prisen på en ny bil det første år, når reparationen koster over 50 % af nyværdien. Med Værdigaranti er perioden 2 år. Leasede biler er ikke med.",
+          text: "Du får prisen på en ny bil det første år, når reparationen koster over 50 % af nyværdien. Bilen skal have været helt ny, da forsikringen blev købt. Med Værdigaranti kan du få nyværdien i op til 2 år, men kun ved tyveri og totalskade. Leasede biler er ikke med.",
           pages: "11 og 17",
         },
         if: {
           status: "base",
-          text: "Du får prisen på en ny bil det første år, når reparationen koster over 50 % af nyværdien. Leasede biler er kun med, hvis Leasingbil retur er valgt.",
+          text: "Du får prisen på en ny bil det første år, når reparationen koster over 50 % af nyværdien. Bilen skal have været helt ny, da forsikringen begyndte. Leasede biler er kun med, hvis Leasingbil retur er valgt.",
           pages: "19 og 31",
         },
         gf: {
@@ -608,7 +606,7 @@ const CAR: TermsType = {
         },
         if: {
           status: "option",
-          text: "Med Vejhjælp kan du leje en lille bil for 218 kr. pr. dag, når bilen ikke kan repareres på stedet.",
+          text: "Med Vejhjælp kan du leje en lille bil for 218 kr. pr. dag (328 kr. for førere under 21 år), når bilen ikke kan repareres på stedet.",
           pages: "26",
         },
         gf: {
