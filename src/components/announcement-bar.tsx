@@ -8,6 +8,7 @@ import { QuoteLink } from "@/components/quote-link";
 import { hasPlateCheck } from "@/config/landing-pages";
 import { ANNOUNCEMENT } from "@/config/site";
 import { isLpPath } from "@/lib/lp/path";
+import { isQuoteFreePath } from "@/lib/quote-free-pages";
 
 const storageKey = (id: string) => `announcement-closed:${id}`;
 const scrolledKey = (id: string) => `announcement-scrolled:${id}`;
@@ -48,9 +49,14 @@ function isStoredClosed(): boolean {
 export function AnnouncementBar() {
   const pathname = usePathname();
   // Not in the form, and not on the car pages (/bilforsikring, /elbilforsikring), where the
-  // plate check should be the first thing a visitor from an ad sees.
-  const inForm =
-    pathname === "/tilbud" || pathname.startsWith("/tilbud/") || hasPlateCheck(pathname) || isLpPath(pathname);
+  // plate check should be the first thing a visitor from an ad sees, and not on the pages
+  // without any link to the form.
+  const hiddenHere =
+    pathname === "/tilbud" ||
+    pathname.startsWith("/tilbud/") ||
+    hasPlateCheck(pathname) ||
+    isLpPath(pathname) ||
+    isQuoteFreePath(pathname);
   // Closed earlier (localStorage; the server always renders it open).
   const storedClosed = useSyncExternalStore(subscribe, isStoredClosed, () => false);
   // Closed now, also when storage is blocked.
@@ -60,7 +66,7 @@ export function AnnouncementBar() {
   const bar = useRef<HTMLDivElement>(null);
 
   const announcement = ANNOUNCEMENT;
-  const visible = Boolean(announcement) && !storedClosed && !closedNow && !inForm && !scrolledAway;
+  const visible = Boolean(announcement) && !storedClosed && !closedNow && !hiddenHere && !scrolledAway;
 
   useEffect(() => {
     if (!visible || !announcement) return;

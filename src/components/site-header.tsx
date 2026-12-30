@@ -37,6 +37,7 @@ import {
 } from "@/config/landing-pages";
 import { SITE } from "@/config/site";
 import { isLpPath } from "@/lib/lp/path";
+import { isQuoteFreePath } from "@/lib/quote-free-pages";
 import { cn } from "@/lib/utils";
 
 /** Top-level links next to the "Forsikringer" menu. */
@@ -208,6 +209,8 @@ function useHeaderScroll(
 export function SiteHeader() {
   const pathname = usePathname();
   const inForm = pathname === "/tilbud" || pathname.startsWith("/tilbud/");
+  // Already in the form, or a page about named insurers, which has no link to it.
+  const showQuote = !inForm && !isQuoteFreePath(pathname);
   const { hidden, atTop } = useHeaderScroll(pathname, inForm);
   // Clear only at the top of pages with a light hero under the bar (the
   // homepage and the landing pages); every other page has the blue bar
@@ -242,12 +245,13 @@ export function SiteHeader() {
         )}
       >
         <Wordmark solid={solid} />
-        <DesktopNav pathname={pathname} solid={solid} />
+        <DesktopNav pathname={pathname} solid={solid} showQuote={showQuote} />
         <div className="flex items-center gap-2">
           {/* Same header on every page (owner, 2026-12-01); only "Få tilbud"
-              is left out in the form, where the user already is. Answers
-              survive leaving the form (draft). */}
-          {!inForm && (
+              is left out in the form, where the user already is, and on the
+              pages about named insurers. Answers survive leaving the form
+              (draft). */}
+          {showQuote && (
             <Button
               asChild
               size="lg"
@@ -266,14 +270,22 @@ export function SiteHeader() {
               </QuoteLink>
             </Button>
           )}
-          <MobileNav pathname={pathname} solid={solid} inForm={inForm} />
+          <MobileNav pathname={pathname} solid={solid} showQuote={showQuote} />
         </div>
       </div>
     </header>
   );
 }
 
-function DesktopNav({ pathname, solid }: { pathname: string; solid: boolean }) {
+function DesktopNav({
+  pathname,
+  solid,
+  showQuote,
+}: {
+  pathname: string;
+  solid: boolean;
+  showQuote: boolean;
+}) {
   const item = solid ? ON_SOLID : ON_CLEAR;
   return (
     <NavigationMenu viewport={false} className="hidden lg:flex" aria-label="Hovedmenu">
@@ -295,20 +307,22 @@ function DesktopNav({ pathname, solid }: { pathname: string; solid: boolean }) {
                 </li>
               ))}
             </ul>
-            <div className="m-2 mt-0 flex items-center justify-between gap-4 rounded-md bg-secondary px-4 py-3">
-              <p className="text-sm text-foreground">
-                Vil du have tilbud på flere forsikringer på én gang?
-              </p>
-              <NavigationMenuLink asChild>
-                <QuoteLink
-                  href="/tilbud"
-                  className="flex-row items-center gap-1 font-semibold text-brand underline-offset-4 hover:underline"
-                >
-                  Vælg flere
-                  <ArrowRightIcon aria-hidden className="size-4 text-brand" />
-                </QuoteLink>
-              </NavigationMenuLink>
-            </div>
+            {showQuote && (
+              <div className="m-2 mt-0 flex items-center justify-between gap-4 rounded-md bg-secondary px-4 py-3">
+                <p className="text-sm text-foreground">
+                  Vil du have tilbud på flere forsikringer på én gang?
+                </p>
+                <NavigationMenuLink asChild>
+                  <QuoteLink
+                    href="/tilbud"
+                    className="flex-row items-center gap-1 font-semibold text-brand underline-offset-4 hover:underline"
+                  >
+                    Vælg flere
+                    <ArrowRightIcon aria-hidden className="size-4 text-brand" />
+                  </QuoteLink>
+                </NavigationMenuLink>
+              </div>
+            )}
           </NavigationMenuContent>
         </NavigationMenuItem>
         {NAV_LINKS.map((link) => (
@@ -343,11 +357,11 @@ function BurgerIcon() {
 function MobileNav({
   pathname,
   solid,
-  inForm = false,
+  showQuote,
 }: {
   pathname: string;
   solid: boolean;
-  inForm?: boolean;
+  showQuote: boolean;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -422,7 +436,7 @@ function MobileNav({
           </ul>
           {/* Stays at the bottom of the screen, also on small phones
               where the menu scrolls (320x568: it was below the fold). */}
-          {!inForm && (
+          {showQuote && (
             <div className="sticky bottom-0 -mx-4 mt-auto -mb-4 border-t bg-background px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <SheetClose asChild>
                 <Button asChild variant="cta" size="lg" className="w-full">

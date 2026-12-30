@@ -9,6 +9,7 @@ import { GuidedChat } from "@/components/guided-chat";
 import { QuoteLink } from "@/components/quote-link";
 import { findLandingPage, landingPageQuoteHref } from "@/config/landing-pages";
 import { isLpPath } from "@/lib/lp/path";
+import { isQuoteFreePath } from "@/lib/quote-free-pages";
 
 /** How far down (px) the user must scroll before the button shows. */
 const SHOW_AFTER = 400;
@@ -18,7 +19,7 @@ const SHOW_AFTER = 400;
  * 2026-12-01, after saphe.com's floating button), so the form is one tap
  * away wherever the user is. It shows once the user has scrolled past the
  * top, hides again when the footer comes into view (so it never covers its
- * links), and is left out of the form itself.
+ * links), and is left out of the form itself and the pages about named insurers.
  *
  * Phones get a centred pill. Computers get the guided chat in the bottom
  * right corner instead (owner, 2026-12-08, see GuidedChat).
@@ -30,12 +31,13 @@ export function FloatingCta({
   guideHrefs: Readonly<Record<string, string>>;
 }) {
   const pathname = usePathname();
-  const inForm = pathname === "/tilbud" || pathname.startsWith("/tilbud/") || isLpPath(pathname);
+  const hiddenHere =
+    pathname === "/tilbud" || pathname.startsWith("/tilbud/") || isLpPath(pathname) || isQuoteFreePath(pathname);
   const [scrolled, setScrolled] = useState(false);
   const [footerInView, setFooterInView] = useState(false);
 
   useEffect(() => {
-    if (inForm) return;
+    if (hiddenHere) return;
     const onScroll = () => setScrolled(window.scrollY > SHOW_AFTER);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -50,9 +52,9 @@ export function FloatingCta({
       window.removeEventListener("scroll", onScroll);
       observer?.disconnect();
     };
-  }, [inForm, pathname]);
+  }, [hiddenHere, pathname]);
 
-  if (inForm) return null;
+  if (hiddenHere) return null;
   const visible = scrolled && !footerInView;
   // The button does the same as the page's own: the form with the page's
   // types preselected, or on the car pages back to the plate check.

@@ -3,8 +3,10 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { companyPageMetadata } from "@/components/marketing/company-page";
 import { guideArticleMetadata } from "@/components/marketing/guide-article-page";
 import { blockTexts, type ArticleBlock } from "@/config/article";
+import { COMPANY_PAGES } from "@/config/company-pages";
 import { GUIDE_ARTICLES } from "@/config/guide-articles";
 import { GUIDE_HUB, GUIDE_PAGES } from "@/config/guides";
 import { LIFE_EVENT_PAGES } from "@/config/life-events";
@@ -16,7 +18,8 @@ import {
   landingPageQuoteHref,
   type LandingPageContent,
 } from "@/config/landing-pages";
-import { describePartners, type PartnerConfig } from "@/config/partners";
+import { describePartners, PARTNERS, type PartnerConfig } from "@/config/partners";
+import { QUOTE_FREE_PATHS } from "@/lib/quote-free-pages";
 import {
   breadcrumbSchema,
   collectionPageSchema,
@@ -122,6 +125,30 @@ describe("guide pages", () => {
   });
 });
 
+describe("pages about named insurers", () => {
+  it("are listed as guides and marked as pages without the form", () => {
+    const listed = GUIDE_PAGES.map((page) => page.path);
+    expect(COMPANY_PAGES.map((page) => page.path)).toEqual([...QUOTE_FREE_PATHS]);
+    for (const page of COMPANY_PAGES) expect(listed).toContain(page.path);
+  });
+
+  it("have no prices, rates, winner or link to the form, and full tables", () => {
+    for (const page of COMPANY_PAGES) {
+      const text = JSON.stringify({ ...page, sources: [] });
+      expect(text).not.toMatch(/\/tilbud|"cta"|\d\s?(%|pct|kr)|billigst|bedst/i);
+      for (const block of page.sections.flatMap((section) => section.blocks)) {
+        if (!("table" in block)) continue;
+        for (const row of block.table.rows) expect(row.cells).toHaveLength(block.table.columns.length);
+      }
+    }
+  });
+
+  it("name our partner: update `ownInterest` when the partner list changes", () => {
+    expect(PARTNERS.map((partner) => partner.name)).toEqual(["BA Agentur (formidler for Tryg)"]);
+    for (const page of COMPANY_PAGES) expect(page.ownInterest).toContain(describePartners().names);
+  });
+});
+
 describe("paid listicles", () => {
   it("exist, are noindex and stay out of the sitemap and the guide list", async () => {
     const { sitemap } = await load("production");
@@ -176,6 +203,7 @@ describe("titles and descriptions in search results", () => {
       ...LANDING_PAGE_LIST.map(landingPageMetadata),
       ...LIFE_EVENT_PAGES.map(lifeEventMetadata),
       ...GUIDE_ARTICLES.map(guideArticleMetadata),
+      ...COMPANY_PAGES.map(companyPageMetadata),
       (await import("./guide/page")).metadata,
       (await import("./om-os/page")).metadata,
       (await import("./partnere/page")).metadata,
@@ -372,7 +400,7 @@ describe("structured data", () => {
   it("names the editors as author and the organization as publisher of every guide", () => {
     const [organization] = siteSchema()["@graph"];
     for (const page of GUIDE_PAGES) {
-      const content = SECTION_PAGES.find(({ path }) => path === page.path);
+      const content = [...SECTION_PAGES, ...COMPANY_PAGES].find(({ path }) => path === page.path);
       const schema = guideSchema({
         path: page.path,
         headline: "x",

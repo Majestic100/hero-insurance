@@ -604,6 +604,12 @@ rigtige leads.
   lead må kun afhænge af det, kunden har oplyst, ikke af om der bliver
   solgt (undtagelsen fra Finanstilsynet).
 
+- [ ] **Siderne om navngivne selskaber (2026-12-30):** tjek fakta igen senest
+  juni 2027, og når et selskab skifter navn eller ejer. Får vi en ny
+  partner, skal teksten "Vores egen interesse" rettes (en test fejler, til
+  det er gjort). Spørg gerne Finanstilsynet, om siderne er i orden:
+  vurderingen er vores egen research, ikke et svar fra dem.
+
 ## Konti og adgang
 
 - [ ] **Google Ads-måling (slået til 2026-12-30).** Tag `AW-18666435257`,
@@ -874,6 +880,12 @@ lancering]** er løst.
 
 Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
 
+- 2026-12-30: Sider om navngivne selskaber (`/guide/tryg-eller-alka` og
+  `/guide/if-topdanmark-eller-gf`) har kun fakta med kilder: ingen priser,
+  rabatsatser, karakterer, vinder eller logoer, og ingen formular eller
+  tilbudsknap, heller ikke i menu, bund eller chat. Formular og
+  sammenligning på samme side kan være forsikringsformidling, som kræver
+  tilladelse (EIOPA Q&A 3168). Tekst: `src/config/company-pages.ts`.
 - 2026-12-30: Dokumenteret samtykkebevis på hvert lead (som TrustedForm), som
   vi selv bygger i stedet for at købe. Sådan findes og kontrolleres et bevis:
   `src/lib/delivery/README.md` (Consent proof).

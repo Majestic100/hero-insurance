@@ -145,6 +145,8 @@ src/
                               footer, sitemap, llms.txt), and the KFST source
     life-events.ts            content of the life-event pages, with sources
     guide-articles.ts         content of the guides built from sections
+    company-pages.ts          facts about two named insurers ("Tryg eller Alka"),
+                              without any link to the form (lib/quote-free-pages.ts)
     insurance-check.ts        questions and rules of the checklist
     article.ts                blocks for long pages (text, table, list, steps, CTA),
                               shared by the three configs above
@@ -475,8 +477,10 @@ identifiers it needs.
    sale. General information about insurance types is fine. Keep pension
    and savings products out, and never ask about health or family
    history, or any other special category under GDPR art. 9, even if a
-   competitor does. The one exception, decided by the owner (2026-11-10):
-   trade union membership for member discounts, only with the separate
+   competitor does. Pages about named insurers (owner, 2026-12-30) hold sourced
+   facts only: no prices, rates, ratings or winner, and no form or link to it
+   anywhere on the page (`src/config/company-pages.ts`). The one exception to
+   art. 9, decided by the owner (2026-11-10): trade union membership for member discounts, only with the separate
    explicit consent `consentMembership`. Stop and ask the owner before building anything that crosses
    this line. Background: `docs/huskeliste.md` (Finanstilsynet).
 
