@@ -24,7 +24,7 @@ import { POST } from "./route";
 
 const lead = {
   email: "test@example.com",
-  phone: "12345678",
+  phone: "20123456",
   firstName: "Test",
   lastName: "Person",
   postalCode: "8000",

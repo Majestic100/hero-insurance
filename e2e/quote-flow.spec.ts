@@ -49,7 +49,7 @@ async function fillContact(page: Page) {
   await expect(page.getByRole("heading", { name: "Dine oplysninger" })).toBeVisible();
   await page.getByLabel("Fulde navn", { exact: true }).fill("Test Testesen");
   await page.getByLabel("E-mail", { exact: true }).fill("Test@Example.dk");
-  await page.getByLabel("Telefonnummer", { exact: true }).fill("+45 12 34 56 78");
+  await page.getByLabel("Telefonnummer", { exact: true }).fill("+45 20 12 34 56");
   // One address field with suggestions; street, postal code and city are
   // read from it, not asked for.
   await page.getByRole("combobox", { name: "Din adresse" }).fill("egevej 5");
@@ -347,7 +347,7 @@ test("a house address from the list fills in BBR facts and the contact address",
   await expect(home).toContainText("Tune");
   await page.getByLabel("Fulde navn", { exact: true }).fill("Test Testesen");
   await page.getByLabel("E-mail", { exact: true }).fill("test@example.dk");
-  await page.getByLabel("Telefonnummer", { exact: true }).fill("12345678");
+  await page.getByLabel("Telefonnummer", { exact: true }).fill("20123456");
   await page.getByLabel("Dit fødselsår", { exact: true }).fill("1985");
   await page.getByRole("radio", { name: "Nej" }).click();
 

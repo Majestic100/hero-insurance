@@ -245,13 +245,23 @@ describe("text formats", () => {
 
   it("normalizes Danish phone numbers to 8 digits", () => {
     const phone: FieldConfig = { ...base, format: "phone-dk" };
-    for (const input of ["12 34 56 78", "+45 12345678", "0045 1234-5678"]) {
+    for (const input of ["20 12 34 56", "+45 20123456", "0045 2012-3456"]) {
       const result = buildFieldSchema(phone).safeParse(input);
-      expect(result.success && result.data, input).toBe("12345678");
+      expect(result.success && result.data, input).toBe("20123456");
     }
     expect(errorFor(phone, "1234567")).toBe(
       "Skriv et dansk telefonnummer med 8 cifre.",
     );
+  });
+
+  it("stops phone numbers that cannot be real", () => {
+    const phone: FieldConfig = { ...base, format: "phone-dk" };
+    for (const input of ["12345678", "00000000", "+45 11 11 11 11", "22222222"]) {
+      expect(errorFor(phone, input), input).toBe("Tjek telefonnummeret. Det ligner ikke et dansk nummer.");
+    }
+    for (const input of ["20123456", "+45 70 70 70 71", "98765432"]) {
+      expect(errorFor(phone, input), input).toBeUndefined();
+    }
   });
 
   it("checks postal codes", () => {

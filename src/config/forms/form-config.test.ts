@@ -284,7 +284,7 @@ describe("contact and consent steps", () => {
     const values = {
       fullName: "Sinan Akdag",
       email: "Sinan@Example.dk",
-      phone: "+45 12 34 56 78",
+      phone: "+45 20 12 34 56",
       homeAddress: { text: "Testvej 1, 2. tv., 2100 København Ø" },
       streetAddress: "Testvej 1, 2. tv.",
       postalCode: "2100",
@@ -298,7 +298,7 @@ describe("contact and consent steps", () => {
     expect(result.success).toBe(true);
     expect(result.data).toMatchObject({
       email: "sinan@example.dk",
-      phone: "12345678",
+      phone: "20123456",
     });
   });
 
@@ -308,7 +308,7 @@ describe("contact and consent steps", () => {
     const contact = {
       fullName: "Test Testesen",
       email: "test@example.dk",
-      phone: "12345678",
+      phone: "20123456",
       homeAddress: { text: "Testvej 1, 2100 København Ø" },
       streetAddress: "Testvej 1",
       postalCode: "2100",

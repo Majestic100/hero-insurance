@@ -9,6 +9,16 @@ export function normalizeDanishPhone(phone: string): string {
 }
 
 /**
+ * Whether 8 digits can be a real Danish number (owner, 2026-12-30: stop
+ * typing errors and made-up numbers before they reach the buyer). Danish
+ * numbers start with 2 to 9, so "12345678" is out, and so is the same digit
+ * eight times. It does not say whether the number is in use.
+ */
+export function isPlausibleDanishPhone(digits: string): boolean {
+  return /^[2-9]\d{7}$/.test(digits) && !/^(\d)\1{7}$/.test(digits);
+}
+
+/**
  * A Danish phone number as people read it: "+45 70 70 70 70". The form
  * only accepts 8 digits; a number that already carries the country code
  * (+45, 0045 or 45 followed by 8 digits) is shown the same way. Anything
