@@ -144,6 +144,19 @@ rigtige leads.
   have en HTTPS-adresse til levering, og de skal have en hemmelig nøgle til
   signaturen og en API-nøgle til resultater (vi laver dem).
 
+- [ ] **Pris: enkelt lead mod pakke** (2026-12-30, Sinans idé). Aftal en
+  højere pris, når leadet har to eller flere forsikringer. `partner_prices`
+  har i dag én pris pr. partner, så pakkeprisen kræver en lille
+  databaseændring, når den er aftalt.
+- [ ] **Links til bilforhandlere og køberrådgivere** (2026-12-30, Sinans
+  idé). Virker uden ny kode, fx
+  `/lp/bil?utm_source=forhandler&utm_medium=qr&utm_campaign=<navn>`. Spørg
+  advokaten om forhandlerens betaling og rolle, før I betaler pr. lead:
+  forhandleren må ikke rådgive om forsikring.
+- [ ] **SMS lige efter formularen** (2026-12-30). GoHighLevel-kontoen har kun
+  et amerikansk nummer. Et svar på "formiddag eller eftermiddag" kræver et
+  dansk nummer, og svaret skal nå rådgiveren, som i dag kun får e-mail.
+
 ## Juridisk (advokat eller GDPR-rådgiver)
 
 - [ ] **Prisspænd til `/lp/pristjek` ("Betaler du for meget?")** (2026-12-30).

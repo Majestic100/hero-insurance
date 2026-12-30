@@ -1,9 +1,10 @@
 "use client";
 
-import type { ChangeEvent, Ref } from "react";
+import { useState, type ChangeEvent, type Ref } from "react";
 
 import { Input } from "@/components/ui/input";
 import type { TextField, TextFormat } from "@/config/forms/types";
+import { buildFieldSchema } from "@/lib/schemas/build-schema";
 import {
   describedBy,
   FieldDescription,
@@ -48,9 +49,16 @@ export function TextInput({
   onChange,
   onBlur,
   inputRef,
-  error,
+  error: submitError,
   onLookupResult,
 }: TextInputProps) {
+  // A wrong phone number is the one mistake nobody can fix afterwards, so it
+  // is checked as soon as the visitor leaves the field.
+  const [leftWith, setLeftWith] = useState<string>();
+  const checkNow = field.format === "phone-dk" && Boolean(value) && value === leftWith;
+  const error =
+    submitError ??
+    (checkNow ? buildFieldSchema(field).safeParse(value).error?.issues[0].message : undefined);
   if (field.readOnly) {
     // Not an input: filled in by autofill only (the city from the postal code).
     return (
@@ -73,7 +81,10 @@ export function TextInput({
     value: value ?? "",
     onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       onChange(event.target.value),
-    onBlur,
+    onBlur: () => {
+      setLeftWith(value);
+      onBlur();
+    },
     placeholder: field.placeholder,
     maxLength: field.maxLength ?? 100,
     autoComplete: field.autoComplete ?? "off",

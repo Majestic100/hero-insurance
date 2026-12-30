@@ -98,7 +98,7 @@ async function homeAddress(page: Page) {
 
 async function sendContact(page: Page) {
   await page.getByLabel("Fulde navn", { exact: true }).fill("Test Testesen");
-  await page.getByLabel("Telefonnummer", { exact: true }).fill("12 34 56 78");
+  await page.getByLabel("Telefonnummer", { exact: true }).fill("20 12 34 56");
   await page.getByLabel("E-mail", { exact: true }).fill("test@example.dk");
   await page.getByRole("checkbox", { name: /blive kontaktet/ }).check();
   await answer(page, "Få mine 3 tilbud");
@@ -472,6 +472,25 @@ test("/lp/guide/dyr-bilforsikring: both start fields open the questions", async 
   await heading(page, "Er det din bil?");
   await yes(page);
   await heading(page, "Hvilken dækning ønsker du?");
+});
+
+test("a made-up phone number is caught as soon as the visitor leaves the field", async ({ page }) => {
+  await page.goto("/lp/bil");
+  await plate(page, "ab12345");
+  await yes(page);
+  await answer(page, /^Ansvar og kasko/);
+  await skipCurrentInsurance(page);
+  await no(page);
+  await aboutYou(page);
+  const phone = page.getByLabel("Telefonnummer", { exact: true });
+  const error = page.getByText("Tjek telefonnummeret. Det ligner ikke et dansk nummer.");
+  await phone.fill("12 34 56 78");
+  await expect(error).toHaveCount(0);
+  await phone.blur();
+  await expect(error).toBeVisible();
+  await phone.fill("20 12 34 56");
+  await phone.blur();
+  await expect(error).toHaveCount(0);
 });
 
 test("an unknown landing page is not found", async ({ page }) => {
