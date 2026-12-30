@@ -92,6 +92,8 @@ export type GhlContactPayload = {
   landing_page: string;
   /** The ad landing page the lead was filled in on, e.g. "lp_bil", or "". */
   lp_slug: string;
+  /** The city in the ad's link (?by=), not the customer's address. */
+  lp_by: string;
   /** Readable Danish summary of all answers, one block per insurance. */
   answers_summary: string;
   /** All answers as JSON text (codes), per insurance type. */
@@ -146,7 +148,7 @@ export type CurrentPriceFields = {
   /** "monthly" or "yearly". */
   current_price_period: string;
   /** The price check's result: "over", "within" or "under" the guiding range, or "". */
-  price_check_status: string;
+  pristjek_status: string;
 };
 
 /** The vehicle found in the motor register for the first plate in the lead. */
@@ -248,7 +250,7 @@ export function currentPriceFields(insurances: readonly StoredInsurance[]): Curr
     return {
       current_price: String(checked.price),
       current_price_period: checked.period,
-      price_check_status: checked.status ?? "",
+      pristjek_status: checked.status ?? "",
     };
   }
   const monthly = all
@@ -257,7 +259,7 @@ export function currentPriceFields(insurances: readonly StoredInsurance[]): Curr
   return {
     current_price: monthly === undefined ? "" : String(monthly),
     current_price_period: monthly === undefined ? "" : "monthly",
-    price_check_status: "",
+    pristjek_status: "",
   };
 }
 
@@ -278,6 +280,7 @@ function attributionFields(input: unknown) {
     utm_id: clean.utm_id ?? "",
     landing_page: clean.landing_page ?? "",
     lp_slug: clean.lp_slug ?? "",
+    lp_by: clean.lp_by ?? "",
   };
 }
 

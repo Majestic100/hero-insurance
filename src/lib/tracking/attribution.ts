@@ -12,6 +12,7 @@
  * No React, no server-only code: the parser is shared with the API route.
  */
 
+import { cleanCity } from "@/lib/lp/city";
 import { hasMarketingConsent, readBrowserConsent } from "./consent";
 import { clearStoredClickId, persistClickId } from "./meta-ids";
 
@@ -26,9 +27,9 @@ export const UTM_KEYS = [
   "utm_id",
 ] as const;
 
-/** `lp_slug`: the ad landing page the lead came through, e.g. "lp_bil" (/lp/bil). */
+/** `lp_slug`: the ad landing page the lead came through, e.g. "lp_bil" (/lp/bil). `lp_by`: the city in the ad's link (?by=). */
 export type Attribution = Partial<
-  Record<(typeof UTM_KEYS)[number] | "landing_page" | "lp_slug", string>
+  Record<(typeof UTM_KEYS)[number] | "landing_page" | "lp_slug" | "lp_by", string>
 >;
 
 /** Longest value kept per key; Meta ad names can be long, nothing more. */
@@ -42,7 +43,7 @@ export function cleanAttribution(input: unknown): Attribution | undefined {
   if (!input || typeof input !== "object") return undefined;
   const source = input as Record<string, unknown>;
   const result: Attribution = {};
-  for (const key of [...UTM_KEYS, "landing_page", "lp_slug"] as const) {
+  for (const key of [...UTM_KEYS, "landing_page", "lp_slug", "lp_by"] as const) {
     const value = source[key];
     if (typeof value === "string" && value.trim()) {
       result[key] = value.trim().slice(0, MAX_LENGTH);
@@ -55,8 +56,13 @@ export function cleanAttribution(input: unknown): Attribution | undefined {
   if (result.landing_page && !result.landing_page.startsWith("/")) {
     delete result.landing_page;
   }
-  if (result.lp_slug && !/^lp_[a-z]{1,30}$/.test(result.lp_slug)) {
+  if (result.lp_slug && !/^lp_[a-z0-9_]{1,50}$/.test(result.lp_slug)) {
     delete result.lp_slug;
+  }
+  if (result.lp_by) {
+    const city = cleanCity(result.lp_by);
+    if (city) result.lp_by = city;
+    else delete result.lp_by;
   }
   return result.lp_slug || UTM_KEYS.some((key) => result[key]) ? result : undefined;
 }

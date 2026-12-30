@@ -115,7 +115,10 @@ export type LpScreen = Base &
 type Draft = LpScreen extends infer S ? (S extends LpScreen ? Omit<S, "progress"> : never) : never;
 
 const HOME_TYPES: readonly InsuranceType[] = ["house", "home_contents"];
+/** Insurances of the home the visitor lives in, so one address does for both. */
 export const isHomeType = (type: InsuranceType) => HOME_TYPES.includes(type);
+/** Starts with an address and what BBR knows about it. */
+const hasAddress = (type: InsuranceType) => isHomeType(type) || type === "holiday_home";
 
 /** Asked on their own screens before the contact step. */
 const ABOUT_FIELDS = ["birthYear", "rkiRegistered"];
@@ -174,7 +177,7 @@ function typeScreens(
   const screens: Draft[] = [];
   let filled: string[] = [];
 
-  if (isHomeType(type)) {
+  if (hasAddress(type)) {
     const home = state.homes?.[type];
     if (!home?.copied) {
       screens.push({
@@ -195,7 +198,7 @@ function typeScreens(
         done: () => fields.every((field) => isValidAnswer(step, field, values)),
       });
     }
-  } else {
+  } else if (type === "car") {
     const car = state.car;
     // Asked again after the price check only to correct it.
     if (!priceChecked || car?.rejected) {
@@ -289,8 +292,12 @@ export function buildScreens(page: LpPage, values: FormValues): LpScreen[] {
       }),
     );
   }
-  for (const { type, question: text } of flow?.bundles ?? []) {
+  for (const { type, question: text, unless } of flow?.bundles ?? []) {
     const answer = state.bundle?.[type];
+    if (unless && answer !== "yes") {
+      const [about, name] = unless.answer.split(".");
+      if ((values[about] as FormValues | undefined)?.[name] === unless.equals) continue;
+    }
     const slug = INSURANCE_TYPE_INFO[type].slug;
     parts.push({
       screens: [
@@ -385,7 +392,7 @@ export function lpLeadValues(page: LpPage, values: FormValues): FormValues {
 
 /** Step id in the anonymous step counter, e.g. "lp-bil-start". */
 export function lpCounterId(page: LpPage, screenId: string): string {
-  return `lp-${page.slug}-${screenId}`;
+  return `lp-${page.guide ? "guide-" : ""}${page.slug}-${screenId}`;
 }
 
 /** Counts what is picked on the start screen, e.g. "valg-bil". */

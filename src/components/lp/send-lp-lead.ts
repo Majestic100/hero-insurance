@@ -4,6 +4,7 @@ import { RECEIPT_STORAGE_KEY, type StoredReceipt } from "@/lib/form/receipt-stor
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
 import { splitFullName } from "@/lib/leads/full-name";
 import { receiptReference } from "@/lib/leads/receipt";
+import { CITY_PARAM, cleanCity } from "@/lib/lp/city";
 import { lpLeadValues, lpState } from "@/lib/lp/screens";
 import { parseKroner } from "@/lib/pristjek";
 import { getAttribution } from "@/lib/tracking/attribution";
@@ -31,7 +32,12 @@ export async function sendLpLead(
       body: JSON.stringify({
         submissionId,
         values,
-        attribution: { landing_page: lpPath(page), ...getAttribution(), lp_slug: lpSlug(page) },
+        attribution: {
+          landing_page: lpPath(page),
+          ...getAttribution(),
+          lp_slug: lpSlug(page),
+          lp_by: cleanCity(new URLSearchParams(window.location.search).get(CITY_PARAM)) || undefined,
+        },
         fbc: fbcFromClickId(),
         ...(page.start === "price" &&
           price && {

@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 
 import { formConfig } from "@/config/forms";
+import { LP_GUIDES } from "@/config/lp-guides";
 import { LP_PAGE_LIST } from "@/config/lp-pages";
 import { getSupabaseServerClient } from "@/lib/db/server";
 import { parseServerEnv } from "@/lib/env/server";
@@ -10,7 +11,7 @@ import { parseFunnelHit } from "@/lib/tracking/funnel";
 const MAX_BODY_BYTES = 1_000;
 const STEP_IDS = [
   ...formConfig.steps.map((step) => step.id),
-  ...LP_PAGE_LIST.flatMap(lpCounterIds),
+  ...[...LP_PAGE_LIST, ...LP_GUIDES.map(({ page }) => page)].flatMap(lpCounterIds),
 ];
 
 /**

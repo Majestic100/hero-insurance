@@ -93,18 +93,21 @@ src/
                               life-event pages (config/life-events.ts); every
                               occasion is in guide/hvornaar-skifte-forsikring
     artikel/                  listicles for paid traffic, noindex (config/listicles.tsx)
-    lp/bil, lp/hus, lp/indbo, lp/saml, lp/prisstigning, lp/elbil,
-    lp/huskoeb, lp/pristjek
-                              ad landing pages, noindex (config/lp-pages.ts): plate
+    lp/[slug]                 ad landing pages, noindex. A new one is one entry in
+                              config/lp-pages.ts, no new route: plate
                               or address first, then one question per screen from
                               the form config, extra insurances with yes/no, own
                               draft. lp/saml starts by picking bil, hus and indbo.
+                              ?by=Aarhus puts the city in the headline (lib/lp/city.ts).
                               lp/prisstigning and lp/pristjek (price check) pick a
                               flow and reuse its questions. lp/pristjek is a 404 on
                               Vercel until config/pristjek-ranges.ts has documented
                               ranges (never guess them).
                               Screens in lib/lp/screens.ts, UI in
                               components/lp/. The quote form is separate
+    lp/guide/[slug]           advertorials for cold Meta traffic, noindex, marked
+                              "Annonce" (config/lp-guides.ts): a short text with the
+                              start field twice, which opens the same flow
     partner/status/           partner confirms a status from the e-mail buttons
                               (?t=<signed token>), noindex
     api/                      server endpoints (route handlers)
