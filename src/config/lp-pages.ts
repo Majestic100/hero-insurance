@@ -90,7 +90,7 @@ export const LP_PAGES = {
     bundles: [],
     start: "choose",
     title: "Få tilbud på dine forsikringer samlet",
-    subtitle: "Vælg en eller flere, så tager vi dem én ad gangen.",
+    subtitle: "Vælg en eller flere forsikringer.",
     startButton: "Fortsæt",
   },
 } as const satisfies Record<string, LpPage>;
