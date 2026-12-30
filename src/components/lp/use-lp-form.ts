@@ -6,7 +6,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { formConfig, INSURANCE_SELECTION_FIELD } from "@/config/forms";
 import type { InsuranceType } from "@/config/forms/insurance-types";
 import type { AddressValue } from "@/config/forms/types";
-import type { LpPage } from "@/config/lp-pages";
+import { LP_PAGES, type LpFlowKey, type LpPage } from "@/config/lp-pages";
 import { fitsField, getAutofillRequests, runAutofill } from "@/lib/form/autofill";
 import { clearDraft, draftableValues, loadDraft, LP_STORAGE_KEY, saveDraft } from "@/lib/form/draft";
 import { fieldLookupUrl, runFieldLookup } from "@/lib/form/field-lookup";
@@ -17,6 +17,7 @@ import {
   isHomeType,
   LP_STATE,
   lpDefaultValues,
+  lpFlowPage,
   lpSelectedTypes,
   lpState,
   typeStep,
@@ -183,6 +184,18 @@ export function useLpForm(page: LpPage) {
     }
   }
 
+  /** The flow picked on a page with entries, with what follows from it. */
+  function setFlow(flow: LpFlowKey) {
+    const before = lpFlowPage(page, lpState(form.getValues()));
+    for (const [from, clear] of [[before, true], [LP_PAGES[flow] as LpPage, false]] as const) {
+      for (const [type, answers] of Object.entries(from?.presets ?? {})) {
+        for (const [name, value] of Object.entries(answers)) set(`${type}.${name}`, clear ? "" : value);
+      }
+    }
+    patchState({ flow });
+    set(INSURANCE_SELECTION_FIELD, lpSelectedTypes(page, lpState(form.getValues())));
+  }
+
   /** The insurances picked on the start screen of a page with choices. */
   function setChosen(chosen: InsuranceType[]) {
     patchState({ chosen });
@@ -203,7 +216,9 @@ export function useLpForm(page: LpPage) {
     clearDraft(LP_STORAGE_KEY);
   }
 
-  return { form, values, set, patchCar, setPlate, lookupPlate, lookupHome, copyHome, setChosen, answerBundle, finish };
+  return {
+    form, values, flow: lpFlowPage(page, lpState(values)), setFlow, patchState, set, patchCar, setPlate, lookupPlate, lookupHome, copyHome, setChosen, answerBundle, finish,
+  };
 }
 
 export type LpForm = ReturnType<typeof useLpForm>;

@@ -23,6 +23,8 @@ Our side is two small pieces, both off until their env var is set:
   `utm_campaign`, `utm_content` (Meta ad name), `utm_term`, `utm_id`
   (Meta ad id, `{{ad.id}}`, digits only), `landing_page`,
   `lp_slug` (the ad landing page, e.g. "lp_bil", or empty),
+  `current_price`, `current_price_period` ("monthly" or "yearly") and
+  `price_check_status` ("over", "within", "under" or empty, from /lp/pristjek),
   `partner_names` (who will contact the customer, e.g. "A, B og C"),
   `partner_count`, `marketing_consent`, `marketing_consent_version`,
   `marketing_consent_at`, `source`.

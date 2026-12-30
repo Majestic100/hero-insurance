@@ -235,6 +235,8 @@ export type AddressValue = { text: string; id?: string };
  */
 export type AddressField = BaseField & {
   type: "address";
+  /** Known already: searched for together with the street and house number. */
+  postalCode?: string;
   placeholder?: string;
 };
 

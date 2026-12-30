@@ -32,10 +32,13 @@ export function LpChooseStart({
   lp,
   choices,
   buttonLabel,
+  hideLegend = false,
   onDone,
 }: {
   lp: LpForm;
   choices: readonly LpChoice[];
+  /** The screen's heading asks the question. */
+  hideLegend?: boolean;
   buttonLabel: string;
   onDone: () => void;
 }) {
@@ -62,7 +65,9 @@ export function LpChooseStart({
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-3">
       <fieldset aria-describedby={missing ? `${id}-error` : undefined}>
-        <legend className="mb-3 font-heading text-lg font-semibold">Hvad vil du have tilbud på?</legend>
+        <legend className={hideLegend ? "sr-only" : "mb-3 font-heading text-lg font-semibold"}>
+          Hvad vil du have tilbud på?
+        </legend>
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {choices.map(({ type, label }, index) => {
             const Icon = INSURANCE_ICONS[type];
@@ -207,6 +212,7 @@ export function LpAddressStart({
   const step = typeStep(type);
   const field = step.fields.find((candidate) => candidate.name === "address")!;
   const path = `${type}.address`;
+  const postalCode = lpState(lp.values).price?.postalCode;
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -223,7 +229,14 @@ export function LpAddressStart({
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-3">
-      <FieldRenderer step={step} field={{ ...field, description: undefined }} control={lp.form.control} />
+      <FieldRenderer step={step} field={{
+          ...field,
+          description: undefined,
+          ...(field.type === "address" &&
+            postalCode && { postalCode, placeholder: "Fx Strandvejen 12" }),
+        }}
+        control={lp.form.control}
+      />
       <NextButton busy={busy} busyLabel="Henter boligens data">
         {buttonLabel}
       </NextButton>

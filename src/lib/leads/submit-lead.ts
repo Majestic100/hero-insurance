@@ -1,12 +1,14 @@
 import "server-only";
 
 import { formConfig } from "@/config/forms";
+import { LP_PAGES } from "@/config/lp-pages";
 import { leadValueDkk } from "@/config/meta-values";
 import { PARTNERS } from "@/config/partners";
 import { getSupabaseServerClient } from "@/lib/db/server";
 import { routeLead } from "@/lib/delivery/routing";
 import { splitFullName } from "./full-name";
 import { getSelectedTypes, type FormValues } from "@/lib/form/step-sequence";
+import type { PriceCheckRecord } from "@/lib/pristjek";
 import { buildFormSchema } from "@/lib/schemas/build-schema";
 import { addRegistryData } from "./registry-data";
 import { toLeadPayload, type BrowserContext, type LeadTracking } from "./to-payload";
@@ -50,6 +52,7 @@ export async function submitLead(
   values: FormValues,
   submissionId: string,
   tracking: LeadTracking,
+  priceCheck?: PriceCheckRecord,
 ): Promise<SubmitLeadResult> {
   values = withHomeAddress(values);
   const result = buildFormSchema(formConfig, values).safeParse(values);
@@ -84,7 +87,7 @@ export async function submitLead(
     return { ok: true, leadId: existing.data.id, created: false, lead };
   }
 
-  const enriched = await addRegistryData(formConfig, result.data);
+  const enriched = addPriceCheck(await addRegistryData(formConfig, result.data), priceCheck);
   const payload = {
     ...toLeadPayload(formConfig, enriched, submissionId, tracking),
     deliveries: routeLead(PARTNERS, getSelectedTypes(enriched)),
@@ -101,6 +104,16 @@ export async function submitLead(
     await saveBrowserContext(leadId, tracking.browser);
   }
   return { ok: true, leadId, created: true, lead };
+}
+
+/**
+ * Keeps the price check (/lp/pristjek) with the answers of the insurance it
+ * was about, so it is deleted together with them.
+ */
+export function addPriceCheck(values: FormValues, priceCheck?: PriceCheckRecord): FormValues {
+  const type = priceCheck && LP_PAGES[priceCheck.type].primary;
+  if (!type || !getSelectedTypes(values).includes(type)) return values;
+  return { ...values, [type]: { ...(values[type] as FormValues), priceCheck } };
 }
 
 /**

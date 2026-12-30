@@ -93,11 +93,16 @@ src/
                               life-event pages (config/life-events.ts); every
                               occasion is in guide/hvornaar-skifte-forsikring
     artikel/                  listicles for paid traffic, noindex (config/listicles.tsx)
-    lp/bil, lp/hus, lp/indbo, lp/saml
+    lp/bil, lp/hus, lp/indbo, lp/saml, lp/prisstigning, lp/elbil,
+    lp/huskoeb, lp/pristjek
                               ad landing pages, noindex (config/lp-pages.ts): plate
                               or address first, then one question per screen from
                               the form config, extra insurances with yes/no, own
                               draft. lp/saml starts by picking bil, hus and indbo.
+                              lp/prisstigning and lp/pristjek (price check) pick a
+                              flow and reuse its questions. lp/pristjek is a 404 on
+                              Vercel until config/pristjek-ranges.ts has documented
+                              ranges (never guess them).
                               Screens in lib/lp/screens.ts, UI in
                               components/lp/. The quote form is separate
     partner/status/           partner confirms a status from the e-mail buttons
@@ -140,6 +145,7 @@ src/
     insurance-check.ts        questions and rules of the checklist
     article.ts                blocks for long pages (text, table, list, steps, CTA),
                               shared by the three configs above
+    pristjek-ranges.ts        guiding price ranges of lp/pristjek (placeholders)
     retention.ts              how long leads are kept (privacy policy, cron)
   lib/
     db/                       Supabase server client, queries, generated DB types

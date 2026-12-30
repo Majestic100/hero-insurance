@@ -23,17 +23,17 @@ export function LpQuestion({
   step,
   field,
   onDone,
-  onBack,
+  toPlate,
 }: {
   lp: LpForm;
   step: StepConfig;
   field: FieldConfig;
   onDone: () => void;
-  onBack: () => void;
+  toPlate: () => void;
 }) {
   const path = fieldPath(step, field);
   const value = stepValues(step, lp.values)[field.name];
-  const why = LP_WHY[path];
+  const why = lp.flow?.why?.[path] ?? LP_WHY[path];
   const description = field.description === why ? undefined : field.description;
   const car = lpState(lp.values).car;
 
@@ -61,7 +61,7 @@ export function LpQuestion({
   return (
     <>
       {path === "car.make" && car?.failed && (
-        <LookupFailed lp={lp} car={car} onDone={onDone} onBack={onBack} />
+        <LookupFailed lp={lp} car={car} onDone={onDone} toPlate={toPlate} />
       )}
       <ScreenHeading type={step.insuranceType}>{field.label}</ScreenHeading>
       {description && <p className="mt-2 text-muted-foreground">{description}</p>}
@@ -104,12 +104,12 @@ function LookupFailed({
   lp,
   car,
   onDone,
-  onBack,
+  toPlate,
 }: {
   lp: LpForm;
   car: LpCarState;
   onDone: () => void;
-  onBack: () => void;
+  toPlate: () => void;
 }) {
   return (
     <div role="status" className="mb-6 flex gap-2 rounded-lg border bg-accent p-4">
@@ -118,7 +118,7 @@ function LookupFailed({
         {car.failed === "not-found" ? (
           <>
             Vi kan ikke finde {car.plate} i Motorregistret. Udfyld bilens oplysninger her, eller{" "}
-            <button type="button" className={TEXT_LINK} onClick={onBack}>
+            <button type="button" className={TEXT_LINK} onClick={toPlate}>
               ret nummerpladen
             </button>
             .

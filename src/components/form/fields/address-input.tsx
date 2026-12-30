@@ -46,6 +46,15 @@ async function searchAddresses(query: string, signal: AbortSignal): Promise<Sugg
   return suggestions;
 }
 
+/** With a known postal code: "Egevej 5" is searched for as "Egevej 5, 4030" first. */
+async function searchNear(query: string, postalCode: string | undefined, signal: AbortSignal) {
+  if (postalCode && /\d[a-zæøå]?$/i.test(query) && !/\d{4}/.test(query)) {
+    const near = await searchAddresses(`${query}, ${postalCode}`, signal);
+    if (near.length > 0) return near;
+  }
+  return searchAddresses(query, signal);
+}
+
 /**
  * An address with suggestions while typing (a combobox). Picking a
  * suggestion stores its DAR id, which other fields use to fill in facts
@@ -76,7 +85,7 @@ export function AddressInput({
     }
     const controller = new AbortController();
     const timer = setTimeout(() => {
-      searchAddresses(query, controller.signal)
+      searchNear(query, field.postalCode, controller.signal)
         .then((items) => {
           setResults({ query, items });
           setActive(-1);
@@ -89,7 +98,7 @@ export function AddressInput({
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query, picked]);
+  }, [query, picked, field.postalCode]);
 
   const current = !picked && results?.query === query ? results.items : [];
   const showList = open && current.length > 0;

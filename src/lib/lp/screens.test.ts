@@ -21,6 +21,15 @@ const chosenOn = (page: LpPage) => page.choices?.map(({ type }) => type);
 const ids = (page: LpPage, v: FormValues) =>
   buildScreens(page, v).map((screen) => screen.id);
 
+/** Every page, and every flow an entry page can lead into, with all extras. */
+const EVERYTHING: { page: LpPage; state: LpState }[] = (LP_PAGE_LIST as readonly LpPage[]).flatMap((page) =>
+  (page.entries?.map(({ flow }) => flow) ?? [undefined]).map((flow) => {
+    const asked: LpPage = flow ? LP_PAGES[flow] : page;
+    const bundle = Object.fromEntries(asked.bundles.map(({ type }) => [type, "yes" as const]));
+    return { page, state: { flow, bundle, chosen: chosenOn(asked) } };
+  }),
+);
+
 describe("landing page screens", () => {
   it("asks for the car's facts only when the plate lookup did not answer", () => {
     const found = ids(LP_PAGES.bil, values(LP_PAGES.bil, { car: { plate: "AB12345", status: "found" } }));
@@ -78,11 +87,61 @@ describe("landing page screens", () => {
     ]);
   });
 
+  it("leads from one tap on /lp/prisstigning into the picked page's questions", () => {
+    const page = LP_PAGES.prisstigning;
+    expect(ids(page, values(page, {}))[0]).toBe("start");
+    expect(lpSelectedTypes(page, {})).toEqual([]);
+    const house = ids(page, values(page, { flow: "hus" }));
+    expect(house.slice(0, 2)).toEqual(["start", "hus-adresse"]);
+    expect(house).toContain("tilvalg-indbo");
+    expect(lpSelectedTypes(page, { flow: "hus" })).toEqual(["house"]);
+
+    expect(ids(page, values(page, { flow: "saml" })).slice(0, 2)).toEqual(["start", "valg"]);
+    expect(lpSelectedTypes(page, { flow: "saml", chosen: ["car"] })).toEqual(["car"]);
+  });
+
+  it("does not ask an electric car owner about the fuel", () => {
+    const page = LP_PAGES.elbil;
+    const start = lpDefaultValues(page);
+    expect((start.car as FormValues).fuelType).toBe("electric");
+    const manual = { ...start, car: { ...(start.car as FormValues), hasLicensePlate: "no" } };
+    const screens = ids(page, { ...manual, lp: { car: { status: "manual" } } });
+    expect(screens).toContain("bil-make");
+    expect(screens).not.toContain("bil-fuel-type");
+  });
+
+  it("asks a house buyer only for the price of the home besides the house", () => {
+    const page = LP_PAGES.huskoeb;
+    const screens = ids(page, values(page, {}));
+    expect(screens.filter((id) => id.startsWith("ejerskifte-"))).toEqual(["ejerskifte-sale-price"]);
+    expect(screens).not.toContain("hus-current-insurer");
+    expect(lpSelectedTypes(page, {})).toEqual(["house", "change_of_ownership"]);
+    const house = { address: EGEVEJ, buildYear: 1970, livingArea: 124 };
+    expect(lpLeadValues(page, values(page, {}, { house })).change_of_ownership).toMatchObject(house);
+    expect((lpDefaultValues(page).change_of_ownership as FormValues).role).toBe("buyer");
+  });
+
+  it("never asks for the type, plate or price again after the price check", () => {
+    const page = LP_PAGES.pristjek;
+    const price = { text: "500", period: "monthly", postalCode: "" } as const;
+    const car = { plate: "AB12345", status: "found" } as const;
+    const state: LpState = { flow: "bil", price, car };
+    const plate = { car: { hasLicensePlate: "yes", licensePlate: "AB12345" } };
+    const screens = ids(page, values(page, state, plate));
+    expect(screens.slice(0, 4)).toEqual(["start", "resultat", "bil-bekraeft", "bil-coverage"]);
+    expect(screens).not.toContain("bil-current-monthly-price");
+    expect(currentIndex(buildScreens(page, values(page, state, plate)), "kontakt")).toBe(1);
+    // "Nej" to the car: the plate can be corrected.
+    expect(ids(page, values(page, { ...state, car: { rejected: true } }))).toContain("bil-nummerplade");
+    // Postal code first for a home.
+    const home = buildScreens(page, values(page, { flow: "hus", price }));
+    expect(home[0].done()).toBe(false);
+  });
+
   it("never moves the progress bar back", () => {
-    for (const page of LP_PAGE_LIST) {
-      const bundle = Object.fromEntries(page.bundles.map(({ type }) => [type, "yes" as const]));
-      for (const state of [{}, { bundle }, { bundle, chosen: chosenOn(page) }]) {
-        const progress = buildScreens(page, values(page, state)).map((screen) => screen.progress);
+    for (const { page, state } of EVERYTHING) {
+      for (const now of [{}, state]) {
+        const progress = buildScreens(page, values(page, now)).map((screen) => screen.progress);
         expect(progress).toEqual([...progress].sort((a, b) => a - b));
       }
     }
@@ -96,14 +155,13 @@ describe("landing page screens", () => {
   it("picks no answer in advance and never sends its own state", () => {
     const start = lpDefaultValues(LP_PAGES.indbo);
     expect((start.home_contents as FormValues).tenure).toBeUndefined();
-    expect(lpLeadValues(start)).not.toHaveProperty("lp");
+    expect(lpLeadValues(LP_PAGES.indbo, start)).not.toHaveProperty("lp");
   });
 
   it("counts every screen under an id the step counter accepts", () => {
-    for (const page of LP_PAGE_LIST) {
+    for (const { page, state } of EVERYTHING) {
       const allowed = lpCounterIds(page);
-      const bundle = Object.fromEntries(page.bundles.map(({ type }) => [type, "yes" as const]));
-      for (const id of ids(page, values(page, { bundle, chosen: chosenOn(page) }))) {
+      for (const id of ids(page, values(page, state))) {
         expect(allowed).toContain(`lp-${page.slug}-${id}`);
       }
       // Limit of step_id in funnel_step_counts.
@@ -112,6 +170,8 @@ describe("landing page screens", () => {
   });
 
   it("lives under /lp", () => {
-    expect(LP_PAGE_LIST.map(lpPath)).toEqual(["/lp/bil", "/lp/hus", "/lp/indbo", "/lp/saml"]);
+    expect(LP_PAGE_LIST.map(lpPath)).toEqual(
+      ["bil", "hus", "indbo", "saml", "prisstigning", "elbil", "huskoeb", "pristjek"].map((slug) => `/lp/${slug}`),
+    );
   });
 });

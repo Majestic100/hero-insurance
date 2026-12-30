@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
     // production build run elsewhere (next start in CI and e2e tests) must
     // not load the BotID client, or every protected request fails.
     NEXT_PUBLIC_BOTID_ENABLED: process.env.VERCEL === "1" ? "true" : "false",
+    // The price check without real ranges yet: only outside Vercel.
+    NEXT_PUBLIC_PRISTJEK_PLACEHOLDERS: process.env.VERCEL === "1" ? "false" : "true",
     NEXT_PUBLIC_GOOGLE_ADS_ID: googleAdsId,
     NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL: googleAdsLeadLabel,
   },

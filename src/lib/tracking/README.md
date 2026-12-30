@@ -36,6 +36,7 @@ consent. Everything is off until Meta is configured (see `.env.example`).
   | lp_start | `start` on `lp-<slug>-start` | `lp_start` |
   | lp_step | `view` and `completed` per screen | `lp_step` |
   | lp_bundle_yes / lp_bundle_no | `completed` on `lp-<slug>-tilvalg-<type>-ja` / `-nej` | `lp_bundle_yes` / `lp_bundle_no` |
+  | pristjek_calculated | `completed` on `lp-pristjek-resultat-over` / `-within` / `-under` | `pristjek_calculated` |
   | lead | `submitted` on `lp-<slug>-kontakt` | the normal `Lead` (Pixel and server) |
 
   `attribution.lp_slug` (e.g. `lp_bil`) follows the lead, also without UTMs.

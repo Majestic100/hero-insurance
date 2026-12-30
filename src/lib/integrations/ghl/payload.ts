@@ -5,6 +5,7 @@ import {
 import { MEMBERSHIP_OPTIONS } from "@/config/forms/steps/membership";
 import { searchReasonLabel } from "@/config/forms/steps/search-reason";
 import { cleanAttribution } from "@/lib/tracking/attribution";
+import type { PriceCheckRecord } from "@/lib/pristjek";
 import { formConfig } from "@/config/forms";
 import type { InsuranceType } from "@/config/forms/insurance-types";
 import type { FormConfig } from "@/config/forms/types";
@@ -111,7 +112,7 @@ export type GhlContactPayload = {
   marketing_consent_version: string;
   marketing_consent_at: string;
   source: "blivgodtforsikret";
-} & PropertyFields & VehicleFields;
+} & PropertyFields & VehicleFields & CurrentPriceFields;
 
 /**
  * The home the lead is about, as fields of their own (owner, 2026-12-17):
@@ -132,6 +133,20 @@ export type PropertyFields = {
   roof_type_source: string;
   tenure: string;
   tenure_source: string;
+};
+
+/**
+ * What the customer pays today for the first insurance with a price: as
+ * typed in the price check (/lp/pristjek), else the answer to "Hvad betaler
+ * du ca. om måneden i dag?". Empty strings when it is not known.
+ */
+export type CurrentPriceFields = {
+  /** Whole kroner, e.g. "5500". */
+  current_price: string;
+  /** "monthly" or "yearly". */
+  current_price_period: string;
+  /** The price check's result: "over", "within" or "under" the guiding range, or "". */
+  price_check_status: string;
 };
 
 /** The vehicle found in the motor register for the first plate in the lead. */
@@ -226,6 +241,26 @@ export function vehicleFields(insurances: readonly StoredInsurance[]): VehicleFi
   };
 }
 
+export function currentPriceFields(insurances: readonly StoredInsurance[]): CurrentPriceFields {
+  const all = insurances.map((row) => (row.answers ?? {}) as Record<string, unknown>);
+  const checked = all.map(({ priceCheck }) => priceCheck as PriceCheckRecord | undefined).find(Boolean);
+  if (checked) {
+    return {
+      current_price: String(checked.price),
+      current_price_period: checked.period,
+      price_check_status: checked.status ?? "",
+    };
+  }
+  const monthly = all
+    .map(({ currentMonthlyPrice }) => currentMonthlyPrice)
+    .find((price): price is number => typeof price === "number");
+  return {
+    current_price: monthly === undefined ? "" : String(monthly),
+    current_price_period: monthly === undefined ? "" : "monthly",
+    price_check_status: "",
+  };
+}
+
 /** "A", "A og B", "A, B og C". */
 export function joinDanish(names: readonly string[]): string {
   if (names.length <= 1) return names[0] ?? "";
@@ -280,6 +315,7 @@ export function buildGhlContactPayload(lead: GhlLeadInput): GhlContactPayload {
     source: "blivgodtforsikret",
     ...propertyFields(lead.insurances),
     ...vehicleFields(lead.insurances),
+    ...currentPriceFields(lead.insurances),
   };
 }
 

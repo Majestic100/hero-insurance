@@ -6,12 +6,13 @@ import { useEffect, useRef, useState } from "react";
 
 import { Progress } from "@/components/ui/progress";
 import { carMakeLogo } from "@/config/car-make-logos";
-import type { LpPage } from "@/config/lp-pages";
+import type { LpFlowKey, LpPage } from "@/config/lp-pages";
 import { buildScreens, currentIndex, lpSelectedTypes, lpState, type LpScreen } from "@/lib/lp/screens";
-import { countLpChoices, countLpCompleted, countLpLead, trackLpBundle, trackLpStart, trackLpStep } from "@/lib/tracking/lp";
+import { countLpChoices, countLpCompleted, countLpFlow, countLpLead, trackLpBundle, trackLpStart, trackLpStep } from "@/lib/tracking/lp";
 import { LpContact } from "./lp-contact";
 import { LpHome } from "./lp-home";
 import { LpQuestion } from "./lp-question";
+import { LpPriceResult, LpPriceStart } from "./lp-price";
 import { LpAddressStart, LpChooseStart, LpPlateStart, LpTrustPoints } from "./lp-start";
 import { ChoiceButtons, ScreenHeading } from "./parts";
 import { sendLpLead } from "./send-lp-lead";
@@ -94,6 +95,17 @@ export function LpFlow({ page }: { page: LpPage }) {
     return undefined;
   }
 
+  function countChoices() {
+    countLpChoices(page, lpSelectedTypes(page, lpState(form.getValues())));
+  }
+
+  /** Back to the plate, to correct it or go on without. */
+  function toPlate() {
+    lp.patchCar({ rejected: true });
+    const plate = buildScreens(page, form.getValues()).find((item) => item.kind === "plate");
+    goToScreen(plate?.id ?? "start");
+  }
+
   function start() {
     trackLpStart(page);
     advance();
@@ -117,11 +129,28 @@ export function LpFlow({ page }: { page: LpPage }) {
               choices={page.choices ?? []}
               buttonLabel={page.startButton}
               onDone={() => {
-                countLpChoices(page, lpSelectedTypes(page, lpState(form.getValues())));
+                countChoices();
                 start();
               }}
             />
           )}
+          {screen.kind === "pick" && (
+            <>
+              <p className="mb-3 font-heading text-lg font-semibold">Hvilken forsikring er steget?</p>
+              <ChoiceButtons
+                label="Hvilken forsikring er steget?"
+                columns
+                options={(page.entries ?? []).map(({ flow, label }) => ({ value: flow, label }))}
+                value={lpState(values).flow}
+                onChoose={(flow) => {
+                  lp.setFlow(flow as LpFlowKey);
+                  countLpFlow(page, flow);
+                  start();
+                }}
+              />
+            </>
+          )}
+          {screen.kind === "price" && <LpPriceStart lp={lp} page={page} onDone={start} />}
           {screen.kind === "plate" && (
             <LpPlateStart lp={lp} buttonLabel={page.startButton} onDone={start} />
           )}
@@ -161,7 +190,8 @@ export function LpFlow({ page }: { page: LpPage }) {
             screen={screen}
             lp={lp}
             onDone={advance}
-            onBack={() => goToScreen(screens[index - 1].id)}
+            onChosen={countChoices}
+            toPlate={toPlate}
             onBundle={(yes) => trackLpBundle(page, screen.id, yes)}
             onSubmit={submit}
           />
@@ -175,14 +205,16 @@ function Screen({
   screen,
   lp,
   onDone,
-  onBack,
+  onChosen,
+  toPlate,
   onBundle,
   onSubmit,
 }: {
   screen: LpScreen;
   lp: LpForm;
   onDone: () => void;
-  onBack: () => void;
+  onChosen: () => void;
+  toPlate: () => void;
   onBundle: (yes: boolean) => void;
   onSubmit: () => Promise<string | undefined>;
 }) {
@@ -190,9 +222,30 @@ function Screen({
   const [busy, setBusy] = useState(false);
 
   switch (screen.kind) {
-    case "choose":
+    case "pick":
+    case "price":
       // Always the first screen, shown by LpFlow.
       return null;
+    case "result":
+      return <LpPriceResult lp={lp} onDone={onDone} />;
+    case "choose":
+      return (
+        <>
+          <ScreenHeading>Hvad vil du have tilbud på?</ScreenHeading>
+          <div className="mt-6">
+            <LpChooseStart
+              lp={lp}
+              choices={lp.flow?.choices ?? []}
+              buttonLabel="Fortsæt"
+              hideLegend
+              onDone={() => {
+                onChosen();
+                onDone();
+              }}
+            />
+          </div>
+        </>
+      );
     case "plate":
       return (
         <>
@@ -224,9 +277,7 @@ function Screen({
                 lp.patchCar({ ...car, status: "found", confirmed: true });
                 onDone();
               } else {
-                // Back to the plate, to correct it or go on without.
-                lp.patchCar({ rejected: true });
-                onBack();
+                toPlate();
               }
             }}
           />
@@ -244,7 +295,7 @@ function Screen({
     case "home":
       return <LpHome lp={lp} type={screen.type} fields={screen.fields} onDone={onDone} />;
     case "question":
-      return <LpQuestion lp={lp} step={screen.step} field={screen.field} onDone={onDone} onBack={onBack} />;
+      return <LpQuestion lp={lp} step={screen.step} field={screen.field} onDone={onDone} toPlate={toPlate} />;
     case "bundle":
       return (
         <>

@@ -1,4 +1,5 @@
 import type { InsuranceType } from "@/config/forms/insurance-types";
+import type { PristjekType } from "@/config/pristjek-ranges";
 
 /**
  * Landing pages for paid traffic (Meta and Google, owner, 2026-12-30):
@@ -11,8 +12,14 @@ import type { InsuranceType } from "@/config/forms/insurance-types";
  * rule 7, and savings figures only from src/config/site.ts.
  */
 
-/** The first step: a field that follows from the primary type, or choosing the insurances. */
-export type LpStart = "plate" | "address" | "choose";
+/**
+ * The first step: a field that follows from the primary type, choosing the
+ * insurances, one tap that picks another page's flow, or the price check.
+ */
+export type LpStart = "plate" | "address" | "choose" | "pick" | "price";
+
+/** The pages whose questions an entry page (start "pick" or "price") can lead into. */
+export type LpFlowKey = PristjekType | "saml";
 
 export type LpBundle = {
   type: InsuranceType;
@@ -21,6 +28,13 @@ export type LpBundle = {
 };
 
 export type LpChoice = { type: InsuranceType; label: string };
+
+/** Another insurance in the same request, about the same home. */
+export type LpAlso = {
+  type: InsuranceType;
+  /** Answers that are the same as the primary insurance's, so never asked. */
+  same: readonly string[];
+};
 
 export type LpPage = {
   slug: string;
@@ -33,6 +47,16 @@ export type LpPage = {
   choices?: readonly LpChoice[];
   /** Offered one at a time after the primary one. */
   bundles: readonly LpBundle[];
+  /** Always asked for together with the primary insurance. */
+  also?: LpAlso;
+  /** With start "pick" or "price": the flows to choose between. No primary then. */
+  entries?: readonly { flow: LpFlowKey; label: string }[];
+  /** Answers that follow from the page itself, so never asked. */
+  presets?: Readonly<Partial<Record<InsuranceType, Readonly<Record<string, string>>>>>;
+  /** Optional questions that make no sense here, as "<type>.<field>". */
+  skip?: readonly string[];
+  /** Overrides LP_WHY on this page. */
+  why?: Readonly<Record<string, string>>;
   start: LpStart;
   /** One promise, for the one insurance. */
   title: string;
@@ -93,6 +117,73 @@ export const LP_PAGES = {
     subtitle: "Vælg en eller flere forsikringer.",
     startButton: "Fortsæt",
   },
+  prisstigning: {
+    slug: "prisstigning",
+    entries: [
+      { flow: "bil", label: "Bil" },
+      { flow: "hus", label: "Hus" },
+      { flow: "indbo", label: "Indbo" },
+      { flow: "saml", label: "Samlet pakke" },
+    ],
+    bundles: [],
+    start: "pick",
+    title: "Er din forsikring steget?",
+    subtitle: "Få 3 uforpligtende tilbud, og se, om du kan spare.",
+    startButton: "",
+  },
+  elbil: {
+    slug: "elbil",
+    primary: "car",
+    bundles: [
+      { type: "home_contents", question: "Vil du også have tilbud på indbo?" },
+      { type: "house", question: "Vil du også have tilbud på hus?" },
+    ],
+    presets: { car: { fuelType: "electric" } },
+    // Facts from /elbilforsikring, as questions to ask: cover varies.
+    why: {
+      "car.coverage":
+        "Kasko dækker skader på din egen bil. Spørg selskaberne, hvilke skader på batteriet der er med, og om vejhjælp dækker et tomt batteri.",
+    },
+    start: "plate",
+    title: "Betaler du for meget for din elbilforsikring?",
+    subtitle: "Få 3 tilbud på din elbil.",
+    startButton: "Find min elbil",
+  },
+  huskoeb: {
+    slug: "huskoeb",
+    primary: "house",
+    also: { type: "change_of_ownership", same: ["address", "buildYear", "livingArea"] },
+    bundles: [
+      { type: "home_contents", question: "Vil du også have tilbud på indbo?" },
+      { type: "car", question: "Vil du også have tilbud på bil?" },
+    ],
+    presets: { change_of_ownership: { role: "buyer" } },
+    // The visitor does not own the house yet, so there is nothing to switch from.
+    skip: ["house.currentInsurer", "house.currentMonthlyPrice"],
+    why: {
+      "change_of_ownership.salePrice":
+        "Selskaberne bruger boligens pris, når de laver et tilbud på ejerskifteforsikring.",
+    },
+    start: "address",
+    title: "Skal du købe hus?",
+    subtitle: "Få 3 tilbud på hus og ejerskifteforsikring.",
+    startButton: "Find huset",
+  },
+  /** Not found on the live site until the ranges are filled in (pristjek-ranges.ts). */
+  pristjek: {
+    slug: "pristjek",
+    entries: [
+      { flow: "bil", label: "Bil" },
+      { flow: "elbil", label: "Elbil" },
+      { flow: "hus", label: "Hus" },
+      { flow: "indbo", label: "Indbo" },
+    ],
+    bundles: [],
+    start: "price",
+    title: "Betaler du for meget?",
+    subtitle: "Skriv, hvad du betaler i dag, og se et vejledende prisspænd.",
+    startButton: "Tjek min pris",
+  },
 } as const satisfies Record<string, LpPage>;
 
 export const LP_PAGE_LIST: readonly LpPage[] = Object.values(LP_PAGES);
@@ -109,7 +200,7 @@ export function lpSlug(page: LpPage): string {
 /** The three reassurances under the start field. */
 export const LP_TRUST_POINTS = [
   "Gratis og uforpligtende",
-  "Tager få minutter",
+  "Op til 3 tilbud",
   "Du vælger selv, om du vil skifte",
 ] as const;
 
