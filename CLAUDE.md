@@ -361,8 +361,8 @@ belongs there.
 - **Consent proof** (2026-12-30): migration
   `20261230190000_consent_proofs.sql` (`consent_proofs`, one write-once row
   per lead with time, IP, browser, page, text shown and recipients;
-  `create_lead` saves it) is applied on dev (tested, rolled back). It must be
-  on production before the code is merged: deliveries read the table. See
+  `create_lead` saves it) is applied on dev (tested, rolled back) and
+  production (owner's OK, 2026-12-30). See
   `src/lib/delivery/README.md` (Consent proof).
 - **E-mail (SMTP)**: `SMTP_USER`, `SMTP_PASSWORD` (Simply.com), optional
   `SMTP_HOST`, `SMTP_PORT`, `MAIL_FROM`, `ALERT_EMAIL`; per e-mail partner
