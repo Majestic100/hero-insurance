@@ -64,8 +64,7 @@ export default function HomePage() {
                 visible. <details> keeps the whole text in the server HTML, so
                 search engines still read it. */}
             <p className="mt-8 max-w-3xl text-muted-foreground">
-              Gratis tjeneste. Svar på få spørgsmål, og bliv kontaktet med tilbud fra de
-              selskaber og formidlere, du siger ja til.
+              Svar på få spørgsmål, og bliv kontaktet med tilbud fra de selskaber, du siger ja til.
             </p>
             <details className="group mt-1 max-w-3xl">
               <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-medium text-brand underline underline-offset-4 [&::-webkit-details-marker]:hidden">
