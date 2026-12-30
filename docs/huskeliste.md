@@ -324,10 +324,9 @@ rigtige leads.
   Vercel giver den gamle bjælke nederst tilbage. Kode:
   `src/components/consent-banner.tsx`.
 - [ ] **Brand:** navnet er Bliv Godt Forsikret (2026-11-18), og
-  blivgodtforsikret.dk er købt. Logoet er kun navnet på to linjer i Inter
-  ExtraBold (2026-12-11). Der er intet ikon endnu: et hvidt B på blå bruges
-  midlertidigt kun til fanen i browseren, iPhone-ikonet og chatten, og
-  profilbilledet er logoet i hvidt på blå (2026-12-12).
+  blivgodtforsikret.dk er købt. Logoet er et hvidt B i en mørkeblå cirkel
+  med navnet ved siden af (2026-12-30). B'et bruges alene i browserfanen,
+  som iPhone-ikon, i chatten og som profilbillede.
   Logopakken (SVG, PNG, billeder til sociale medier og en brandguide)
   ligger i `brand/`: læg den i en delt mappe (Google Drive) og i Canva
   Brand Kit, så alle henter logoet samme sted. **Skift selv
@@ -909,6 +908,15 @@ Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
   (båd), branche (liv). Ikke kopieret: upload af tilstandsrapport, flere
   dyr eller personer i samme forespørgsel.
 
+- 2026-12-30: **Nyt logo: hvidt B i en mørkeblå cirkel** (dit valg, runde 14
+  nr. 1, med tyndere streg). Navnet står ved siden af på to linjer: "Bliv
+  Godt" i Inter Regular over "Forsikret" i Inter ExtraBold, alt i mørkeblå
+  (#0F2233). Cirklen er ikke klar blå, fordi Codan og If bruger et hvidt
+  bogstav i en blå cirkel. Fravalgt undervejs: dyr og ting uden forbindelse
+  til navnet, skjold, hus og paraply, skrå B'er, B delt af streger og B uden
+  cirkel. Afløser navnelogoet fra 2026-12-11. Koden ligger i
+  `src/components/logo.tsx`, `src/app/icon.svg`, `src/app/apple-icon.tsx`,
+  `public/images/logo.png`, `public/og/default.png` og logopakken i `brand/`.
 - 2026-12-11: **Nyt logo: kun navnet** (dit valg, efter over 100
   skitser af symboler). "Bliv Godt" i blå (#005691) over "Forsikret" i
   mørkeblå (#0F2233), sat i Inter ExtraBold og tegnet ind som former, så
