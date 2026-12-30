@@ -38,7 +38,7 @@ const PATH = "/guide/hvornaar-skifte-forsikring";
 const HEADING = "Hvornår skal du skifte forsikring?";
 const DESCRIPTION =
   "Hvornår og hvordan skifter du forsikringsselskab? Se de typiske anledninger, opsigelsesvarsler og trinene i et skifte. Få tilbud med én formular.";
-const SHARE_IMAGE = "/og/papirer-ved-bordet.jpg";
+const SHARE_IMAGE = "/og/papirer-om-aftenen.jpg";
 
 export const metadata = pageMetadata({
   path: PATH,
@@ -331,8 +331,8 @@ export default function WhenToSwitchPage() {
         </p>
         {/* AI-generated photo of a made-up person: never a customer. */}
         <Image
-          src="/images/guides/papirer-ved-bordet.webp"
-          alt="En kvinde ved spisebordet om aftenen gennemgår en mappe med papirer ved siden af en bærbar computer"
+          src="/images/guides/papirer-om-aftenen.webp"
+          alt="En kvinde gennemgår papirer ved spisebordet om aftenen ved siden af en bærbar computer"
           width={1024}
           height={576}
           priority

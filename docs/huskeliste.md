@@ -424,8 +424,9 @@ rigtige leads.
   "betaler du ofte mere end en ny kunde" skal holde efter
   markedsføringsloven. Tjek også om KFST's markedsefterforskning (startet
   2025) har givet nye tal, før annoncerne starter.
-  Billederne på de to sider (2026-12-08) er AI-genererede fotos (Nano
-  Banana Pro) af opdigtede personer. Sæt aldrig citater, navne eller
+  Billederne på guiderne er AI-genererede fotos (skiftet 2026-12-30 til
+  21 nye i høj opløsning, Seedream 5.5, ét til hver guide) af opdigtede
+  personer. Sæt aldrig citater, navne eller
   "kunde" ved dem, så de ikke kan læses som rigtige kunder. Skift dem
   gerne ud med egne fotos senere.
 - [x] **Listicles til annoncer (2026-12-09):** tre artikler kun til
@@ -532,8 +533,8 @@ rigtige leads.
   `/guide/forsikring-ved-skilsmisse` og `/guide/anmeld-skade` (2026-12-29):
   læs dem igennem, gerne med en partner. Spørg især, hvor længe den, der
   flytter efter en skilsmisse, er dækket af den gamle indboforsikring, og
-  om nyfødte er dækket gratis. De fire guider genbruger billeder fra andre
-  sider.
+  om nyfødte er dækket gratis. Hver guide har siden
+  2026-12-30 sit eget billede.
 - [ ] **"op til 3" står stadig** i samtykket, på `/samtykke`,
   `/privatlivspolitik`, i kvitteringen på e-mail og i artiklerne til
   annoncer (`/artikel/...`). De juridiske tekster skal kun ændres sammen
