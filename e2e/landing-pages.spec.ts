@@ -1,0 +1,258 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/**
+ * The ad landing pages (/lp/*) in a real browser: one question per screen.
+ * Every API is mocked, so nothing is saved and no register is called.
+ */
+
+const EGEVEJ = { id: "0a3f5081-1b18-32b8-e044-0003ba298018", text: "Egevej 5, 4030 Tune" };
+const UTM = "utm_source=meta&utm_medium=paid_social&utm_campaign=lp_test&utm_content=video_a";
+
+test.beforeEach(async ({ context, baseURL }) => {
+  await context.addCookies([
+    { name: "hi_consent", value: "v1.marketing-0", url: baseURL ?? "http://localhost:3100" },
+  ]);
+  await context.route("**/api/funnel", (route) => route.fulfill({ status: 204 }));
+  await context.route("**/api/postnummer/*", (route) => route.fulfill({ json: { city: "Tune" } }));
+  await context.route("**/api/adresser?*", (route) => {
+    const query = new URL(route.request().url()).searchParams.get("q") ?? "";
+    return route.fulfill({ json: { suggestions: /^egevej 5/i.test(query) ? [EGEVEJ] : [] } });
+  });
+  await context.route("**/api/nummerplade/*", (route) => {
+    const plate = new URL(route.request().url()).pathname.split("/").pop();
+    if (plate === "AB12345") return route.fulfill({ json: { description: "Toyota Yaris 1.0 (2018)" } });
+    return route.fulfill({ status: plate === "DOWN503" ? 503 : 404, json: { error: "Fejl." } });
+  });
+  await context.route("**/api/bbr/*", (route) =>
+    route.fulfill({
+      json: {
+        buildYear: 1964,
+        livingArea: 124,
+        roofType: "hard",
+        houseType: "detached",
+        residenceType: "detached_house",
+        tenure: "owner",
+      },
+    }),
+  );
+});
+
+type Lead = {
+  submissionId: string;
+  values: Record<string, unknown> & { insuranceTypes: string[] };
+  attribution: Record<string, string>;
+};
+
+async function mockLeads(page: Page) {
+  const bodies: Lead[] = [];
+  await page.route("**/api/leads", async (route) => {
+    bodies.push(route.request().postDataJSON());
+    await route.fulfill({ status: 201, json: { ok: true } });
+  });
+  return bodies;
+}
+
+const heading = (page: Page, name: string | RegExp) =>
+  expect(page.getByRole("heading", { name })).toBeVisible();
+
+/** Large answer buttons go on by themselves. */
+const answer = (page: Page, name: string | RegExp) => page.getByRole("button", { name }).click();
+const yes = (page: Page) => page.getByRole("button", { name: "Ja", exact: true }).click();
+const no = (page: Page) => page.getByRole("button", { name: "Nej", exact: true }).click();
+const back = (page: Page) => page.getByRole("button", { name: "Tilbage" }).click();
+
+async function plate(page: Page, value: string) {
+  await page.getByLabel("Skriv din nummerplade").fill(value);
+  await page.getByRole("button", { name: "Find min bil" }).click();
+}
+
+async function chooseAddress(page: Page, button: string) {
+  await page.getByRole("combobox").fill("egevej 5");
+  await page.getByRole("option", { name: EGEVEJ.text }).click();
+  await page.getByRole("button", { name: button }).click();
+}
+
+async function skipCurrentInsurance(page: Page) {
+  await heading(page, "Nuværende selskab");
+  await answer(page, "Spring over");
+  await heading(page, /Hvad betaler du/);
+  await answer(page, "Spring over");
+}
+
+async function aboutYou(page: Page) {
+  await heading(page, "Dit fødselsår");
+  await page.getByLabel("Dit fødselsår").fill("1985");
+  await answer(page, "Næste");
+  await heading(page, "Er du registreret i RKI?");
+  await no(page);
+  await expect(page.getByText("Matcher dine muligheder...")).toBeVisible();
+  await heading(page, "Dine oplysninger");
+}
+
+async function sendContact(page: Page) {
+  await page.getByLabel("Fulde navn", { exact: true }).fill("Test Testesen");
+  await page.getByLabel("Telefonnummer", { exact: true }).fill("12 34 56 78");
+  await page.getByLabel("E-mail", { exact: true }).fill("test@example.dk");
+  await page.getByRole("checkbox", { name: /blive kontaktet/ }).check();
+  await answer(page, "Få mine tilbud");
+  await expect(page).toHaveURL(/\/tilbud\/tak$/);
+}
+
+test("/lp/bil: a found plate, contents added, one lead with slug and UTMs", async ({ page }) => {
+  const bodies = await mockLeads(page);
+  await page.goto(`/lp/bil?${UTM}`);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+
+  await plate(page, "ab 12 345");
+  await heading(page, "Er det din bil?");
+  await expect(page.getByText("Toyota Yaris 1.0 (2018)")).toBeVisible();
+  await yes(page);
+  await answer(page, /^Ansvar og kasko/);
+  await skipCurrentInsurance(page);
+
+  await heading(page, /samle bil og indbo/);
+  await yes(page);
+  await heading(page, "Hvilken bolig skal forsikres?");
+  await chooseAddress(page, "Find boligen");
+  await heading(page, "Passer oplysningerne om boligen?");
+  await expect(page.getByText("124 m²")).toBeVisible();
+  await answer(page, "Ja, det passer");
+  await answer(page, "2 personer");
+  await answer(page, "500.000-750.000 kr.");
+  await aboutYou(page);
+
+  // The address is known, so it is shown and not asked for.
+  await expect(page.getByText(EGEVEJ.text)).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Din adresse" })).toHaveCount(0);
+
+  // Nothing is ticked in advance, and the consent is required.
+  for (const box of await page.getByRole("checkbox").all()) await expect(box).not.toBeChecked();
+  await answer(page, "Få mine tilbud");
+  await expect(page.getByRole("alert").first()).toBeVisible();
+  expect(bodies).toHaveLength(0);
+  await sendContact(page);
+
+  expect(bodies).toHaveLength(1);
+  expect(bodies[0].submissionId).toMatch(/^[0-9a-f-]{36}$/);
+  expect(bodies[0].values).toMatchObject({
+    insuranceTypes: ["car", "home_contents"],
+    car: { hasLicensePlate: "yes", licensePlate: "AB12345", coverage: "comprehensive" },
+    home_contents: { address: EGEVEJ, livingArea: 124, tenure: "owner" },
+    homeAddress: EGEVEJ,
+    streetAddress: "Egevej 5",
+    postalCode: "4030",
+    city: "Tune",
+    consentPartnerContact: true,
+    consentMarketing: false,
+  });
+  expect(bodies[0].values).not.toHaveProperty("lp");
+  expect(bodies[0].attribution).toEqual({
+    utm_source: "meta",
+    utm_medium: "paid_social",
+    utm_campaign: "lp_test",
+    utm_content: "video_a",
+    landing_page: "/lp/bil",
+    lp_slug: "lp_bil",
+  });
+});
+
+test("/lp/bil: an unknown plate gives the manual fields, and can be corrected", async ({ page }) => {
+  await page.goto("/lp/bil");
+  await plate(page, "zz 99 999");
+  await expect(page.getByText(/Vi kan ikke finde ZZ99999/)).toBeVisible();
+  await heading(page, "Mærke");
+  await answer(page, "ret nummerpladen");
+  await plate(page, "ab 12 345");
+  await heading(page, "Er det din bil?");
+  // Not my car: back to the plate.
+  await no(page);
+  await expect(page.getByLabel("Skriv din nummerplade")).toBeVisible();
+  await answer(page, "Fortsæt uden");
+  await heading(page, "Mærke");
+});
+
+test("/lp/bil: when the register is down, the visitor still gets on", async ({ page }) => {
+  await page.goto("/lp/bil");
+  await plate(page, "down503");
+  await heading(page, "Mærke");
+  await answer(page, "fortsæt med nummerpladen");
+  await heading(page, "Hvilken dækning ønsker du?");
+});
+
+test("/lp/hus: BBR facts can be corrected, back and reload keep the answers", async ({ page }) => {
+  const bodies = await mockLeads(page);
+  await page.goto(`/lp/hus?${UTM}`);
+  await chooseAddress(page, "Find mit hus");
+  await heading(page, "Passer oplysningerne om boligen?");
+  await answer(page, "Ret boligoplysninger");
+  await page.getByLabel("Boligareal").fill("140");
+  await answer(page, "Næste");
+  await heading(page, "Nuværende selskab");
+
+  await back(page);
+  await expect(page.getByText("140 m²")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("140 m²")).toBeVisible();
+  await answer(page, "Ja, det passer");
+  await skipCurrentInsurance(page);
+
+  await heading(page, "Vil du også have tilbud på indbo?");
+  await no(page);
+  await aboutYou(page);
+  await sendContact(page);
+  expect(bodies[0].values.insuranceTypes).toEqual(["house"]);
+  expect(bodies[0].values.house).toMatchObject({ livingArea: 140, buildYear: 1964 });
+  expect(bodies[0].attribution.lp_slug).toBe("lp_hus");
+});
+
+test("/lp/indbo: the car is added with a plate", async ({ page }) => {
+  const bodies = await mockLeads(page);
+  await page.goto("/lp/indbo");
+  await chooseAddress(page, "Find min bolig");
+  await answer(page, "Ja, det passer");
+  await answer(page, "1 person");
+  await answer(page, "Ved ikke");
+  await skipCurrentInsurance(page);
+  await heading(page, /samle indbo og bil/);
+  await yes(page);
+  await plate(page, "ab12345");
+  await yes(page);
+  await answer(page, /^Ansvar og delkasko/);
+  await aboutYou(page);
+  await sendContact(page);
+  expect(bodies[0].values.insuranceTypes).toEqual(["home_contents", "car"]);
+  // The slug is sent without UTMs too.
+  expect(bodies[0].attribution).toEqual({ landing_page: "/lp/indbo", lp_slug: "lp_indbo" });
+});
+
+test("/lp/saml: contents first, then house, and the home is only looked up once", async ({ page }) => {
+  const bodies = await mockLeads(page);
+  await page.goto("/lp/saml");
+  await plate(page, "ab12345");
+  await yes(page);
+  await answer(page, /^Ansvar og kasko/);
+  await skipCurrentInsurance(page);
+  await heading(page, "Vil du også have tilbud på indbo?");
+  await yes(page);
+  await chooseAddress(page, "Find boligen");
+  await answer(page, "Ja, det passer");
+  await answer(page, "2 personer");
+  await answer(page, "Ved ikke");
+  await heading(page, "Vil du også have tilbud på hus?");
+  await yes(page);
+  await heading(page, "Passer oplysningerne om boligen?");
+  await expect(page.getByText(EGEVEJ.text)).toBeVisible();
+  await answer(page, "Ja, det passer");
+  await aboutYou(page);
+  await sendContact(page);
+  expect(bodies[0].values.insuranceTypes).toEqual(["car", "home_contents", "house"]);
+});
+
+test("the landing page draft stays out of the quote form", async ({ page }) => {
+  await page.goto("/lp/bil");
+  await plate(page, "ab12345");
+  await heading(page, "Er det din bil?");
+  await page.goto("/tilbud");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  for (const box of await page.getByRole("checkbox").all()) await expect(box).not.toBeChecked();
+});

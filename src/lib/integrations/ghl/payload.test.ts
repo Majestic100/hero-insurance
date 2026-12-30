@@ -33,6 +33,7 @@ describe("buildGhlContactPayload", () => {
         utm_term: "bilforsikring",
         utm_id: "120235496237810259",
         landing_page: "/artikel/forsikring-naar-du-koeber-bil",
+        lp_slug: "lp_bil",
         evil: "x",
       },
       insurances: [
@@ -74,6 +75,7 @@ describe("buildGhlContactPayload", () => {
       utm_term: "bilforsikring",
       utm_id: "120235496237810259",
       landing_page: "/artikel/forsikring-naar-du-koeber-bil",
+      lp_slug: "lp_bil",
       marketing_consent: false,
       source: "blivgodtforsikret",
     });

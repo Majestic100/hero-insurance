@@ -89,6 +89,8 @@ export type GhlContactPayload = {
   utm_id: string;
   /** First page of the visit, e.g. "/artikel/forsikring-naar-du-koeber-bil". */
   landing_page: string;
+  /** The ad landing page the lead was filled in on, e.g. "lp_bil", or "". */
+  lp_slug: string;
   /** Readable Danish summary of all answers, one block per insurance. */
   answers_summary: string;
   /** All answers as JSON text (codes), per insurance type. */
@@ -240,6 +242,7 @@ function attributionFields(input: unknown) {
     utm_term: clean.utm_term ?? "",
     utm_id: clean.utm_id ?? "",
     landing_page: clean.landing_page ?? "",
+    lp_slug: clean.lp_slug ?? "",
   };
 }
 

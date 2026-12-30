@@ -37,12 +37,14 @@ export function draftableValues(
 }
 
 const STORAGE_KEY = "hero-insurance:form-draft";
+/** The ad landing pages (/lp/<slug>): their own draft, so types never mix. */
+export const LP_STORAGE_KEY = "hero-insurance:lp-draft";
 
 type Draft = { version: string; values: FormValues };
 
-export function loadDraft(version: string): FormValues | undefined {
+export function loadDraft(version: string, key = STORAGE_KEY): FormValues | undefined {
   try {
-    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    const raw = window.sessionStorage.getItem(key);
     if (!raw) {
       return undefined;
     }
@@ -53,18 +55,18 @@ export function loadDraft(version: string): FormValues | undefined {
   }
 }
 
-export function saveDraft(version: string, values: FormValues): void {
+export function saveDraft(version: string, values: FormValues, key = STORAGE_KEY): void {
   try {
     const draft: Draft = { version, values };
-    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+    window.sessionStorage.setItem(key, JSON.stringify(draft));
   } catch {
     // Storage can be full or blocked (private mode). The form still works.
   }
 }
 
-export function clearDraft(): void {
+export function clearDraft(key = STORAGE_KEY): void {
   try {
-    window.sessionStorage.removeItem(STORAGE_KEY);
+    window.sessionStorage.removeItem(key);
   } catch {
     // Ignore: nothing to clear.
   }

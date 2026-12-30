@@ -8,6 +8,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { GuidedChat } from "@/components/guided-chat";
 import { QuoteLink } from "@/components/quote-link";
 import { findLandingPage, landingPageQuoteHref } from "@/config/landing-pages";
+import { isLpPath } from "@/lib/lp/path";
 
 /** How far down (px) the user must scroll before the button shows. */
 const SHOW_AFTER = 400;
@@ -29,7 +30,7 @@ export function FloatingCta({
   guideHrefs: Readonly<Record<string, string>>;
 }) {
   const pathname = usePathname();
-  const inForm = pathname === "/tilbud" || pathname.startsWith("/tilbud/");
+  const inForm = pathname === "/tilbud" || pathname.startsWith("/tilbud/") || isLpPath(pathname);
   const [scrolled, setScrolled] = useState(false);
   const [footerInView, setFooterInView] = useState(false);
 

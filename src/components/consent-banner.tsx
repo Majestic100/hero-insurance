@@ -14,6 +14,7 @@ import {
   STATISTICS_ENABLED,
   type TrackingConsent,
 } from "@/lib/tracking/consent";
+import { isLpPath } from "@/lib/lp/path";
 import { useConsent } from "@/lib/tracking/consent-context";
 
 const BUTTON = "w-full sm:w-auto";
@@ -73,7 +74,10 @@ export function ConsentBanner() {
     return null;
   }
 
-  if (CONSENT_MODAL) {
+  // The ad landing pages (owner, 2026-12-30): a low bar at the bottom, so the
+  // start field is never covered.
+  const onLp = isLpPath(pathname);
+  if (CONSENT_MODAL && !onLp) {
     if (!ready) return <EarlyConsentDialog />;
     return (
       <ConsentDialog
@@ -88,7 +92,7 @@ export function ConsentBanner() {
   return (
     <section
       aria-label="Cookies"
-      className="fixed inset-x-0 bottom-0 z-50 max-h-[85svh] overflow-y-auto border-t bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg"
+      className={`fixed inset-x-0 bottom-0 z-50 max-h-[85svh] overflow-y-auto border-t bg-background px-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg ${onLp ? "pt-3 sm:pt-4" : "pt-4"}`}
     >
       {STATISTICS_ENABLED && choosing ? (
         <ChooseCategories
@@ -100,7 +104,7 @@ export function ConsentBanner() {
         />
       ) : (
         <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-          <p className="text-base">
+          <p className={onLp ? "text-sm sm:text-base" : "text-base"}>
             {STATISTICS_ENABLED ? (
               <>
                 Med dit samtykke bruger vi cookies til statistik (Microsoft

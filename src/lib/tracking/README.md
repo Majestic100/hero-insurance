@@ -28,6 +28,17 @@ consent. Everything is off until Meta is configured (see `.env.example`).
   No cookie, no storage, no id, no IP or user agent stored; each step is
   counted once per page visit (in memory). The owner reads it in a private
   Claude dashboard (counts only, through their own Supabase connector).
+- `lp.ts`: the ad landing pages (`/lp/*`). Step ids in the counter are
+  `lp-<slug>-<screen>`, so they never mix with the quote form's:
+
+  | Asked for | Step counter (everyone) | Meta custom event (marketing consent) and Clarity (statistics consent) |
+  | --- | --- | --- |
+  | lp_start | `start` on `lp-<slug>-start` | `lp_start` |
+  | lp_step | `view` and `completed` per screen | `lp_step` |
+  | lp_bundle_yes / lp_bundle_no | `completed` on `lp-<slug>-tilvalg-<type>-ja` / `-nej` | `lp_bundle_yes` / `lp_bundle_no` |
+  | lead | `submitted` on `lp-<slug>-kontakt` | the normal `Lead` (Pixel and server) |
+
+  `attribution.lp_slug` (e.g. `lp_bil`) follows the lead, also without UTMs.
 - `meta-event.ts` + `meta-capi.ts` (server): the same `Lead` event sent by
   the server (Conversions API) after the response, with hashed e-mail,
   phone, first and last name, postal code, city, country and an
