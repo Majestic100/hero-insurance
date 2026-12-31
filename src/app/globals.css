@@ -117,8 +117,8 @@
         dividers and cards that cannot be clicked.
      3. One blue for everything clickable: --brand (#005691). --primary
         (#004A7C) only as a surface (the "Sådan virker det" section, the
-        scrolled header) and as hover on buttons (--cta-hover; pressed is
-        --cta-pressed).
+        scrolled header), in the logo, and as hover on buttons (--cta-hover;
+        pressed is --cta-pressed).
      4. Focus is a 2px --ring with a 2px offset. Shadows use --shadow-color. */
   --brand: #005691;
   --cream: #e8f1f5;

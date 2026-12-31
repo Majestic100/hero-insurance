@@ -8,8 +8,9 @@ const LOGO_B =
  * The Bliv Godt Forsikret logo (owner's choice, 2026-12-30): a B in a filled
  * circle, with the name on two lines beside it, "Bliv Godt" in Inter Regular
  * over "Forsikret" in Inter ExtraBold. Outlined to paths, so the site needs
- * no extra font. Dark navy (the text colour) and not the brand blue, because
- * other Danish insurers use a white letter in a blue circle. `inverse` is the
+ * no extra font. Deep blue (--primary, #004A7C) since 2026-12-31, so the logo
+ * matches the site; not the brighter link blue, because other Danish insurers
+ * use a white letter in a blue circle. `inverse` is the
  * white version for dark backgrounds, where the B is cut out of the circle.
  * The name is the accessible label. The logo pack is in `brand/`.
  */
@@ -26,7 +27,7 @@ export function Logo({
       viewBox="2 2 323 96"
       role="img"
       aria-label="Bliv Godt Forsikret"
-      className={cn("h-10 w-auto shrink-0", inverse ? "fill-white" : "fill-foreground", className)}
+      className={cn("h-10 w-auto shrink-0", inverse ? "fill-white" : "fill-primary", className)}
     >
       {inverse ? (
         <path fillRule="evenodd" d={`M50 2A48 48 0 1 1 50 98A48 48 0 1 1 50 2Z${LOGO_B}`} />
@@ -49,7 +50,7 @@ export function Logo({
  */
 export function LogoMonogram({ className }: { className?: string }) {
   return (
-    <svg viewBox="30 23 42 54" aria-hidden="true" className={cn("h-6 w-auto shrink-0 fill-foreground", className)}>
+    <svg viewBox="30 23 42 54" aria-hidden="true" className={cn("h-6 w-auto shrink-0 fill-primary", className)}>
       <path fillRule="evenodd" d={LOGO_B} />
     </svg>
   );

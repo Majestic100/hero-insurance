@@ -503,7 +503,7 @@ identifiers it needs.
 - **Colours (owner's colour brief, 2026-12-09).** Colours come from the
   colour roles in `:root` (`src/app/globals.css`). Blue (`--brand`/`--cta`,
   #005691) only for what can be clicked; `--primary` (#004A7C) only as a
-  surface and as button hover (`--cta-hover`). Text that cannot be clicked is
+  surface, as button hover (`--cta-hover`) and in the logo (2026-12-31). Text that cannot be clicked is
   `--foreground` or `--muted-foreground`. Clickable fields and cards have a
   `--border-control` border (at least 3:1). Red, green and yellow
   (`--destructive`, `--success`, `--warning`, with `-soft` backgrounds) only
