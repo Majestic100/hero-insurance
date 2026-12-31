@@ -61,51 +61,51 @@ export function listicleMetadata(content: ListicleContent): Metadata {
 
 const IMG = {
   letter: {
-    src: "/images/guides/brev-ved-koekkenbordet.webp",
-    alt: "En kvinde ved køkkenbordet læser et brev med en kop kaffe og en stak post foran sig",
+    src: "/images/guides/kvinde-laeser-brev.webp",
+    alt: "En kvinde ved køkkenbordet læser et brev. Foran hende ligger flere kuverter og en kop kaffe",
   },
   binders: {
-    src: "/images/guides/gamle-mapper.webp",
-    alt: "En mand i sofaen gennemgår en stak gamle ringbind og mapper",
+    src: "/images/guides/ringbind-paa-sofabordet.webp",
+    alt: "En mand i sofaen gennemgår ringbind og mapper på sofabordet",
   },
   phone: {
-    src: "/images/guides/telefon-og-notesbog.webp",
-    alt: "En mand ved køkkenbordet taler i telefon og tager noter",
+    src: "/images/guides/opringning-med-notesbog.webp",
+    alt: "En mand i køkkenet taler i telefon og skriver i en notesbog",
   },
   house: {
-    src: "/images/guides/parcelhus-med-bil.webp",
-    alt: "Et gult parcelhus med børnecykler på plænen og en mørkeblå SUV i indkørslen",
+    src: "/images/guides/villa-med-stationcar.webp",
+    alt: "Et gult parcelhus med to cykler ved hoveddøren og en mørkeblå stationcar i indkørslen",
   },
   moving: {
-    src: "/images/guides/flyttekasser.webp",
+    src: "/images/guides/flyttekasser-paa-trappen.webp",
     alt: "Et par bærer flyttekasser op ad trappen i en gammel opgang",
   },
   newCar: {
-    src: "/images/guides/ny-bil.webp",
-    alt: "En kvinde holder bilnøglen op ved siden af sin nye bil på en villavej",
+    src: "/images/guides/kvinde-med-ny-bil.webp",
+    alt: "En kvinde med bilnøglen i hånden står ved den åbne dør til sin nye blå bil",
   },
   emptyRoom: {
-    src: "/images/guides/tomt-vaerelse.webp",
-    alt: "Et par står i døren til et tømt værelse med en flyttekasse",
+    src: "/images/guides/udflyttet-vaerelse.webp",
+    alt: "Et par står i døren til et næsten tomt værelse med en seng og en flyttekasse",
   },
   ev: {
-    src: "/images/guides/elbil-oplades.webp",
-    alt: "En mand sætter ladekablet i en grå elbil i indkørslen foran et murstenshus",
+    src: "/images/guides/elbil-i-indkoerslen.webp",
+    alt: "En mand sætter ladekablet i en hvid elbil i indkørslen foran et murstenshus",
   },
   keys: {
-    src: "/images/guides/noegler-til-nyt-hus.webp",
-    alt: "Et par låser døren op til et rødt murstenshus med flyttekasser på trappen",
+    src: "/images/guides/noegle-til-nyt-hus.webp",
+    alt: "Et par står ved hoveddøren til et rødt murstenshus med en nøgle og en flyttekasse",
   },
   papers: {
-    src: "/images/guides/papirer-ved-bordet.webp",
-    alt: "En kvinde ved spisebordet om aftenen bladrer i et ringbind med papirer ved siden af sin bærbare computer",
+    src: "/images/guides/papirer-om-aftenen.webp",
+    alt: "En kvinde gennemgår papirer ved spisebordet om aftenen ved siden af en bærbar computer",
   },
 } as const;
 
 /** Paid funnel "for dyre priser": price-increase ads land here. */
 export const PRICE_LISTICLE: ListicleContent = {
   path: "/artikel/derfor-stiger-din-forsikring",
-  shareImage: "/og/brev-ved-koekkenbordet.jpg",
+  shareImage: "/og/kvinde-laeser-brev.jpg",
   metaTitle: "6 ting, du bør vide, når din forsikring stiger igen",
   metaDescription:
     "Din forsikring stiger hvert år, også uden skader. Her er seks ting om, hvordan prisen bliver sat, og hvad du kan gøre.",
@@ -226,7 +226,7 @@ export const PRICE_LISTICLE: ListicleContent = {
  */
 export const CAR_LISTICLE: ListicleContent = {
   path: "/artikel/forsikring-naar-du-koeber-bil",
-  shareImage: "/og/ny-bil.jpg",
+  shareImage: "/og/kvinde-med-ny-bil.jpg",
   metaTitle: "Har du købt ny bil? Sådan får du en god pris på forsikringen",
   metaDescription:
     "Du behøver ikke tage den første forsikring, du bliver tilbudt. Fem ting, der giver dig et bedre udgangspunkt for pris og dækning på din nye bil.",
@@ -328,7 +328,7 @@ export const CAR_LISTICLE: ListicleContent = {
 /** Paid funnel "bolig": people who are buying or just bought a home. */
 export const HOME_LISTICLE: ListicleContent = {
   path: "/artikel/forsikring-naar-du-koeber-bolig",
-  shareImage: "/og/noegler-til-nyt-hus.jpg",
+  shareImage: "/og/noegle-til-nyt-hus.jpg",
   metaTitle: "Skal du købe bolig? 5 ting om forsikringerne",
   metaDescription:
     "Husforsikring før lånet, ejerskifteforsikring og indbo på den nye adresse. Fem ting om forsikringerne, når du køber bolig.",

@@ -111,8 +111,8 @@ export const BOUGHT_HOME: LifeEventContent = {
   types: ["house", "change_of_ownership", "home_contents"],
   ctaLabel: "Få tilbud på forsikringerne til boligen",
   image: {
-    src: "/images/guides/noegler-til-nyt-hus.webp",
-    alt: "Et par låser døren op til et rødt murstenshus med flyttekasser på trappen",
+    src: "/images/guides/noegle-til-nyt-hus.webp",
+    alt: "Et par står ved hoveddøren til et rødt murstenshus med en nøgle og en flyttekasse",
   },
   updated: "28. december 2026",
   sections: [
@@ -327,8 +327,8 @@ export const NEW_CAR: LifeEventContent = {
   types: ["car"],
   ctaLabel: "Få tilbud på bilforsikringen",
   image: {
-    src: "/images/guides/elbil-oplades.webp",
-    alt: "En mand sætter ladekablet i en grå elbil i indkørslen foran et murstenshus",
+    src: "/images/guides/elbil-i-indkoerslen.webp",
+    alt: "En mand sætter ladekablet i en hvid elbil i indkørslen foran et murstenshus",
   },
   updated: "28. december 2026",
   sections: [
@@ -547,8 +547,8 @@ export const MOVING_IN_TOGETHER: LifeEventContent = {
   types: ["home_contents", "car", "accident_health"],
   ctaLabel: "Få tilbud på dine forsikringer",
   image: {
-    src: "/images/guides/flytter-sammen.webp",
-    alt: "To unge mænd bærer en sofa ind i en lys lejlighed med flyttekasser og to kaffemaskiner på køkkenbordet",
+    src: "/images/guides/par-pakker-ud.webp",
+    alt: "Et par sidder på gulvet i deres nye lejlighed og pakker en flyttekasse ud",
   },
   updated: "29. december 2026",
   sections: [

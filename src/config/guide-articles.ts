@@ -73,8 +73,8 @@ export const BUNDLE_GUIDE: GuideArticleContent = {
   summary:
     "Samlerabat er en rabat på selskabets egen pris og ikke en garanti for den laveste samlede pris. Sammenlign den samlede årlige pris efter rabat for samme dækning og selvrisiko, både som samlet pakke og som enkelte forsikringer. Du kan få tilbud på dine forsikringer med én formular.",
   image: {
-    src: "/images/guides/parcelhus-med-bil.webp",
-    alt: "Et gult parcelhus med børnecykler på plænen og en mørkeblå SUV i indkørslen",
+    src: "/images/guides/villa-med-stationcar.webp",
+    alt: "Et gult parcelhus med to cykler ved hoveddøren og en mørkeblå stationcar i indkørslen",
   },
   types: ["house", "home_contents", "car"],
   sections: [
@@ -270,8 +270,8 @@ export const SAVE_GUIDE: GuideArticleContent = {
   summary:
     "Man kan ikke på forhånd sige, hvor meget du kan spare. Det afhænger af, hvad du betaler i dag, hvilke forsikringer du har, og hvilken dækning og selvrisiko du vælger. Du kan kun finde ud af det ved at sammenligne din nuværende pris med tilbud på samme dækning.",
   image: {
-    src: "/images/guides/telefon-og-notesbog.webp",
-    alt: "En mand ved køkkenbordet taler i telefon og tager noter",
+    src: "/images/guides/par-ved-computeren.webp",
+    alt: "Et par sidder ved spisebordet og ser på en bærbar computer. Han tager noter",
   },
   types: [],
   sections: [
@@ -502,8 +502,8 @@ export const PRICE_GUIDE: GuideArticleContent = {
   summary:
     "De fleste forsikringer bliver reguleret hvert år efter et indeks, fx lønudviklingen. Det står i betingelserne og bliver ikke nødvendigvis varslet. Om en større stigning skal varsles, afhænger af vilkårene. Du kan som regel altid opsige gratis til hovedforfald, eller med 30 dages varsel mod et gebyr.",
   image: {
-    src: "/images/guides/brev-ved-koekkenbordet.webp",
-    alt: "En kvinde ved køkkenbordet læser et brev med en kop kaffe og en stak post foran sig",
+    src: "/images/guides/kvinde-laeser-brev.webp",
+    alt: "En kvinde ved køkkenbordet læser et brev. Foran hende ligger flere kuverter og en kop kaffe",
   },
   types: [],
   insurancePicker: true,
@@ -711,8 +711,8 @@ export const SIGNS_GUIDE: GuideArticleContent = {
   summary:
     "De fleste forsikringer stiger automatisk hvert år, og selskaberne tjener mere på loyale kunder end på nye. Kan du genkende et eller flere af de syv tegn her, kan det være en god anledning til at se dine muligheder. Du kan få tilbud med én formular, gratis og uforpligtende.",
   image: {
-    src: "/images/guides/gamle-mapper.webp",
-    alt: "En mand i sofaen gennemgår en stak gamle ringbind og mapper",
+    src: "/images/guides/ringbind-paa-sofabordet.webp",
+    alt: "En mand i sofaen gennemgår ringbind og mapper på sofabordet",
   },
   types: [],
   sections: [
@@ -743,8 +743,8 @@ export const SIGNS_GUIDE: GuideArticleContent = {
       blocks: [
         {
           image: {
-            src: "/images/guides/telefon-og-notesbog.webp",
-            alt: "En mand ved køkkenbordet taler i telefon og tager noter",
+            src: "/images/guides/opringning-med-notesbog.webp",
+            alt: "En mand i køkkenet taler i telefon og skriver i en notesbog",
           },
         },
         {
@@ -767,7 +767,7 @@ export const SIGNS_GUIDE: GuideArticleContent = {
       blocks: [
         {
           image: {
-            src: "/images/guides/flyttekasser.webp",
+            src: "/images/guides/flyttekasser-paa-trappen.webp",
             alt: "Et par bærer flyttekasser op ad trappen i en gammel opgang",
           },
         },
@@ -797,8 +797,8 @@ export const SIGNS_GUIDE: GuideArticleContent = {
       blocks: [
         {
           image: {
-            src: "/images/guides/tomt-vaerelse.webp",
-            alt: "Et par står i døren til et tømt værelse med en flyttekasse",
+            src: "/images/guides/udflyttet-vaerelse.webp",
+            alt: "Et par står i døren til et næsten tomt værelse med en seng og en flyttekasse",
           },
         },
         {
@@ -959,8 +959,8 @@ export const HOME_SALE_GUIDE: GuideArticleContent = {
   summary:
     "Husforsikringen dækker som udgangspunkt til overtagelsesdagen, typisk kl. 12, og stopper ikke automatisk. Bed om en skriftlig bekræftelse på, hvornår den ophører. Om du kan få refusion af ejerskifteforsikringen, afhænger af vilkårene. Husk også at opdatere indboforsikringen, når du flytter til en ny adresse.",
   image: {
-    src: "/images/guides/tomt-vaerelse.webp",
-    alt: "Et par står i døren til et tømt værelse med en flyttekasse",
+    src: "/images/guides/solgt-hus-toemt-stue.webp",
+    alt: "Et ældre par ser ud ad vinduet i en tømt stue. Han holder et nøglebundt bag ryggen",
   },
   types: ["house", "home_contents"],
   sections: [
@@ -1175,8 +1175,8 @@ export const CHECK_GUIDE: GuideArticleContent = {
   summary:
     "Har du bil, motorcykel, knallert eller hund, skal du have en ansvarsforsikring. Andre forsikringer er frivillige, men indboforsikring er typisk relevant for alle, og har du lån i huset, kræver banken stort set altid en brandforsikring. Svar på spørgsmålene herunder, og se en liste, der passer til dine svar.",
   image: {
-    src: "/images/guides/telefon-og-notesbog.webp",
-    alt: "En mand ved køkkenbordet taler i telefon og tager noter",
+    src: "/images/guides/tjekliste-i-notesbog.webp",
+    alt: "En person sætter flueben på en tjekliste i en notesbog ved siden af en kop kaffe",
   },
   types: [],
   sections: [
@@ -1432,8 +1432,8 @@ export const CAR_COVER_GUIDE: GuideArticleContent = {
   summary:
     "Ansvarsforsikringen er lovpligtig og dækker skader på andre, aldrig din egen bil eller dig som fører. Delkasko er et frivilligt tillæg, der typisk dækker brand og tyveri, men ikke uheld. Kasko dækker typisk også uheld og hærværk. Er bilen købt på lån eller afbetaling, er kasko normalt et krav.",
   image: {
-    src: "/images/guides/ny-bil.webp",
-    alt: "En kvinde holder bilnøglen op ved siden af sin nye bil på en villavej",
+    src: "/images/guides/ridser-paa-bilen.webp",
+    alt: "En kvinde ser på ridser i lakken på sin sølvgrå bil",
   },
   types: ["car"],
   sections: [
@@ -1699,8 +1699,8 @@ export const DEDUCTIBLE_GUIDE: GuideArticleContent = {
   summary:
     "Selvrisiko er det beløb, du selv betaler ved en skade. En lavere selvrisiko gør typisk forsikringen dyrere, mens en højere kan give en lavere pris. Du betaler den typisk én gang for hver skade, du anmelder. Sammenlign kun tilbud, der har den samme dækning og den samme selvrisiko.",
   image: {
-    src: "/images/guides/papirer-ved-bordet.webp",
-    alt: "En kvinde ved spisebordet om aftenen gennemgår en mappe med papirer ved siden af en bærbar computer",
+    src: "/images/guides/stenslag-i-forruden.webp",
+    alt: "En finger peger på et lille stenslag i en bilrude",
   },
   types: [],
   sections: [
@@ -1940,8 +1940,8 @@ export const YOUNG_GUIDE: GuideArticleContent = {
   summary:
     "Bor du hjemme, er du dækket af dine forældres indboforsikring. Bor du alene, kan du være dækket under 18 eller 21 år, men grænsen varierer mellem selskaber. Indboforsikringen dækker også dit ansvar over for andre. Som studerende skal du typisk selv have en ulykkesforsikring og en rejseforsikring til studierejser i udlandet.",
   image: {
-    src: "/images/guides/flytter-sammen.webp",
-    alt: "To unge mænd bærer en sofa ind i en lys lejlighed med flyttekasser og to kaffemaskiner på køkkenbordet",
+    src: "/images/guides/ung-mand-pakker-ud.webp",
+    alt: "En ung mand pakker en flyttekasse ud på et værelse med seng, skrivebord og cykel",
   },
   types: ["home_contents"],
   sections: [
@@ -2197,8 +2197,8 @@ export const CHILD_GUIDE: GuideArticleContent = {
   summary:
     "Dit barn er ikke automatisk dækket af din ulykkesforsikring, og folkeskoler og kommunale institutioner må ikke forsikre børnene. Indboforsikringen dækker heller ikke, hvis barnet selv kommer til skade. Den dækker til gengæld typisk, hvis barnet er skyld i en skade på andre. Vilkårene varierer, så tjek jeres egne policer.",
   image: {
-    src: "/images/guides/papirer-ved-bordet.webp",
-    alt: "En kvinde gennemgår en mappe med papirer ved spisebordet. På væggen bag hende hænger en børnetegning",
+    src: "/images/guides/far-og-barn-legeplads.webp",
+    alt: "Et barn i gul regnjakke balancerer på en træstamme på legepladsen og holder sin far i hånden",
   },
   types: ["accident_health"],
   sections: [
@@ -2430,8 +2430,8 @@ export const BIKE_GUIDE: GuideArticleContent = {
   summary:
     "Din cykel er som hovedregel dækket af indboforsikringen, men hos nogle selskaber er det et tilvalg. Bliver den stjålet, skal du have stelnummer, låsebevis og en anmeldelse til politiet. Der er en grænse for beløbet pr. cykel. En speed pedelec, der kan køre 45 km/t, skal have sin egen lovpligtige ansvarsforsikring.",
   image: {
-    src: "/images/guides/parcelhus-med-bil.webp",
-    alt: "Et gult parcelhus med to børnecykler på plænen og en mørkeblå SUV i indkørslen",
+    src: "/images/guides/elcykel-laases.webp",
+    alt: "En kvinde låser en sort elcykel fast til et cykelstativ i en brostensbelagt gård",
   },
   types: ["home_contents"],
   sections: [
@@ -2679,8 +2679,8 @@ export const DIVORCE_GUIDE: GuideArticleContent = {
   summary:
     "Når I går fra hinanden, bliver én husstand til to. Den, der flytter, har typisk brug for sin egen indboforsikring på den nye adresse. Fortæl selskabet, hvem der bor hvor, og sørg for, at bilen er forsikret i den rette ejers eller brugers navn. Tjek også, hvem der får pengene fra livsforsikring og pension.",
   image: {
-    src: "/images/guides/telefon-og-notesbog.webp",
-    alt: "En mand står ved køkkenbordet med telefonen ved øret og skriver noget ned",
+    src: "/images/guides/alene-i-ny-lejlighed.webp",
+    alt: "En mand sidder ved vinduet med en notesbog og kaffe. Bag ham står flyttekasser",
   },
   types: ["home_contents", "accident_health"],
   sections: [
@@ -2931,8 +2931,8 @@ export const CLAIM_GUIDE: GuideArticleContent = {
   summary:
     "Sørg først for, at skaden ikke bliver større, og anmeld den så til dit forsikringsselskab hurtigst muligt. Indbrud og tyveri skal altid også anmeldes til politiet. Gem fotos, kvitteringer og andre papirer. Er du uenig i afgørelsen, klager du først til selskabet og derefter eventuelt til Ankenævnet for Forsikring.",
   image: {
-    src: "/images/guides/brev-ved-koekkenbordet.webp",
-    alt: "En kvinde sidder ved køkkenbordet og læser et brev med brillerne i hånden",
+    src: "/images/guides/foto-af-vandskade.webp",
+    alt: "En kvinde fotograferer en vandskade i loftet med sin telefon. Der står en spand på gulvet",
   },
   types: [],
   sections: [
