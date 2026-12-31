@@ -371,8 +371,8 @@ rigtige leads.
   Vercel giver den gamle bjælke nederst tilbage. Kode:
   `src/components/consent-banner.tsx`.
 - [ ] **Brand:** navnet er Bliv Godt Forsikret (2026-11-18), og
-  blivgodtforsikret.dk er købt. Logoet er et hvidt B i en mørkeblå cirkel
-  med navnet ved siden af (2026-12-30). B'et bruges alene i browserfanen,
+  blivgodtforsikret.dk er købt. Logoet er et hvidt B i en dybblå cirkel
+  (#004A7C) med navnet ved siden af (2026-12-31). B'et bruges alene i browserfanen,
   som iPhone-ikon, i chatten og som profilbillede.
   Logopakken (SVG, PNG, billeder til sociale medier og en brandguide)
   ligger i `brand/`: læg den i en delt mappe (Google Drive) og i Canva
@@ -1005,6 +1005,10 @@ Beslutninger, vi har truffet, så vi ikke diskuterer dem igen.
   (båd), branche (liv). Ikke kopieret: upload af tilstandsrapport, flere
   dyr eller personer i samme forespørgsel.
 
+- 2026-12-31: **Logoet er dybblåt (#004A7C)** i stedet for mørkeblåt
+  (#0F2233), så det passer til hjemmesiden (dit valg). Formen er den samme.
+  Bannere, profilbillede og app-ikon følger med. Teksten på siden er stadig
+  #0F2233.
 - 2026-12-30: **Nyt logo: hvidt B i en mørkeblå cirkel** (dit valg, runde 14
   nr. 1, med tyndere streg). Navnet står ved siden af på to linjer: "Bliv
   Godt" i Inter Regular over "Forsikret" i Inter ExtraBold, alt i mørkeblå
